@@ -92,6 +92,7 @@ jobs:
           git config user.name wallet-bot
           git config user.email wallet-bot@users.noreply.github.com
           for f in wallet.json tuning.json watchlist.json state.json settings.json daily-cache.json journal.json learning.json; do [ -f "$f" ] && git add "$f"; done
+          [ -d history ] && git add history   # the permanent record: every run and every archived journal entry
           git diff --cached --quiet || git commit -m "wallet $MODE $(date -u +%F)"
           for i in 1 2 3; do
             git pull --rebase && git push && exit 0

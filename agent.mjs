@@ -9,7 +9,7 @@ import { loadTuning, saveTuning, activeMethods, activeSymbols, dueForReview, rev
 import { nyNow } from "./schedule.mjs";
 import { loadSettings, saveSettings, header, lowLimitWarning } from "./settings.mjs";
 import { loadState, saveState } from "./state.mjs";
-import { loadJournal, saveJournal } from "./journal.mjs";
+import { loadJournal, saveJournal, logRun } from "./journal.mjs";
 import { loadLearning, saveLearning, runLearning, undoLast } from "./learn.mjs";
 import { makeAsk } from "./ai.mjs";
 import { sendTelegram, removeButtons } from "./telegram.mjs";
@@ -233,7 +233,7 @@ async function main() {
     } else review = `\n\nNext tuning review: ${tuning.lastReview} + ${RULES.tuning.everyDays} days.`;
     const L = runLearning(journal, learning, date, { allowChange: true });
     const p = learning.params;
-    review += `\n\n🧠 Learning (${learning.trades} closed trades in the journal${learning.trades < 20 ? ", lessons start at 20" : ""}):\n` +
+    review += `\n\n🧠 Learning (${learning.trades} closed trades, ${learning.graded} agent votes graded${learning.trades < 20 ? ", trade lessons start at 20" : ""}):\n` +
       (L.lessons.length ? L.lessons.join("\n") : "Not enough results yet.") +
       `\nNow: judge confidence ${p.minConfidence}, screen score ${p.screenMin}, trend margin ${p.trendMarginPct}%${p.avoidBands.length ? `, skipping ${p.avoidBands.join(", ")}` : ""}` +
       (Object.keys(learning.weights).length ? `\nAgent weights: ${Object.entries(learning.weights).map(([a, v]) => `${a} ${v}`).join(", ")}` : "") +
@@ -258,6 +258,7 @@ async function main() {
   if (mode !== "settings") messages.push(...out.alerts);
   messages.push(...out_learn.map((text) => ({ text }))); // every self-change is announced
   console.log(messages.filter((m) => m.text).map((m) => m.text).join("\n---\n"));
+  logRun({ date, ny: now.hm, ts: nowSec, mode, slot, text: messages.filter((m) => m.text).map((m) => m.text).join("\n---\n") }); // every run is kept
   await deliver(messages, w);
   if (walletChanged && Object.values(w.proposals).some((p) => p.msgId)) save(w); // keep the message ids for removing buttons later
 }

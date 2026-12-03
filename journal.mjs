@@ -18,13 +18,30 @@ export const loadJournal = (file = FILE) => {
   return { entries: [] };
 };
 // Skipped ideas are many and only matter for a few weeks; trades are few and are what the system learns from.
-export function trimJournal(j) {
+// Nothing is ever deleted: what leaves journal.json is appended to history/journal-YYYY-MM.jsonl (one entry per line).
+export const HISTORY = "history";
+export function trimJournal(j, archiveDir = HISTORY) {
   const keepT = new Set(j.entries.filter((e) => e.traded).slice(-MAX_TRADES));
   const keepS = new Set(j.entries.filter((e) => !e.traded).slice(-MAX));
+  const out = j.entries.filter((e) => !keepT.has(e) && !keepS.has(e));
+  if (out.length && archiveDir) {
+    fs.mkdirSync(archiveDir, { recursive: true });
+    const byMonth = {};
+    for (const e of out) (byMonth[String(e.date || "unknown").slice(0, 7)] ||= []).push(JSON.stringify(e));
+    for (const [m, lines] of Object.entries(byMonth)) fs.appendFileSync(`${archiveDir}/journal-${m}.jsonl`, lines.join("\n") + "\n");
+  }
   j.entries = j.entries.filter((e) => keepT.has(e) || keepS.has(e));
+  j.archived = (j.archived || 0) + out.length;
   return j;
 }
-export const saveJournal = (j, file = FILE) => { trimJournal(j); fs.writeFileSync(file, JSON.stringify(j)); };
+export const saveJournal = (j, file = FILE, archiveDir = HISTORY) => { trimJournal(j, archiveDir); fs.writeFileSync(file, JSON.stringify(j)); };
+// Every run, whatever its mode, is written down too: when, what it did, the full report.
+export function logRun(rec, archiveDir = HISTORY) {
+  try {
+    fs.mkdirSync(archiveDir, { recursive: true });
+    fs.appendFileSync(`${archiveDir}/runs-${String(rec.date).slice(0, 7)}.jsonl`, JSON.stringify({ ...rec, text: String(rec.text || "").slice(0, 12000) }) + "\n");
+  } catch (e) { console.log(`run log: ${e.message}`); }
+}
 // One "below trend" line per stock per day is enough: the same stock is checked every 10 minutes.
 export const seenToday = (j, symbol, date, action) => j.entries.some((e) => e.date === date && e.symbol === symbol && e.action === action);
 

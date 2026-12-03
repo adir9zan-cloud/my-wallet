@@ -93,12 +93,16 @@ export async function runPipeline(stock, market, ask = askClaude, methods = Obje
   if (raw.every(([, o]) => o === null)) throw new Error("all method agents failed");
   const votes = raw.filter(([, o]) => validVote(o) && o.confidence >= 6).map(([n, o]) => ({ agent: n, ...o }));
   // agents with a profitable track record count a bit more (weight 0.5-1.5, default 1)
-  const support = Math.round(votes.reduce((s, v) => s + (learn.weights?.[v.agent] ?? 1), 0) * 100) / 100;
+  const weightOf = (a) => (learn.weightFor ? learn.weightFor(a) : learn.weights?.[a] ?? 1);
+  const support = Math.round(votes.reduce((s, v) => s + weightOf(v.agent), 0) * 100) / 100;
+  // every agent's answer, kept for the journal (what each one saw and said, not only the LONG votes)
+  const answers = Object.fromEntries(raw.map(([n, o]) => [n, o ? { action: o.action ?? null, confidence: o.confidence ?? null, entry: o.entry ?? null, stop: o.stop ?? null, target: o.target ?? null,
+    evidence: (Array.isArray(o.evidence) ? o.evidence : []).slice(0, 3).map((x) => String(x).slice(0, 100)), weight: weightOf(n) } : { failed: true }]));
   if (support < RULES.minAgree) {
-    return { decision: { action: "PASS", reason: `${votes.length} of ${names.length} agents for it` }, votes, bear: null, support };
+    return { decision: { action: "PASS", reason: `${votes.length} of ${names.length} agents for it` }, votes, bear: null, support, answers };
   }
   const bear = await ask(bearPrompt(stock, votes), "sonnet");
   const decision = parseJson(await ask(judgePrompt(stock, votes, bear, market, learn.lessons), "opus"));
   decision.agents = votes.map((v) => v.agent);
-  return { decision, votes, bear, support };
+  return { decision, votes, bear, support, answers };
 }

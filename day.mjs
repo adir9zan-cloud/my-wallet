@@ -15,7 +15,7 @@ import { scanRules, lastEntry } from "./schedule.mjs";
 import { applyInputs } from "./settings.mjs";
 import { approveButtons } from "./telegram.mjs";
 import { addEntry, findEntry, features, trackRange, recordExits, updateFollowUps, bandOf, seenToday } from "./journal.mjs";
-import { DEFAULT_PARAMS, runLearning, lessonsForJudge } from "./learn.mjs";
+import { DEFAULT_PARAMS, runLearning, lessonsForJudge, weightFor } from "./learn.mjs";
 
 const BASE = { screenMin: RULES.screenMin, minConfidence: RULES.minConfidence };
 const r2 = (x) => Math.round(x * 100) / 100;
@@ -193,7 +193,8 @@ export async function runScan(ctx) {
       lines.push(`Market: ${market.stance}. ${market.reason}`);
     }
     if (market.stance === "AGAINST_LONG") { lines.push("Market veto: no new buys."); return finish(); }
-    const learn = { records: ctx.learning?.records, weights: ctx.learning?.weights, lessons: ctx.learning ? lessonsForJudge(ctx.learning) : "" };
+    const learn = { records: ctx.learning?.records, weights: ctx.learning?.weights, lessons: ctx.learning ? lessonsForJudge(ctx.learning) : "",
+      weightFor: (a) => weightFor(ctx.learning, a, { market: market.stance, band }) }; // an agent's weight in today's market and time of day
     for (const pick of picks) {
       const { s, trend } = pick;
       const mem = recall(state, s.symbol, s.price, s.atr, nowSec);
@@ -205,7 +206,11 @@ export async function runScan(ctx) {
         const r = await runPipeline(f, market, ctx.ask, ctx.methods, learn);
         if (ctx.ctl.hit) throw new AiLimitError("limit");
         remember(state, s.symbol, s.price, { ...r.decision, agents: r.votes.map((v) => v.agent) }, nowSec);
-        decided.push({ stock: f, decision: r.decision, price: s.price, time: s.time, pick, votes: r.votes.map((v) => v.agent) });
+        decided.push({ stock: f, decision: r.decision, price: s.price, time: s.time, pick, votes: r.votes.map((v) => v.agent),
+          detail: { answers: r.answers, support: r.support, bear: r.bear ? String(r.bear).slice(0, 600) : null,
+            judge: r.bear ? { ...r.decision, agents: undefined } : null, market: { stance: market.stance, reason: market.reason },
+            rules: { minConfidence: RULES.minConfidence, screenMin: RULES.screenMin, trendMarginPct: P.trendMarginPct, riskPct: RULES.riskPct, minAgree: RULES.minAgree },
+            facts: { price: f.price, atr: f.atr, relVol: f.relVol, gapPct: f.gapPct, movePct: f.movePct, vsSpyPct: f.vsSpyPct, ema20: f.ema20, vwap: f.vwap, orBreak: f.orBreak, sma50: f.sma50, sma200: f.sma200 } } });
       } catch (e) {
         if (e instanceof AiLimitError || ctx.ctl.hit) throw new AiLimitError(String(e.message));
         failedAll.push(`${s.symbol}: FAILED, ${e.message}`);
@@ -230,7 +235,7 @@ export async function runScan(ctx) {
     const jid = d.cached && !ordered ? null : addEntry(J(ctx), {
       date, ts: nowSec, symbol: sym, cached: !!d.cached, votes: d.votes || [],
       action: d.decision.action !== "BUY" ? "PASS" : ordered ? (settings.auto ? "TRADE" : "PROPOSED") : "BLOCKED",
-      judgeAction: d.decision.action ?? null, judgeConf: Number.isFinite(d.decision.confidence) ? d.decision.confidence : null, gate: res,
+      judgeAction: d.decision.action ?? null, judgeConf: Number.isFinite(d.decision.confidence) ? d.decision.confidence : null, gate: res, detail: d.detail ?? null,
       ...features({ s: d.pick.s, trend: d.pick.trend, score: d.pick.score, hot: hotSet.has(sym), market, band, slot: ctx.slotId }),
     });
     if (!ordered) { lines.push(`${tag}${res}${d.cached ? " (verdict from the last 30 min)" : ""}\n${reason}`); continue; }
@@ -306,8 +311,10 @@ export async function runClose(ctx) {
   let learnLine = "";
   if (ctx.learning) {
     const l = runLearning(J(ctx), ctx.learning, date, { allowChange: false });
-    learnLine = `🧠 Journal: ${J(ctx).entries.filter((e) => e.date === date).length} decisions today, ${ctx.learning.trades} closed trades in total` +
-      (ctx.learning.trades < 20 ? ` (lessons start at 20).` : `. ${l.lessons.length} lessons active.`);
+    const L = ctx.learning;
+    learnLine = `🧠 Journal: ${J(ctx).entries.filter((e) => e.date === date).length} decisions today · ${L.trades} closed trades · ${L.graded} agent votes graded` +
+      (L.trades < 20 ? ` (trade lessons from 20).` : `. ${l.lessons.length} lessons active.`) +
+      (Object.keys(L.weights).length ? `\nVote weights: ${Object.entries(L.weights).map(([a, v]) => `${a} ${v}`).join(", ")}` : "");
   }
   return {
     lines: [

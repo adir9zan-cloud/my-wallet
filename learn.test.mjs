@@ -117,7 +117,7 @@ test("learning: track records reach the agents and the judge, marked as computed
   assert.doesNotMatch(methodPrompt("momentum", s), /TRACK RECORD/);
   assert.match(judgePrompt(s, [], "b", {}, "All trades: 30"), /WHAT HAS WORKED SO FAR[\s\S]*not a rule\):\nAll trades: 30/);
   const L = defaultLearning(); L.lessons = Array.from({ length: 15 }, (_, i) => `l${i}`);
-  assert.equal(lessonsForJudge(L).split("\n").length, 10);
+  assert.equal(lessonsForJudge(L).split("\n").length, 14);
 });
 
 test("learning: a losing part of the day is skipped first; at most 2 parts", () => {
@@ -191,7 +191,7 @@ test("journal: a scan records every decision with its numbers; an auto trade get
   const p = ctx.w.positions.AAA; wd.quotes.AAA.price = p.entry + (p.entry - p.initStop); // +1R at the close
   const c = await runClose({ ...ctx, nowSec: NOW + 600 });
   assert.ok(e.outcome && Math.abs(e.outcome.r - 1) < 0.15, JSON.stringify(e.outcome));
-  assert.ok(c.lines.some((l) => /🧠 Journal: \d+ decisions today, 1 closed trades in total \(lessons start at 20\)/.test(l)), c.lines.join("\n"));
+  assert.ok(c.lines.some((l) => /🧠 Journal: \d+ decisions today · 1 closed trades · \d+ agent votes graded \(trade lessons from 20\)/.test(l)), c.lines.join("\n"));
   assert.ok(ctx.journal.entries.filter((x) => !x.traded).every((x) => x.follow?.done || x.date !== D || !wd.quotes[x.symbol]));
 });
 
@@ -244,7 +244,7 @@ test("review fix: the journal never throws away trades, only old skipped ideas",
   const j = { entries: [] };
   const t = trade(j, { r: 1 });
   for (let i = 0; i < 1600; i++) addEntry(j, { date: D, ts: NOW + 1e4 + i, symbol: "S" + i, action: "BELOW_TREND" });
-  trimJournal(j);
+  trimJournal(j, null); // no archive folder in a test
   assert.ok(j.entries.includes(t)); assert.equal(j.entries.filter((e) => !e.traded).length, 1500);
 });
 
@@ -390,4 +390,62 @@ test("review 4: without the morning run, the daily loss limit still counts a dro
   const ctx = ctxFor(wd, { auto: true, w, settings: { auto: true, risk: 1, loss: 1, trades: 5 } });
   const r = await runScan(ctx);
   assert.ok(ctx.state.halted, r.lines.join("\n")); assert.equal(ctx.settings.auto, false); assert.ok(!ctx.w.positions.AAA);
+});
+
+// ---------- learning v2 ----------
+import { weightFor } from "./learn.mjs";
+import { logRun } from "./journal.mjs";
+
+test("v2: nothing is deleted, old skipped ideas move to the monthly archive", () => {
+  const dir = tmp("hist-" + Date.now()); const j = { entries: [] };
+  for (let i = 0; i < 1510; i++) addEntry(j, { date: "2026-12-04", ts: NOW + i, symbol: "S" + i, action: "BELOW_TREND" });
+  trimJournal(j, dir);
+  const arch = fs.readFileSync(path.join(dir, "journal-2026-12.jsonl"), "utf8").trim().split("\n").map((l) => JSON.parse(l));
+  assert.equal(arch.length, 10); assert.equal(arch[0].symbol, "S0"); assert.equal(j.archived, 10);
+  logRun({ date: "2026-12-04", ny: "10:00", mode: "scan", text: "report" }, dir);
+  assert.match(fs.readFileSync(path.join(dir, "runs-2026-12.jsonl"), "utf8"), /"mode":"scan".*"text":"report"/);
+});
+
+test("v2: every decision keeps its full detail: each agent's answer, the bear, the judge, the rules and numbers used", async () => {
+  const wd = world(); const ctx = ctxFor(wd); ctx.journal = { entries: [] }; ctx.learning = defaultLearning();
+  await runScan(ctx);
+  const d = ctx.journal.entries.find((e) => e.symbol === "AAA").detail;
+  assert.equal(Object.keys(d.answers).length, 6); assert.equal(d.answers.momentum.action, "LONG"); assert.equal(d.answers.news.action, "NONE");
+  assert.equal(d.bear, "bear"); assert.equal(d.judge.confidence, 8); assert.equal(d.market.stance, "SUPPORTS_LONG");
+  assert.equal(d.rules.minConfidence, 7); assert.ok(Number.isFinite(d.facts.ema20) && Number.isFinite(d.facts.atr));
+});
+
+test("v2: agent pairs that work together, and weights per market view and time of day", () => {
+  const j = { entries: [] };
+  many(j, 20, { r: 1.2, votes: ["momentum", "volume"], band: "open" });
+  many(j, 20, { r: -0.8, votes: ["momentum", "news"], band: "midday" });
+  const b = buildLessons(j);
+  assert.equal(b.combos[0].agents, "momentum + volume"); assert.equal(b.combos.at(-1).agents, "momentum + news");
+  assert.ok(b.lines.some((l) => /Agents together momentum \+ volume: 20 trades/.test(l)));
+  assert.equal(b.ctxWeights.momentum["time:open"], 1.5); assert.equal(b.ctxWeights.momentum["time:midday"], 0.5);
+  const L = { ...defaultLearning(), ...b };
+  assert.equal(weightFor(L, "momentum", { band: "open" }), 1.5);
+  assert.equal(weightFor(L, "momentum", { band: "midday" }), 0.5);
+  assert.equal(weightFor(L, "momentum", { band: "late" }), L.weights.momentum); // no record in this context: overall
+  assert.equal(weightFor(L, "breakout", {}), 1);                                 // unknown agent: neutral
+});
+
+test("v2: every vote is graded by what the price did, so agents learn long before 20 trades (with a smaller effect)", () => {
+  const j = { entries: [] };
+  for (let i = 0; i < 40; i++) {
+    addEntry(j, { date: D, ts: NOW + i, symbol: "G" + i, action: "PASS", price: 100, votes: ["breakout"] }); j.entries.at(-1).follow = { retClose: 2, done: true };
+    addEntry(j, { date: D, ts: NOW + 100 + i, symbol: "B" + i, action: "PASS", price: 100, votes: ["levels"] }); j.entries.at(-1).follow = { retClose: -2, done: true };
+  }
+  const b = buildLessons(j);
+  assert.equal(b.graded, 80); assert.deepEqual(b.votes.breakout, { n: 40, hit: 100, avgRet: 2 });
+  assert.equal(b.weights.breakout, 1.25); assert.equal(b.weights.levels, 0.75); // capped at +-0.25 from votes alone
+  assert.match(b.records.breakout, /of 40 LONG calls that were not traded, the price rose more than 0.5% by the close 100% of the time/);
+});
+
+test("v2: the scan uses the weight for today's market view and time of day", async () => {
+  const wd = world(); const ctx = ctxFor(wd); ctx.journal = { entries: [] };
+  ctx.learning = { ...defaultLearning(), ctxWeights: { momentum: { "time:open": 0.5 }, volume: { "time:open": 0.5 } } }; // both weak in the morning
+  const r = await runScan(ctx);
+  assert.ok(!ctx.w.proposals?.AAA, r.lines.join("\n")); // 0.5 + 0.5 < 2 agents needed
+  assert.equal(ctx.journal.entries.find((e) => e.symbol === "AAA").detail.support, 1);
 });

@@ -9,6 +9,7 @@ import fs from "node:fs";
 
 export const LEARN = {
   minSamples: 20,        // closed trades a group needs before it counts
+  minVotes: 40,          // graded votes an agent needs before votes alone may move its weight (weaker evidence than trades)
   trialDays: 14,         // a change is judged after this many days
   minTrialTrades: 5,     // ... and at least this many trades since the change (otherwise the trial continues)
   revertBy: 0.1,         // undo if average R got worse by more than this
@@ -26,7 +27,7 @@ const r2 = (x) => Math.round(x * 100) / 100;
 const days = (a, b) => (Date.parse(b) - Date.parse(a)) / 864e5;
 const clamp = (v, [lo, hi]) => Math.min(hi, Math.max(lo, v));
 
-export const defaultLearning = () => ({ params: { ...DEFAULT_PARAMS, avoidBands: [] }, weights: {}, records: {}, lessons: [], trial: null, history: [], lastChange: null, updated: null, trades: 0 });
+export const defaultLearning = () => ({ params: { ...DEFAULT_PARAMS, avoidBands: [] }, weights: {}, ctxWeights: {}, combos: [], votes: {}, records: {}, lessons: [], trial: null, history: [], lastChange: null, updated: null, trades: 0, graded: 0 });
 
 export function cleanParams(p) {
   const o = { ...DEFAULT_PARAMS, avoidBands: [] };
@@ -48,7 +49,10 @@ export function loadLearning(file = FILE) {
       lessons: Array.isArray(l.lessons) ? l.lessons.filter((x) => typeof x === "string") : [],
       history: Array.isArray(l.history) ? l.history.filter((h) => obj(h) && typeof h.type === "string") : [],
       lastChange: typeof l.lastChange === "string" ? l.lastChange : null, updated: typeof l.updated === "string" ? l.updated : null,
-      trades: Number.isFinite(l.trades) ? l.trades : 0,
+      trades: Number.isFinite(l.trades) ? l.trades : 0, graded: Number.isFinite(l.graded) ? l.graded : 0,
+      ctxWeights: obj(l.ctxWeights) ? Object.fromEntries(Object.entries(l.ctxWeights).filter(([, v]) => obj(v)).map(([a, v]) => [a, Object.fromEntries(Object.entries(v).filter(([, x]) => Number.isFinite(x)).map(([k, x]) => [k, clamp(x, [0.5, 1.5])]))])) : {},
+      combos: Array.isArray(l.combos) ? l.combos.filter((c) => obj(c) && typeof c.agents === "string") : [],
+      votes: obj(l.votes) ? Object.fromEntries(Object.entries(l.votes).filter(([, v]) => obj(v) && Number.isFinite(v.n))) : {},
     };
   } catch { return defaultLearning(); }
 }
@@ -90,16 +94,55 @@ export function buildLessons(j) {
     const up = skipped.filter((e) => e.follow.retClose > 1).length;
     lines.push(`Skipped ideas: ${skipped.length}, ${Math.round((up / skipped.length) * 100)}% rose more than 1% by the close (average ${r2(skipped.reduce((s, e) => s + e.follow.retClose, 0) / skipped.length)}%)`);
   }
-  const records = {}, weights = {};
-  const agents = [...new Set(T.flatMap((e) => e.votes || []))];
+  const records = {}, weights = {}, ctxWeights = {}, votes = {};
+  const w1 = (v) => Math.round(clamp(v, [0.5, 1.5]) * 10) / 10;
+  const agents = [...new Set(j.entries.flatMap((e) => e.votes || []))];
+  // every LONG vote is graded against what the price did by the close, traded or not (many more samples than trades)
+  const graded = j.entries.filter((e) => !e.traded && (e.votes || []).length && Number.isFinite(e.follow?.retClose));
   for (const a of agents) {
-    const list = T.filter((e) => (e.votes || []).includes(a));
-    if (list.length < min) continue;
-    const s = summarize(list);
-    records[a] = `${s.n} of your LONG votes became trades: ${s.winRate}% wins, average ${s.avgR >= 0 ? "+" : ""}${s.avgR}R`;
-    weights[a] = Math.round(clamp(1 + s.avgR, [0.5, 1.5]) * 10) / 10;
+    const mine = T.filter((e) => (e.votes || []).includes(a));
+    const g = graded.filter((e) => e.votes.includes(a));
+    if (g.length) {
+      const avgRet = r2(g.reduce((s, e) => s + e.follow.retClose, 0) / g.length);
+      votes[a] = { n: g.length, hit: Math.round((g.filter((e) => e.follow.retClose > 0.5).length / g.length) * 100), avgRet };
+    }
+    const parts = [];
+    if (mine.length >= min) {
+      const s = summarize(mine);
+      parts.push(`${s.n} of your LONG votes became trades: ${s.winRate}% wins, average ${s.avgR >= 0 ? "+" : ""}${s.avgR}R`);
+      weights[a] = w1(1 + s.avgR); // real trades are the strongest evidence
+      // the same agent can be good in one market and bad in another
+      for (const [dim, key] of [["market", (e) => e.market], ["time", (e) => e.band]]) {
+        const by = {};
+        for (const e of mine) { const k = key(e); if (k) (by[k] ||= []).push(e); }
+        for (const [k, list] of Object.entries(by)) if (list.length >= min) (ctxWeights[a] ||= {})[`${dim}:${k}`] = w1(1 + summarize(list).avgR);
+      }
+    } else if (votes[a]?.n >= LEARN.minVotes) {
+      weights[a] = Math.round(clamp(1 + votes[a].avgRet * 0.25, [0.75, 1.25]) * 100) / 100; // votes alone: smaller effect (at most +-0.25)
+    }
+    if (votes[a]?.n >= LEARN.minVotes) parts.push(`of ${votes[a].n} LONG calls that were not traded, the price rose more than 0.5% by the close ${votes[a].hit}% of the time (average ${votes[a].avgRet >= 0 ? "+" : ""}${votes[a].avgRet}%)`);
+    if (parts.length) records[a] = parts.join("; ");
   }
-  return { lines, records, weights, trades: T.length };
+  // which agents work well together: pairs that voted LONG on the same trade
+  const pairs = {};
+  for (const e of T) {
+    const v = [...new Set(e.votes || [])].sort();
+    for (let x = 0; x < v.length; x++) for (let y = x + 1; y < v.length; y++) (pairs[`${v[x]} + ${v[y]}`] ||= []).push(e);
+  }
+  const combos = Object.entries(pairs).filter(([, l]) => l.length >= min).map(([k, l]) => ({ agents: k, ...summarize(l) })).sort((a, b) => b.avgR - a.avgR);
+  for (const c of combos.slice(0, 3)) lines.push(line(`Agents together ${c.agents}`, c));
+  if (combos.length > 3) lines.push(line(`Weakest pair ${combos.at(-1).agents}`, combos.at(-1)));
+  for (const [a, cw] of Object.entries(ctxWeights)) for (const [k, v] of Object.entries(cw)) if (Math.abs(v - (weights[a] ?? 1)) >= 0.3) lines.push(`${a} in ${k.replace(":", " ")}: vote weight ${v} (overall ${weights[a]})`);
+  return { lines, records, weights, ctxWeights, combos, votes, graded: graded.length, trades: T.length };
+}
+
+// The vote weight of one agent right now: its record in this market view and time of day if there is enough of it,
+// otherwise its overall record, otherwise 1.
+export function weightFor(L, agent, { market, band } = {}) {
+  const c = L?.ctxWeights?.[agent] || {};
+  const ks = [c[`market:${market}`], c[`time:${band}`]].filter(Number.isFinite);
+  if (ks.length) return Math.round(clamp(ks.reduce((s, x) => s + x, 0) / ks.length, [0.5, 1.5]) * 100) / 100;
+  return L?.weights?.[agent] ?? 1;
 }
 
 // ---------- self-tuning ----------
@@ -145,7 +188,7 @@ export function runLearning(j, L, today, { allowChange = false } = {}) {
   const messages = [];
   let judged = false;
   const b = buildLessons(j);
-  Object.assign(L, { lessons: b.lines, records: b.records, weights: b.weights, trades: b.trades, updated: today });
+  Object.assign(L, { lessons: b.lines, records: b.records, weights: b.weights, ctxWeights: b.ctxWeights, combos: b.combos, votes: b.votes, graded: b.graded, trades: b.trades, updated: today });
   const T = closedTrades(j);
   // a change on trial: keep it or undo it
   const markUndone = (t) => { const h = [...L.history].reverse().find((x) => x.type === "changed" && x.param === t.param && x.date === t.date); if (h) h.type = "changed (undone)"; };
@@ -198,4 +241,4 @@ export function undoLast(L, today) {
 }
 
 // The judge's prompt block: the lessons, short.
-export const lessonsForJudge = (L) => (L.lessons || []).slice(0, 10).join("\n");
+export const lessonsForJudge = (L) => (L.lessons || []).slice(0, 14).join("\n");
