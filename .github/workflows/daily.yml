@@ -38,6 +38,8 @@ jobs:
       half: ${{ steps.s.outputs.half }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main            # the newest state, not the commit from when this run was triggered
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -57,6 +59,8 @@ jobs:
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main            # the newest state, not the commit from when this run was triggered
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -85,5 +89,9 @@ jobs:
           git config user.email wallet-bot@users.noreply.github.com
           for f in wallet.json tuning.json watchlist.json state.json settings.json daily-cache.json; do [ -f "$f" ] && git add "$f"; done
           git diff --cached --quiet || git commit -m "wallet $MODE $(date -u +%F)"
-          git pull --rebase
-          git push
+          for i in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            echo "save conflict, retrying ($i)"; sleep 5
+          done
+          exit 1

@@ -229,8 +229,8 @@ async function main() {
   // save first, then tell
   if (walletChanged) save(w);
   if (ctx.settingsChanged) saveSettings(settings, ctx.settingsChanged);
-  saveState(state);
-  saveCache(cache);
+  if (mode !== "settings") saveState(state);              // a settings change touches settings.json only
+  if (!["settings", "approve"].includes(mode)) saveCache(cache);
 
   const top = header(settings, buysToday(w, date)) + (lowLimitWarning(settings) ? "\n⚠️ Daily limit is less than 2x the risk per trade: one loss can stop trading for the day." : "");
   const messages = [];
