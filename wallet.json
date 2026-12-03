@@ -3,6 +3,12 @@
   "positions": {},
   "pending": {},
   "log": [],
-  "equityLog": [],
+  "equityLog": [
+    {
+      "date": "2026-12-03",
+      "equity": 10000,
+      "spy": 739.27
+    }
+  ],
   "proposals": {}
 }
