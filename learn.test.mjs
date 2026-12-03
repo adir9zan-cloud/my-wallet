@@ -236,3 +236,65 @@ test("learned settings never touch your risk settings or the 20% cap", () => {
   assert.deepEqual([RULES.minConfidence, RULES.screenMin], [8, 7]); // midday stays stricter
   applySettings({ risk: 0.5, loss: 2, trades: 5 });
 });
+
+// ---------- fixes from the code review ----------
+import { trimJournal, trackRange } from "./journal.mjs";
+
+test("review fix: the journal never throws away trades, only old skipped ideas", () => {
+  const j = { entries: [] };
+  const t = trade(j, { r: 1 });
+  for (let i = 0; i < 1600; i++) addEntry(j, { date: D, ts: NOW + 1e4 + i, symbol: "S" + i, action: "BELOW_TREND" });
+  trimJournal(j);
+  assert.ok(j.entries.includes(t)); assert.equal(j.entries.filter((e) => !e.traded).length, 1500);
+});
+
+test("review fix: a stock below trend is written down once a day, a reused verdict is not written again", async () => {
+  const wd = world({ trend: { HOT: { ema20: 50, vwap: 50, intra: null } } }); const ctx = ctxFor(wd); ctx.journal = { entries: [] }; ctx.learning = defaultLearning();
+  ctx.settings.trades = 10;
+  await runScan(ctx);
+  delete ctx.w.proposals.AAA; // expired, say
+  wd.base = wd.base; await runScan({ ...ctx, nowSec: NOW + 600, ask: makeAsk(ctx.state, async () => '{"action":"NONE"}').ask });
+  assert.equal(ctx.journal.entries.filter((e) => e.symbol === "HOT").length, 1);
+  // the AAA verdict from 10 minutes ago was reused: it made a new proposal, which is a new entry; nothing else was duplicated
+  assert.equal(ctx.journal.entries.filter((e) => e.symbol === "AAA" && e.action !== "PROPOSED").length, 0);
+});
+
+test("review fix: a rejected proposal is not proposed again for 30 minutes", async () => {
+  const wd = world(); const ctx = ctxFor(wd); ctx.journal = { entries: [] };
+  await runScan(ctx);
+  await runApprove({ ...ctx, nowSec: NOW + 60 }, `b1:rj|${ctx.w.proposals.AAA.id}`);
+  const r = await runScan({ ...ctx, nowSec: NOW + 600 });
+  assert.ok(!ctx.w.proposals.AAA, r.lines.join("\n"));
+  assert.ok(r.lines.some((l) => /AAA: PASS \(verdict from the last 30 min\)\nrejected by you/.test(l)), r.lines.join("\n"));
+});
+
+test("review fix: a change that stopped almost all trading is undone after 6 weeks", () => {
+  const j = { entries: [] }, L = defaultLearning();
+  many(j, 20, { r: -0.4, conf: 7, date: "2026-11-20" }); many(j, 10, { r: 0.8, conf: 9, date: "2026-11-20" });
+  runLearning(j, L, "2026-12-05", { allowChange: true }); assert.equal(L.params.minConfidence, 8);
+  assert.equal(runLearning(j, L, "2026-12-26", { allowChange: true }).messages.length, 0); // 3 weeks, no trades: keep waiting
+  const m = runLearning(j, L, "2027-01-16", { allowChange: true }).messages;              // 6 weeks
+  assert.match(m[0], /Only 0 trades in 6 weeks/); assert.equal(L.params.minConfidence, 7); assert.equal(L.trial, null);
+});
+
+test("review fix: Undo in the app skips a change the system already undid", () => {
+  const j = { entries: [] }, L = defaultLearning();
+  many(j, 20, { r: -0.4, conf: 7, date: "2026-11-20" }); many(j, 10, { r: 0.8, conf: 9, date: "2026-11-20" });
+  runLearning(j, L, "2026-12-05", { allowChange: true });
+  many(j, 6, { r: -1, conf: 9, date: "2026-12-15" });
+  runLearning(j, L, "2026-12-19", { allowChange: true }); // undone automatically
+  assert.match(undoLast(L, "2026-12-20"), /no learned change to undo/);
+});
+
+test("review fix: the best and worst price stop at the bar where the position was sold", () => {
+  const p = { entry: 100, stop: 98, target: 104, checkedTs: 0 };
+  trackRange(p, [{ t: 1, h: 101, l: 99 }, { t: 2, h: 100, l: 97.5 }, { t: 3, h: 110, l: 99 }]);
+  assert.deepEqual([p.hi, p.lo], [101, 97.5]); // the 110 after the stop-out is not counted
+});
+
+test("review fix: missing numbers are not counted as low scores when the system tunes itself", () => {
+  const j = { entries: [] };
+  many(j, 25, { r: -1, screen: null, ema: null }); many(j, 12, { r: 1, screen: 9, ema: 2 });
+  const c = proposeChange(j, { ...defaultLearning().params, avoidBands: ["late", "late-morning"] }, "2026-12-05"); // time-of-day rule out of the way
+  assert.ok(!c || !["screenMin", "trendMarginPct"].includes(c.param), JSON.stringify(c));
+});

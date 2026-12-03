@@ -5,14 +5,24 @@ import fs from "node:fs";
 import { toMin } from "./schedule.mjs";
 
 const FILE = "journal.json";
-const MAX = 1500; // newest entries kept
+const MAX = 1500;      // newest skipped ideas kept
+const MAX_TRADES = 5000; // closed and open trades kept (the lessons are built from these)
 const r2 = (x) => Math.round(x * 100) / 100;
 
 export const loadJournal = (file = FILE) => {
   try { const j = JSON.parse(fs.readFileSync(file, "utf8")); if (Array.isArray(j.entries)) return j; } catch {}
   return { entries: [] };
 };
-export const saveJournal = (j, file = FILE) => { j.entries = j.entries.slice(-MAX); fs.writeFileSync(file, JSON.stringify(j)); };
+// Skipped ideas are many and only matter for a few weeks; trades are few and are what the system learns from.
+export function trimJournal(j) {
+  const keepT = new Set(j.entries.filter((e) => e.traded).slice(-MAX_TRADES));
+  const keepS = new Set(j.entries.filter((e) => !e.traded).slice(-MAX));
+  j.entries = j.entries.filter((e) => keepT.has(e) || keepS.has(e));
+  return j;
+}
+export const saveJournal = (j, file = FILE) => { trimJournal(j); fs.writeFileSync(file, JSON.stringify(j)); };
+// One "below trend" line per stock per day is enough: the same stock is checked every 10 minutes.
+export const seenToday = (j, symbol, date, action) => j.entries.some((e) => e.date === date && e.symbol === symbol && e.action === action);
 
 // Part of the trading day, by New York minute.
 export function bandOf(min) {
@@ -47,6 +57,7 @@ export function trackRange(p, bars) {
     if (b.t <= (p.checkedTs ?? 0)) continue;
     p.hi = Math.max(p.hi ?? p.entry, b.h);
     p.lo = Math.min(p.lo ?? p.entry, b.l);
+    if (b.l <= p.stop || b.h >= p.target) break; // the position is sold on this bar; later bars do not count
   }
 }
 

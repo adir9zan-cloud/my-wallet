@@ -13,6 +13,7 @@ export const LEARN = {
   minTrialTrades: 5,     // ... and at least this many trades since the change (otherwise the trial continues)
   revertBy: 0.1,         // undo if average R got worse by more than this
   noRetryDays: 28,       // an undone change is not tried again for 4 weeks
+  maxTrialDays: 42,      // a change that stopped almost all trading is undone after 6 weeks
   changeEveryDays: 7,    // at most one change per week
   maxAvoid: 2,           // never skip more than 2 parts of the day
   bounds: { minConfidence: [7, 9], screenMin: [5, 8], trendMarginPct: [0, 1] },
@@ -104,10 +105,11 @@ export function proposeChange(j, params, today) {
   const at = S(T.filter((e) => e.judgeConf === p.minConfidence)), above = S(T.filter((e) => e.judgeConf > p.minConfidence));
   if (p.minConfidence < LEARN.bounds.minConfidence[1] && at.n >= min && above.n >= 10 && at.avgR < 0 && above.avgR > at.avgR + 0.2)
     return { param: "minConfidence", from: p.minConfidence, to: p.minConfidence + 1, why: `trades at confidence ${p.minConfidence} lose (${line("at", at)}) while higher confidence does better (${line("above", above)})` };
-  const weak = S(T.filter((e) => e.emaDistPct < 0.3 + p.trendMarginPct)), strong = S(T.filter((e) => e.emaDistPct >= 0.3 + p.trendMarginPct));
+  const fin = (k) => (e) => Number.isFinite(e[k]);
+  const weak = S(T.filter(fin("emaDistPct")).filter((e) => e.emaDistPct < 0.3 + p.trendMarginPct)), strong = S(T.filter(fin("emaDistPct")).filter((e) => e.emaDistPct >= 0.3 + p.trendMarginPct));
   if (p.trendMarginPct < LEARN.bounds.trendMarginPct[1] && weak.n >= min && strong.n >= 10 && weak.avgR < 0 && strong.avgR > weak.avgR + 0.2)
     return { param: "trendMarginPct", from: p.trendMarginPct, to: p.trendMarginPct + LEARN.step.trendMarginPct, why: `trades just above the trend lines lose (${line("weak", weak)}), clearer trends do better (${line("strong", strong)})` };
-  const low = S(T.filter((e) => e.screen <= p.screenMin + 1)), high = S(T.filter((e) => e.screen > p.screenMin + 1));
+  const low = S(T.filter(fin("screen")).filter((e) => e.screen <= p.screenMin + 1)), high = S(T.filter(fin("screen")).filter((e) => e.screen > p.screenMin + 1));
   if (p.screenMin < LEARN.bounds.screenMin[1] && low.n >= min && high.n >= 10 && low.avgR < 0 && high.avgR > low.avgR + 0.2)
     return { param: "screenMin", from: p.screenMin, to: p.screenMin + 1, why: `low screen scores lose (${line("low", low)}), higher scores do better (${line("high", high)})` };
   const missed = j.entries.filter((e) => !e.traded && e.judgeAction === "BUY" && e.judgeConf === p.minConfidence - 1 && Number.isFinite(e.follow?.retClose));
@@ -135,12 +137,19 @@ export function runLearning(j, L, today, { allowChange = false } = {}) {
   Object.assign(L, { lessons: b.lines, records: b.records, weights: b.weights, trades: b.trades, updated: today });
   const T = closedTrades(j);
   // a change on trial: keep it or undo it
+  const markUndone = (t) => { const h = [...L.history].reverse().find((x) => x.type === "changed" && x.param === t.param && x.date === t.date); if (h) h.type = "changed (undone)"; };
   if (allowChange && L.trial && days(L.trial.date, today) >= LEARN.trialDays) {
     const after = summarize(T.filter((e) => e.outcome.date > L.trial.date));
-    if (after.n >= LEARN.minTrialTrades) {
+    if (after.n < LEARN.minTrialTrades && days(L.trial.date, today) >= LEARN.maxTrialDays) {
+      // the change left too few trades to judge it: go back rather than stay strict forever
+      L.params[L.trial.param] = L.trial.from; markUndone(L.trial);
+      L.history.push({ date: today, type: "undone", param: L.trial.param, from: L.trial.to, to: L.trial.from, why: `only ${after.n} trades in ${LEARN.maxTrialDays} days after the change` });
+      messages.push(`🧠 Undone: ${fmt(L.trial.param, L.trial.to)} → back to ${fmt(L.trial.param, L.trial.from)}. Only ${after.n} trades in 6 weeks after the change, too few to keep it.`);
+      L.trial = null; judged = true;
+    } else if (after.n >= LEARN.minTrialTrades) {
       const before = L.trial.baseline;
       if (before.avgR != null && after.avgR < before.avgR - LEARN.revertBy) {
-        L.params[L.trial.param] = L.trial.from;
+        L.params[L.trial.param] = L.trial.from; markUndone(L.trial);
         L.history.push({ date: today, type: "undone", param: L.trial.param, from: L.trial.to, to: L.trial.from, why: `results got worse (before ${before.avgR}R, after ${after.avgR}R)` });
         messages.push(`🧠 Undone: ${fmt(L.trial.param, L.trial.to)} → back to ${fmt(L.trial.param, L.trial.from)}. Results got worse (average ${before.avgR}R before, ${after.avgR}R after).`);
       } else {

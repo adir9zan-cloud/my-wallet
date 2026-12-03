@@ -60,6 +60,11 @@ while (open() && Date.now() - started < MAX_MS) {
         if (chat !== CHAT) { await tg("answerCallbackQuery", { callback_query_id: cq.id, text: "Not allowed" }).catch(() => {}); continue; }
         const [act, id] = String(cq.data || "").split("|");
         if (!["ap", "rj"].includes(act) || !id) continue;
+        // a tap on a proposal older than 20 minutes (e.g. left over from yesterday) can never be approved
+        if (Date.now() / 1000 - (cq.message?.date ?? 0) > 20 * 60) {
+          await tg("answerCallbackQuery", { callback_query_id: cq.id, text: "This proposal has expired." }).catch(() => {});
+          continue;
+        }
         outbox.push(`${act}|${id}`);
         await tg("answerCallbackQuery", { callback_query_id: cq.id, text: act === "ap" ? "Approving… checking the price" : "Rejecting…" }).catch(() => {});
       }
@@ -90,4 +95,7 @@ while (open() && Date.now() - started < MAX_MS) {
     else { outbox.unshift(...items); await sleep(5000); }
   }
 }
+// Tell Telegram the last updates were handled, so the next listener does not read them again.
+if (offset) await tg("getUpdates", { offset, timeout: 0 }).catch(() => {});
+if (outbox.length) await dispatch(`b${Date.now().toString(36)}`, [...new Set(outbox)]).catch(() => {});
 console.log(`listener: stopped ${nyNow().hm} NY`);

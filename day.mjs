@@ -14,7 +14,7 @@ import { recall, remember, marketFresh } from "./state.mjs";
 import { scanRules, lastEntry } from "./schedule.mjs";
 import { applyInputs } from "./settings.mjs";
 import { approveButtons } from "./telegram.mjs";
-import { addEntry, findEntry, features, trackRange, recordExits, updateFollowUps, bandOf } from "./journal.mjs";
+import { addEntry, findEntry, features, trackRange, recordExits, updateFollowUps, bandOf, seenToday } from "./journal.mjs";
 import { DEFAULT_PARAMS, runLearning, lessonsForJudge } from "./learn.mjs";
 
 const BASE = { screenMin: RULES.screenMin, minConfidence: RULES.minConfidence };
@@ -170,7 +170,7 @@ export async function runScan(ctx) {
     if (aboveTrend(r.s.price, t, P.trendMarginPct)) { picks.push({ ...r, trend: t }); lines.push(`${sym}${tag}: above trend (${fmt})`); }
     else {
       lines.push(`${sym}${tag}: below trend (${fmt}${P.trendMarginPct ? `, needs +${P.trendMarginPct}%` : ""})`);
-      addEntry(J(ctx), { date, ts: nowSec, symbol: sym, action: "BELOW_TREND", ...features({ s: r.s, trend: t, score: r.score, hot: hotSet.has(sym), band, slot: ctx.slotId }) });
+      if (!seenToday(J(ctx), sym, date, "BELOW_TREND")) addEntry(J(ctx), { date, ts: nowSec, symbol: sym, action: "BELOW_TREND", ...features({ s: r.s, trend: t, score: r.score, hot: hotSet.has(sym), band, slot: ctx.slotId }) });
     }
   }
   if (!picks.length) { lines.push("No stock above trend (EMA20 and VWAP). No agents were called."); return finish(); }
@@ -224,7 +224,8 @@ export async function runScan(ctx) {
     const res = tryOrder(w, d.stock, d.decision, date);
     const reason = d.decision.reason ?? "";
     const ordered = res.includes(": ORDER");
-    const jid = addEntry(J(ctx), {
+    // a verdict reused from the last 30 minutes was already written down; only a new order counts again
+    const jid = d.cached && !ordered ? null : addEntry(J(ctx), {
       date, ts: nowSec, symbol: sym, cached: !!d.cached, votes: d.votes || [],
       action: d.decision.action !== "BUY" ? "PASS" : ordered ? (settings.auto ? "TRADE" : "PROPOSED") : "BLOCKED",
       judgeAction: d.decision.action ?? null, judgeConf: Number.isFinite(d.decision.confidence) ? d.decision.confidence : null, gate: res,
@@ -240,7 +241,11 @@ export async function runScan(ctx) {
       if (f.startsWith("BOUGHT")) alerts.push({ text: `🟢 AUTO order placed\n${tag}${f}\nStop ${p.stop} · Target ${p.target}\nWhy: ${reason}` });
     } else {
       const p = propose(w, sym, d.price, nowSec, { hot: hotSet.has(sym) });
-      if (!p || p.qty < 1) { delete w.proposals?.[sym]; lines.push(`${tag}${sym}: not enough cash for this trade.`); continue; }
+      if (!p || p.qty < 1) {
+        delete w.proposals?.[sym]; lines.push(`${tag}${sym}: not enough cash for this trade.`);
+        const e = findEntry(J(ctx), jid); if (e) { e.action = "BLOCKED"; e.gate = "not enough cash"; }
+        continue;
+      }
       lines.push(`${tag}${sym}: proposal sent to Telegram (entry ${p.entry}, stop ${p.stop}, target ${p.target}, ${p.qty} shares).\n${reason}`);
       alerts.push({ text: proposalText(sym, p), buttons: approveButtons(p.id), proposal: sym });
     }
@@ -329,9 +334,11 @@ export async function runApprove(ctx, id) {
     if (!pid || !["ap", "rj"].includes(act)) continue;
     const sym = pid.split("~")[0];
     let price = NaN;
+    const proposed = Object.values(ctx.w.proposals || {}).find((p) => p.id === pid);
     if (act === "ap") { try { price = (await ctx.data.lastPrice(sym)).price; } catch {} }
     const r = decideProposal(ctx.w, pid, act === "ap" ? "approve" : "reject", price, ctx.nowSec, ctx.date, { halted: ctx.state.halted });
-    if (r.rejected) remember(ctx.state, sym, price || 0, { action: "PASS", reason: "rejected by you" }, ctx.nowSec);
+    // remembered at the proposed price, so the same idea is not proposed again for 30 minutes
+    if (r.rejected && proposed) remember(ctx.state, sym, proposed.price ?? proposed.entry, { action: "PASS", reason: "rejected by you" }, ctx.nowSec);
     const pos = ctx.w.positions[sym];
     const je = pos?.jid ? findEntry(J(ctx), pos.jid) : null;
     if (r.ok && je) { je.traded = true; je.action = "TRADE"; }
