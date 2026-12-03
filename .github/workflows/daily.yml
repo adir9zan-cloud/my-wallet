@@ -1,57 +1,89 @@
 name: wallet
+run-name: ${{ github.event_name == 'workflow_dispatch' && format('wallet {0} {1}', inputs.mode, inputs.id) || 'wallet' }}
 on:
   schedule:
-    # UTC, for the winter clock (the US market is 14:30-21:00 UTC). See the guide for the change in March.
-    - cron: "45 13 * * 1-5"   # morning brief, before the open
-    - cron: "17 15 * * 1-5"   # scan, 45 minutes after the open
-    - cron: "13 17 * * 1-5"   # scan, midday
-    - cron: "47 19 * * 1-5"   # scan, an hour before the close
-    - cron: "23 21 * * 1-5"   # closing run: exits, equity, report
+    # Every 10 minutes (plus :47 for the 14:45 slot) across 13:00-20:59 UTC on weekdays.
+    # That window covers the New York day in both winter (EST) and summer (EDT); slot.mjs picks the NY slot.
+    - cron: "2,12,22,32,42,47,52 13-20 * * 1-5"
     - cron: "11 7 * * 6"      # weekly review, Saturday morning
-  workflow_dispatch:           # manual run button
+  workflow_dispatch:           # Run now (app or GitHub), approvals (listener) and settings (app)
     inputs:
       mode:
-        description: "premarket, scan, close or weekly"
+        description: "scan, manage, premarket, close, weekly, auto (= the NY schedule)"
         default: scan
+      id:
+        description: "internal: approvals"
+        default: ""
+      auto:
+        description: "settings: on or off"
+        default: ""
+      risk:
+        description: "settings: 0.25, 0.5, 0.75 or 1"
+        default: ""
+      loss:
+        description: "settings: 1, 2 or 3"
+        default: ""
+      trades:
+        description: "settings: 3, 5, 8 or 10"
+        default: ""
 permissions:
-  contents: write              # needed to save wallet.json, tuning.json and watchlist.json
-concurrency:
-  group: wallet                # never two runs at once
+  contents: write              # saves wallet.json, state.json, settings.json and the other runtime files
 jobs:
-  run:
+  pick:                        # seconds: decide which slot (if any); most triggers stop here
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 3
+    outputs:
+      mode: ${{ steps.s.outputs.mode }}
+      slot: ${{ steps.s.outputs.slot }}
+      half: ${{ steps.s.outputs.half }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install -g @anthropic-ai/claude-code@latest
-      - run: node --test
-      - name: pick the mode
-        id: m
+      - id: s
         env:
+          EVENT: ${{ github.event_name }}
           SCHEDULE: ${{ github.event.schedule }}
-          INPUT_MODE: ${{ github.event.inputs.mode }}
-        run: |
-          case "$SCHEDULE" in
-            "45 13 * * 1-5") M=premarket ;;
-            "23 21 * * 1-5") M=close ;;
-            "11 7 * * 6")    M=weekly ;;
-            "")              M="$INPUT_MODE" ;;
-            *)               M=scan ;;
-          esac
-          echo "mode=$M" >> "$GITHUB_OUTPUT"
-      - run: node agent.mjs ${{ steps.m.outputs.mode }}
+          INPUT_MODE: ${{ inputs.mode }}
+        run: node slot.mjs
+  run:
+    needs: pick
+    if: needs.pick.outputs.mode != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    concurrency:
+      group: wallet            # never two wallet runs at once
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - if: contains(fromJSON('["premarket","scan","weekly"]'), needs.pick.outputs.mode)
+        run: npm install -g @anthropic-ai/claude-code@latest
+      - if: ${{ !contains(fromJSON('["approve","settings"]'), needs.pick.outputs.mode) }}
+        run: node --test
+      - run: node agent.mjs
         env:
+          MODE: ${{ needs.pick.outputs.mode }}
+          SLOT: ${{ needs.pick.outputs.slot }}
+          HALF: ${{ needs.pick.outputs.half }}
+          IN_ID: ${{ inputs.id }}
+          IN_AUTO: ${{ inputs.auto }}
+          IN_RISK: ${{ inputs.risk }}
+          IN_LOSS: ${{ inputs.loss }}
+          IN_TRADES: ${{ inputs.trades }}
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-      - if: always() && hashFiles('wallet.json', 'tuning.json', 'watchlist.json') != ''
+      - if: always()
+        env:
+          MODE: ${{ needs.pick.outputs.mode }}
         run: |
           git config user.name wallet-bot
           git config user.email wallet-bot@users.noreply.github.com
-          for f in wallet.json tuning.json watchlist.json; do [ -f "$f" ] && git add "$f"; done
-          git diff --cached --quiet || git commit -m "wallet $(date -u +%F)"
+          for f in wallet.json tuning.json watchlist.json state.json settings.json daily-cache.json; do [ -f "$f" ] && git add "$f"; done
+          git diff --cached --quiet || git commit -m "wallet $MODE $(date -u +%F)"
           git pull --rebase
           git push

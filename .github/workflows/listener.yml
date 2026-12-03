@@ -1,0 +1,27 @@
+name: listener
+on:
+  schedule:
+    # Hourly on weekdays. Only one listener runs at a time; a waiting trigger takes over when the
+    # running one reaches GitHub's job time limit. Outside 08:50-16:05 New York time it exits at once.
+    - cron: "4 12-20 * * 1-5"
+  workflow_dispatch:
+permissions:
+  actions: write               # to start the short "approve" wallet run
+  contents: read
+concurrency:
+  group: listener
+  cancel-in-progress: false
+jobs:
+  listen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node listener.mjs
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GITHUB_TOKEN: ${{ github.token }}

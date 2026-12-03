@@ -48,3 +48,28 @@ export function validatePicks(picks, shortlist, { size, maxPerSector } = RULES.p
   for (const s of shortlist) take(s.symbol, "filled by code ranking");
   return { symbols: chosen, reasons, fromAi };
 }
+
+// ---------- hot movers: the most active S&P 500 stocks right now, scored by plain code (no AI) ----------
+// Relative volume (adjusted for how much of the session has passed), move up since the open (long only), and the gap.
+export function hotScore(q, minutesSinceOpen) {
+  if (!(q && q.price > 0 && q.open > 0 && q.prevClose > 0 && q.avgVolume > 0 && q.volume >= 0)) return null;
+  const frac = Math.min(1, Math.max(0.05, minutesSinceOpen / 390));
+  const rvol = q.volume / (q.avgVolume * frac);
+  const move = (q.price / q.open - 1) * 100, gap = (q.open / q.prevClose - 1) * 100;
+  const g = Math.abs(gap);
+  const score = (rvol >= 3 ? 4 : rvol >= 2 ? 3 : rvol >= 1.5 ? 2 : rvol >= 1.2 ? 1 : 0)
+    + (move >= 3 ? 4 : move >= 2 ? 3 : move >= 1 ? 2 : move >= 0.5 ? 1 : 0)
+    + (g >= 3 ? 2 : g >= 1.5 ? 1 : 0);
+  const r = (x) => Math.round(x * 100) / 100;
+  return { score, rvol: r(rvol), move: r(move), gap: r(gap) };
+}
+// Top n liquid movers that are not already in today's list (and are not the index ETFs).
+export function pickHotMovers(quotes, exclude, minutesSinceOpen, n = 3) {
+  const skip = new Set([...exclude, "SPY", "QQQ"]);
+  return Object.values(quotes)
+    .filter((q) => !skip.has(q.symbol) && q.price >= RULES.liquidity.minPrice && q.avgVolume >= RULES.liquidity.minAvgVolume)
+    .map((q) => ({ symbol: q.symbol, ...hotScore(q, minutesSinceOpen) }))
+    .filter((h) => Number.isFinite(h.score) && h.score > 0)
+    .sort((a, b) => b.score - a.score || b.rvol - a.rvol)
+    .slice(0, n);
+}

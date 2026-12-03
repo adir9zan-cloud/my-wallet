@@ -25,11 +25,11 @@ export const RULES = {
   earnings: { NVDA: "2027-02-24" },
 
   startingCash: 10000,
-  riskPct: 1.5,          // percent of startingCash risked per trade (entry minus stop)
-  maxPositionPct: 25,    // one position never exceeds this percent of startingCash
+  riskPct: 0.5,          // default only: the app's Risk settings (settings.json) decide this at every run
+  maxPositionPct: 20,    // hard cap: one position never exceeds 20% of the account, even with a very close stop
   maxOpen: 6,            // open positions plus waiting orders
-  maxTradesPerDay: 8,
-  dailyLossPct: 5,       // after losing this percent in a day, no new orders
+  maxTradesPerDay: 5,    // default only: set in the app
+  dailyLossPct: 2,       // default only: set in the app. Hitting it turns Auto-trade off for the day
   flatAtClose: true,     // sell everything at the closing run (intraday style)
 
   // The screen: runs in code before any AI is called.
@@ -39,6 +39,7 @@ export const RULES = {
   // The agents and the gate.
   minAgree: 2,           // method agents that must say LONG (confidence 6+) before the bear is called
   minConfidence: 7,      // the judge's confidence needed to place an order
+  midday: { screenMin: 7, minConfidence: 8 }, // stricter for the 12:30-14:30 scans (lower volume, more false breakouts)
   minRR: 2,              // reward divided by risk
 
   // Tuning: every two weeks the weekly run reviews methods (and stocks of the fixed list).

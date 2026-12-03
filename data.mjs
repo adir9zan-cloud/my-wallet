@@ -179,3 +179,85 @@ export function screen(s) {
   add(move >= 0.5 ? 2 : move >= 0.3 ? 1 : 0, `move ${s.movePct}%`);
   return { score, why };
 }
+
+// ---------- batch snapshot, cached daily statistics, quick prices ----------
+const UA = { "user-agent": "Mozilla/5.0" };
+
+// Chart meta only (used for the market calendar).
+export async function fetchMeta(symbol) {
+  const j = await getJson(`${BASE}/v8/finance/chart/${symbol}?range=1d&interval=5m`);
+  return j.chart.result[0].meta;
+}
+// Latest price of one stock, for approving a proposal.
+export async function fetchLastPrice(symbol) {
+  const m = (await getJson(`${BASE}/v8/finance/chart/${symbol}?range=1d&interval=1m`)).chart.result[0].meta;
+  return { price: m.regularMarketPrice, time: m.regularMarketTime };
+}
+
+// Yahoo's batch quote needs a cookie and a "crumb" first.
+async function yahooSession(fetcher, signal) {
+  const r = await fetcher("https://fc.yahoo.com", { headers: UA, redirect: "manual", signal });
+  const cookies = (r.headers.getSetCookie ? r.headers.getSetCookie() : [r.headers.get("set-cookie") || ""]).map((c) => c.split(";")[0]).filter(Boolean);
+  if (!cookies.length) throw new Error("no cookie from Yahoo");
+  const cookie = cookies.join("; ");
+  const c = await fetcher(`${BASE}/v1/test/getcrumb`, { headers: { ...UA, cookie }, signal });
+  const crumb = (await c.text()).trim();
+  if (!c.ok || !crumb || crumb.includes("<") || crumb.length > 40) throw new Error(`no crumb from Yahoo (HTTP ${c.status})`);
+  return { cookie, crumb };
+}
+export function toQuote(q) {
+  return {
+    symbol: q.symbol, price: q.regularMarketPrice, open: q.regularMarketOpen, prevClose: q.regularMarketPreviousClose,
+    volume: q.regularMarketVolume, avgVolume: q.averageDailyVolume10Day || q.averageDailyVolume3Month, time: q.regularMarketTime,
+  };
+}
+// One snapshot for many symbols, about 150 per request. Throws if it fails or takes longer than timeoutMs.
+export async function fetchQuotes(symbols, { fetcher = fetch, chunk = 150, timeoutMs = 20000 } = {}) {
+  const signal = AbortSignal.timeout(timeoutMs);
+  const sess = await yahooSession(fetcher, signal);
+  const out = {};
+  let calls = 2;
+  for (let i = 0; i < symbols.length; i += chunk) {
+    const list = symbols.slice(i, i + chunk).join(",");
+    const res = await fetcher(`${BASE}/v7/finance/quote?symbols=${encodeURIComponent(list)}&crumb=${encodeURIComponent(sess.crumb)}`, { headers: { ...UA, cookie: sess.cookie }, signal });
+    calls++;
+    if (!res.ok) throw new Error(`HTTP ${res.status} from the batch quote`);
+    const j = await res.json();
+    for (const q of j?.quoteResponse?.result || []) if (q?.symbol) out[q.symbol] = toQuote(q);
+  }
+  if (Object.keys(out).length < symbols.length * 0.5) throw new Error(`batch quote returned only ${Object.keys(out).length} of ${symbols.length}`);
+  return { quotes: out, calls };
+}
+
+// Daily numbers that do not change during the day. Computed once per symbol per day and cached.
+export function dailyStats(daily, today, off) {
+  const prevDays = daily.filter((b) => ymd(b.t, off) < today);
+  if (prevDays.length < 200) throw new Error("not enough history");
+  const prev = prevDays.at(-1), closes = prevDays.map((b) => b.c), year = prevDays.slice(-252);
+  return {
+    prevClose: r2(prev.c), prevHigh: r2(prev.h), prevLow: r2(prev.l),
+    sma50: r2(avg(closes.slice(-50))), sma200: r2(avg(closes.slice(-200))), atr: r2(atr(prevDays)),
+    high52: r2(Math.max(...year.map((b) => b.h))), low52: r2(Math.min(...year.map((b) => b.l))),
+    avgVolume20: Math.round(avg(prevDays.slice(-20).map((b) => b.v))), closes31: closes.slice(-31).map(r2),
+  };
+}
+export async function fetchDailyStats(symbol, today) {
+  const d = await fetchBars(symbol, "1y", "1d");
+  return dailyStats(d.bars, today, d.off);
+}
+
+// A light stock for the screen, built from the snapshot plus cached daily stats. No per-stock request.
+// Relative volume = volume so far / (average daily volume x share of the session that has passed).
+export function lightStock(symbol, q, ds, minutesSinceOpen) {
+  const frac = Math.min(1, Math.max(0.05, minutesSinceOpen / 390));
+  const price = q.price, open = q.open > 0 ? q.open : ds.prevClose;
+  const s = {
+    symbol, date: null, time: q.time ?? null, light: true,
+    price: r2(price), open: r2(open), prevClose: r2(q.prevClose || ds.prevClose), prevHigh: ds.prevHigh, prevLow: ds.prevLow,
+    gapPct: r2((open / (q.prevClose || ds.prevClose) - 1) * 100), movePct: r2((price / open - 1) * 100),
+    relVol: q.avgVolume > 0 && q.volume >= 0 ? r2(q.volume / (q.avgVolume * frac)) : null,
+    sma50: ds.sma50, sma200: ds.sma200, atr: ds.atr,
+  };
+  s.profile = { atrPct: r2((ds.atr / price) * 100), avgVolume20: ds.avgVolume20, high52: ds.high52, low52: ds.low52, aboveSma200Pct: r2((price / ds.sma200 - 1) * 100) };
+  return s;
+}

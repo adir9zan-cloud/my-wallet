@@ -10,7 +10,9 @@ const r2 = (x) => Math.round(x * 100) / 100;
 export const fee = (qty, price) => r2(Math.min(Math.max(qty * RULES.feePerShare, RULES.feeMin), qty * price * 0.02));
 const dayBefore = (d) => new Date(Date.parse(d) - 864e5).toISOString().slice(0, 10);
 const realizedToday = (w, date) => w.log.filter((x) => x.type === "sell" && x.date === date).reduce((s, x) => s + x.pnl, 0);
-const tradesToday = (w, date) => w.log.filter((x) => x.type === "buy" && x.date === date).length + Object.keys(w.pending).length;
+const waiting = (w) => ({ ...(w.proposals || {}), ...w.pending });
+const tradesToday = (w, date) => w.log.filter((x) => x.type === "buy" && x.date === date).length + Object.keys(waiting(w)).length;
+export const buysToday = (w, date) => w.log.filter((x) => x.type === "buy" && x.date === date).length;
 
 // The gate: the agents suggest, this decides. Creates a waiting order, never a purchase.
 export function tryOrder(w, stock, v, date) {
@@ -25,21 +27,31 @@ export function tryOrder(w, stock, v, date) {
   if (Math.abs(v.entry / stock.price - 1) * 100 > RULES.maxChasePct) return no("entry far from the price");
   const dist = (v.entry - v.stop) / stock.atr;
   if (dist < 0.25 || dist > 3) return no(`stop distance ${dist.toFixed(2)} ATR`);
-  if (w.positions[s] || w.pending[s]) return no("already held or waiting");
+  if (w.positions[s] || waiting(w)[s]) return no("already held or waiting");
   const e = RULES.earnings[s];
   if (e && (date === e || date === dayBefore(e))) return no("earnings");
-  const clash = RULES.groups.find((g) => g.includes(s) && g.some((o) => o !== s && (w.positions[o] || w.pending[o])));
+  const clash = RULES.groups.find((g) => g.includes(s) && g.some((o) => o !== s && (w.positions[o] || waiting(w)[o])));
   if (clash) return no(`same group as ${clash.join("/")}`);
   const sector = stock.sector;
   if (sector && sector !== "ETF" && sector !== "unknown") {
-    const same = [...Object.values(w.positions), ...Object.values(w.pending)].filter((x) => x.sector === sector).length;
+    const same = [...Object.values(w.positions), ...Object.values(waiting(w))].filter((x) => x.sector === sector).length;
     if (same >= RULES.maxOpenPerSector) return no(`sector ${sector} already has ${same} open`);
   }
-  if (Object.keys(w.positions).length + Object.keys(w.pending).length >= RULES.maxOpen) return no("too many open positions");
+  if (Object.keys(w.positions).length + Object.keys(waiting(w)).length >= RULES.maxOpen) return no("too many open positions");
   if (tradesToday(w, date) >= RULES.maxTradesPerDay) return no("daily trade limit");
   if (realizedToday(w, date) <= -(RULES.startingCash * RULES.dailyLossPct) / 100) return no("daily loss limit");
   w.pending[s] = { entry: v.entry, stop: v.stop, target: v.target, date, agents: v.agents || [], reason: v.reason, sector: stock.sector ?? null };
   return `${s}: ORDER entry ${v.entry}, stop ${v.stop}, target ${v.target}`;
+}
+
+// The account = cash plus open positions at cost. Risk per trade and the position cap are measured on it.
+export const accountValue = (w) => w.cash + Object.values(w.positions).reduce((s, p) => s + p.qty * p.entry, 0);
+// Shares so that a stop-out loses about riskPct of the account, never more than maxPositionPct of it, never more than the cash.
+export function sizeFor(w, px, stop) {
+  const acct = accountValue(w);
+  let qty = Math.min(Math.floor((acct * RULES.riskPct / 100) / (px - stop)), Math.floor((acct * RULES.maxPositionPct / 100) / px));
+  while (qty > 0 && qty * px + fee(qty, px) > w.cash) qty--;
+  return Math.max(0, qty);
 }
 
 // Next run: the waiting order is filled at the new price plus slippage, or cancelled if the price left the plan.
@@ -49,15 +61,11 @@ export function fillPending(w, symbol, price, date, ts) {
   delete w.pending[symbol];
   const px = r2(price * (1 + RULES.slippagePct / 100));
   if (px > p.entry * (1 + RULES.maxChasePct / 100) || px <= p.stop) return `${symbol}: order cancelled, price ${px} left the plan`;
-  let qty = Math.min(
-    Math.floor((RULES.startingCash * RULES.riskPct / 100) / (px - p.stop)),
-    Math.floor((RULES.startingCash * RULES.maxPositionPct / 100) / px),
-  );
-  while (qty > 0 && qty * px + fee(qty, px) > w.cash) qty--;
+  let qty = sizeFor(w, px, p.stop);
   if (qty < 1) return `${symbol}: order cancelled, not enough cash`;
   const f = fee(qty, px);
   w.cash = r2(w.cash - qty * px - f);
-  w.positions[symbol] = { qty, entry: px, stop: p.stop, target: p.target, date, agents: p.agents, buyFee: f, checkedTs: ts, sector: p.sector ?? null };
+  w.positions[symbol] = { qty, entry: px, stop: p.stop, initStop: p.stop, target: p.target, date, agents: p.agents, buyFee: f, checkedTs: ts, sector: p.sector ?? null };
   w.log.push({ date, type: "buy", symbol, qty, price: px, fee: f, agents: p.agents, reason: p.reason });
   return `BOUGHT ${qty} ${symbol} at ${px}, fee ${f}`;
 }
@@ -119,4 +127,53 @@ export function stats(w, sinceDate = "0000-00-00") {
     fees: r2(w.log.filter((x) => x.date >= sinceDate).reduce((s, x) => s + (x.fee || 0), 0)),
     byAgent, bySymbol,
   };
+}
+
+// ---------- approvals (Auto-trade OFF) ----------
+// A decision the gate accepted becomes a proposal that waits for Approve / Reject in Telegram.
+export function propose(w, symbol, price, nowSec, extra = {}) {
+  const p = w.pending[symbol];
+  if (!p) return null;
+  delete w.pending[symbol];
+  w.proposals ||= {};
+  const id = `${symbol}~${Math.floor(nowSec).toString(36)}`;
+  w.proposals[symbol] = { ...p, ...extra, id, created: Math.floor(nowSec), price, qty: sizeFor(w, price, p.stop) };
+  return w.proposals[symbol];
+}
+export const APPROVE_SEC = 600;      // 10 minutes to answer
+export const APPROVE_MOVE_PCT = 0.5; // cancel if the price moved more than this from the proposed entry
+// Proposals older than 10 minutes are cancelled. Returns the cancelled ones.
+export function expireProposals(w, nowSec) {
+  const gone = [];
+  for (const [s, p] of Object.entries(w.proposals || {})) {
+    if (nowSec - p.created >= APPROVE_SEC) { gone.push({ symbol: s, ...p }); delete w.proposals[s]; }
+  }
+  return gone;
+}
+// Approve or reject one proposal. price = the latest price when the answer arrives.
+export function decideProposal(w, id, decision, price, nowSec, date, { halted = false } = {}) {
+  const symbol = Object.keys(w.proposals || {}).find((k) => w.proposals[k].id === id);
+  if (!symbol) return { ok: false, text: "That proposal is no longer open (already answered or expired)." };
+  const p = w.proposals[symbol];
+  delete w.proposals[symbol];
+  const base = { symbol, msgId: p.msgId };
+  if (decision !== "approve") return { ...base, ok: true, rejected: true, text: `❌ Rejected ${symbol}.` };
+  if (nowSec - p.created > APPROVE_SEC) return { ...base, ok: false, text: `⌛ ${symbol}: approved after 10 minutes, cancelled.` };
+  if (halted) return { ...base, ok: false, text: `🛑 ${symbol}: daily loss limit reached today, cancelled.` };
+  if (!Number.isFinite(price)) return { ...base, ok: false, text: `${symbol}: no fresh price, cancelled.` };
+  const moved = Math.abs(price / p.entry - 1) * 100;
+  if (moved > APPROVE_MOVE_PCT) return { ...base, ok: false, text: `${symbol}: price ${price} moved ${moved.toFixed(2)}% from the proposed entry ${p.entry}, cancelled.` };
+  w.pending[symbol] = p;
+  const r = fillPending(w, symbol, price, date, nowSec);
+  return { ...base, ok: r.startsWith("BOUGHT"), text: r.startsWith("BOUGHT") ? `✅ ${r} · stop ${p.stop} · target ${p.target}` : `❌ ${r}` };
+}
+
+// 15:30 management: a trade that is up at least 1R (profit >= its initial risk) gets its stop moved to the entry price.
+export function moveToBreakeven(w, symbol, price) {
+  const p = w.positions[symbol];
+  if (!p || !Number.isFinite(price)) return null;
+  const risk = p.entry - (p.initStop ?? p.stop);
+  if (!(risk > 0) || p.stop >= p.entry || price - p.entry < risk) return null;
+  p.stop = p.entry;
+  return `🔒 ${symbol}: up ${((price - p.entry) / risk).toFixed(1)}R, stop moved to breakeven ${p.entry}`;
 }

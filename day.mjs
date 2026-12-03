@@ -1,0 +1,294 @@
+// One trading day: scans, the 15:30 management scan, the close, approvals and settings.
+// Outside access (Yahoo, Claude) comes in through `data` and `ask`, so everything here can be tested offline.
+import fs from "node:fs";
+import { RULES } from "./rules.mjs";
+import {
+  tryOrder, fillPending, checkExit, sellAtClose, cancelPending, equity, recordEquity,
+  propose, expireProposals, decideProposal, moveToBreakeven, buysToday,
+} from "./wallet.mjs";
+import { screen, lightStock } from "./data.mjs";
+import { runMarket, runPipeline } from "./agents.mjs";
+import { pickHotMovers } from "./universe.mjs";
+import { AiLimitError } from "./ai.mjs";
+import { recall, remember, marketFresh } from "./state.mjs";
+import { scanRules, lastEntry } from "./schedule.mjs";
+import { applyInputs } from "./settings.mjs";
+import { approveButtons } from "./telegram.mjs";
+
+const BASE = { screenMin: RULES.screenMin, minConfidence: RULES.minConfidence };
+const r2 = (x) => Math.round(x * 100) / 100;
+const hhmmNY = (sec) => sec ? new Intl.DateTimeFormat("en-GB", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit" }).format(new Date(sec * 1000)) : "?";
+
+// The app's buttons decide risk, daily limit and trades; midday scans get stricter thresholds.
+export function applySettings(settings, strict = false) {
+  RULES.riskPct = settings.risk;
+  RULES.dailyLossPct = settings.loss;
+  RULES.maxTradesPerDay = settings.trades;
+  RULES.screenMin = strict ? RULES.midday.screenMin : BASE.screenMin;
+  RULES.minConfidence = strict ? RULES.midday.minConfidence : BASE.minConfidence;
+}
+
+// ---------- cached daily stats (one Yahoo request per symbol per day) ----------
+const CACHE = "daily-cache.json";
+export function loadCache(date, file = CACHE) {
+  try { const c = JSON.parse(fs.readFileSync(file, "utf8")); if (c.date === date && c.stats) return c; } catch {}
+  return { date, stats: {} };
+}
+export const saveCache = (c, file = CACHE) => fs.writeFileSync(file, JSON.stringify(c));
+
+// Stocks for this run: snapshot + cached daily stats. A full per-stock fetch only when the snapshot has no price.
+async function loadStocks(symbols, ctx, quotes) {
+  const stocks = {}, failed = [];
+  for (const sym of symbols) {
+    try {
+      const q = quotes?.[sym];
+      if (q && q.price > 0) {
+        let ds = ctx.cache.stats[sym];
+        if (!ds) { ds = await ctx.data.daily(sym, ctx.date); ctx.cache.stats[sym] = ds; ctx.yahoo += 1; }
+        stocks[sym] = lightStock(sym, q, ds, ctx.minutesSinceOpen);
+      } else {
+        stocks[sym] = await ctx.data.facts(sym, { spyCloses: ctx.cache.stats.SPY?.closes31 });
+        ctx.yahoo += 3;
+      }
+      stocks[sym].sector = ctx.sectors[sym] ?? ctx.w.positions[sym]?.sector ?? "unknown";
+      stocks[sym].nextEarnings = RULES.earnings[sym] ?? "unknown";
+    } catch (e) { failed.push(`${sym}: FAILED, ${e.message}`); }
+  }
+  return { stocks, failed };
+}
+
+async function snapshot(ctx, symbols) {
+  try {
+    const r = await ctx.data.quotes(symbols);
+    ctx.yahoo += r.calls;
+    return { quotes: r.quotes, note: `snapshot of ${Object.keys(r.quotes).length} stocks OK` };
+  } catch (e) { return { quotes: null, note: `snapshot failed (${e.message})` }; }
+}
+
+// Exits on the 5-minute bars of open positions (the only per-stock intraday request when nothing is bought).
+async function checkExits(ctx, stocks, lines, failed) {
+  for (const sym of Object.keys(ctx.w.positions)) {
+    try {
+      const bars = await ctx.data.bars5m(sym); ctx.yahoo += 1;
+      const x = checkExit(ctx.w, sym, bars, ctx.date);
+      if (x) lines.push(x);
+    } catch (e) { failed.push(`${sym}: exit check FAILED, ${e.message}`); }
+  }
+}
+
+function dailyLoss(ctx, prices, lines, alerts) {
+  const eq = equity(ctx.w, prices);
+  if (ctx.state.dayStartEquity == null) ctx.state.dayStartEquity = eq;
+  const down = ((ctx.state.dayStartEquity - eq) / ctx.state.dayStartEquity) * 100;
+  if (!ctx.state.halted && down >= ctx.settings.loss) {
+    ctx.state.halted = true;
+    if (ctx.settings.auto) { ctx.settings.auto = false; ctx.settingsChanged = "daily loss limit reached"; }
+    const t = `🛑 Daily loss limit: down ${down.toFixed(2)}% today (limit ${ctx.settings.loss}%). Auto-trade OFF, no new trades today.`;
+    lines.push(t); alerts.push({ text: t });
+  }
+  return eq;
+}
+
+function expire(ctx, lines, alerts) {
+  for (const p of expireProposals(ctx.w, ctx.nowSec)) {
+    lines.push(`⌛ ${p.symbol}: proposal expired (no answer in 10 min).`);
+    alerts.push({ removeButtons: p.msgId });
+  }
+}
+
+export function proposalText(sym, p) {
+  const rr = (p.target - p.entry) / (p.entry - p.stop);
+  return `🟡 Trade proposal (answer within 10 min)\n${p.hot ? "🔥 hot mover\n" : ""}${sym} · LONG · ${p.qty} shares (~$${Math.round(p.qty * p.price)})\n` +
+    `Entry ${p.entry} · Stop ${p.stop} · Target ${p.target}\nRisk ≈ $${Math.round((p.price - p.stop) * p.qty)} · reward/risk ${rr.toFixed(1)}\n` +
+    `Why: ${p.reason ?? ""}\nAgents: ${(p.agents || []).join(", ") || "-"}`;
+}
+
+// ---------- a scan ----------
+// ctx: { w, state, settings, now, half, date, nowSec, ask, ctl, data, universe, sectors, today, methods, cache }
+export async function runScan(ctx) {
+  const { w, state, settings, now, half, date, nowSec, data } = ctx;
+  const lines = [], alerts = [], failedAll = [];
+  const rules = scanRules(now, half);
+  ctx.minutesSinceOpen = rules.minutesSinceOpen; ctx.yahoo = 0;
+  applySettings(settings, rules.strict);
+
+  // 1. one snapshot for the whole S&P 500 (prices for everything below + hot movers)
+  const uni = [...new Set([...ctx.universe.map((u) => u.symbol), "SPY", "QQQ", ...ctx.today.symbols])];
+  const snap = await snapshot(ctx, uni);
+  const hot = snap.quotes ? pickHotMovers(snap.quotes, ctx.today.symbols, rules.minutesSinceOpen) : [];
+  const hotSet = new Set(hot.map((h) => h.symbol));
+  const tradable = [...new Set([...ctx.today.symbols, ...hot.map((h) => h.symbol)])];
+  const needed = [...new Set(["SPY", "QQQ", ...tradable, ...Object.keys(w.positions), ...Object.keys(w.pending), ...Object.keys(w.proposals || {})])];
+  const { stocks, failed } = await loadStocks(needed, ctx, snap.quotes);
+  failedAll.push(...failed);
+  const spy = stocks.SPY;
+  const dataLine = () => `Data: ${snap.note} · Yahoo requests this scan: ${ctx.yahoo} · newest price ${hhmmNY(spy?.time)} NY`;
+  if (!spy?.time || nowSec - spy.time > 40 * 60) return { lines: [`No fresh market data (market closed or data delayed). Nothing done.`, dataLine(), ...failedAll], alerts };
+
+  // 2. housekeeping: old waiting orders, exits, expired proposals, daily loss
+  for (const sym of Object.keys(w.pending)) { const s = stocks[sym]; if (s) { const f = fillPending(w, sym, s.price, date, s.time ?? nowSec); if (f) lines.push(f); } }
+  await checkExits(ctx, stocks, lines, failedAll);
+  expire(ctx, lines, alerts);
+  const prices = Object.fromEntries(Object.values(stocks).map((s) => [s.symbol, s.price]));
+  dailyLoss(ctx, prices, lines, alerts);
+
+  // 3. may this scan open anything?
+  const finish = () => ({ lines: [...lines, dataLine(), ...failedAll], alerts, hot });
+  if (!rules.entries) { lines.push(`No new entries at ${now.hm} NY (new positions only 09:30-${lastEntry(half)}).`); return finish(); }
+  if (state.halted) { lines.push("No new entries: daily loss limit reached today."); return finish(); }
+  if (buysToday(w, date) + Object.keys(w.proposals || {}).length >= settings.trades) { lines.push(`No new entries: max ${settings.trades} new trades today reached.`); return finish(); }
+
+  // 4. the screen (plain code)
+  const busy = (s) => w.positions[s] || w.pending[s] || w.proposals?.[s];
+  const ranked = tradable.filter((s) => stocks[s] && !busy(s)).map((s) => ({ s: stocks[s], ...screen(stocks[s]) })).sort((a, b) => b.score - a.score);
+  if (hot.length) lines.push("🔥 Hot movers: " + hot.map((h) => `${h.symbol} (volume x${h.rvol}, ${h.move >= 0 ? "+" : ""}${h.move}% from open, gap ${h.gap}%)`).join(", "));
+  lines.push(`Screen${rules.strict ? " (midday: needs 7+)" : ""}: ` + ranked.map((r) => `${r.s.symbol}${hotSet.has(r.s.symbol) ? "🔥" : ""} ${r.score}`).join(", "));
+  const picks = ranked.filter((r) => r.score >= RULES.screenMin).slice(0, RULES.screenTop);
+  if (!picks.length) { lines.push("No stock passed the screen. No agents were called."); return finish(); }
+
+  // 5. the agents. All answers first; orders only if the whole AI part finished (never half-decided).
+  const decided = [];
+  const spyMove = spy.movePct;
+  try {
+    let market = marketFresh(state, nowSec);
+    if (market) lines.push(`Market (view from ${Math.round((nowSec - market.ts) / 60)} min ago): ${market.stance}. ${market.reason}`);
+    else {
+      const ctxList = [];
+      for (const sym of ["SPY", "QQQ"]) {
+        try { ctxList.push(await data.facts(sym, { spyCloses: ctx.cache.stats.SPY?.closes31 })); ctx.yahoo += 3; } catch { if (stocks[sym]) ctxList.push(stocks[sym]); }
+      }
+      market = await runMarket(ctxList, ctx.ask);
+      state.market = { ...market, ts: nowSec };
+      lines.push(`Market: ${market.stance}. ${market.reason}`);
+    }
+    if (market.stance === "AGAINST_LONG") { lines.push("Market veto: no new buys."); return finish(); }
+    for (const { s } of picks) {
+      const mem = recall(state, s.symbol, s.price, s.atr, nowSec);
+      if (mem) { decided.push({ stock: s, decision: mem, cached: true, price: s.price, time: s.time }); continue; }
+      try {
+        const f = await data.facts(s.symbol, { spyCloses: ctx.cache.stats.SPY?.closes31 }); ctx.yahoo += 3;
+        Object.assign(f, { sector: s.sector, nextEarnings: s.nextEarnings, vsSpyPct: Number.isFinite(spyMove) ? r2(f.movePct - spyMove) : null });
+        const r = await runPipeline(f, market, ctx.ask, ctx.methods);
+        if (ctx.ctl.hit) throw new AiLimitError("limit");
+        remember(state, s.symbol, s.price, r.decision, nowSec);
+        decided.push({ stock: f, decision: r.decision, price: s.price, time: s.time });
+      } catch (e) {
+        if (e instanceof AiLimitError || ctx.ctl.hit) throw new AiLimitError(String(e.message));
+        failedAll.push(`${s.symbol}: FAILED, ${e.message}`);
+      }
+    }
+  } catch (e) {
+    if (e instanceof AiLimitError || ctx.ctl.hit) {
+      lines.unshift("⚠️ AI limit reached, scan skipped (no new orders).");
+      return finish();
+    }
+    throw e;
+  }
+
+  // 6. the gate decides; then either an automatic order or a proposal for approval
+  for (const d of decided) {
+    const sym = d.stock.symbol, tag = hotSet.has(sym) ? "🔥 " : "";
+    const res = tryOrder(w, d.stock, d.decision, date);
+    const reason = d.decision.reason ?? "";
+    if (!res.includes(": ORDER")) { lines.push(`${tag}${res}${d.cached ? " (verdict from the last 30 min)" : ""}\n${reason}`); continue; }
+    if (settings.auto) {
+      const p = w.pending[sym];
+      const f = fillPending(w, sym, d.price, date, d.time ?? nowSec);
+      lines.push(`${tag}${f}\n${reason}`);
+      if (f.startsWith("BOUGHT")) alerts.push({ text: `🟢 AUTO order placed\n${tag}${f}\nStop ${p.stop} · Target ${p.target}\nWhy: ${reason}` });
+    } else {
+      const p = propose(w, sym, d.price, nowSec, { hot: hotSet.has(sym) });
+      if (!p || p.qty < 1) { delete w.proposals?.[sym]; lines.push(`${tag}${sym}: not enough cash for this trade.`); continue; }
+      lines.push(`${tag}${sym}: proposal sent to Telegram (entry ${p.entry}, stop ${p.stop}, target ${p.target}, ${p.qty} shares).\n${reason}`);
+      alerts.push({ text: proposalText(sym, p), buttons: approveButtons(p.id), proposal: sym });
+    }
+  }
+  return finish();
+}
+
+// ---------- 15:30 management: exits and breakeven, never a new position ----------
+export async function runManage(ctx) {
+  const { w } = ctx;
+  const lines = [], alerts = [], failed = [];
+  ctx.yahoo = 0; ctx.minutesSinceOpen = 360;
+  applySettings(ctx.settings);
+  const held = Object.keys(w.positions);
+  expire(ctx, lines, alerts);
+  cancelPending(w);
+  if (!held.length) return { lines: ["No open positions to manage.", ...lines], alerts };
+  const snap = await snapshot(ctx, [...held, "SPY"]);
+  const { stocks, failed: f1 } = await loadStocks([...held, "SPY"], ctx, snap.quotes);
+  failed.push(...f1);
+  await checkExits(ctx, stocks, lines, failed);
+  for (const sym of Object.keys(w.positions)) { const m = moveToBreakeven(w, sym, stocks[sym]?.price); if (m) lines.push(m); }
+  const prices = Object.fromEntries(Object.values(stocks).map((s) => [s.symbol, s.price]));
+  dailyLoss(ctx, prices, lines, alerts);
+  if (!lines.length) lines.push(`Holding: ${Object.keys(w.positions).join(", ")}. No exits, no stop changes.`);
+  return { lines: [...lines, `Data: ${snap.note} · Yahoo requests: ${ctx.yahoo}`, ...failed], alerts };
+}
+
+// ---------- close: sell everything, daily summary with AI calls used ----------
+export async function runClose(ctx) {
+  const { w, date } = ctx;
+  const lines = [], alerts = [], failed = [];
+  ctx.yahoo = 0; ctx.minutesSinceOpen = 380;
+  expire(ctx, lines, alerts);
+  for (const [sym, p] of Object.entries(w.proposals || {})) { lines.push(`${sym}: proposal cancelled at the close.`); alerts.push({ removeButtons: p.msgId }); delete w.proposals[sym]; }
+  const syms = [...new Set([...Object.keys(w.positions), "SPY"])];
+  const snap = await snapshot(ctx, syms);
+  const { stocks, failed: f1 } = await loadStocks(syms, ctx, snap.quotes);
+  failed.push(...f1);
+  if (!stocks.SPY?.time || ctx.nowSec - stocks.SPY.time > 180 * 60) return { lines: ["No trading data today (holiday?). Nothing done.", ...failed], alerts, noData: true };
+  await checkExits(ctx, stocks, lines, failed);
+  if (RULES.flatAtClose) for (const sym of Object.keys(w.positions)) { const s = stocks[sym]; if (s) { const c = sellAtClose(w, sym, s.price, date); if (c) lines.push(c); } }
+  cancelPending(w);
+  const prices = Object.fromEntries(Object.values(stocks).map((s) => [s.symbol, s.price]));
+  const eq = equity(w, prices);
+  recordEquity(w, date, eq, stocks.SPY.price);
+  const first = w.equityLog[0];
+  const pct = (a, b) => (b ? `${(((a / b) - 1) * 100).toFixed(2)}%` : "n/a");
+  const sells = w.log.filter((x) => x.type === "sell" && x.date === date);
+  const dayNet = r2(sells.reduce((s, x) => s + (x.pnl || 0), 0));
+  return {
+    lines: [
+      lines.join("\n") || "No trades closed today.",
+      `\nToday: ${buysToday(w, date)} new trades, ${sells.length} closed, net ${dayNet}$`,
+      `Equity: ${eq}$ (${pct(eq, first.equity)} since the start)`,
+      `SPY since the start: ${pct(stocks.SPY.price, first.spy)}`,
+      `AI calls today: ${ctx.state.aiCalls}${ctx.state.aiLimitHits ? ` (AI limit reached ${ctx.state.aiLimitHits}x)` : ""}`,
+      ...failed,
+    ], alerts,
+  };
+}
+
+// ---------- approvals from the Telegram listener ----------
+// id = "<batch>:ap|SYM~t,rj|SYM~t,auto_off"
+export async function runApprove(ctx, id) {
+  const lines = [], alerts = [];
+  const items = String(id || "").split(":").slice(1).join(":").split(",").filter(Boolean);
+  for (const it of items) {
+    if (it === "auto_off") {
+      if (ctx.settings.auto) { ctx.settings.auto = false; ctx.settingsChanged = "/auto_off from Telegram"; }
+      alerts.push({ text: "⚪ Auto-trade is OFF (from /auto_off)." });
+      continue;
+    }
+    const [act, pid] = it.split("|");
+    if (!pid || !["ap", "rj"].includes(act)) continue;
+    const sym = pid.split("~")[0];
+    let price = NaN;
+    if (act === "ap") { try { price = (await ctx.data.lastPrice(sym)).price; } catch {} }
+    const r = decideProposal(ctx.w, pid, act === "ap" ? "approve" : "reject", price, ctx.nowSec, ctx.date, { halted: ctx.state.halted });
+    if (r.rejected) remember(ctx.state, sym, price || 0, { action: "PASS", reason: "rejected by you" }, ctx.nowSec);
+    lines.push(r.text);
+    alerts.push({ removeButtons: r.msgId }, { text: r.text });
+  }
+  return { lines, alerts, silent: true };
+}
+
+// ---------- settings from the app ----------
+export function runSettings(ctx, inputs) {
+  const next = applyInputs(ctx.settings, inputs);
+  Object.assign(ctx.settings, next);
+  ctx.settingsChanged = "changed in the app";
+  return { lines: [], alerts: [{ text: `⚙️ Settings saved. They apply from the next scan.` }], silent: true };
+}

@@ -1,0 +1,43 @@
+// Auto-trade switch and the three risk buttons. Stored in settings.json, read at the start of every run.
+// Only allowed values are accepted; anything else falls back to the safe defaults.
+import fs from "node:fs";
+
+export const OPTIONS = { risk: [0.25, 0.5, 0.75, 1], loss: [1, 2, 3], trades: [3, 5, 8, 10] };
+export const DEFAULTS = { auto: false, risk: 0.5, loss: 2, trades: 5 };
+const FILE = "settings.json";
+
+export function clean(s) {
+  const o = { ...DEFAULTS };
+  if (s && s.auto === true) o.auto = true;
+  for (const k of Object.keys(OPTIONS)) {
+    const v = Number(s?.[k]);
+    if (OPTIONS[k].includes(v)) o[k] = v;
+  }
+  return o;
+}
+
+export function loadSettings(file = FILE) {
+  try { return clean(JSON.parse(fs.readFileSync(file, "utf8"))); } catch { return { ...DEFAULTS }; }
+}
+export function saveSettings(s, why, file = FILE) {
+  fs.writeFileSync(file, JSON.stringify({ ...clean(s), updated: new Date().toISOString(), why }, null, 2));
+}
+
+// Values from the app (or /auto_off) arrive as strings. A wrong value is refused, never guessed.
+export function applyInputs(cur, inp) {
+  const o = { ...cur };
+  if (inp.auto === "on") o.auto = true;
+  else if (inp.auto === "off") o.auto = false;
+  else if (inp.auto) throw new Error(`auto: "${inp.auto}" must be on or off`);
+  for (const k of Object.keys(OPTIONS)) {
+    if (inp[k] === undefined || inp[k] === "") continue;
+    const v = Number(inp[k]);
+    if (!OPTIONS[k].includes(v)) throw new Error(`${k}: ${inp[k]} is not one of ${OPTIONS[k].join(", ")}`);
+    o[k] = v;
+  }
+  return o;
+}
+
+export const header = (s, used) =>
+  `${s.auto ? "🟢 AUTO ON" : "⚪ AUTO OFF"} · risk ${s.risk}% · daily limit ${s.loss}% · trades ${used}/${s.trades}`;
+export const lowLimitWarning = (s) => s.loss < 2 * s.risk;
