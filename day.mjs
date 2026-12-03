@@ -16,6 +16,7 @@ import { applyInputs } from "./settings.mjs";
 import { approveButtons } from "./telegram.mjs";
 import { addEntry, findEntry, features, trackRange, recordExits, updateFollowUps, bandOf, seenToday } from "./journal.mjs";
 import { DEFAULT_PARAMS, runLearning, lessonsForJudge, weightFor } from "./learn.mjs";
+import { loadExpiries, expiryWarnings } from "./watchdog.mjs";
 
 const BASE = { screenMin: RULES.screenMin, minConfidence: RULES.minConfidence };
 const r2 = (x) => Math.round(x * 100) / 100;
@@ -324,6 +325,7 @@ export async function runClose(ctx) {
       `SPY since the start: ${pct(stocks.SPY.price, first.spy)}`,
       `AI calls today: ${ctx.state.aiCalls}${ctx.state.aiLimitHits ? ` (AI limit reached ${ctx.state.aiLimitHits}x)` : ""}`,
       ...(learnLine ? [learnLine] : []),
+      ...expiryWarnings(ctx.expiries ?? loadExpiries(), date), // keys that stop working soon
       ...failed,
     ], alerts,
   };

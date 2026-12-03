@@ -52,6 +52,16 @@ jobs:
           SCHEDULE: ${{ github.event.schedule }}
           INPUT_MODE: ${{ inputs.mode }}
         run: node slot.mjs
+      - if: failure()          # any step failed: tell Telegram, so a silent day is never a broken day
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          WHAT: The scheduler (slot picker)
+          LINK: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          curl -s -o /dev/null --max-time 20 "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=⚠️ ${WHAT} FAILED at $(TZ=America/New_York date +%H:%M) NY. Its results may not have been saved. Details: ${LINK}" || true
   run:
     needs: pick
     if: needs.pick.outputs.mode != ''
@@ -100,3 +110,13 @@ jobs:
             echo "save conflict, retrying ($i)"; sleep 5
           done
           exit 1
+      - if: failure()          # any step failed: tell Telegram, so a silent day is never a broken day
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          WHAT: Wallet run '${{ needs.pick.outputs.mode }} ${{ needs.pick.outputs.slot }}'
+          LINK: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          curl -s -o /dev/null --max-time 20 "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=⚠️ ${WHAT} FAILED at $(TZ=America/New_York date +%H:%M) NY. Its results may not have been saved. Details: ${LINK}" || true

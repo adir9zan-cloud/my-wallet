@@ -459,3 +459,24 @@ test("DATA.md: one file with settings, wallet, learning, decisions with agent vo
   for (const s of ["## Settings", "Auto-trade ON", "## Wallet", "## Open positions (1)", "- AAA:", "## Learning", "AAA TRADE · judge BUY 8", "agents: momentum LONG 8", "## Last trades", "BUY AAA"]) assert.ok(md.includes(s), s);
   assert.doesNotMatch(md, /NaN|undefined/);
 });
+
+// ---------- watchdog and key expiry ----------
+import { overdueSlots, overdueText, expiryWarnings } from "./watchdog.mjs";
+test("watchdog: a slot 25+ minutes overdue is reported once; weekends, holidays and done slots are not", () => {
+  const now = (date, hm, weekday = "Fri") => ({ date, hm, min: toMin(hm), weekday });
+  const st = { date: "2026-12-04", slotsDone: ["premarket", "scan-09:40", "scan-09:50", "scan-10:00", "scan-10:10", "scan-10:20"] };
+  assert.deepEqual(overdueSlots(now("2026-12-04", "10:50"), st).map((s) => s.id), []);                  // 10:30 is only 20 min late
+  assert.deepEqual(overdueSlots(now("2026-12-04", "10:56"), st).map((s) => s.id), ["scan-10:30"]);
+  assert.deepEqual(overdueSlots(now("2026-12-04", "10:56"), st, new Set(["scan-10:30"])), []);          // reported once
+  assert.deepEqual(overdueSlots(now("2026-12-04", "09:30"), { date: "2026-12-03", slotsDone: ["premarket"] }).map((s) => s.id), ["premarket"]); // yesterday's state
+  assert.deepEqual(overdueSlots(now("2026-12-05", "12:00", "Sat"), null), []);
+  assert.deepEqual(overdueSlots(now("2026-12-25", "12:00"), null), []);                                 // Christmas
+  assert.ok(overdueSlots(now("2026-12-24", "13:20"), { date: "2026-12-24", slotsDone: [] }).some((s) => s.id === "close" && s.t === "12:50")); // half day
+  assert.match(overdueText([{ id: "scan-10:30", mode: "scan", t: "10:30" }], "L"), /Missed: scan 10:30 NY did not run/);
+});
+test("keys: warnings 14 days ahead, and after expiry", () => {
+  const e = { "cron token": "2027-01-02", "claude": "2027-12-01" };
+  assert.deepEqual(expiryWarnings(e, "2026-12-04"), []);
+  assert.match(expiryWarnings(e, "2026-12-25")[0], /cron token expires in 8 days \(2027-01-02\)/);
+  assert.match(expiryWarnings(e, "2027-01-03")[0], /⛔ cron token EXPIRED/);
+});

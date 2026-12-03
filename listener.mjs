@@ -4,6 +4,7 @@
 // Only messages from your own chat (TELEGRAM_CHAT_ID) are accepted.
 import { tg } from "./telegram.mjs";
 import { nyNow, toMin } from "./schedule.mjs";
+import { overdueSlots, overdueText } from "./watchdog.mjs";
 
 const CHAT = (process.env.TELEGRAM_CHAT_ID || "").trim();
 const REPO = process.env.GITHUB_REPOSITORY;
@@ -11,7 +12,7 @@ const GH = process.env.GITHUB_TOKEN;
 const started = Date.now();
 const MAX_MS = 5 * 3600e3 + 45 * 60e3; // GitHub stops a job at 6 hours; the next hourly trigger takes over
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const open = () => { const n = nyNow(); return n.weekday !== "Sat" && n.weekday !== "Sun" && n.min >= toMin("08:50") && n.min < toMin("16:05"); };
+const open = () => { const n = nyNow(); return n.weekday !== "Sat" && n.weekday !== "Sun" && n.min >= toMin("08:50") && n.min < toMin("16:25"); }; // 16:25: time to notice a missed close
 
 async function gh(path, opts = {}) {
   const res = await fetch(`https://api.github.com/repos/${REPO}/${path}`, {
@@ -47,6 +48,15 @@ let offset = 0;
 const outbox = [];   // decisions not yet handed to a run
 let inflight = null; // { batch, items, at }
 let lastCheck = 0;
+const alerted = new Set(); // slots already reported as missed
+let lastWatch = 0, lastAlert = 0;
+// state.json as it is on GitHub right now (the wallet runs save it there)
+async function stateNow() {
+  const r = await gh("contents/state.json?ref=main", {});
+  if (!r.ok) return null;
+  const j = await r.json();
+  try { return JSON.parse(Buffer.from(j.content || "", "base64").toString("utf8")); } catch { return null; }
+}
 
 while (open() && Date.now() - started < MAX_MS) {
   // 1. new taps and commands (long polling: Telegram answers as soon as something arrives)
@@ -87,7 +97,21 @@ while (open() && Date.now() - started < MAX_MS) {
     else if (o === "cancelled" || (o === "unknown" && Date.now() - inflight.at > 120000)) { outbox.unshift(...inflight.items); inflight = null; }
   }
 
-  // 3. hand waiting decisions to a new run, one run at a time
+  // 3. watchdog: every 5 minutes, check that every slot due by now actually ran
+  if (Date.now() - lastWatch > 5 * 60e3) {
+    lastWatch = Date.now();
+    try {
+      const late = overdueSlots(nyNow(), await stateNow(), alerted);
+      // one message when a problem starts, then at most one reminder an hour (listing everything missed since)
+      if (late.length && Date.now() - lastAlert >= 60 * 60e3 && !(await walletQueued().catch(() => false))) { // a run waiting in line is not missed yet
+        late.forEach((s) => alerted.add(s.id)); lastAlert = Date.now();
+        await tg("sendMessage", { chat_id: CHAT, text: overdueText(late, `https://github.com/${REPO}/actions`) });
+        console.log(`watchdog: missed ${late.map((s) => s.id).join(", ")}`);
+      }
+    } catch (e) { console.log(`watchdog: ${e.message}`); }
+  }
+
+  // 4. hand waiting decisions to a new run, one run at a time
   if (outbox.length && !inflight && !(await walletQueued().catch(() => false))) {
     // one decision per proposal (the first tap counts), auto_off once
     const seen = new Set(), items = [];

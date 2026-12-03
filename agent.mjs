@@ -11,6 +11,7 @@ import { loadSettings, saveSettings, header, lowLimitWarning } from "./settings.
 import { loadState, saveState } from "./state.mjs";
 import { loadJournal, saveJournal, logRun } from "./journal.mjs";
 import { writeSnapshot } from "./snapshot.mjs";
+import { loadExpiries, expiryWarnings } from "./watchdog.mjs";
 import { loadLearning, saveLearning, runLearning, undoLast } from "./learn.mjs";
 import { makeAsk } from "./ai.mjs";
 import { sendTelegram, removeButtons } from "./telegram.mjs";
@@ -240,6 +241,8 @@ async function main() {
       (Object.keys(learning.weights).length ? `\nAgent weights: ${Object.entries(learning.weights).map(([a, v]) => `${a} ${v}`).join(", ")}` : "") +
       (learning.trial ? `\nOn trial since ${learning.trial.date}: ${learning.trial.param}` : "");
     out_learn = L.messages;
+    const exp = expiryWarnings(loadExpiries(), date, 30); // the weekly review looks 30 days ahead
+    if (exp.length) review += `\n\n🔑 Keys:\n${exp.join("\n")}`;
     title = `Weekly review ${date}`;
     out = { lines: [`Trades this week: ${week.trades}, net ${week.net}$, fees ${week.fees}$`, line, warn, "", text + review], alerts: [] };
   }
