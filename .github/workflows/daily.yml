@@ -1,0 +1,57 @@
+name: wallet
+on:
+  schedule:
+    # UTC, for the winter clock (the US market is 14:30-21:00 UTC). See the guide for the change in March.
+    - cron: "45 13 * * 1-5"   # morning brief, before the open
+    - cron: "17 15 * * 1-5"   # scan, 45 minutes after the open
+    - cron: "13 17 * * 1-5"   # scan, midday
+    - cron: "47 19 * * 1-5"   # scan, an hour before the close
+    - cron: "23 21 * * 1-5"   # closing run: exits, equity, report
+    - cron: "11 7 * * 6"      # weekly review, Saturday morning
+  workflow_dispatch:           # manual run button
+    inputs:
+      mode:
+        description: "premarket, scan, close or weekly"
+        default: scan
+permissions:
+  contents: write              # needed to save wallet.json, tuning.json and watchlist.json
+concurrency:
+  group: wallet                # never two runs at once
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install -g @anthropic-ai/claude-code@latest
+      - run: node --test
+      - name: pick the mode
+        id: m
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+          INPUT_MODE: ${{ github.event.inputs.mode }}
+        run: |
+          case "$SCHEDULE" in
+            "45 13 * * 1-5") M=premarket ;;
+            "23 21 * * 1-5") M=close ;;
+            "11 7 * * 6")    M=weekly ;;
+            "")              M="$INPUT_MODE" ;;
+            *)               M=scan ;;
+          esac
+          echo "mode=$M" >> "$GITHUB_OUTPUT"
+      - run: node agent.mjs ${{ steps.m.outputs.mode }}
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      - if: always() && hashFiles('wallet.json', 'tuning.json', 'watchlist.json') != ''
+        run: |
+          git config user.name wallet-bot
+          git config user.email wallet-bot@users.noreply.github.com
+          for f in wallet.json tuning.json watchlist.json; do [ -f "$f" ] && git add "$f"; done
+          git diff --cached --quiet || git commit -m "wallet $(date -u +%F)"
+          git pull --rebase
+          git push
