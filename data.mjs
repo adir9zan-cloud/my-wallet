@@ -261,3 +261,23 @@ export function lightStock(symbol, q, ds, minutesSinceOpen) {
   s.profile = { atrPct: r2((ds.atr / price) * 100), avgVolume20: ds.avgVolume20, high52: ds.high52, low52: ds.low52, aboveSma200Pct: r2((price / ds.sma200 - 1) * 100) };
   return s;
 }
+
+// ---------- trend filter: EMA20 on 5-minute bars and today's VWAP (plain code, no AI) ----------
+export function ema(values, n) {
+  if (values.length < n) return null;
+  const k = 2 / (n + 1);
+  let e = avg(values.slice(0, n));
+  for (let i = n; i < values.length; i++) e = values[i] * k + e * (1 - k);
+  return r2(e);
+}
+// EMA20 over the latest 5-minute closes (early in the day this includes yesterday's last bars),
+// VWAP over today's bars only: sum(typical price x volume) / sum(volume).
+export function trendFrom(intra, off) {
+  if (!intra?.length) return { ema20: null, vwap: null };
+  const today = ymd(intra.at(-1).t, off);
+  const tb = intra.filter((b) => ymd(b.t, off) === today);
+  const vol = tb.reduce((s, b) => s + (b.v || 0), 0);
+  const pv = tb.reduce((s, b) => s + ((b.h + b.l + b.c) / 3) * (b.v || 0), 0);
+  return { ema20: ema(intra.slice(-200).map((b) => b.c), 20), vwap: vol > 0 ? r2(pv / vol) : null };
+}
+export const aboveTrend = (price, t) => t.ema20 != null && t.vwap != null && price > t.ema20 && price > t.vwap;

@@ -9,6 +9,7 @@ import { makeAsk, AiLimitError, isLimitError } from "./ai.mjs";
 import { hotScore, pickHotMovers } from "./universe.mjs";
 import { fresh, tryOrder, sizeFor, propose, decideProposal, expireProposals, moveToBreakeven, fillPending } from "./wallet.mjs";
 import { runScan, runManage, runClose, runApprove, runSettings, applySettings } from "./day.mjs";
+import { ema, trendFrom, aboveTrend } from "./data.mjs";
 
 Object.assign(RULES, {
   groups: [], earnings: {}, startingCash: 10000, maxPositionPct: 20, maxOpen: 6, screenMin: 5, screenTop: 2, minAgree: 2,
@@ -63,6 +64,8 @@ test("calendar: data provider first, backup list for holidays and half-days", ()
   const yesterday = { currentTradingPeriod: { regular: { start: sec("2026-12-24T14:30:00Z"), end: sec("2026-12-24T18:00:00Z") } } };
   assert.equal(sessionFromMeta("2026-12-25", yesterday).open, false); // Christmas: provider still shows the 24th
   assert.equal(sessionFromMeta("2026-12-28", null).open, true);
+  assert.equal(sessionFromMeta("2026-12-05", null).open, false); // Saturday
+  assert.equal(sessionFromMeta("2026-12-06", null).open, false); // Sunday
 });
 
 // ---------- settings ----------
@@ -145,7 +148,7 @@ test("AI limit: detected, counted, and every later call fails at once", async ()
 // ---------- a whole scan with fake data ----------
 const NOW = 1_796_000_000;
 const ds = (prevClose) => ({ prevClose, prevHigh: prevClose * 1.01, prevLow: prevClose * 0.99, sma50: prevClose * 0.97, sma200: prevClose * 0.9, atr: 2, high52: prevClose * 1.2, low52: prevClose * 0.7, avgVolume20: 2e6, closes31: Array(31).fill(prevClose) });
-function world({ hotOk = true, aiFail = false } = {}) {
+function world({ hotOk = true, aiFail = false, trend = {} } = {}) {
   const quotes = {
     SPY: Q("SPY", 700, 698, 699, 3e7, 5e7, NOW - 60), QQQ: Q("QQQ", 600, 598, 599, 2e7, 4e7, NOW - 60),
     AAA: Q("AAA", 100, 98, 96, 3e6, 2e6, NOW - 60), BBB: Q("BBB", 50, 50, 50, 5e5, 2e6, NOW - 60),
@@ -161,11 +164,13 @@ function world({ hotOk = true, aiFail = false } = {}) {
         relVol: q.volume / q.avgVolume, prevHigh: d.prevHigh, prevLow: d.prevLow, sma50: d.sma50, profile: { atrPct: 2 }, headlines: [], time: q.time };
     },
     bars5m: async () => [],
+    trend: async (sym) => { calls.trend = (calls.trend || 0) + 1; const q = quotes[sym]; return trend[sym] ?? { ema20: q.price * 0.99, vwap: q.price * 0.985, intra: null }; },
     lastPrice: async (sym) => ({ price: quotes[sym].price, time: NOW }),
   };
   const asked = [];
+  const prompts = [];
   const base = async (p, model) => {
-    asked.push(model);
+    asked.push(model); prompts.push(p);
     if (aiFail && asked.length >= 3) throw new Error("usage limit reached");
     if (p.includes("market-context")) return '{"stance":"SUPPORTS_LONG","reason":"ok"}';
     if (p.includes("You are the judge")) return JSON.stringify({ action: "BUY", confidence: 8, entry: 100, stop: 98.5, target: 103.5, independent: 2, reason: "טוב" });
@@ -173,7 +178,7 @@ function world({ hotOk = true, aiFail = false } = {}) {
     if (p.includes('"symbol":"AAA"') && (p.includes("momentum and trend") || p.includes("unusual volume"))) return JSON.stringify({ action: "LONG", confidence: 8, evidence: ["e"], entry: 100, stop: 98.5, target: 103.5, invalidation: "x" });
     return '{"action":"NONE","confidence":0}';
   };
-  return { quotes, calls, data, base, asked };
+  return { quotes, calls, data, base, asked, prompts };
 }
 function ctxFor(wd, { auto = false, hm = "10:02", state = freshState(D), w = fresh(), settings } = {}) {
   const { ask, ctl } = makeAsk(state, wd.base);
@@ -257,4 +262,35 @@ test("management, close, approvals and settings", async () => {
   assert.ok(c2.w.positions.AAA, a.lines.join("\n"));
   runSettings(c2, { auto: "on", risk: "0.25", loss: "", trades: "" });
   assert.deepEqual([c2.settings.auto, c2.settings.risk], [true, 0.25]);
+});
+
+// ---------- trend filter ----------
+test("trend math: EMA20 on 5-minute closes, VWAP from today's bars only", () => {
+  assert.equal(ema([1, 2, 3], 20), null);
+  assert.equal(ema(Array(20).fill(10), 20), 10);
+  const day = (d, n, c, v) => Array.from({ length: n }, (_, i) => ({ t: Date.parse(d + "T14:30:00Z") / 1000 + i * 300, o: c, h: c + 1, l: c - 1, c, v }));
+  const t = trendFrom([...day("2026-12-03", 78, 50, 1000), ...day("2026-12-04", 3, 100, 10)], 0);
+  assert.equal(t.vwap, 100);               // yesterday's bars are not in today's VWAP
+  assert.ok(t.ema20 > 50 && t.ema20 < 100); // early in the day the EMA still includes yesterday
+  assert.ok(aboveTrend(101, { ema20: 100, vwap: 99 }) && !aboveTrend(99.5, { ema20: 100, vwap: 99 }) && !aboveTrend(101, { ema20: null, vwap: 99 }));
+});
+test("trend filter: a stock below EMA20 or VWAP is skipped and reported; the next screened stock takes its place", async () => {
+  const wd = world({ trend: { AAA: { ema20: 101, vwap: 99, intra: null } } }); const ctx = ctxFor(wd);
+  const r = await runScan(ctx);
+  assert.ok(r.lines.some((l) => /^AAA: below trend \(price 100, EMA20 101, VWAP 99\)/.test(l)), r.lines.join("\n"));
+  assert.ok(!ctx.w.proposals?.AAA);
+  assert.ok(r.lines.some((l) => /HOT🔥: above trend/.test(l)));
+});
+test("trend filter: when nothing is above trend, no AI is called at all (not even the market agent)", async () => {
+  const below = { ema20: 1e6, vwap: 1e6, intra: null };
+  const wd = world({ trend: { AAA: below, HOT: below, BBB: below, SPY: below, QQQ: below } }); const ctx = ctxFor(wd);
+  const r = await runScan(ctx);
+  assert.equal(wd.asked.length, 0);
+  assert.ok(r.lines.some((l) => /No stock above trend/.test(l)));
+});
+test("trend filter: the agents receive EMA20 and VWAP as extra context", async () => {
+  const wd = world(); const ctx = ctxFor(wd);
+  await runScan(ctx);
+  const p = wd.prompts.find((x) => x.includes('"symbol":"AAA"'));
+  assert.ok(p && /"ema20":99/.test(p) && /"vwap":98\.5/.test(p), p);
 });

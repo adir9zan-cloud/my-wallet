@@ -65,6 +65,8 @@ export const HALF_DAYS = new Set(["2026-11-27", "2026-12-24", "2027-11-26"]);
 
 // meta = Yahoo chart meta for SPY. Its currentTradingPeriod.regular says when today's session opens and closes.
 export function sessionFromMeta(date, meta) {
+  const dow = new Date(`${date}T12:00:00Z`).getUTCDay();
+  if (dow === 0 || dow === 6) return { open: false, half: false, source: "weekend" };
   const reg = meta?.currentTradingPeriod?.regular;
   if (reg && Number.isFinite(reg.start) && Number.isFinite(reg.end)) {
     const s = nyNow(new Date(reg.start * 1000)), e = nyNow(new Date(reg.end * 1000));

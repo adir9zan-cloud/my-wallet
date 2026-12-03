@@ -2,7 +2,7 @@ import fs from "node:fs";
 import { pathToFileURL } from "node:url";
 import { RULES } from "./rules.mjs";
 import { load, save, tryOrder, fillPending, checkExit, stats, buysToday } from "./wallet.mjs";
-import { fetchBars, fetchHeadlines, fetchPremarket, analyze, addRelative, screen, pool, fetchQuotes, fetchDailyStats, fetchLastPrice } from "./data.mjs";
+import { fetchBars, fetchHeadlines, fetchPremarket, analyze, addRelative, screen, pool, fetchQuotes, fetchDailyStats, fetchLastPrice, trendFrom } from "./data.mjs";
 import { runMarket, runPipeline, runSelector } from "./agents.mjs";
 import { loadUniverse, sectorMap, buildShortlist, validatePicks } from "./universe.mjs";
 import { loadTuning, saveTuning, activeMethods, activeSymbols, dueForReview, reviewTuning } from "./tuning.mjs";
@@ -119,11 +119,12 @@ const realData = {
   daily: (sym, today) => fetchDailyStats(sym, today),
   bars5m: async (sym) => (await fetchBars(sym, "1d", "5m")).bars,
   lastPrice: (sym) => fetchLastPrice(sym),
-  facts: async (sym, { spyCloses } = {}) => {
+  trend: async (sym) => { const i = await fetchBars(sym, "1mo", "5m"); return { ...trendFrom(i.bars, i.off), intra: i }; },
+  facts: async (sym, { spyCloses, intra } = {}) => {
     const d = await fetchBars(sym, "1y", "1d");
-    const i = await fetchBars(sym, "1mo", "5m");
+    const i = intra ?? await fetchBars(sym, "1mo", "5m"); // reuse the bars the trend check already downloaded
     const news = await fetchHeadlines(sym);
-    return analyze(sym, d.bars, i.bars, d.off, news, spyCloses);
+    return Object.assign(analyze(sym, d.bars, i.bars, d.off, news, spyCloses), trendFrom(i.bars, i.off));
   },
 };
 

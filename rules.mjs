@@ -35,6 +35,7 @@ export const RULES = {
   // The screen: runs in code before any AI is called.
   screenMin: 5,          // minimum score (0-10) to be looked at
   screenTop: 2,          // at most this many stocks per run go to the agents
+  trendChecks: 4,        // trend filter: check at most this many screened stocks (EMA20 + VWAP) per scan
 
   // The agents and the gate.
   minAgree: 2,           // method agents that must say LONG (confidence 6+) before the bear is called

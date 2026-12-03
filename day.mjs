@@ -6,7 +6,7 @@ import {
   tryOrder, fillPending, checkExit, sellAtClose, cancelPending, equity, recordEquity,
   propose, expireProposals, decideProposal, moveToBreakeven, buysToday,
 } from "./wallet.mjs";
-import { screen, lightStock } from "./data.mjs";
+import { screen, lightStock, aboveTrend } from "./data.mjs";
 import { runMarket, runPipeline } from "./agents.mjs";
 import { pickHotMovers } from "./universe.mjs";
 import { AiLimitError } from "./ai.mjs";
@@ -143,8 +143,22 @@ export async function runScan(ctx) {
   const ranked = tradable.filter((s) => stocks[s] && !busy(s)).map((s) => ({ s: stocks[s], ...screen(stocks[s]) })).sort((a, b) => b.score - a.score);
   if (hot.length) lines.push("🔥 Hot movers: " + hot.map((h) => `${h.symbol} (volume x${h.rvol}, ${h.move >= 0 ? "+" : ""}${h.move}% from open, gap ${h.gap}%)`).join(", "));
   lines.push(`Screen${rules.strict ? " (midday: needs 7+)" : ""}: ` + ranked.map((r) => `${r.s.symbol}${hotSet.has(r.s.symbol) ? "🔥" : ""} ${r.score}`).join(", "));
-  const picks = ranked.filter((r) => r.score >= RULES.screenMin).slice(0, RULES.screenTop);
-  if (!picks.length) { lines.push("No stock passed the screen. No agents were called."); return finish(); }
+  const passed = ranked.filter((r) => r.score >= RULES.screenMin);
+  if (!passed.length) { lines.push("No stock passed the screen. No agents were called."); return finish(); }
+
+  // 4b. trend filter (plain code): price must be above both EMA20 (5-minute bars) and today's VWAP.
+  // Up to RULES.trendChecks screened stocks are checked, until RULES.screenTop of them are above trend.
+  const picks = [];
+  for (const r of passed.slice(0, RULES.trendChecks ?? 4)) {
+    if (picks.length >= RULES.screenTop) break;
+    const sym = r.s.symbol, tag = hotSet.has(sym) ? "🔥" : "";
+    let t;
+    try { t = await data.trend(sym); ctx.yahoo += 1; } catch (e) { lines.push(`${sym}${tag}: trend check FAILED (${e.message}), skipped`); continue; }
+    const fmt = `price ${r.s.price}, EMA20 ${t.ema20 ?? "n/a"}, VWAP ${t.vwap ?? "n/a"}`;
+    if (aboveTrend(r.s.price, t)) { picks.push({ ...r, trend: t }); lines.push(`${sym}${tag}: above trend (${fmt})`); }
+    else lines.push(`${sym}${tag}: below trend (${fmt})`);
+  }
+  if (!picks.length) { lines.push("No stock above trend (EMA20 and VWAP). No agents were called."); return finish(); }
 
   // 5. the agents. All answers first; orders only if the whole AI part finished (never half-decided).
   const decided = [];
@@ -162,12 +176,13 @@ export async function runScan(ctx) {
       lines.push(`Market: ${market.stance}. ${market.reason}`);
     }
     if (market.stance === "AGAINST_LONG") { lines.push("Market veto: no new buys."); return finish(); }
-    for (const { s } of picks) {
+    for (const { s, trend } of picks) {
       const mem = recall(state, s.symbol, s.price, s.atr, nowSec);
       if (mem) { decided.push({ stock: s, decision: mem, cached: true, price: s.price, time: s.time }); continue; }
       try {
-        const f = await data.facts(s.symbol, { spyCloses: ctx.cache.stats.SPY?.closes31 }); ctx.yahoo += 3;
-        Object.assign(f, { sector: s.sector, nextEarnings: s.nextEarnings, vsSpyPct: Number.isFinite(spyMove) ? r2(f.movePct - spyMove) : null });
+        const f = await data.facts(s.symbol, { spyCloses: ctx.cache.stats.SPY?.closes31, intra: trend.intra }); ctx.yahoo += trend.intra ? 2 : 3;
+        Object.assign(f, { sector: s.sector, nextEarnings: s.nextEarnings, vsSpyPct: Number.isFinite(spyMove) ? r2(f.movePct - spyMove) : null,
+          ema20: trend.ema20, vwap: trend.vwap }); // extra context for the agents
         const r = await runPipeline(f, market, ctx.ask, ctx.methods);
         if (ctx.ctl.hit) throw new AiLimitError("limit");
         remember(state, s.symbol, s.price, r.decision, nowSec);
