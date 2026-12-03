@@ -1,10 +1,41 @@
 {
   "date": "2026-12-03",
   "slotsDone": [],
-  "aiCalls": 0,
+  "aiCalls": 15,
   "aiLimitHits": 0,
-  "market": null,
-  "memory": {},
-  "dayStartEquity": null,
+  "market": {
+    "stance": "NEUTRAL",
+    "reason": "Both SPY and QQQ are above their opening ranges and up on the day on elevated relative volume, but both trade well below their 50-day averages (QQQ also below its 200-day), so the intraday strength lacks trend confirmation.",
+    "ts": 1796327495
+  },
+  "memory": {
+    "CRM": {
+      "ts": 1796327495,
+      "price": 180.94,
+      "decision": {
+        "action": "PASS",
+        "reason": "0 of 6 agents for it"
+      }
+    },
+    "IBM": {
+      "ts": 1796327495,
+      "price": 275.99,
+      "decision": {
+        "action": "PASS",
+        "confidence": 6,
+        "entry": 276.13,
+        "stop": 269.55,
+        "target": 287,
+        "independent": 3,
+        "reason": "שלושת ההצבעות נשענות על אותן עובדות (פריצת טווח הפתיחה, נפח יחסי גבוה וחוזק מול SPY), ולכן הן ראיה אחת בפועל; המניה כבר עלתה כ-3.3 ATR מסגירת אתמול על רקע כותרות ללא דוחות, השוק ניטרלי, ממוצע 50 מתחת לממוצע 200 ויחס הסיכון לסיכוי הוא רק כ-1.1 עד 1.6, כך שעדיף לחכות לתיקון לעבר 269.55.",
+        "agents": [
+          "strength",
+          "breakout",
+          "volume"
+        ]
+      }
+    }
+  },
+  "dayStartEquity": 10000,
   "halted": false
 }
