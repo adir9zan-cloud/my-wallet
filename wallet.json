@@ -1,5 +1,7 @@
 {
   "cash": 10000,
   "positions": {},
-  "log": []
+  "pending": {},
+  "log": [],
+  "equityLog": []
 }
