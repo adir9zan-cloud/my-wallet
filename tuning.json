@@ -1,0 +1,70 @@
+{
+  "methods": {
+    "momentum": {
+      "status": "active",
+      "strikes": 0,
+      "removedReviews": 0
+    },
+    "levels": {
+      "status": "active",
+      "strikes": 0,
+      "removedReviews": 0
+    },
+    "news": {
+      "status": "active",
+      "strikes": 0,
+      "removedReviews": 0
+    },
+    "strength": {
+      "status": "active",
+      "strikes": 0,
+      "removedReviews": 0
+    },
+    "breakout": {
+      "status": "active",
+      "strikes": 0,
+      "removedReviews": 0
+    },
+    "volume": {
+      "status": "active",
+      "strikes": 0,
+      "removedReviews": 0
+    }
+  },
+  "symbols": [
+    "SPY",
+    "AAPL",
+    "NVDA",
+    "JPM",
+    "MSFT",
+    "QQQ",
+    "AMZN",
+    "XOM",
+    "AMD",
+    "TSLA"
+  ],
+  "reserve": [
+    "GOOGL",
+    "META",
+    "BAC",
+    "WMT",
+    "COST",
+    "V"
+  ],
+  "stockStrikes": {},
+  "lastReview": "2026-12-03",
+  "reviews": [
+    {
+      "date": "2026-12-03",
+      "changes": [],
+      "verdicts": [
+        "momentum: אין מספיק עסקאות (0), בלי שיפוט",
+        "levels: אין מספיק עסקאות (0), בלי שיפוט",
+        "news: אין מספיק עסקאות (0), בלי שיפוט",
+        "strength: אין מספיק עסקאות (0), בלי שיפוט",
+        "breakout: אין מספיק עסקאות (0), בלי שיפוט",
+        "volume: אין מספיק עסקאות (0), בלי שיפוט"
+      ]
+    }
+  ]
+}
