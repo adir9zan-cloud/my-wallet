@@ -221,7 +221,7 @@ async function main() {
     try { text = await ask(`You review a simulated trading wallet. Write in Hebrew, max 150 words, plain text: what worked, what did not, which agent helped or hurt, and one change to try. Use only the numbers below.\nTHIS WEEK: ${JSON.stringify(week)}\nALL TIME: ${JSON.stringify(all)}\nLAST TRADES: ${JSON.stringify(w.log.slice(-20))}`, "sonnet"); }
     catch (e) { text = ctl.hit ? "⚠️ AI limit reached, written review skipped." : `Written review failed (${e.message}).`; }
     const eqs = w.equityLog;
-    const line = eqs.length > 1 ? `Equity ${((eqs.at(-1).equity / eqs[0].equity - 1) * 100).toFixed(2)}% vs SPY ${((eqs.at(-1).spy / eqs[0].spy - 1) * 100).toFixed(2)}% since the start.` : "";
+    const line = eqs.length >= 1 ? `Equity ${((eqs.at(-1).equity / RULES.startingCash - 1) * 100).toFixed(2)}% vs SPY ${((eqs.at(-1).spy / eqs[0].spy - 1) * 100).toFixed(2)}% since the start.` : "";
     const warn = all.trades < 30 ? `Only ${all.trades} closed trades so far. Fewer than 30 is not a conclusion.` : "";
     let review = "";
     if (dueForReview(tuning, date)) {

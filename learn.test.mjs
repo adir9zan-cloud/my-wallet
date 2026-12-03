@@ -339,3 +339,24 @@ test("review 2: long Telegram messages are split at line breaks, nothing is cut 
   const long = "y".repeat(9000); assert.equal(splitText(long).join(""), long);
   assert.deepEqual(splitText("short"), ["short"]);
 });
+
+// ---------- third review (found by running the real program end to end) ----------
+test("review 3: journal ids are unique even for two entries in the same second", () => {
+  const j = { entries: [] };
+  const a = addEntry(j, { date: D, ts: NOW, symbol: "AAA", action: "BLOCKED" });
+  const b = addEntry(j, { date: D, ts: NOW, symbol: "AAA", action: "PROPOSED" });
+  assert.notEqual(a, b);
+});
+
+test("review 3: a trade sold by its stop keeps its best and worst price; equity is measured from the starting cash", async () => {
+  const wd = world(); const ctx = ctxFor(wd, { auto: true }); ctx.journal = { entries: [] }; ctx.learning = defaultLearning();
+  await runScan(ctx);
+  const p = ctx.w.positions.AAA;
+  wd.data.bars5m = async () => [{ t: p.checkedTs + 300, o: p.entry, h: p.entry + 0.5, l: p.entry - 0.1, c: p.entry }, { t: p.checkedTs + 600, o: p.entry, h: p.entry, l: p.stop - 0.1, c: p.stop - 0.1 }];
+  const c = await runClose({ ...ctx, nowSec: NOW + 900 });
+  const e = ctx.journal.entries.find((x) => x.traded);
+  assert.equal(e.outcome.why, "stop"); assert.ok(e.outcome.mfeR > 0 && e.outcome.maeR < -1, JSON.stringify(e.outcome));
+  const eq = Number(c.lines.find((l) => l.startsWith("Equity")).match(/\(([-\d.]+)%/)[1]);
+  assert.ok(eq < 0, c.lines.join("\n")); // the loss shows on day one (it used to say 0.00%)
+  assert.ok(!c.lines.includes("No trades closed today."));
+});

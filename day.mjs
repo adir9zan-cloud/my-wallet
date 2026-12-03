@@ -75,15 +75,13 @@ async function snapshot(ctx, symbols) {
 
 // Exits on the 5-minute bars of open positions (the only per-stock intraday request when nothing is bought).
 async function checkExits(ctx, stocks, lines, failed) {
-  const before = structuredClone(ctx.w.positions);
+  const barsBy = {};
   for (const sym of Object.keys(ctx.w.positions)) {
-    try {
-      const bars = await ctx.data.bars5m(sym); ctx.yahoo += 1;
-      trackRange(ctx.w.positions[sym], bars);
-      const x = checkExit(ctx.w, sym, bars, ctx.date);
-      if (x) lines.push(x);
-    } catch (e) { failed.push(`${sym}: exit check FAILED, ${e.message}`); }
+    try { barsBy[sym] = await ctx.data.bars5m(sym); ctx.yahoo += 1; trackRange(ctx.w.positions[sym], barsBy[sym]); }
+    catch (e) { failed.push(`${sym}: exit check FAILED, ${e.message}`); }
   }
+  const before = structuredClone(ctx.w.positions); // after the price ranges were updated, so the results include them
+  for (const [sym, bars] of Object.entries(barsBy)) { const x = checkExit(ctx.w, sym, bars, ctx.date); if (x) lines.push(x); }
   recordExits(J(ctx), ctx.w, before, ctx.date);
 }
 
@@ -299,6 +297,7 @@ export async function runClose(ctx) {
   recordEquity(w, date, eq, stocks.SPY.price);
   const first = w.equityLog[0];
   const pct = (a, b) => (b ? `${(((a / b) - 1) * 100).toFixed(2)}%` : "n/a");
+  const startCash = RULES.startingCash; // the wallet started with this; the first saved close is already after day one
   const sells = w.log.filter((x) => x.type === "sell" && x.date === date);
   const dayNet = r2(sells.reduce((s, x) => s + (x.pnl || 0), 0));
   updateFollowUps(J(ctx), snap.quotes, ctx.nowSec, { close: true, date });
@@ -310,9 +309,9 @@ export async function runClose(ctx) {
   }
   return {
     lines: [
-      lines.join("\n") || "No trades closed today.",
+      lines.join("\n") || "Nothing left to sell at the close.",
       `\nToday: ${buysToday(w, date)} new trades, ${sells.length} closed, net ${dayNet}$`,
-      `Equity: ${eq}$ (${pct(eq, first.equity)} since the start)`,
+      `Equity: ${eq}$ (${pct(eq, startCash)} since the start)`,
       `SPY since the start: ${pct(stocks.SPY.price, first.spy)}`,
       `AI calls today: ${ctx.state.aiCalls}${ctx.state.aiLimitHits ? ` (AI limit reached ${ctx.state.aiLimitHits}x)` : ""}`,
       ...(learnLine ? [learnLine] : []),

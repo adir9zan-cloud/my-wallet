@@ -34,7 +34,9 @@ export function bandOf(min) {
 
 // action: BELOW_TREND | PASS (agents or judge said no) | BLOCKED (judge said BUY, the gate said no) | PROPOSED | TRADE
 export function addEntry(j, e) {
-  const id = `${e.date}~${e.symbol}~${Math.floor(e.ts).toString(36)}`;
+  const base = `${e.date}~${e.symbol}~${Math.floor(e.ts).toString(36)}`;
+  let id = base;
+  for (let n = 2; j.entries.some((x) => x.id === id); n++) id = `${base}~${n}`; // ids must be unique (results are linked by id)
   j.entries.push({ id, ...e, traded: e.action === "TRADE", outcome: null, follow: null });
   return id;
 }
