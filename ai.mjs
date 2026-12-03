@@ -14,7 +14,10 @@ export function makeAsk(state, base = askClaude) {
     state.aiCalls = (state.aiCalls || 0) + 1;
     try { return await base(prompt, model); }
     catch (e) {
-      if (isLimitError(e)) { ctl.hit = true; state.aiLimitHits = (state.aiLimitHits || 0) + 1; throw new AiLimitError(String(e.message || e)); }
+      if (isLimitError(e)) {
+        if (!ctl.hit) state.aiLimitHits = (state.aiLimitHits || 0) + 1; // one limit event, even if parallel calls fail together
+        ctl.hit = true; throw new AiLimitError(String(e.message || e));
+      }
       throw e;
     }
   };

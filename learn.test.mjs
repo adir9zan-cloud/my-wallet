@@ -360,3 +360,34 @@ test("review 3: a trade sold by its stop keeps its best and worst price; equity 
   assert.ok(eq < 0, c.lines.join("\n")); // the loss shows on day one (it used to say 0.00%)
   assert.ok(!c.lines.includes("No trades closed today."));
 });
+
+// ---------- fourth review (failure paths) ----------
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { loadLearning } from "./learn.mjs";
+const tmp = (name) => path.join(os.tmpdir(), name); // works on Windows and Linux
+
+test("review 4: damaged journal.json / learning.json never stop trading", () => {
+  fs.writeFileSync(tmp("bad-l.json"), '{"params":{"minConfidence":"x","avoidBands":"open"},"history":null,"weights":[1,2],"lessons":"oops","trial":{"param":"bogus"},"records":5}');
+  const L = loadLearning(tmp("bad-l.json"));
+  assert.deepEqual([L.params.minConfidence, L.params.avoidBands, L.lessons, L.history, L.trial, L.records], [7, [], [], [], null, {}]);
+  assert.equal(lessonsForJudge(L), "");
+  fs.writeFileSync(tmp("bad-j.json"), '{"entries":[null,{"x":1},5,{"id":"a","symbol":"AAA","date":"2026-12-04"}]}');
+  assert.equal(loadJournal(tmp("bad-j.json")).entries.length, 1);
+});
+
+test("review 4: one usage-limit event counts once even when parallel calls fail together", async () => {
+  const s = freshState(D); const { ask } = makeAsk(s, async () => { throw new Error("usage limit reached"); });
+  await Promise.allSettled([ask("a"), ask("b"), ask("c")]);
+  assert.equal(s.aiLimitHits, 1);
+});
+
+test("review 4: without the morning run, the daily loss limit still counts a drop that already happened", async () => {
+  const wd = world(); const w = fresh();
+  w.positions.BBB = { qty: 40, entry: 50, stop: 40, initStop: 40, target: 60, date: D, agents: [], buyFee: 2.5, checkedTs: NOW - 600, sector: "Energy" };
+  w.cash = 10000 - 2000 - 2.5; wd.quotes.BBB.price = 45;
+  const ctx = ctxFor(wd, { auto: true, w, settings: { auto: true, risk: 1, loss: 1, trades: 5 } });
+  const r = await runScan(ctx);
+  assert.ok(ctx.state.halted, r.lines.join("\n")); assert.equal(ctx.settings.auto, false); assert.ok(!ctx.w.positions.AAA);
+});

@@ -9,8 +9,12 @@ const MAX = 1500;      // newest skipped ideas kept
 const MAX_TRADES = 5000; // closed and open trades kept (the lessons are built from these)
 const r2 = (x) => Math.round(x * 100) / 100;
 
+// A damaged file never stops trading: unreadable entries are dropped, the rest is kept.
 export const loadJournal = (file = FILE) => {
-  try { const j = JSON.parse(fs.readFileSync(file, "utf8")); if (Array.isArray(j.entries)) return j; } catch {}
+  try {
+    const j = JSON.parse(fs.readFileSync(file, "utf8"));
+    if (Array.isArray(j?.entries)) return { ...j, entries: j.entries.filter((e) => e && typeof e === "object" && typeof e.id === "string" && typeof e.symbol === "string") };
+  } catch {}
   return { entries: [] };
 };
 // Skipped ideas are many and only matter for a few weeks; trades are few and are what the system learns from.

@@ -38,7 +38,18 @@ export function loadLearning(file = FILE) {
   try {
     const l = JSON.parse(fs.readFileSync(file, "utf8"));
     const d = defaultLearning();
-    return { ...d, ...l, params: cleanParams(l.params), weights: l.weights && typeof l.weights === "object" ? l.weights : {}, history: Array.isArray(l.history) ? l.history : [] };
+    const obj = (x) => x && typeof x === "object" && !Array.isArray(x);
+    // a damaged file never stops trading: every field is checked, anything wrong falls back to the default
+    const weights = obj(l.weights) ? Object.fromEntries(Object.entries(l.weights).filter(([, v]) => Number.isFinite(v)).map(([k, v]) => [k, clamp(v, [0.5, 1.5])])) : {};
+    const trial = obj(l.trial) && ["minConfidence", "screenMin", "trendMarginPct", "avoidBands"].includes(l.trial.param) && typeof l.trial.date === "string" ? l.trial : null;
+    return {
+      ...d, params: cleanParams(l.params), weights, trial,
+      records: obj(l.records) ? Object.fromEntries(Object.entries(l.records).filter(([, v]) => typeof v === "string")) : {},
+      lessons: Array.isArray(l.lessons) ? l.lessons.filter((x) => typeof x === "string") : [],
+      history: Array.isArray(l.history) ? l.history.filter((h) => obj(h) && typeof h.type === "string") : [],
+      lastChange: typeof l.lastChange === "string" ? l.lastChange : null, updated: typeof l.updated === "string" ? l.updated : null,
+      trades: Number.isFinite(l.trades) ? l.trades : 0,
+    };
   } catch { return defaultLearning(); }
 }
 export const saveLearning = (l, file = FILE) => fs.writeFileSync(file, JSON.stringify({ ...l, history: l.history.slice(-30) }, null, 2));

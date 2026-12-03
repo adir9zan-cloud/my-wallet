@@ -87,7 +87,9 @@ async function checkExits(ctx, stocks, lines, failed) {
 
 function dailyLoss(ctx, prices, lines, alerts) {
   const eq = equity(ctx.w, prices);
-  if (ctx.state.dayStartEquity == null) ctx.state.dayStartEquity = eq;
+  // normally set by the 09:00 morning run; if that run failed, the same rule (cash + positions at their buy price),
+  // never today's marked value, which would hide a drop that already happened
+  if (ctx.state.dayStartEquity == null) ctx.state.dayStartEquity = r2(ctx.w.cash + Object.values(ctx.w.positions).reduce((s, p) => s + p.qty * p.entry, 0));
   const down = ((ctx.state.dayStartEquity - eq) / ctx.state.dayStartEquity) * 100;
   if (!ctx.state.halted && down >= ctx.settings.loss) {
     ctx.state.halted = true;
