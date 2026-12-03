@@ -1,0 +1,87 @@
+// The trade journal: every decision the system makes, with the numbers it saw and what happened next.
+// Traded ideas get a result in R (multiples of the risk taken). Skipped ideas get what the price did
+// 60 minutes later and at the close, so the system can also learn from the trades it did not take.
+import fs from "node:fs";
+import { toMin } from "./schedule.mjs";
+
+const FILE = "journal.json";
+const MAX = 1500; // newest entries kept
+const r2 = (x) => Math.round(x * 100) / 100;
+
+export const loadJournal = (file = FILE) => {
+  try { const j = JSON.parse(fs.readFileSync(file, "utf8")); if (Array.isArray(j.entries)) return j; } catch {}
+  return { entries: [] };
+};
+export const saveJournal = (j, file = FILE) => { j.entries = j.entries.slice(-MAX); fs.writeFileSync(file, JSON.stringify(j)); };
+
+// Part of the trading day, by New York minute.
+export function bandOf(min) {
+  if (min <= toMin("11:00")) return "open";
+  if (min <= toMin("12:00")) return "late-morning";
+  if (min <= toMin("14:30")) return "midday";
+  return "late";
+}
+
+// action: BELOW_TREND | PASS (agents or judge said no) | BLOCKED (judge said BUY, the gate said no) | PROPOSED | TRADE
+export function addEntry(j, e) {
+  const id = `${e.date}~${e.symbol}~${Math.floor(e.ts).toString(36)}`;
+  j.entries.push({ id, ...e, traded: e.action === "TRADE", outcome: null, follow: null });
+  return id;
+}
+export const findEntry = (j, id) => (id ? j.entries.find((x) => x.id === id) : null);
+
+// Numbers that describe the idea when it was judged. These are what the lessons are grouped by.
+export function features({ s, trend, score, hot, market, band, slot }) {
+  const pct = (a, b) => (Number.isFinite(a) && b > 0 ? r2((a / b - 1) * 100) : null);
+  return {
+    price: s.price, sector: s.sector ?? null, hot: !!hot, band, slot: slot ?? null, screen: score ?? null,
+    rvol: s.relVol ?? null, gap: s.gapPct ?? null, move: s.movePct ?? null,
+    emaDistPct: trend ? pct(s.price, trend.ema20) : null, vwapDistPct: trend ? pct(s.price, trend.vwap) : null,
+    market: market?.stance ?? null,
+  };
+}
+
+// Keep the best and worst price an open position reached (for the "how far did it go" numbers).
+export function trackRange(p, bars) {
+  for (const b of bars || []) {
+    if (b.t <= (p.checkedTs ?? 0)) continue;
+    p.hi = Math.max(p.hi ?? p.entry, b.h);
+    p.lo = Math.min(p.lo ?? p.entry, b.l);
+  }
+}
+
+// After exits: every position that was open before and is gone now gets its result in the journal.
+export function recordExits(j, w, before, date) {
+  const closed = [];
+  for (const [sym, p] of Object.entries(before)) {
+    if (w.positions[sym]) continue;
+    const sell = [...w.log].reverse().find((x) => x.type === "sell" && x.symbol === sym);
+    const e = findEntry(j, p.jid);
+    if (!e || !sell || e.outcome) continue;
+    const risk = p.entry - (p.initStop ?? p.stop);
+    e.outcome = {
+      date, pnl: sell.pnl, why: sell.why, exit: sell.price,
+      r: risk > 0 ? r2((sell.price - p.entry) / risk) : 0,
+      mfeR: risk > 0 && p.hi != null ? r2((p.hi - p.entry) / risk) : null,
+      maeR: risk > 0 && p.lo != null ? r2((p.lo - p.entry) / risk) : null,
+    };
+    closed.push(e);
+  }
+  return closed;
+}
+
+// What skipped ideas did afterwards: about 60 minutes later, and at the close of the same day.
+export function updateFollowUps(j, quotes, nowSec, { close = false, date = null } = {}) {
+  if (!quotes) return 0;
+  let n = 0;
+  for (const e of j.entries) {
+    if (e.traded || !(e.price > 0) || e.follow?.done) continue;
+    const q = quotes[e.symbol];
+    if (!q || !(q.price > 0)) continue;
+    const age = nowSec - e.ts;
+    e.follow ||= {};
+    if (e.follow.ret60 == null && age >= 55 * 60 && age <= 120 * 60) { e.follow.ret60 = r2((q.price / e.price - 1) * 100); n++; }
+    if (close && e.date === date) { e.follow.retClose = r2((q.price / e.price - 1) * 100); e.follow.done = true; n++; }
+  }
+  return n;
+}

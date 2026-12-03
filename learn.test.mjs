@@ -1,0 +1,238 @@
+import test from "node:test";
+import assert from "node:assert";
+import { RULES } from "./rules.mjs";
+import { toMin } from "./schedule.mjs";
+import { freshState } from "./state.mjs";
+import { makeAsk } from "./ai.mjs";
+import { fresh } from "./wallet.mjs";
+import { runScan, runClose, runApprove, applySettings } from "./day.mjs";
+import { loadJournal, addEntry, bandOf, recordExits, updateFollowUps } from "./journal.mjs";
+import { LEARN, defaultLearning, buildLessons, proposeChange, runLearning, undoLast, cleanParams, lessonsForJudge } from "./learn.mjs";
+import { runPipeline, methodPrompt, judgePrompt } from "./agents.mjs";
+
+
+Object.assign(RULES, {
+  groups: [], earnings: {}, startingCash: 10000, maxPositionPct: 20, maxOpen: 6, screenMin: 5, screenTop: 2, minAgree: 2,
+  minConfidence: 7, minRR: 2, feePerShare: 0.01, feeMin: 2.5, slippagePct: 0.05, maxChasePct: 0.5, flatAtClose: true,
+  liquidity: { minAvgVolume: 1500000, minPrice: 10 }, midday: { screenMin: 7, minConfidence: 8 },
+});
+const D = "2026-12-04";
+const at = (hm) => ({ date: D, hm, min: toMin(hm), weekday: "Fri" });
+const Q = (symbol, price, open, prevClose, volume, avgVolume, time = 1000) => ({ symbol, price, open, prevClose, volume, avgVolume, time });
+const NOW = 1_796_000_000;
+const ds = (prevClose) => ({ prevClose, prevHigh: prevClose * 1.01, prevLow: prevClose * 0.99, sma50: prevClose * 0.97, sma200: prevClose * 0.9, atr: 2, high52: prevClose * 1.2, low52: prevClose * 0.7, avgVolume20: 2e6, closes31: Array(31).fill(prevClose) });
+function world({ hotOk = true, aiFail = false, trend = {} } = {}) {
+  const quotes = {
+    SPY: Q("SPY", 700, 698, 699, 3e7, 5e7, NOW - 60), QQQ: Q("QQQ", 600, 598, 599, 2e7, 4e7, NOW - 60),
+    AAA: Q("AAA", 100, 98, 96, 3e6, 2e6, NOW - 60), BBB: Q("BBB", 50, 50, 50, 5e5, 2e6, NOW - 60),
+    HOT: Q("HOT", 41, 40, 38, 8e6, 2e6, NOW - 60),
+  };
+  const calls = { quotes: 0, facts: [], daily: 0 };
+  const data = {
+    quotes: async () => { calls.quotes++; if (!hotOk) throw new Error("HTTP 401"); return { quotes, calls: 3 }; },
+    daily: async (sym) => { calls.daily++; return ds(quotes[sym].prevClose); },
+    facts: async (sym) => {
+      calls.facts.push(sym); const q = quotes[sym], d = ds(q.prevClose);
+      return { symbol: sym, price: q.price, open: q.open, atr: 2, movePct: (q.price / q.open - 1) * 100, gapPct: (q.open / q.prevClose - 1) * 100,
+        relVol: q.volume / q.avgVolume, prevHigh: d.prevHigh, prevLow: d.prevLow, sma50: d.sma50, profile: { atrPct: 2 }, headlines: [], time: q.time };
+    },
+    bars5m: async () => [],
+    trend: async (sym) => { calls.trend = (calls.trend || 0) + 1; const q = quotes[sym]; return trend[sym] ?? { ema20: q.price * 0.99, vwap: q.price * 0.985, intra: null }; },
+    lastPrice: async (sym) => ({ price: quotes[sym].price, time: NOW }),
+  };
+  const asked = [];
+  const prompts = [];
+  const base = async (p, model) => {
+    asked.push(model); prompts.push(p);
+    if (aiFail && asked.length >= 3) throw new Error("usage limit reached");
+    if (p.includes("market-context")) return '{"stance":"SUPPORTS_LONG","reason":"ok"}';
+    if (p.includes("You are the judge")) return JSON.stringify({ action: "BUY", confidence: 8, entry: 100, stop: 98.5, target: 103.5, independent: 2, reason: "טוב" });
+    if (p.includes("You are the bear")) return "bear";
+    if (p.includes('"symbol":"AAA"') && (p.includes("momentum and trend") || p.includes("unusual volume"))) return JSON.stringify({ action: "LONG", confidence: 8, evidence: ["e"], entry: 100, stop: 98.5, target: 103.5, invalidation: "x" });
+    return '{"action":"NONE","confidence":0}';
+  };
+  return { quotes, calls, data, base, asked, prompts };
+}
+function ctxFor(wd, { auto = false, hm = "10:02", state = freshState(D), w = fresh(), settings } = {}) {
+  const { ask, ctl } = makeAsk(state, wd.base);
+  return {
+    w, state, settings: settings ?? { auto, risk: 0.5, loss: 2, trades: 5 }, now: at(hm), half: false, date: D, nowSec: NOW, ask, ctl,
+    data: wd.data, universe: [{ symbol: "AAA" }, { symbol: "BBB" }, { symbol: "HOT" }], sectors: { AAA: "Tech", BBB: "Energy", HOT: "Health" },
+    cache: { date: D, stats: {} }, methods: ["momentum", "levels", "news", "strength", "breakout", "volume"],
+    today: { symbols: ["SPY", "AAA", "BBB"], source: "sp500" },
+  };
+}
+
+// a fake journal of closed trades
+let seq = 0;
+function trade(j, { r, conf = 8, band = "open", date = "2026-12-01", votes = ["momentum", "volume"], ema = 0.6, screen = 7, hot = false }) {
+  const id = addEntry(j, { date, ts: NOW + seq++, symbol: "X" + seq, action: "TRADE", judgeConf: conf, judgeAction: "BUY", band, votes, emaDistPct: ema, screen, hot, price: 100, market: "SUPPORTS_LONG" });
+  const e = j.entries.find((x) => x.id === id); e.outcome = { date, r, pnl: r * 50 };
+  return e;
+}
+const many = (j, n, o) => { for (let i = 0; i < n; i++) trade(j, typeof o === "function" ? o(i) : o); };
+
+test("learning: time bands of the NY day", () => {
+  assert.deepEqual(["09:45", "11:00", "11:40", "13:00", "14:45"].map((t) => bandOf(toMin(t))), ["open", "open", "late-morning", "midday", "late"]);
+});
+
+test("learning: no lessons, weights or changes before 20 closed trades (luck is not skill)", () => {
+  const j = { entries: [] }; many(j, 19, { r: -1, band: "midday" });
+  const b = buildLessons(j);
+  assert.equal(b.lines.length, 1); assert.match(b.lines[0], /All trades: 19/); // only the overall line
+  assert.deepEqual(b.weights, {});
+  assert.equal(proposeChange(j, defaultLearning().params, "2026-12-05"), null);
+});
+
+test("learning: lessons per group, agent records and weights clamped 0.5-1.5", () => {
+  const j = { entries: [] };
+  many(j, 20, (i) => ({ r: i % 2 ? 2 : -1, votes: ["momentum", "volume"] }));   // momentum: avg +0.5R
+  many(j, 20, { r: -1, votes: ["news", "levels"] });                            // news: avg -1R
+  const b = buildLessons(j);
+  assert.ok(b.lines.some((l) => /Time of day open: 40 trades/.test(l)));
+  assert.equal(b.weights.momentum, 1.5); assert.equal(b.weights.news, 0.5);
+  assert.match(b.records.momentum, /20 of your LONG votes became trades: 50% wins, average \+0.5R/);
+});
+
+test("learning: weighted votes, a 1.5 agent plus a 0.5 agent still reach 2, two 0.5 agents do not", async () => {
+  const stock = { symbol: "AAA", price: 100 };
+  const ask = (yes) => async (p, model) => {
+    if (p.includes("You are the judge")) return JSON.stringify({ action: "BUY", confidence: 8, entry: 100, stop: 98, target: 104, independent: 2, reason: "x" });
+    if (p.includes("You are the bear")) return "bear";
+    return yes.some((n) => p.includes(n)) ? JSON.stringify({ action: "LONG", confidence: 8, evidence: ["e"], entry: 100, stop: 98, target: 104, invalidation: "x" }) : '{"action":"NONE","confidence":0}';
+  };
+  const methods = ["momentum", "news"];
+  const prompts = methods.map((m) => methodPrompt(m, stock));
+  const tag = (m) => prompts[methods.indexOf(m)].split("\n")[0];
+  const yes = [tag("momentum"), tag("news")];
+  const low = await runPipeline(stock, {}, ask(yes), methods, { weights: { momentum: 0.5, news: 0.5 } });
+  assert.equal(low.decision.action, "PASS"); assert.equal(low.support, 1);
+  const ok = await runPipeline(stock, {}, ask(yes), methods, { weights: { momentum: 1.5, news: 0.5 } });
+  assert.equal(ok.decision.action, "BUY"); assert.equal(ok.support, 2);
+});
+
+test("learning: track records reach the agents and the judge, marked as computed by code", () => {
+  const s = { symbol: "AAA", price: 100 };
+  assert.match(methodPrompt("momentum", s, "20 of your LONG votes became trades"), /YOUR TRACK RECORD \(from past simulated trades, computed by code\): 20 of your/);
+  assert.doesNotMatch(methodPrompt("momentum", s), /TRACK RECORD/);
+  assert.match(judgePrompt(s, [], "b", {}, "All trades: 30"), /WHAT HAS WORKED SO FAR[\s\S]*not a rule\):\nAll trades: 30/);
+  const L = defaultLearning(); L.lessons = Array.from({ length: 15 }, (_, i) => `l${i}`);
+  assert.equal(lessonsForJudge(L).split("\n").length, 10);
+});
+
+test("learning: a losing part of the day is skipped first; at most 2 parts", () => {
+  const j = { entries: [] };
+  many(j, 20, { r: -0.5, band: "midday" }); many(j, 20, { r: 0.5, band: "open" });
+  const c = proposeChange(j, defaultLearning().params, "2026-12-05");
+  assert.deepEqual([c.param, c.to], ["avoidBands", ["midday"]]);
+  assert.equal(proposeChange(j, { ...defaultLearning().params, avoidBands: ["late", "late-morning"] }, "2026-12-05")?.param ?? null, null);
+});
+
+test("learning: stricter judge confidence when trades at the minimum lose and higher confidence wins", () => {
+  const j = { entries: [] };
+  many(j, 20, { r: -0.4, conf: 7 }); many(j, 10, { r: 0.8, conf: 9 });
+  const c = proposeChange(j, defaultLearning().params, "2026-12-05");
+  assert.deepEqual([c.param, c.from, c.to], ["minConfidence", 7, 8]);
+});
+
+test("learning: settings stay inside fixed bounds whatever is in learning.json", () => {
+  const p = cleanParams({ minConfidence: 3, screenMin: 99, trendMarginPct: 5, avoidBands: ["open", "midday", "late", "bogus"] });
+  assert.deepEqual(p, { minConfidence: 7, screenMin: 8, trendMarginPct: 1, avoidBands: ["open", "midday"] });
+});
+
+test("learning: one change a week, 2-week trial, undone automatically when results get worse", () => {
+  const j = { entries: [] }, L = defaultLearning();
+  many(j, 20, { r: -0.4, conf: 7, date: "2026-11-20" }); many(j, 10, { r: 0.8, conf: 9, date: "2026-11-20" });
+  const w1 = runLearning(j, L, "2026-12-05", { allowChange: true });
+  assert.equal(L.params.minConfidence, 8); assert.match(w1.messages[0], /🧠 Learned: judge confidence 7 → judge confidence 8/);
+  assert.equal(runLearning(j, L, "2026-12-12", { allowChange: true }).messages.length, 0); // on trial: nothing new
+  assert.equal(runLearning(j, L, "2026-12-06", { allowChange: false }).messages.length, 0); // daily run never changes
+  many(j, 6, { r: -1, conf: 9, date: "2026-12-15" });                                       // worse after the change
+  const w3 = runLearning(j, L, "2026-12-19", { allowChange: true });
+  assert.equal(L.params.minConfidence, 7); assert.match(w3.messages[0], /🧠 Undone: judge confidence 8 → back to judge confidence 7/);
+  assert.ok(L.history.some((h) => h.type === "undone"));
+  assert.equal(w3.messages.length, 1);                                            // no new change in the same run
+  runLearning(j, L, "2026-12-26", { allowChange: true }); assert.equal(L.params.minConfidence, 7); // not retried for 4 weeks
+});
+
+test("learning: a change that held is kept; the trial waits for at least 5 new trades", () => {
+  const j = { entries: [] }, L = defaultLearning();
+  many(j, 20, { r: -0.4, conf: 7, date: "2026-11-20" }); many(j, 10, { r: 0.8, conf: 9, date: "2026-11-20" });
+  runLearning(j, L, "2026-12-05", { allowChange: true });
+  assert.equal(runLearning(j, L, "2026-12-19", { allowChange: true }).messages.length, 0); assert.ok(L.trial); // no new trades yet
+  many(j, 5, { r: 1, conf: 9, date: "2026-12-20" });
+  const m = runLearning(j, L, "2026-12-21", { allowChange: true }).messages;
+  assert.match(m[0], /🧠 Kept/); assert.equal(L.params.minConfidence, 8);
+});
+
+test("learning: Undo from the app reverses the newest change", () => {
+  const L = defaultLearning();
+  assert.match(undoLast(L, "2026-12-05"), /no learned change/);
+  L.params.trendMarginPct = 0.25; L.trial = { param: "trendMarginPct" };
+  L.history.push({ date: "2026-12-05", type: "changed", param: "trendMarginPct", from: 0, to: 0.25 });
+  assert.match(undoLast(L, "2026-12-06"), /Undone by you: 0.25% above trend → 0% above trend/);
+  assert.equal(L.params.trendMarginPct, 0); assert.equal(L.trial, null);
+});
+
+test("learning: too few trades relaxes a stricter learned setting back toward the default", () => {
+  const j = { entries: [] };
+  addEntry(j, { date: "2026-12-03", ts: NOW, symbol: "Z", action: "PASS", price: 10 });
+  const c = proposeChange(j, { ...defaultLearning().params, minConfidence: 9 }, "2026-12-05");
+  assert.deepEqual([c.param, c.to], ["minConfidence", 8]);
+});
+
+test("journal: a scan records every decision with its numbers; an auto trade gets its result in R at the close", async () => {
+  const wd = world(); const ctx = ctxFor(wd, { auto: true }); ctx.journal = { entries: [] }; ctx.learning = defaultLearning();
+  await runScan(ctx);
+  const e = ctx.journal.entries.find((x) => x.symbol === "AAA");
+  assert.equal(e.action, "TRADE"); assert.equal(e.judgeConf, 8); assert.deepEqual(e.votes.sort(), ["momentum", "volume"]);
+  assert.equal(e.band, "open"); assert.ok(Number.isFinite(e.emaDistPct) && Number.isFinite(e.rvol));
+  assert.equal(ctx.w.positions.AAA.jid, e.id);
+  const p = ctx.w.positions.AAA; wd.quotes.AAA.price = p.entry + (p.entry - p.initStop); // +1R at the close
+  const c = await runClose({ ...ctx, nowSec: NOW + 600 });
+  assert.ok(e.outcome && Math.abs(e.outcome.r - 1) < 0.15, JSON.stringify(e.outcome));
+  assert.ok(c.lines.some((l) => /🧠 Journal: \d+ decisions today, 1 closed trades in total \(lessons start at 20\)/.test(l)), c.lines.join("\n"));
+  assert.ok(ctx.journal.entries.filter((x) => !x.traded).every((x) => x.follow?.done || x.date !== D || !wd.quotes[x.symbol]));
+});
+
+test("journal: a proposal becomes a trade only when approved; below-trend stocks are recorded too", async () => {
+  const wd = world({ trend: { HOT: { ema20: 50, vwap: 50, intra: null } } }); const ctx = ctxFor(wd); ctx.journal = { entries: [] }; ctx.learning = defaultLearning();
+  await runScan(ctx);
+  assert.equal(ctx.journal.entries.find((x) => x.symbol === "HOT").action, "BELOW_TREND");
+  const e = ctx.journal.entries.find((x) => x.symbol === "AAA");
+  assert.equal(e.action, "PROPOSED"); assert.equal(e.traded, false);
+  await runApprove({ ...ctx, nowSec: NOW + 120 }, `b1:ap|${ctx.w.proposals.AAA.id}`);
+  assert.equal(e.action, "TRADE"); assert.equal(e.traded, true);
+});
+
+test("journal: skipped ideas get their move 60 minutes later", () => {
+  const j = { entries: [] };
+  addEntry(j, { date: D, ts: NOW, symbol: "BBB", action: "PASS", price: 50 });
+  updateFollowUps(j, { BBB: { price: 51 } }, NOW + 30 * 60); assert.equal(j.entries[0].follow.ret60, undefined);
+  updateFollowUps(j, { BBB: { price: 51 } }, NOW + 60 * 60); assert.equal(j.entries[0].follow.ret60, 2);
+});
+
+test("learned settings: a stricter confidence and a trend margin change what the scan does", async () => {
+  const wd = world({ trend: { AAA: { ema20: 99.8, vwap: 99.7, intra: null } } }); const ctx = ctxFor(wd, { auto: true });
+  ctx.journal = { entries: [] }; ctx.learning = defaultLearning(); ctx.learning.params.trendMarginPct = 0.5;
+  const r = await runScan(ctx);
+  assert.ok(r.lines.some((l) => /AAA: below trend .*needs \+0.5%/.test(l)), r.lines.join("\n")); assert.ok(!ctx.w.positions.AAA);
+  const wd2 = world(); const c2 = ctxFor(wd2, { auto: true }); c2.journal = { entries: [] }; c2.learning = defaultLearning(); c2.learning.params.minConfidence = 9;
+  await runScan(c2);
+  assert.ok(!c2.w.positions.AAA); assert.equal(c2.journal.entries.find((x) => x.symbol === "AAA").action, "BLOCKED");
+});
+
+test("learned settings: an avoided part of the day places no entries and calls no AI", async () => {
+  const wd = world(); const ctx = ctxFor(wd, { auto: true }); ctx.journal = { entries: [] }; ctx.learning = defaultLearning(); ctx.learning.params.avoidBands = ["open"];
+  const r = await runScan(ctx);
+  assert.ok(r.lines.some((l) => /🧠 No new entries: the system learned that open scans lose money/.test(l)));
+  assert.equal(wd.asked.length, 0); assert.deepEqual(ctx.w.positions, {});
+});
+
+test("learned settings never touch your risk settings or the 20% cap", () => {
+  applySettings({ risk: 0.25, loss: 1, trades: 3 }, false, { minConfidence: 9, screenMin: 8 });
+  assert.deepEqual([RULES.riskPct, RULES.dailyLossPct, RULES.maxTradesPerDay, RULES.maxPositionPct, RULES.minConfidence, RULES.screenMin], [0.25, 1, 3, 20, 9, 8]);
+  applySettings({ risk: 0.5, loss: 2, trades: 5 }, true, { minConfidence: 7, screenMin: 5 });
+  assert.deepEqual([RULES.minConfidence, RULES.screenMin], [8, 7]); // midday stays stricter
+  applySettings({ risk: 0.5, loss: 2, trades: 5 });
+});

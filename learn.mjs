@@ -1,0 +1,181 @@
+// Learning from results. Everything here is plain arithmetic on the journal: no AI decides what is learned.
+//  - Lessons: win rate and average R per group (judge confidence, time of day, trend strength, ...),
+//    only for groups with at least LEARN.minSamples closed trades, so luck is not mistaken for skill.
+//  - Track records go into the agents' prompts; agents that make money get a heavier vote (0.5 to 1.5).
+//  - Self-tuning: at most one change per week, only inside fixed bounds, never while a change is on trial.
+//    Each change is tried for 2 weeks and undone automatically if results got worse.
+//  - Never touched: your risk settings, the 20% cap, paper-only, stop-loss required, the gate itself.
+import fs from "node:fs";
+
+export const LEARN = {
+  minSamples: 20,        // closed trades a group needs before it counts
+  trialDays: 14,         // a change is judged after this many days
+  minTrialTrades: 5,     // ... and at least this many trades since the change (otherwise the trial continues)
+  revertBy: 0.1,         // undo if average R got worse by more than this
+  noRetryDays: 28,       // an undone change is not tried again for 4 weeks
+  changeEveryDays: 7,    // at most one change per week
+  maxAvoid: 2,           // never skip more than 2 parts of the day
+  bounds: { minConfidence: [7, 9], screenMin: [5, 8], trendMarginPct: [0, 1] },
+  step: { minConfidence: 1, screenMin: 1, trendMarginPct: 0.25 },
+};
+export const DEFAULT_PARAMS = { minConfidence: 7, screenMin: 5, trendMarginPct: 0, avoidBands: [] };
+const BANDS = ["open", "late-morning", "midday", "late"];
+const FILE = "learning.json";
+const r2 = (x) => Math.round(x * 100) / 100;
+const days = (a, b) => (Date.parse(b) - Date.parse(a)) / 864e5;
+const clamp = (v, [lo, hi]) => Math.min(hi, Math.max(lo, v));
+
+export const defaultLearning = () => ({ params: { ...DEFAULT_PARAMS, avoidBands: [] }, weights: {}, records: {}, lessons: [], trial: null, history: [], lastChange: null, updated: null, trades: 0 });
+
+export function cleanParams(p) {
+  const o = { ...DEFAULT_PARAMS, avoidBands: [] };
+  for (const k of ["minConfidence", "screenMin", "trendMarginPct"]) { const v = Number(p?.[k]); if (Number.isFinite(v)) o[k] = clamp(v, LEARN.bounds[k]); }
+  if (Array.isArray(p?.avoidBands)) o.avoidBands = p.avoidBands.filter((b) => BANDS.includes(b)).slice(0, LEARN.maxAvoid);
+  return o;
+}
+export function loadLearning(file = FILE) {
+  try {
+    const l = JSON.parse(fs.readFileSync(file, "utf8"));
+    const d = defaultLearning();
+    return { ...d, ...l, params: cleanParams(l.params), weights: l.weights && typeof l.weights === "object" ? l.weights : {}, history: Array.isArray(l.history) ? l.history : [] };
+  } catch { return defaultLearning(); }
+}
+export const saveLearning = (l, file = FILE) => fs.writeFileSync(file, JSON.stringify({ ...l, history: l.history.slice(-30) }, null, 2));
+
+// ---------- statistics ----------
+export const closedTrades = (j) => j.entries.filter((e) => e.outcome && Number.isFinite(e.outcome.r));
+export function summarize(list) {
+  const n = list.length, wins = list.filter((e) => e.outcome.r > 0).length;
+  return { n, winRate: n ? Math.round((wins / n) * 100) : null, avgR: n ? r2(list.reduce((s, e) => s + e.outcome.r, 0) / n) : null };
+}
+const line = (label, s) => `${label}: ${s.n} trades, ${s.winRate}% wins, average ${s.avgR >= 0 ? "+" : ""}${s.avgR}R`;
+const confBucket = (c) => (!Number.isFinite(c) ? null : c >= 9 ? "9-10" : String(c));
+const trendBucket = (d) => (!Number.isFinite(d) ? null : d < 0.3 ? "just above trend (<0.3%)" : d < 1 ? "clearly above trend (0.3-1%)" : "far above trend (>1%)");
+const screenBucket = (s) => (!Number.isFinite(s) ? null : s <= 6 ? "5-6" : s <= 8 ? "7-8" : "9-10");
+
+function groups(T) {
+  const by = (fn) => { const m = {}; for (const e of T) { const k = fn(e); if (k != null) (m[k] ||= []).push(e); } return m; };
+  return {
+    "Judge confidence": by((e) => confBucket(e.judgeConf)),
+    "Time of day": by((e) => e.band),
+    "Source": by((e) => (e.hot ? "hot movers" : "morning list")),
+    "Market view": by((e) => e.market),
+    "Trend strength": by((e) => trendBucket(e.emaDistPct)),
+    "Screen score": by((e) => screenBucket(e.screen)),
+  };
+}
+
+// Lessons (for the reports, the app and the judge), each agent's record, and vote weights.
+export function buildLessons(j) {
+  const T = closedTrades(j), min = LEARN.minSamples;
+  const lines = [];
+  if (T.length) lines.push(line("All trades", summarize(T)));
+  for (const [title, g] of Object.entries(groups(T))) {
+    for (const [k, list] of Object.entries(g)) if (list.length >= min) lines.push(line(`${title} ${k}`, summarize(list)));
+  }
+  const skipped = j.entries.filter((e) => !e.traded && Number.isFinite(e.follow?.retClose));
+  if (skipped.length >= min) {
+    const up = skipped.filter((e) => e.follow.retClose > 1).length;
+    lines.push(`Skipped ideas: ${skipped.length}, ${Math.round((up / skipped.length) * 100)}% rose more than 1% by the close (average ${r2(skipped.reduce((s, e) => s + e.follow.retClose, 0) / skipped.length)}%)`);
+  }
+  const records = {}, weights = {};
+  const agents = [...new Set(T.flatMap((e) => e.votes || []))];
+  for (const a of agents) {
+    const list = T.filter((e) => (e.votes || []).includes(a));
+    if (list.length < min) continue;
+    const s = summarize(list);
+    records[a] = `${s.n} of your LONG votes became trades: ${s.winRate}% wins, average ${s.avgR >= 0 ? "+" : ""}${s.avgR}R`;
+    weights[a] = Math.round(clamp(1 + s.avgR, [0.5, 1.5]) * 10) / 10;
+  }
+  return { lines, records, weights, trades: T.length };
+}
+
+// ---------- self-tuning ----------
+// Returns the single best-supported change, or null. Order: skip a losing part of the day, then stricter
+// thresholds where the weakest trades lose, then looser where skipped ideas would have won, then relax if too few trades.
+export function proposeChange(j, params, today) {
+  const T = closedTrades(j), min = LEARN.minSamples, p = params;
+  const S = summarize;
+  for (const b of BANDS) {
+    if (p.avoidBands.includes(b) || p.avoidBands.length >= LEARN.maxAvoid) continue;
+    const s = S(T.filter((e) => e.band === b));
+    if (s.n >= min && s.avgR < -0.2) return { param: "avoidBands", from: [...p.avoidBands], to: [...p.avoidBands, b], why: `${b} scans lose money (${line(b, s)})` };
+  }
+  const at = S(T.filter((e) => e.judgeConf === p.minConfidence)), above = S(T.filter((e) => e.judgeConf > p.minConfidence));
+  if (p.minConfidence < LEARN.bounds.minConfidence[1] && at.n >= min && above.n >= 10 && at.avgR < 0 && above.avgR > at.avgR + 0.2)
+    return { param: "minConfidence", from: p.minConfidence, to: p.minConfidence + 1, why: `trades at confidence ${p.minConfidence} lose (${line("at", at)}) while higher confidence does better (${line("above", above)})` };
+  const weak = S(T.filter((e) => e.emaDistPct < 0.3 + p.trendMarginPct)), strong = S(T.filter((e) => e.emaDistPct >= 0.3 + p.trendMarginPct));
+  if (p.trendMarginPct < LEARN.bounds.trendMarginPct[1] && weak.n >= min && strong.n >= 10 && weak.avgR < 0 && strong.avgR > weak.avgR + 0.2)
+    return { param: "trendMarginPct", from: p.trendMarginPct, to: p.trendMarginPct + LEARN.step.trendMarginPct, why: `trades just above the trend lines lose (${line("weak", weak)}), clearer trends do better (${line("strong", strong)})` };
+  const low = S(T.filter((e) => e.screen <= p.screenMin + 1)), high = S(T.filter((e) => e.screen > p.screenMin + 1));
+  if (p.screenMin < LEARN.bounds.screenMin[1] && low.n >= min && high.n >= 10 && low.avgR < 0 && high.avgR > low.avgR + 0.2)
+    return { param: "screenMin", from: p.screenMin, to: p.screenMin + 1, why: `low screen scores lose (${line("low", low)}), higher scores do better (${line("high", high)})` };
+  const missed = j.entries.filter((e) => !e.traded && e.judgeAction === "BUY" && e.judgeConf === p.minConfidence - 1 && Number.isFinite(e.follow?.retClose));
+  if (p.minConfidence > LEARN.bounds.minConfidence[0] && missed.length >= min) {
+    const avg = r2(missed.reduce((s, e) => s + e.follow.retClose, 0) / missed.length);
+    if (avg > 0.8) return { param: "minConfidence", from: p.minConfidence, to: p.minConfidence - 1, why: `${missed.length} BUY ideas at confidence ${p.minConfidence - 1} were blocked but rose ${avg}% on average by the close` };
+  }
+  const recent = T.filter((e) => days(e.outcome.date, today) <= 14).length;
+  if (recent < 2 && j.entries.some((e) => days(e.date, today) <= 14)) {
+    if (p.minConfidence > DEFAULT_PARAMS.minConfidence) return { param: "minConfidence", from: p.minConfidence, to: p.minConfidence - 1, why: "almost no trades in 2 weeks: relaxing a stricter setting" };
+    if (p.screenMin > DEFAULT_PARAMS.screenMin) return { param: "screenMin", from: p.screenMin, to: p.screenMin - 1, why: "almost no trades in 2 weeks: relaxing a stricter setting" };
+    if (p.trendMarginPct > 0) return { param: "trendMarginPct", from: p.trendMarginPct, to: p.trendMarginPct - LEARN.step.trendMarginPct, why: "almost no trades in 2 weeks: relaxing a stricter setting" };
+  }
+  return null;
+}
+
+const fmt = (param, v) => param === "avoidBands" ? (v.length ? `skip ${v.join(", ")}` : "skip nothing")
+  : param === "trendMarginPct" ? `${v}% above trend` : param === "minConfidence" ? `judge confidence ${v}` : `screen score ${v}`;
+
+// The daily (close) and weekly run. allowChange: only the weekly run may change settings.
+export function runLearning(j, L, today, { allowChange = false } = {}) {
+  const messages = [];
+  let judged = false;
+  const b = buildLessons(j);
+  Object.assign(L, { lessons: b.lines, records: b.records, weights: b.weights, trades: b.trades, updated: today });
+  const T = closedTrades(j);
+  // a change on trial: keep it or undo it
+  if (allowChange && L.trial && days(L.trial.date, today) >= LEARN.trialDays) {
+    const after = summarize(T.filter((e) => e.outcome.date > L.trial.date));
+    if (after.n >= LEARN.minTrialTrades) {
+      const before = L.trial.baseline;
+      if (before.avgR != null && after.avgR < before.avgR - LEARN.revertBy) {
+        L.params[L.trial.param] = L.trial.from;
+        L.history.push({ date: today, type: "undone", param: L.trial.param, from: L.trial.to, to: L.trial.from, why: `results got worse (before ${before.avgR}R, after ${after.avgR}R)` });
+        messages.push(`🧠 Undone: ${fmt(L.trial.param, L.trial.to)} → back to ${fmt(L.trial.param, L.trial.from)}. Results got worse (average ${before.avgR}R before, ${after.avgR}R after).`);
+      } else {
+        L.history.push({ date: today, type: "kept", param: L.trial.param, from: L.trial.from, to: L.trial.to, why: `results held (before ${before.avgR}R, after ${after.avgR}R)` });
+        messages.push(`🧠 Kept: ${fmt(L.trial.param, L.trial.to)} (average ${before.avgR}R before, ${after.avgR}R after).`);
+      }
+      L.trial = null; judged = true;
+    }
+  }
+  // at most one new change per week, never during a trial
+  if (allowChange && !judged && !L.trial && (!L.lastChange || days(L.lastChange, today) >= LEARN.changeEveryDays)) {
+    const c = proposeChange(j, L.params, today);
+    const undoneRecently = c && L.history.some((h) => h.type.startsWith("undone") && h.param === c.param && JSON.stringify(h.from) === JSON.stringify(c.to) && days(h.date, today) < LEARN.noRetryDays);
+    if (c && !undoneRecently) {
+      L.params = cleanParams({ ...L.params, [c.param]: c.to });
+      const baseline = summarize(T.filter((e) => days(e.outcome.date, today) <= 28));
+      L.trial = { ...c, date: today, baseline };
+      L.lastChange = today;
+      L.history.push({ date: today, type: "changed", param: c.param, from: c.from, to: c.to, why: c.why });
+      messages.push(`🧠 Learned: ${fmt(c.param, c.from)} → ${fmt(c.param, c.to)}.\nWhy: ${c.why}.\nOn trial for 2 weeks; undone automatically if results get worse.`);
+    }
+  }
+  return { messages, lessons: b.lines };
+}
+
+// Undo from the app: reverse the newest change (on trial or not).
+export function undoLast(L, today) {
+  const last = [...L.history].reverse().find((h) => h.type === "changed");
+  if (!last) return "There is no learned change to undo.";
+  L.params = cleanParams({ ...L.params, [last.param]: last.from });
+  if (L.trial && L.trial.param === last.param) L.trial = null;
+  last.type = "changed (undone by you)";
+  L.history.push({ date: today, type: "undone by you", param: last.param, from: last.to, to: last.from, why: "undone in the app" });
+  return `🧠 Undone by you: ${fmt(last.param, last.to)} → ${fmt(last.param, last.from)}.`;
+}
+
+// The judge's prompt block: the lessons, short.
+export const lessonsForJudge = (L) => (L.lessons || []).slice(0, 10).join("\n");

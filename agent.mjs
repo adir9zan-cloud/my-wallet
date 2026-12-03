@@ -9,6 +9,8 @@ import { loadTuning, saveTuning, activeMethods, activeSymbols, dueForReview, rev
 import { nyNow } from "./schedule.mjs";
 import { loadSettings, saveSettings, header, lowLimitWarning } from "./settings.mjs";
 import { loadState, saveState } from "./state.mjs";
+import { loadJournal, saveJournal } from "./journal.mjs";
+import { loadLearning, saveLearning, runLearning, undoLast } from "./learn.mjs";
 import { makeAsk } from "./ai.mjs";
 import { sendTelegram, removeButtons } from "./telegram.mjs";
 import { runScan, runManage, runClose, runApprove, runSettings, loadCache, saveCache, applySettings } from "./day.mjs";
@@ -163,10 +165,12 @@ async function main() {
   try { universe = loadUniverse(); sectors = sectorMap(universe); } catch (e) { console.log(`sp500.json: ${e.message}`); }
   const { ask, ctl } = makeAsk(state);
   const cache = loadCache(date);
-  const ctx = { w, state, settings, now, half, date, nowSec, ask, ctl, data: realData, universe, sectors, cache,
+  const journal = loadJournal(), learning = loadLearning();
+  const undo = mode === "settings" && process.env.IN_UNDO === "1";
+  const ctx = { w, state, settings, now, half, date, nowSec, ask, ctl, data: realData, universe, sectors, cache, journal, learning, slotId: slot,
     methods: activeMethods(tuning), today: symbolsForToday(tuning, readWatchlist(), date) };
 
-  let title = "", out = { lines: [], alerts: [] }, walletChanged = true;
+  let title = "", out = { lines: [], alerts: [] }, walletChanged = true, out_learn = [];
   if (mode === "scan") {
     out = await runScan(ctx);
     title = `Scan ${now.hm} NY ${date} (simulated, ${ctx.today.source})`;
@@ -179,6 +183,9 @@ async function main() {
     walletChanged = !out.noData;
   } else if (mode === "approve") {
     out = await runApprove(ctx, process.env.IN_ID);
+  } else if (mode === "settings" && undo) {
+    out = { lines: [], alerts: [{ text: undoLast(learning, date) }], silent: true };
+    walletChanged = false;
   } else if (mode === "settings") {
     try { out = runSettings(ctx, { auto: process.env.IN_AUTO, risk: process.env.IN_RISK, loss: process.env.IN_LOSS, trades: process.env.IN_TRADES }); }
     catch (e) { out = { lines: [], alerts: [{ text: `⚙️ Settings NOT changed: ${e.message}` }], silent: true }; }
@@ -223,6 +230,14 @@ async function main() {
       const stale = staleEarnings(activeSymbols(tuning), RULES.earnings, date);
       if (stale.length) review += `\n\nEarnings dates missing or past (update earnings.json): ${stale.join(", ")}`;
     } else review = `\n\nNext tuning review: ${tuning.lastReview} + ${RULES.tuning.everyDays} days.`;
+    const L = runLearning(journal, learning, date, { allowChange: true });
+    const p = learning.params;
+    review += `\n\n🧠 Learning (${learning.trades} closed trades in the journal${learning.trades < 20 ? ", lessons start at 20" : ""}):\n` +
+      (L.lessons.length ? L.lessons.join("\n") : "Not enough results yet.") +
+      `\nNow: judge confidence ${p.minConfidence}, screen score ${p.screenMin}, trend margin ${p.trendMarginPct}%${p.avoidBands.length ? `, skipping ${p.avoidBands.join(", ")}` : ""}` +
+      (Object.keys(learning.weights).length ? `\nAgent weights: ${Object.entries(learning.weights).map(([a, v]) => `${a} ${v}`).join(", ")}` : "") +
+      (learning.trial ? `\nOn trial since ${learning.trial.date}: ${learning.trial.param}` : "");
+    out_learn = L.messages;
     title = `Weekly review ${date}`;
     out = { lines: [`Trades this week: ${week.trades}, net ${week.net}$, fees ${week.fees}$`, line, warn, "", text + review], alerts: [] };
   }
@@ -232,12 +247,15 @@ async function main() {
   if (ctx.settingsChanged) saveSettings(settings, ctx.settingsChanged);
   if (mode !== "settings") saveState(state);              // a settings change touches settings.json only
   if (!["settings", "approve"].includes(mode)) saveCache(cache);
+  if (["scan", "manage", "close", "approve"].includes(mode)) saveJournal(journal);
+  if (["close", "weekly"].includes(mode) || undo) saveLearning(learning);
 
   const top = header(settings, buysToday(w, date)) + (lowLimitWarning(settings) ? "\n⚠️ Daily limit is less than 2x the risk per trade: one loss can stop trading for the day." : "");
   const messages = [];
   if (!out.silent) messages.push({ text: `${top}\n${title}\n${out.lines.filter((l) => l !== undefined).join("\n\n")}` });
   else if (mode === "settings") messages.push(...out.alerts.map((a) => ({ ...a, text: a.text && `${a.text}\n${top}` })));
   if (mode !== "settings") messages.push(...out.alerts);
+  messages.push(...out_learn.map((text) => ({ text }))); // every self-change is announced
   console.log(messages.filter((m) => m.text).map((m) => m.text).join("\n---\n"));
   await deliver(messages, w);
   if (walletChanged && Object.values(w.proposals).some((p) => p.msgId)) save(w); // keep the message ids for removing buttons later

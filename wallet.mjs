@@ -65,7 +65,7 @@ export function fillPending(w, symbol, price, date, ts) {
   if (qty < 1) return `${symbol}: order cancelled, not enough cash`;
   const f = fee(qty, px);
   w.cash = r2(w.cash - qty * px - f);
-  w.positions[symbol] = { qty, entry: px, stop: p.stop, initStop: p.stop, target: p.target, date, agents: p.agents, buyFee: f, checkedTs: ts, sector: p.sector ?? null };
+  w.positions[symbol] = { qty, entry: px, stop: p.stop, initStop: p.stop, jid: p.jid ?? null, target: p.target, date, agents: p.agents, buyFee: f, checkedTs: ts, sector: p.sector ?? null };
   w.log.push({ date, type: "buy", symbol, qty, price: px, fee: f, agents: p.agents, reason: p.reason });
   return `BOUGHT ${qty} ${symbol} at ${px}, fee ${f}`;
 }

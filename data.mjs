@@ -280,4 +280,4 @@ export function trendFrom(intra, off) {
   const pv = tb.reduce((s, b) => s + ((b.h + b.l + b.c) / 3) * (b.v || 0), 0);
   return { ema20: ema(intra.slice(-200).map((b) => b.c), 20), vwap: vol > 0 ? r2(pv / vol) : null };
 }
-export const aboveTrend = (price, t) => t.ema20 != null && t.vwap != null && price > t.ema20 && price > t.vwap;
+export const aboveTrend = (price, t, marginPct = 0) => t.ema20 != null && t.vwap != null && price > t.ema20 * (1 + marginPct / 100) && price > t.vwap * (1 + marginPct / 100);

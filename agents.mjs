@@ -46,7 +46,8 @@ export const METHODS = {
 const FORMAT = `Answer with JSON only: {"action":"LONG" or "NONE","confidence":0-10,"evidence":["short fact","short fact"],"entry":number,"stop":number,"target":number,"invalidation":"what cancels the idea"}
 NONE is the right answer most of the time. Use only numbers from the facts. Never invent prices.`;
 
-export const methodPrompt = (name, s) => `${METHODS[name]}\n${facts(s)}\n${FORMAT}`;
+export const methodPrompt = (name, s, record) =>
+  `${METHODS[name]}${record ? `\nYOUR TRACK RECORD (from past simulated trades, computed by code): ${record}` : ""}\n${facts(s)}\n${FORMAT}`;
 export const bearPrompt = (s, votes) =>
   `You are the bear. Others propose a long trade on ${s.symbol} (entry about ${votes[0].entry}). You do not see their reasons. Give the strongest honest reason it fails today. Only the data below, max 100 words.\n${facts(s)}`;
 export const marketPrompt = (list) =>
@@ -57,8 +58,8 @@ Rules: choose only symbols from the shortlist, no duplicates, at most ${RULES.pi
 SHORTLIST: ${JSON.stringify(shortlist)}
 Answer with JSON only: {"picks":[{"symbol":"XXX","reason":"short reason in Hebrew"}],"brief":"morning brief in Hebrew, max 100 words, plain text"}`;
 
-export const judgePrompt = (s, votes, bear, market) =>
-  `You are the judge of a simulated portfolio.\n${facts(s)}\nMARKET: ${market.stance}, ${market.reason}\nVOTES FOR (each from a different method):\n${JSON.stringify(votes)}\nBEAR:\n${bear}
+export const judgePrompt = (s, votes, bear, market, lessons) =>
+  `You are the judge of a simulated portfolio.${lessons ? `\nWHAT HAS WORKED SO FAR (computed by code from this system's past simulated trades; use it to calibrate your confidence, it is not a rule):\n${lessons}` : ""}\n${facts(s)}\nMARKET: ${market.stance}, ${market.reason}\nVOTES FOR (each from a different method):\n${JSON.stringify(votes)}\nBEAR:\n${bear}
 If several votes rely on the same fact or the same headline, count them as one piece of evidence.
 Answer with JSON only: {"action":"BUY" or "PASS","confidence":0-10,"entry":number,"stop":number,"target":number,"independent":number of separate pieces of evidence,"reason":"one sentence in Hebrew"}`;
 
@@ -82,19 +83,22 @@ export async function runSelector(shortlist, today, ask = askClaude) {
 }
 
 // The method agents in parallel (all of them, or the active ones). The bear and the judge are called only if enough of them say LONG.
-export async function runPipeline(stock, market, ask = askClaude, methods = Object.keys(METHODS)) {
+// learn: { records: {agent: text}, weights: {agent: 0.5-1.5}, lessons: text } from the learning engine (all optional)
+export async function runPipeline(stock, market, ask = askClaude, methods = Object.keys(METHODS), learn = {}) {
   const names = methods.filter((n) => METHODS[n]);
   if (!names.length) throw new Error("no method agents are active");
   const raw = await Promise.all(names.map(async (n) => {
-    try { return [n, parseJson(await ask(methodPrompt(n, stock), "sonnet"))]; } catch { return [n, null]; }
+    try { return [n, parseJson(await ask(methodPrompt(n, stock, learn.records?.[n]), "sonnet"))]; } catch { return [n, null]; }
   }));
   if (raw.every(([, o]) => o === null)) throw new Error("all method agents failed");
   const votes = raw.filter(([, o]) => validVote(o) && o.confidence >= 6).map(([n, o]) => ({ agent: n, ...o }));
-  if (votes.length < RULES.minAgree) {
-    return { decision: { action: "PASS", reason: `${votes.length} of ${names.length} agents for it` }, votes, bear: null };
+  // agents with a profitable track record count a bit more (weight 0.5-1.5, default 1)
+  const support = Math.round(votes.reduce((s, v) => s + (learn.weights?.[v.agent] ?? 1), 0) * 100) / 100;
+  if (support < RULES.minAgree) {
+    return { decision: { action: "PASS", reason: `${votes.length} of ${names.length} agents for it` }, votes, bear: null, support };
   }
   const bear = await ask(bearPrompt(stock, votes), "sonnet");
-  const decision = parseJson(await ask(judgePrompt(stock, votes, bear, market), "opus"));
+  const decision = parseJson(await ask(judgePrompt(stock, votes, bear, market, learn.lessons), "opus"));
   decision.agents = votes.map((v) => v.agent);
-  return { decision, votes, bear };
+  return { decision, votes, bear, support };
 }
