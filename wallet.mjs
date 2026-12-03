@@ -143,22 +143,24 @@ export function propose(w, symbol, price, nowSec, extra = {}) {
 export const APPROVE_SEC = 600;      // 10 minutes to answer
 export const APPROVE_MOVE_PCT = 0.5; // cancel if the price moved more than this from the proposed entry
 // Proposals older than 10 minutes are cancelled. Returns the cancelled ones.
-export function expireProposals(w, nowSec) {
+export function expireProposals(w, nowSec, graceSec = 0) {
   const gone = [];
   for (const [s, p] of Object.entries(w.proposals || {})) {
-    if (nowSec - p.created >= APPROVE_SEC) { gone.push({ symbol: s, ...p }); delete w.proposals[s]; }
+    if (nowSec - p.created >= APPROVE_SEC + graceSec) { gone.push({ symbol: s, ...p }); delete w.proposals[s]; }
   }
   return gone;
 }
 // Approve or reject one proposal. price = the latest price when the answer arrives.
-export function decideProposal(w, id, decision, price, nowSec, date, { halted = false } = {}) {
+// tapSec = when you tapped the button (from Telegram). The run may start later if it waited behind a scan.
+export function decideProposal(w, id, decision, price, nowSec, date, { halted = false, tapSec } = {}) {
   const symbol = Object.keys(w.proposals || {}).find((k) => w.proposals[k].id === id);
   if (!symbol) return { ok: false, text: "That proposal is no longer open (already answered or expired)." };
   const p = w.proposals[symbol];
   delete w.proposals[symbol];
   const base = { symbol, msgId: p.msgId };
   if (decision !== "approve") return { ...base, ok: true, rejected: true, text: `❌ Rejected ${symbol}.` };
-  if (nowSec - p.created > APPROVE_SEC) return { ...base, ok: false, text: `⌛ ${symbol}: approved after 10 minutes, cancelled.` };
+  const answered = Number.isFinite(tapSec) && tapSec <= nowSec && tapSec >= p.created - 60 ? tapSec : nowSec;
+  if (answered - p.created > APPROVE_SEC) return { ...base, ok: false, text: `⌛ ${symbol}: approved after 10 minutes, cancelled.` };
   if (halted) return { ...base, ok: false, text: `🛑 ${symbol}: daily loss limit reached today, cancelled.` };
   if (!Number.isFinite(price)) return { ...base, ok: false, text: `${symbol}: no fresh price, cancelled.` };
   const moved = Math.abs(price / p.entry - 1) * 100;

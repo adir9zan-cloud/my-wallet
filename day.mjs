@@ -32,6 +32,8 @@ export function applySettings(settings, strict = false, params = null) {
   RULES.minConfidence = strict ? Math.max(RULES.midday.minConfidence, conf) : conf;
 }
 const J = (ctx) => (ctx.journal ||= { entries: [] });
+// An approval tapped in time may wait in line behind a scan; the scan keeps the proposal a little longer for it.
+const EXPIRE_GRACE_SEC = 5 * 60;
 const learned = (ctx) => ctx.learning?.params ?? DEFAULT_PARAMS;
 
 // ---------- cached daily stats (one Yahoo request per symbol per day) ----------
@@ -99,7 +101,7 @@ function dailyLoss(ctx, prices, lines, alerts) {
 }
 
 function expire(ctx, lines, alerts) {
-  for (const p of expireProposals(ctx.w, ctx.nowSec)) {
+  for (const p of expireProposals(ctx.w, ctx.nowSec, EXPIRE_GRACE_SEC)) {
     lines.push(`⌛ ${p.symbol}: proposal expired (no answer in 10 min).`);
     alerts.push({ removeButtons: p.msgId });
   }
@@ -240,7 +242,7 @@ export async function runScan(ctx) {
       lines.push(`${tag}${f}\n${reason}`);
       if (f.startsWith("BOUGHT")) alerts.push({ text: `🟢 AUTO order placed\n${tag}${f}\nStop ${p.stop} · Target ${p.target}\nWhy: ${reason}` });
     } else {
-      const p = propose(w, sym, d.price, nowSec, { hot: hotSet.has(sym) });
+      const p = propose(w, sym, d.price, ctx.clock ? ctx.clock() : nowSec, { hot: hotSet.has(sym) }); // the 10 minutes start when it is sent
       if (!p || p.qty < 1) {
         delete w.proposals?.[sym]; lines.push(`${tag}${sym}: not enough cash for this trade.`);
         const e = findEntry(J(ctx), jid); if (e) { e.action = "BLOCKED"; e.gate = "not enough cash"; }
@@ -330,13 +332,13 @@ export async function runApprove(ctx, id) {
       alerts.push({ text: "⚪ Auto-trade is OFF (from /auto_off)." });
       continue;
     }
-    const [act, pid] = it.split("|");
+    const [act, pid, tapAt] = it.split("|");
     if (!pid || !["ap", "rj"].includes(act)) continue;
     const sym = pid.split("~")[0];
     let price = NaN;
     const proposed = Object.values(ctx.w.proposals || {}).find((p) => p.id === pid);
     if (act === "ap") { try { price = (await ctx.data.lastPrice(sym)).price; } catch {} }
-    const r = decideProposal(ctx.w, pid, act === "ap" ? "approve" : "reject", price, ctx.nowSec, ctx.date, { halted: ctx.state.halted });
+    const r = decideProposal(ctx.w, pid, act === "ap" ? "approve" : "reject", price, ctx.nowSec, ctx.date, { halted: ctx.state.halted, tapSec: Number(tapAt) });
     // remembered at the proposed price, so the same idea is not proposed again for 30 minutes
     if (r.rejected && proposed) remember(ctx.state, sym, proposed.price ?? proposed.entry, { action: "PASS", reason: "rejected by you" }, ctx.nowSec);
     const pos = ctx.w.positions[sym];

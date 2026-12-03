@@ -13,13 +13,33 @@ export async function tg(method, body) {
 }
 
 // Returns the message id (needed to remove buttons later), or null when Telegram is not configured.
+// Telegram allows about 4000 characters per message: longer text is split at line breaks and sent in parts.
+export function splitText(text, max = 3900) {
+  const parts = [];
+  let cur = "";
+  for (const line of String(text).split("\n")) {
+    for (let piece = line; ; ) {
+      const room = max - (cur ? cur.length + 1 : 0);
+      if (piece.length <= room) { cur = cur ? `${cur}\n${piece}` : piece; break; }
+      if (cur) { parts.push(cur); cur = ""; continue; }
+      parts.push(piece.slice(0, max)); piece = piece.slice(max);
+      if (!piece) break;
+    }
+  }
+  if (cur || !parts.length) parts.push(cur);
+  return parts;
+}
 export async function sendTelegram(text, { buttons } = {}) {
   const { token, chat } = cfg();
   if (!token || !chat) { console.log("Telegram: not configured yet"); return null; }
-  const body = { chat_id: chat, text: String(text).slice(0, 4000) };
-  if (buttons) body.reply_markup = { inline_keyboard: buttons };
-  const r = await tg("sendMessage", body);
-  return r?.message_id ?? null;
+  const parts = splitText(text);
+  let id = null;
+  for (let i = 0; i < parts.length; i++) {
+    const body = { chat_id: chat, text: parts[i] };
+    if (buttons && i === parts.length - 1) body.reply_markup = { inline_keyboard: buttons }; // buttons on the last part
+    id = (await tg("sendMessage", body))?.message_id ?? null;
+  }
+  return id;
 }
 
 export async function removeButtons(messageId) {

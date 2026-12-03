@@ -298,3 +298,44 @@ test("review fix: missing numbers are not counted as low scores when the system 
   const c = proposeChange(j, { ...defaultLearning().params, avoidBands: ["late", "late-morning"] }, "2026-12-05"); // time-of-day rule out of the way
   assert.ok(!c || !["screenMin", "trendMarginPct"].includes(c.param), JSON.stringify(c));
 });
+
+// ---------- second review ----------
+import { splitText } from "./telegram.mjs";
+import { decideProposal, expireProposals } from "./wallet.mjs";
+
+test("review 2: the 10 minutes start when the proposal is sent, not when the scan started", async () => {
+  const wd = world(); const ctx = ctxFor(wd); ctx.clock = () => NOW + 240; // AI took 4 minutes
+  await runScan(ctx);
+  assert.equal(ctx.w.proposals.AAA.created, NOW + 240);
+});
+
+test("review 2: an approval tapped in time counts even if its run started late (waited behind a scan)", async () => {
+  const wd = world(); const ctx = ctxFor(wd);
+  await runScan(ctx);
+  const id = ctx.w.proposals.AAA.id;
+  const late = await runApprove({ ...ctx, nowSec: NOW + 780 }, `b1:ap|${id}|${NOW + 480}`); // tapped at 8 min, run at 13 min
+  assert.ok(ctx.w.positions.AAA, late.lines.join("\n"));
+});
+
+test("review 2: a tap after 10 minutes is still too late; an old-style id without a tap time still works", () => {
+  const mk = () => ({ cash: 10000, positions: {}, pending: {}, log: [], proposals: { AAA: { id: "AAA~1", entry: 100, stop: 98, target: 104, created: 1000, price: 100, qty: 5 } } });
+  assert.match(decideProposal(mk(), "AAA~1", "approve", 100, 1800, D, { tapSec: 1700 }).text, /after 10 minutes/);
+  assert.ok(decideProposal(mk(), "AAA~1", "approve", 100, 1300, D, {}).ok);
+  // a tap time from the future or from before the proposal is ignored (the run time is used)
+  assert.match(decideProposal(mk(), "AAA~1", "approve", 100, 1800, D, { tapSec: 5000 }).text, /after 10 minutes/);
+});
+
+test("review 2: a scan keeps a proposal 5 extra minutes so a queued approval still finds it", () => {
+  const w = { proposals: { AAA: { id: "AAA~1", created: 1000 } } };
+  assert.equal(expireProposals(w, 1000 + 700, 300).length, 0);
+  assert.equal(expireProposals(w, 1000 + 900, 300).length, 1);
+});
+
+test("review 2: long Telegram messages are split at line breaks, nothing is cut off", () => {
+  const lines = Array.from({ length: 300 }, (_, i) => `line ${i} ` + "x".repeat(30));
+  const parts = splitText(lines.join("\n"));
+  assert.ok(parts.length >= 3 && parts.every((p) => p.length <= 3900));
+  assert.equal(parts.join("\n"), lines.join("\n"));
+  const long = "y".repeat(9000); assert.equal(splitText(long).join(""), long);
+  assert.deepEqual(splitText("short"), ["short"]);
+});

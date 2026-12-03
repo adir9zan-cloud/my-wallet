@@ -65,7 +65,7 @@ while (open() && Date.now() - started < MAX_MS) {
           await tg("answerCallbackQuery", { callback_query_id: cq.id, text: "This proposal has expired." }).catch(() => {});
           continue;
         }
-        outbox.push(`${act}|${id}`);
+        outbox.push(`${act}|${id}|${Math.floor(Date.now() / 1000)}`); // the tap time: the 10 minutes are judged on it
         await tg("answerCallbackQuery", { callback_query_id: cq.id, text: act === "ap" ? "Approving… checking the price" : "Rejecting…" }).catch(() => {});
       }
       const m = u.message;
@@ -89,7 +89,9 @@ while (open() && Date.now() - started < MAX_MS) {
 
   // 3. hand waiting decisions to a new run, one run at a time
   if (outbox.length && !inflight && !(await walletQueued().catch(() => false))) {
-    const items = [...new Set(outbox.splice(0))];
+    // one decision per proposal (the first tap counts), auto_off once
+    const seen = new Set(), items = [];
+    for (const it of outbox.splice(0)) { const key = it.split("|").slice(0, 2).join("|"); if (!seen.has(key)) { seen.add(key); items.push(it); } }
     const batch = `b${Date.now().toString(36)}`;
     if (await dispatch(batch, items).catch(() => false)) { inflight = { batch, items, at: Date.now() }; lastCheck = Date.now(); console.log(`dispatched ${batch}: ${items.join(",")}`); }
     else { outbox.unshift(...items); await sleep(5000); }

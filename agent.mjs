@@ -167,7 +167,8 @@ async function main() {
   const cache = loadCache(date);
   const journal = loadJournal(), learning = loadLearning();
   const undo = mode === "settings" && process.env.IN_UNDO === "1";
-  const ctx = { w, state, settings, now, half, date, nowSec, ask, ctl, data: realData, universe, sectors, cache, journal, learning, slotId: slot,
+  const clock = () => Math.floor(Date.now() / 1000);
+  const ctx = { w, state, settings, now, half, date, nowSec, clock, ask, ctl, data: realData, universe, sectors, cache, journal, learning, slotId: slot,
     methods: activeMethods(tuning), today: symbolsForToday(tuning, readWatchlist(), date) };
 
   let title = "", out = { lines: [], alerts: [] }, walletChanged = true, out_learn = [];
