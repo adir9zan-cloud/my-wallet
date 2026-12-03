@@ -1,8 +1,8 @@
 {
-  "auto": true,
+  "auto": false,
   "risk": 0.5,
   "loss": 2,
   "trades": 5,
-  "updated": "2026-12-03T19:43:36.927Z",
+  "updated": "2026-12-03T20:21:30.317Z",
   "why": "changed in the app"
 }
