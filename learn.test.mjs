@@ -449,3 +449,13 @@ test("v2: the scan uses the weight for today's market view and time of day", asy
   assert.ok(!ctx.w.proposals?.AAA, r.lines.join("\n")); // 0.5 + 0.5 < 2 agents needed
   assert.equal(ctx.journal.entries.find((e) => e.symbol === "AAA").detail.support, 1);
 });
+
+// ---------- DATA.md ----------
+import { buildSnapshot } from "./snapshot.mjs";
+test("DATA.md: one file with settings, wallet, learning, decisions with agent votes, trades", async () => {
+  const wd = world(); const ctx = ctxFor(wd, { auto: true }); ctx.journal = { entries: [] }; ctx.learning = defaultLearning();
+  await runScan(ctx);
+  const md = buildSnapshot({ w: ctx.w, settings: ctx.settings, state: ctx.state, journal: ctx.journal, learning: ctx.learning, date: D, now: "10:02", startCash: 10000 });
+  for (const s of ["## Settings", "Auto-trade ON", "## Wallet", "## Open positions (1)", "- AAA:", "## Learning", "AAA TRADE · judge BUY 8", "agents: momentum LONG 8", "## Last trades", "BUY AAA"]) assert.ok(md.includes(s), s);
+  assert.doesNotMatch(md, /NaN|undefined/);
+});

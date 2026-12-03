@@ -1,0 +1,53 @@
+// DATA.md: one readable file with everything that matters right now, rewritten after every run.
+// The full permanent record stays in history/ (every run and every archived decision).
+import fs from "node:fs";
+import { HISTORY } from "./journal.mjs";
+
+const money = (x) => (Number.isFinite(x) ? `$${x.toFixed(2)}` : "-");
+const signed = (x) => (Number.isFinite(x) ? `${x >= 0 ? "+" : ""}${x}` : "-");
+
+export function buildSnapshot({ w, settings, state, journal, learning, date, now, startCash }) {
+  const out = [];
+  const sells = w.log.filter((x) => x.type === "sell"), realized = sells.reduce((s, x) => s + (x.pnl || 0), 0);
+  const value = w.cash + Object.values(w.positions).reduce((s, p) => s + p.qty * p.entry, 0);
+  out.push(`# Paper wallet: all data`, `Updated ${date} ${now} New York time. Rewritten after every run. Full record: the history/ folder.`, "");
+  out.push(`## Settings`, `Auto-trade ${settings.auto ? "ON" : "OFF"} · risk ${settings.risk}% · daily loss limit ${settings.loss}% · max ${settings.trades} trades a day`, "");
+  out.push(`## Wallet`, `Value ${money(value)} (${signed(Math.round((value / startCash - 1) * 10000) / 100)}% since the start) · cash ${money(w.cash)} · realized ${money(realized)} · ${sells.length} closed trades, ${sells.filter((x) => x.pnl > 0).length} wins`);
+  if (state) out.push(`Today: ${state.aiCalls || 0} AI calls${state.aiLimitHits ? `, AI limit hit ${state.aiLimitHits}x` : ""}${state.halted ? ", daily loss limit reached" : ""}`);
+  const pos = Object.entries(w.positions);
+  out.push("", `## Open positions (${pos.length})`, ...(pos.length ? pos.map(([s, p]) => `- ${s}: ${p.qty} @ ${p.entry} · stop ${p.stop} · target ${p.target} · agents ${(p.agents || []).join(", ")}`) : ["none"]));
+  const props = Object.entries(w.proposals || {});
+  if (props.length) out.push("", `## Waiting for approval`, ...props.map(([s, p]) => `- ${s}: ${p.qty} @ ${p.entry} · stop ${p.stop} · target ${p.target}`));
+  // learning
+  const L = learning || {};
+  out.push("", `## Learning`, `${L.trades ?? 0} closed trades · ${L.graded ?? 0} agent calls graded · updated ${L.updated ?? "-"}`);
+  const p = L.params || {};
+  out.push(`Now: judge confidence ${p.minConfidence} · screen score ${p.screenMin} · trend margin ${p.trendMarginPct}% · skipping ${p.avoidBands?.length ? p.avoidBands.join(", ") : "nothing"}${L.trial ? ` · on trial since ${L.trial.date}: ${L.trial.param}` : ""}`);
+  if (Object.keys(L.weights || {}).length) out.push(`Vote weights: ${Object.entries(L.weights).map(([a, v]) => `${a} ${v}`).join(", ")}`);
+  for (const [a, m] of Object.entries(L.ctxWeights || {})) out.push(`- ${a} by condition: ${Object.entries(m).map(([k, v]) => `${k} ${v}`).join(", ")}`);
+  for (const [a, v] of Object.entries(L.votes || {})) out.push(`- ${a} calls: ${v.n} graded, ${v.hit}% rose, average ${signed(v.avgRet)}%`);
+  for (const c of L.combos || []) out.push(`- pair ${c.agents}: ${c.n} trades, ${c.winRate}% wins, ${signed(c.avgR)}R`);
+  if ((L.lessons || []).length) out.push("", "Lessons:", ...L.lessons.map((l) => `- ${l}`));
+  if ((L.history || []).length) out.push("", "Changes the system made:", ...L.history.slice(-10).map((h) => `- ${h.date} ${h.type}: ${h.param} ${JSON.stringify(h.from)} → ${JSON.stringify(h.to)} (${h.why})`));
+  // recent decisions and trades
+  const recent = (journal?.entries || []).slice(-40).reverse();
+  out.push("", `## Last ${recent.length} decisions (newest first)`);
+  for (const e of recent) {
+    const d = e.detail, ans = d?.answers ? Object.entries(d.answers).map(([a, x]) => `${a} ${x.failed ? "failed" : `${x.action ?? "?"}${x.confidence != null ? " " + x.confidence : ""}`}`).join(", ") : "";
+    out.push(`- ${e.date} ${e.symbol} ${e.action}${e.judgeConf != null ? ` · judge ${e.judgeAction} ${e.judgeConf}` : ""}${e.screen != null ? ` · screen ${e.screen}` : ""}${e.band ? ` · ${e.band}` : ""}` +
+      `${e.outcome ? ` · RESULT ${signed(e.outcome.r)}R (${e.outcome.why}, ${money(e.outcome.pnl)})` : ""}${e.follow?.retClose != null ? ` · price by close ${signed(e.follow.retClose)}%` : ""}` +
+      `${ans ? `\n  agents: ${ans}` : ""}${d?.judge?.reason ? `\n  judge: ${d.judge.reason}` : ""}${e.gate && !/ORDER/.test(e.gate) ? `\n  gate: ${e.gate}` : ""}`);
+  }
+  out.push("", `## Last trades`, ...w.log.slice(-30).reverse().map((x) => `- ${x.date} ${x.type.toUpperCase()} ${x.symbol} ${x.qty} @ ${x.price}${x.type === "sell" ? ` (${x.why}) net ${money(x.pnl)}` : ""}`));
+  // today's reports, from the run log
+  try {
+    const f = `${HISTORY}/runs-${date.slice(0, 7)}.jsonl`;
+    const today = fs.existsSync(f) ? fs.readFileSync(f, "utf8").split("\n").filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter((r) => r && r.date === date) : [];
+    out.push("", `## Today's reports (${today.length} runs)`);
+    for (const r of today) out.push("", `### ${r.ny} NY · ${r.mode}${r.slot && r.slot !== "manual" ? ` (${r.slot})` : ""}`, "```", r.text || "(no message)", "```");
+  } catch (e) { out.push(`(today's reports unavailable: ${e.message})`); }
+  return out.join("\n") + "\n";
+}
+export function writeSnapshot(args, file = "DATA.md") {
+  try { fs.writeFileSync(file, buildSnapshot(args)); } catch (e) { console.log(`DATA.md: ${e.message}`); }
+}

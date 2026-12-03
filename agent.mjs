@@ -10,6 +10,7 @@ import { nyNow } from "./schedule.mjs";
 import { loadSettings, saveSettings, header, lowLimitWarning } from "./settings.mjs";
 import { loadState, saveState } from "./state.mjs";
 import { loadJournal, saveJournal, logRun } from "./journal.mjs";
+import { writeSnapshot } from "./snapshot.mjs";
 import { loadLearning, saveLearning, runLearning, undoLast } from "./learn.mjs";
 import { makeAsk } from "./ai.mjs";
 import { sendTelegram, removeButtons } from "./telegram.mjs";
@@ -259,6 +260,7 @@ async function main() {
   messages.push(...out_learn.map((text) => ({ text }))); // every self-change is announced
   console.log(messages.filter((m) => m.text).map((m) => m.text).join("\n---\n"));
   logRun({ date, ny: now.hm, ts: nowSec, mode, slot, text: messages.filter((m) => m.text).map((m) => m.text).join("\n---\n") }); // every run is kept
+  writeSnapshot({ w, settings, state, journal, learning, date, now: now.hm, startCash: RULES.startingCash }); // DATA.md: everything in one file
   await deliver(messages, w);
   if (walletChanged && Object.values(w.proposals).some((p) => p.msgId)) save(w); // keep the message ids for removing buttons later
 }
