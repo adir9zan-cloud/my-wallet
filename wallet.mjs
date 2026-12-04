@@ -28,8 +28,9 @@ export function tryOrder(w, stock, v, date) {
   const dist = (v.entry - v.stop) / stock.atr;
   if (dist < 0.25 || dist > 3) return no(`stop distance ${dist.toFixed(2)} ATR`);
   if (w.positions[s] || waiting(w)[s]) return no("already held or waiting");
-  const e = RULES.earnings[s];
-  if (e && (date === e || date === dayBefore(e))) return no("earnings");
+  if (stock.earnSoon) return no(`earnings soon (${stock.earnSoon})`);
+  const e = RULES.earnings[s]; // backup list, used only when Yahoo gave no report date
+  if (!stock.earn && e && (date === e || date === dayBefore(e))) return no("earnings");
   const clash = RULES.groups.find((g) => g.includes(s) && g.some((o) => o !== s && (w.positions[o] || waiting(w)[o])));
   if (clash) return no(`same group as ${clash.join("/")}`);
   const sector = stock.sector;

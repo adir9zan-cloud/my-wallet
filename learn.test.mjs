@@ -599,7 +599,7 @@ test("🌐 in the scans: marked in the report, recorded with its own source, and
 });
 
 // ---------- live value of open positions and the "Today" numbers ----------
-import { equity, openPnl, markPositions, checkExit } from "./wallet.mjs";
+import { equity, openPnl, markPositions, checkExit, tryOrder } from "./wallet.mjs";
 const r2t = (x) => Math.round(x * 100) / 100;
 test("live value: a scan saves each position's price and time; value, open P&L and R use it", async () => {
   const wd = world(); const ctx = ctxFor(wd, { auto: true }); ctx.journal = { entries: [] }; ctx.learning = defaultLearning();
@@ -662,4 +662,62 @@ test("trade rows: a stop hit after the stop was moved to the entry is a breakeve
   w.positions.Y = { qty: 10, entry: 100, stop: 96, initStop: 96, target: 110, buyFee: 2.5, checkedTs: 0 };
   checkExit(w, "Y", [{ t: 60, o: 99, h: 99, l: 95, c: 95 }], D);
   assert.deepEqual([w.log.at(-1).exit, w.log.at(-1).src, w.log.at(-1).heldMin], ["stop", "morning", null]); // an old position without a start time
+});
+
+// ---------- earnings: no new position before a report (dates from Yahoo's quote) ----------
+import { earningsInfo, earningsSoon, earningsText, nySec, nextSession } from "./earnings.mjs";
+const FRI = "2026-12-04", NOW_FRI = nySec(FRI, "07:11");
+const yq = (ts, start = ts, end = start) => ({ earnTs: ts, earnStart: start, earnEnd: end });
+test("earnings: real Yahoo answers from this morning", () => {
+  // AAPL: reported Nov 2, next Jan 28 · LULU: Tue Dec 8 after the close · DOCU: reported yesterday after the close, next in March
+  assert.equal(earningsSoon(earningsInfo(yq(1793653200, 1801170000)), NOW_FRI, FRI), null);
+  assert.equal(earningsSoon(earningsInfo(yq(1796763600)), NOW_FRI, FRI), null);
+  const docu = earningsInfo(yq(1796331600, 1805227200));
+  assert.deepEqual(docu, { last: 1796331600, next: 1805227200 });
+  assert.equal(earningsSoon(docu, NOW_FRI, FRI), null);
+  assert.match(earningsText(docu, NOW_FRI), /just reported 12-03 16:00; next report 2027-03-16 after the close/);
+  assert.equal(earningsInfo({}), null);
+});
+test("earnings: tonight, before the next open (over a weekend and a holiday) are skipped; after the next open is fine", () => {
+  const at = (d, hm) => earningsInfo(yq(nySec(d, hm)));
+  const t10 = nySec(FRI, "10:00");
+  assert.equal(earningsSoon(at(FRI, "16:05"), t10, FRI), "reports tonight after the close");
+  assert.equal(earningsSoon(at(FRI, "11:00"), t10, FRI), "reports today at 11:00");
+  assert.equal(earningsSoon(at(FRI, "08:30"), t10, FRI), null); // already happened this morning
+  assert.equal(earningsSoon(at("2026-12-07", "08:30"), t10, FRI), "reports 12-07 before the open"); // Monday before the open
+  assert.equal(earningsSoon(at("2026-12-07", "16:00"), t10, FRI), null);
+  assert.equal(nextSession("2026-12-24"), "2026-12-28"); // Christmas and the weekend skipped
+  assert.equal(earningsSoon(at("2026-12-28", "07:00"), nySec("2026-12-24", "10:00"), "2026-12-24"), "reports 12-28 before the open");
+});
+test("earnings: a date without a time: today is allowed only if the last report is today; next session is skipped", () => {
+  const t10 = nySec(FRI, "10:00"), midnight = nySec(FRI, "00:00");
+  assert.equal(earningsSoon(earningsInfo(yq(midnight)), t10, FRI), "reports today, time not given");
+  // Yahoo already moved on to the next report: today's (date-only) report was the last one -> it happened
+  assert.equal(earningsSoon(earningsInfo(yq(midnight, nySec("2027-03-05", "00:00"))), t10, FRI), null);
+  assert.equal(earningsSoon(earningsInfo(yq(nySec("2026-12-07", "00:00"))), t10, FRI), "reports 12-07, time not given (may be before the open)");
+  assert.equal(earningsSoon(earningsInfo(yq(nySec("2026-12-08", "00:00"))), t10, FRI), null);
+});
+test("earnings: the scan skips such a stock before any AI call, says why, and the gate blocks it too", async () => {
+  const wd = world(); const ctx = ctxFor(wd, { auto: true }); ctx.journal = { entries: [] }; ctx.learning = defaultLearning();
+  Object.assign(wd.quotes.AAA, yq(nySec(D, "16:10"))); // after today's close (the test clock is earlier than that)
+  const r = await runScan(ctx);
+  assert.ok(r.lines.some((l) => /📅 Earnings soon, skipped: AAA \(reports tonight after the close\)/.test(l)), r.lines.join("\n"));
+  assert.ok(!ctx.w.positions.AAA); assert.ok(!wd.prompts.some((p) => p.includes('"symbol":"AAA"')));
+  assert.match(tryOrder(fresh(), { symbol: "X", price: 100, atr: 2, earnSoon: "reports tonight after the close" }, { action: "BUY", confidence: 9, entry: 100, stop: 98, target: 105, independent: 2 }, D), /blocked, earnings soon \(reports tonight/);
+});
+test("earnings: a Yahoo date replaces the backup list; the backup still works when Yahoo has none", () => {
+  const v = { action: "BUY", confidence: 9, entry: 100, stop: 98, target: 105, independent: 2 };
+  RULES.earnings.ZZZ = D;
+  assert.match(tryOrder(fresh(), { symbol: "ZZZ", price: 100, atr: 2 }, v, D), /blocked, earnings$/);
+  assert.match(tryOrder(fresh(), { symbol: "ZZZ", price: 100, atr: 2, earn: { last: 1, next: 2e9 }, earnSoon: null }, v, D), /ORDER/);
+  delete RULES.earnings.ZZZ;
+});
+test("🌐 earnings: already reported (the gap's reason) is picked; reporting tonight is skipped and listed", () => {
+  const T = nySec(FRI, "07:30");
+  const base = (sym, e) => gq({ symbol: sym, preMarketTime: T - 60, earningsTimestamp: e[0], earningsTimestampStart: e[1], earningsTimestampEnd: e[1] });
+  const skipped = [];
+  const picks = pickGlobal([base("DONE", [nySec(FRI, "06:45"), nySec("2027-03-04", "06:45")]), base("TONITE", [nySec(FRI, "16:10"), nySec(FRI, "16:10")])], { nowSec: T, skipped });
+  assert.deepEqual(picks.map((p) => p.q.symbol), ["DONE"]);
+  assert.deepEqual(skipped.map((x) => [x.symbol, x.why]), [["TONITE", "reports tonight after the close"]]);
+  assert.match(reasonFor(picks[0].q, picks[0].gap, T, ""), /earnings just reported/);
 });

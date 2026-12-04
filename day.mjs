@@ -17,6 +17,7 @@ import { approveButtons } from "./telegram.mjs";
 import { addEntry, findEntry, features, trackRange, recordExits, updateFollowUps, bandOf, seenToday } from "./journal.mjs";
 import { DEFAULT_PARAMS, runLearning, lessonsForJudge, weightFor } from "./learn.mjs";
 import { loadExpiries, expiryWarnings } from "./watchdog.mjs";
+import { earningsInfo, earningsSoon, earningsText } from "./earnings.mjs";
 
 const BASE = { screenMin: RULES.screenMin, minConfidence: RULES.minConfidence };
 const r2 = (x) => Math.round(x * 100) / 100;
@@ -60,7 +61,11 @@ async function loadStocks(symbols, ctx, quotes) {
         ctx.yahoo += 3;
       }
       stocks[sym].sector = ctx.sectors[sym] ?? ctx.w.positions[sym]?.sector ?? "unknown";
-      stocks[sym].nextEarnings = RULES.earnings[sym] ?? "unknown";
+      // report dates from Yahoo's quote; earnings.json is the backup when Yahoo has none
+      const info = earningsInfo(q);
+      stocks[sym].earn = info;
+      stocks[sym].earnSoon = info ? earningsSoon(info, ctx.nowSec, ctx.date) : null;
+      stocks[sym].nextEarnings = info ? earningsText(info, ctx.nowSec) : RULES.earnings[sym] ?? "unknown";
     } catch (e) { failed.push(`${sym}: FAILED, ${e.message}`); }
   }
   return { stocks, failed };
@@ -172,7 +177,10 @@ export async function runScan(ctx) {
 
   // 4. the screen (plain code)
   const busy = (s) => w.positions[s] || w.pending[s] || w.proposals?.[s];
-  const ranked = tradable.filter((s) => stocks[s] && !busy(s)).map((s) => ({ s: stocks[s], ...screen(stocks[s]) })).sort((a, b) => b.score - a.score);
+  // no new position in a stock that reports before the next open (or when it is unclear whether today's report happened)
+  const soon = tradable.filter((s) => stocks[s]?.earnSoon && !busy(s) && s !== "SPY" && s !== "QQQ");
+  if (soon.length) lines.push("📅 Earnings soon, skipped: " + soon.map((s) => `${s}${mark(s)} (${stocks[s].earnSoon})`).join(", "));
+  const ranked = tradable.filter((s) => stocks[s] && !busy(s) && !stocks[s].earnSoon).map((s) => ({ s: stocks[s], ...screen(stocks[s]) })).sort((a, b) => b.score - a.score);
   if (hot.length) lines.push("🔥 Hot movers: " + hot.map((h) => `${h.symbol} (volume x${h.rvol}, ${h.move >= 0 ? "+" : ""}${h.move}% from open, gap ${h.gap}%)`).join(", "));
   lines.push(`Screen${rules.strict ? " (midday: needs 7+)" : ""}: ` + ranked.map((r) => `${r.s.symbol}${mark(r.s.symbol)} ${r.score}`).join(", "));
   const passed = ranked.filter((r) => r.score >= RULES.screenMin);
@@ -219,7 +227,7 @@ export async function runScan(ctx) {
       if (mem) { decided.push({ stock: s, decision: mem, cached: true, price: s.price, time: s.time, pick, votes: mem.agents || [] }); continue; }
       try {
         const f = await data.facts(s.symbol, { spyCloses: ctx.cache.stats.SPY?.closes31, intra: trend.intra }); ctx.yahoo += trend.intra ? 2 : 3;
-        Object.assign(f, { sector: s.sector, nextEarnings: s.nextEarnings, vsSpyPct: Number.isFinite(spyMove) ? r2(f.movePct - spyMove) : null,
+        Object.assign(f, { sector: s.sector, nextEarnings: s.nextEarnings, earn: s.earn, earnSoon: s.earnSoon, vsSpyPct: Number.isFinite(spyMove) ? r2(f.movePct - spyMove) : null,
           ema20: trend.ema20, vwap: trend.vwap }); // extra context for the agents
         const r = await runPipeline(f, market, ctx.ask, ctx.methods, learn);
         if (ctx.ctl.hit) throw new AiLimitError("limit");

@@ -3,6 +3,7 @@
 // misbehaves can never let a wrong stock in. Yahoo gives no premarket volume, so liquidity (average daily volume
 // and market cap) stands in for it; real volume is checked by the scans after the open.
 import { BASE, UA, yahooSession } from "./data.mjs";
+import { earningsInfo, earningsSoon } from "./earnings.mjs";
 
 export const GLOBAL = {
   max: 5, minGap: 3, maxGap: 15,           // premarket move, %: bigger gaps are usually news spikes, too volatile
@@ -28,26 +29,31 @@ export function qualifies(q, nowSec, g = GLOBAL) {
   if (vol < g.minAvgVolume) return no(`average volume ${vol}`);
   if (!(q.marketCap >= g.minCap)) return no(`market cap ${q.marketCap}`);
   if (!(q.firstTradeDateMilliseconds && nowSec * 1000 - q.firstTradeDateMilliseconds >= g.minHistoryDays * 864e5)) return no("listed less than a year");
+  // already reported (often the reason for the gap) is fine; reporting before the next open is not
+  const soon = earningsSoon(earningsInfo(q), nowSec);
+  if (soon) return { ok: false, why: `earnings soon: ${soon}`, earnings: soon, gap: r2(gap) };
   return { ok: true, gap: r2(gap), price };
 }
 
 // Short reason for the morning brief: gap size, earnings if they were just reported or are today.
 export function reasonFor(q, gap, nowSec, headline) {
   const parts = [`premarket +${gap}%`];
-  const e = q.earningsTimestamp;
+  const info = earningsInfo(q), e = info && (Number.isFinite(info.last) ? info.last : info.next); // after a report Yahoo already shows the next one
   if (Number.isFinite(e) && e >= nowSec - 40 * 3600 && e <= nowSec + 16 * 3600) parts.push(e <= nowSec ? "earnings just reported" : "earnings today");
   if (headline) parts.push(String(headline).slice(0, 90));
   return parts.join(" · ");
 }
 
 // The pick: yesterday's 🌐 stocks stay if they still qualify; the rest are the biggest qualifying gaps.
-export function pickGlobal(quotes, { exclude = [], previous = [], nowSec, g = GLOBAL } = {}) {
+// skipped (optional array) collects the stocks that qualified except for earnings coming before the next open.
+export function pickGlobal(quotes, { exclude = [], previous = [], nowSec, g = GLOBAL, skipped = null } = {}) {
   const seen = new Set(exclude), ok = [];
   for (const q of quotes) {
     if (!q?.symbol || seen.has(q.symbol)) continue;
     seen.add(q.symbol);
     const v = qualifies(q, nowSec, g);
     if (v.ok) ok.push({ q, gap: v.gap, kept: previous.includes(q.symbol) });
+    else if (v.earnings && skipped) skipped.push({ symbol: q.symbol, gap: v.gap, why: v.earnings });
   }
   ok.sort((a, b) => (b.kept - a.kept) || (b.gap - a.gap));
   return ok.slice(0, g.max);
@@ -96,14 +102,16 @@ export async function findPremarketMovers({ fetcher = fetch, exclude = [], previ
   try {
     quotes.push(...(await fetchScreener(screenerBody("full_day_change_percent", { g }), { fetcher, sess }))); calls++;
   } catch (e) { note = `way A failed (${e.message})`; calls++; aFailed = true; }
-  let picks = pickGlobal(quotes, { exclude, previous, nowSec, g });
+  let skipped = [];
+  let picks = pickGlobal(quotes, { exclude, previous, nowSec, g, skipped });
   if (aFailed || !picks.length) { // the screener failed or found nothing: check the most liquid stocks one by one
     way = "B";
     for (const offset of [0, 250]) {
       try { quotes.push(...(await fetchScreener(screenerBody("avgdailyvol3m", { offset, g }), { fetcher, sess }))); calls++; }
       catch (e) { note += `${note ? "; " : ""}way B failed (${e.message})`; calls++; break; }
     }
-    picks = pickGlobal(quotes, { exclude, previous, nowSec, g });
+    skipped = [];
+    picks = pickGlobal(quotes, { exclude, previous, nowSec, g, skipped });
   }
-  return { picks, way, calls, note, checked: quotes.length };
+  return { picks, way, calls, note, checked: quotes.length, earningsSkipped: skipped };
 }

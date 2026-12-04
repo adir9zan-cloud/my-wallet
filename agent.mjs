@@ -244,6 +244,7 @@ async function main() {
         globalNote = global.length
           ? `\n\n🌐 Market-wide premarket movers (+${GLOBAL.minGap}% to +${GLOBAL.maxGap}%):\n${global.map((x) => `${x.symbol} (${x.name}): ${x.reason}${x.kept ? " · stays from yesterday" : ""}`).join("\n")}`
           : `\n\n🌐 No market-wide premarket movers today (+${GLOBAL.minGap}% to +${GLOBAL.maxGap}%, ${g.checked} stocks checked${g.note ? `; ${g.note}` : ""}).`;
+        if (g.earningsSkipped?.length) globalNote += `\n📅 Earnings soon, not picked: ${g.earningsSkipped.slice(0, 5).map((x) => `${x.symbol} +${x.gap}% (${x.why})`).join(", ")}`;
         console.log(`global: way ${g.way}, ${g.calls} calls, ${g.checked} checked, ${global.length} picked${g.note ? `; ${g.note}` : ""}`);
       } catch (e) { globalNote = `\n\n🌐 Market-wide movers skipped (${e.message}).`; }
       const sectorsG = Object.fromEntries(global.filter((x) => x.sector).map((x) => [x.symbol, x.sector]));
@@ -278,8 +279,7 @@ async function main() {
       const twoWeeks = new Date(Date.parse(date) - 14 * 864e5).toISOString().slice(0, 10);
       review = `\n\nBiweekly review:\n${r.verdicts.join("\n") || "No verdicts."}\n${r.changes.length ? "Changes:\n" + r.changes.join("\n") : "No changes. What works stays."}` +
         `\nBy source, last 2 weeks (🌐 is outside these review rules):\n${bySource(journal, twoWeeks).join("\n")}`;
-      const stale = staleEarnings(activeSymbols(tuning), RULES.earnings, date);
-      if (stale.length) review += `\n\nEarnings dates missing or past (update earnings.json): ${stale.join(", ")}`;
+      // earnings dates now come from Yahoo every scan; earnings.json is only a backup, so no reminder to update it
     } else review = `\n\nNext tuning review: ${tuning.lastReview} + ${RULES.tuning.everyDays} days.`;
     review += `\n\nResults by source, this week:\n${bySource(journal, since).join("\n")}\nAll time:\n${bySource(journal).join("\n")}`;
     const L = runLearning(journal, learning, date, { allowChange: true });

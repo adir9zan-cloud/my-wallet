@@ -209,6 +209,7 @@ export function toQuote(q) {
   return {
     symbol: q.symbol, price: q.regularMarketPrice, open: q.regularMarketOpen, prevClose: q.regularMarketPreviousClose,
     volume: q.regularMarketVolume, avgVolume: q.averageDailyVolume10Day || q.averageDailyVolume3Month, time: q.regularMarketTime,
+    earnTs: q.earningsTimestamp, earnStart: q.earningsTimestampStart, earnEnd: q.earningsTimestampEnd, // report dates (earnings.mjs)
   };
 }
 // One snapshot for many symbols, about 150 per request. Throws if it fails or takes longer than timeoutMs.
