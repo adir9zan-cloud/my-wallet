@@ -512,3 +512,26 @@ test("push: sends a signed, encrypted message; a phone that dropped its address 
   assert.deepEqual(g.gone, [sub.endpoint]);
   assert.equal((await sendPush({ title: "t" }, { subs: [sub], publicKey: k.publicKey, privateKey: "", fetcher })).skipped, true);
 });
+
+// ---------- problem notifications ----------
+import { detectIssues, dueIssues } from "./issues.mjs";
+test("issues: each kind of problem is recognized from the run", () => {
+  const keys = (t, o) => detectIssues(t, o).map((i) => i.key);
+  assert.deepEqual(keys("all fine", { mode: "scan", slot: "scan-10:00" }), []);
+  assert.deepEqual(keys("", { aiHit: true }), ["ai-limit"]);
+  assert.deepEqual(keys("AAA: exit check FAILED, HTTP 500"), ["exits"]);
+  assert.deepEqual(keys("A: FAILED, x\nB: FAILED, x\nC: trend check FAILED (x)"), ["yahoo-data"]);
+  assert.deepEqual(keys("SPY: FAILED, HTTP 404"), ["yahoo-data"]);
+  assert.deepEqual(keys("Data: snapshot failed (no crumb from Yahoo (HTTP 401)) · x", { mode: "scan" }), ["yahoo-snapshot"]);
+  assert.deepEqual(keys("No fresh market data (market closed or data delayed)", { mode: "scan", slot: "scan-10:00" }), ["data-stale"]);
+  assert.deepEqual(keys("No fresh market data (market closed or data delayed)", { mode: "scan", slot: "manual" }), []); // a manual scan at night is fine
+  assert.deepEqual(keys("S&P 500 pick failed (only 3 of 500 stocks loaded). Using the fixed list today."), ["ai-errors"]);
+  assert.deepEqual(keys("", { telegramErrors: ["Telegram sendMessage: Unauthorized"], pushErrors: ["HTTP 500"], expiry: ["⚠️ x expires in 3 days"] }), ["telegram", "push", "keys"]);
+});
+test("issues: the same kind of problem is reported at most once every 3 hours", () => {
+  const st = {}, i = [{ key: "ai-limit" }, { key: "telegram" }];
+  assert.equal(dueIssues(st, i, 1000).length, 2);
+  assert.equal(dueIssues(st, i, 1000 + 3600).length, 0);
+  assert.equal(dueIssues(st, [{ key: "exits" }], 1000 + 3600).length, 1); // a new kind still goes out
+  assert.equal(dueIssues(st, i, 1000 + 3 * 3600).length, 2);
+});

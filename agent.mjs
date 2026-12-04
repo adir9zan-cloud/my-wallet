@@ -13,6 +13,7 @@ import { loadJournal, saveJournal, logRun } from "./journal.mjs";
 import { writeSnapshot } from "./snapshot.mjs";
 import { loadExpiries, expiryWarnings } from "./watchdog.mjs";
 import { sendPush, notesFromRun, loadSubs, saveSubs, cleanSub } from "./push.mjs";
+import { detectIssues, dueIssues } from "./issues.mjs";
 import { loadLearning, saveLearning, runLearning, undoLast } from "./learn.mjs";
 import { makeAsk } from "./ai.mjs";
 import { sendTelegram, removeButtons } from "./telegram.mjs";
@@ -134,13 +135,15 @@ const realData = {
 };
 
 async function deliver(messages, w) {
+  const errors = [];
   for (const m of messages) {
     try {
       if (m.removeButtons) { await removeButtons(m.removeButtons); continue; }
       const id = await sendTelegram(m.text, { buttons: m.buttons });
       if (m.proposal && w.proposals?.[m.proposal]) w.proposals[m.proposal].msgId = id;
-    } catch (e) { console.log(`Telegram: ${e.message}`); }
+    } catch (e) { console.log(`Telegram: ${e.message}`); errors.push(e.message); }
   }
+  return errors;
 }
 
 async function main() {
@@ -193,13 +196,15 @@ async function main() {
     const v = process.env.IN_PUSH.trim();
     let text;
     if (v === "off") { saveSubs([]); text = "🔕 App notifications are OFF."; }
-    else if (v === "test") { const r = await sendPush({ title: "🔔 Test", body: "Notifications from your wallet work." }); text = r.skipped ? "🔔 Test not sent: notifications are not set up yet (run setup-push.ps1, then enable them in the app)." : `🔔 Test notification sent to ${r.sent} phone(s).`; }
+    else if (v === "test") { const r = await sendPush({ title: "🔔 Test", body: "Notifications from your wallet work." }); text = r.skipped ? "🔔 Test not sent: notifications are not set up yet (run install-push.ps1, then turn them on in the app)."
+      : r.errors?.length ? `⚠️ Test notification FAILED: ${r.errors[0]}` : r.gone?.length && !r.sent ? "⚠️ Your phone no longer accepts notifications: turn them on again in the app." : `🔔 Test notification sent to ${r.sent} phone(s).`;
+      if (r.gone?.length) saveSubs(loadSubs().filter((x) => !r.gone.includes(x.endpoint))); }
     else {
       try {
         const sub = cleanSub(JSON.parse(Buffer.from(v, "base64url").toString("utf8")));
         saveSubs([...loadSubs().filter((s) => s.endpoint !== sub.endpoint), sub]);
         const r = await sendPush({ title: "🔔 Notifications are ON", body: "You will get a notification for every trade, proposal and important alert." });
-        text = r.skipped ? "🔔 Phone registered, but the private key is missing: run setup-push.ps1 on your PC." : "🔔 App notifications are ON.";
+        text = r.skipped ? "🔔 Phone registered, but the private key is missing: run install-push.ps1 on your PC." : r.errors?.length ? `⚠️ Phone registered, but the confirmation FAILED: ${r.errors[0]}` : "🔔 App notifications are ON.";
       } catch (e) { text = `🔔 Notifications NOT changed: ${e.message}`; }
     }
     out = { lines: [], alerts: [{ text }], silent: true };
@@ -282,12 +287,25 @@ async function main() {
   console.log(messages.filter((m) => m.text).map((m) => m.text).join("\n---\n"));
   logRun({ date, ny: now.hm, ts: nowSec, mode, slot, text: messages.filter((m) => m.text).map((m) => m.text).join("\n---\n") }); // every run is kept
   writeSnapshot({ w, settings, state, journal, learning, date, now: now.hm, startCash: RULES.startingCash }); // DATA.md: everything in one file
-  await deliver(messages, w);
+  const telegramErrors = await deliver(messages, w);
   // the same events as app notifications: buys, sells, proposals, daily loss limit
   const notes = walletChanged ? notesFromRun(before, w, { halted: state.halted && !wasHalted }) : [];
+  const pushErrors = [];
   for (const n of notes) {
     const r = await sendPush(n);
     if (r.gone?.length) saveSubs(loadSubs().filter((s) => !r.gone.includes(s.endpoint))); // the phone dropped that address
+    pushErrors.push(...(r.errors || []));
+  }
+  // problems that did not crash the run: notify on both channels (each at most once every 3 hours)
+  if (mode !== "settings") {
+    const report = messages.filter((m) => m.text).map((m) => m.text).join("\n");
+    const expiry = mode === "close" ? expiryWarnings(loadExpiries(), date) : [];
+    const due = dueIssues(state, detectIssues(report, { aiHit: ctl.hit, mode, slot, telegramErrors, pushErrors, expiry }), nowSec);
+    for (const i of due) {
+      if (i.key !== "push") await sendPush({ title: i.title, body: i.body, tag: `issue-${i.key}` }).catch(() => {});
+      if (i.key !== "telegram") await sendTelegram(`${i.title}\n${i.body}`).catch(() => {});
+    }
+    if (due.length) saveState(state); // remember what was reported
   }
   if (walletChanged && Object.values(w.proposals).some((p) => p.msgId)) save(w); // keep the message ids for removing buttons later
 }

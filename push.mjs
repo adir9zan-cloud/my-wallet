@@ -57,14 +57,14 @@ export const loadPublicKey = (file = KEYFILE) => { try { return JSON.parse(fs.re
 export async function sendPush(note, { subs = loadSubs(), publicKey = loadPublicKey(), privateKey = (process.env.VAPID_PRIVATE_KEY || "").trim(), fetcher = fetch } = {}) {
   if (!subs.length || !publicKey || !privateKey) return { sent: 0, gone: [], skipped: true };
   const payload = JSON.stringify({ title: String(note.title || "Wallet").slice(0, 80), body: String(note.body || "").slice(0, 400), tag: note.tag || undefined, url: note.url || "./" });
-  let sent = 0; const gone = [];
+  let sent = 0; const gone = [], errors = [];
   for (const s of subs) {
     try {
       const r = await fetcher(s.endpoint, { method: "POST", headers: { TTL: "3600", Urgency: "high", "Content-Encoding": "aes128gcm", "Content-Type": "application/octet-stream", Authorization: vapidHeader(s.endpoint, publicKey, privateKey) }, body: encrypt(payload, s), signal: AbortSignal.timeout(15000) });
-      if (r.status === 404 || r.status === 410) gone.push(s.endpoint); else if (r.ok) sent++; else console.log(`push: HTTP ${r.status}`);
-    } catch (e) { console.log(`push: ${e.message}`); }
+      if (r.status === 404 || r.status === 410) gone.push(s.endpoint); else if (r.ok) sent++; else { errors.push(`HTTP ${r.status} from the notification service`); console.log(`push: HTTP ${r.status}`); }
+    } catch (e) { errors.push(e.message); console.log(`push: ${e.message}`); }
   }
-  return { sent, gone };
+  return { sent, gone, errors };
 }
 
 // What happened in this run, as notifications: new buys, sells, proposals, and the daily loss limit.
