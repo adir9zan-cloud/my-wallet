@@ -64,6 +64,19 @@
         "target": 21.65,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-04",
+        "ts": 1796396463,
+        "symbol": "CGON",
+        "src": "global",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 86.3,
+        "stop": 81.1,
+        "target": 96.71,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {}

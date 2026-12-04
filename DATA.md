@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-04 09:50 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-04 10:01 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.5% · daily loss limit 2% · max 5 trades a day
@@ -20,13 +20,14 @@ Now: judge confidence 7 · screen score 5 · trend margin 0% · skipping nothing
 - CPRT · screen score 4 (needs 5) · plan 28.84/27.98/30.57 (standard) · open
 - ECHO · screen score 4 (needs 5) · plan 92.71/89.28/99.58 (standard) · open
 - CGAU 🌐 · screen score 4 (needs 5) · plan 20.29/19.61/21.65 (standard) · open
+- CGON 🌐 · screen score 4 (needs 5) · plan 86.3/81.1/96.71 (standard) · open
 
 ## Last 1 decisions (newest first)
 - 2026-12-04 BE BELOW_TREND · screen 8 · open
 
 ## Last trades
 
-## Today's reports (3 runs)
+## Today's reports (4 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -93,4 +94,23 @@ Market (view from 10 min ago): AGAINST_LONG. SPY and QQQ both gapped down (-0.68
 Market veto: no new buys.
 
 Data: snapshot of 510 stocks OK · Yahoo requests this scan: 9 · newest price 09:50 NY
+```
+
+### 10:01 NY · scan (scan-10:00)
+```
+🟢 AUTO ON · risk 0.5% · daily limit 2% · trades 0/5
+Scan 10:01 NY 2026-12-04 (simulated, sp500)
+🔥 Hot movers: SNDK (volume x3.95, +4.85% from open, gap -4.4%), VEEV (volume x3.03, +12.39% from open, gap -8.86%), CRM (volume x2.51, +3.22% from open, gap 0.26%)
+
+Screen: SNDK🔥 9, VEEV🔥 9, BE 8, DOCU🌐 8, S🌐 8, GEV 7, VSXY🌐 7, LRCX 6, AMAT 5, KLAC 5, CRM🔥 5, CPRT 4, CGON🌐 4, ECHO 3, HAS 3, CGAU🌐 2
+
+SNDK🔥: above trend (price 101.36, EMA20 100.39, VWAP 98.83)
+
+VEEV🔥: above trend (price 273.96, EMA20 269.58, VWAP 262.43)
+
+Market (view from 20 min ago): AGAINST_LONG. SPY and QQQ both gapped down (-0.68% and -1.69%) on OpenAI revenue worries, trade below their 50-day and VWAP/EMA20 on light relative volume (0.66-0.75), with QQQ also below its 200-day and SPY barely at its 200-day, so the tape does not support new longs.
+
+Market veto: no new buys.
+
+Data: snapshot of 510 stocks OK · Yahoo requests this scan: 8 · newest price 10:01 NY
 ```
