@@ -4,7 +4,7 @@ import fs from "node:fs";
 import { RULES } from "./rules.mjs";
 import {
   tryOrder, fillPending, checkExit, sellAtClose, cancelPending, equity, recordEquity,
-  propose, expireProposals, decideProposal, moveToBreakeven, buysToday,
+  propose, expireProposals, decideProposal, moveToBreakeven, buysToday, markPositions, openPnl,
 } from "./wallet.mjs";
 import { screen, lightStock, aboveTrend } from "./data.mjs";
 import { runMarket, runPipeline } from "./agents.mjs";
@@ -101,6 +101,22 @@ function dailyLoss(ctx, prices, lines, alerts) {
   return eq;
 }
 
+// Current prices of open positions are saved (for the app), then the daily loss check uses them.
+// state.mark keeps today's result as of this scan: the app's "Today" card reads the same numbers the bot uses.
+function markAndCheck(ctx, stocks, lines, alerts) {
+  markPositions(ctx.w, stocks, ctx.nowSec);
+  const prices = Object.fromEntries(Object.values(stocks).map((s) => [s.symbol, s.price]));
+  const eq = dailyLoss(ctx, prices, lines, alerts);
+  const start = ctx.state.dayStartEquity;
+  ctx.state.mark = { ts: stocks.SPY?.time ?? ctx.nowSec, equity: eq, dayPct: start ? r2(((eq - start) / start) * 100) : null };
+  return eq;
+}
+export function openLine(w) {
+  const pos = Object.entries(w.positions);
+  if (!pos.length) return null;
+  return "Open: " + pos.map(([sym, p]) => { const o = openPnl(p); return `${sym} ${o.usd >= 0 ? "+" : ""}${o.usd}$${o.r != null ? ` (${o.r >= 0 ? "+" : ""}${o.r}R)` : ""}`; }).join(", ");
+}
+
 function expire(ctx, lines, alerts) {
   for (const p of expireProposals(ctx.w, ctx.nowSec, EXPIRE_GRACE_SEC)) {
     lines.push(`⌛ ${p.symbol}: proposal expired (no answer in 10 min).`);
@@ -145,11 +161,10 @@ export async function runScan(ctx) {
   for (const sym of Object.keys(w.pending)) { const s = stocks[sym]; if (s) { const f = fillPending(w, sym, s.price, date, s.time ?? nowSec); if (f) lines.push(f); } }
   await checkExits(ctx, stocks, lines, failedAll);
   expire(ctx, lines, alerts);
-  const prices = Object.fromEntries(Object.values(stocks).map((s) => [s.symbol, s.price]));
-  dailyLoss(ctx, prices, lines, alerts);
+  markAndCheck(ctx, stocks, lines, alerts);
 
   // 3. may this scan open anything?
-  const finish = () => ({ lines: [...lines, dataLine(), ...failedAll], alerts, hot });
+  const finish = () => ({ lines: [...lines, ...(openLine(w) ? [openLine(w)] : []), dataLine(), ...failedAll], alerts, hot });
   if (!rules.entries) { lines.push(`No new entries at ${now.hm} NY (new positions only 09:30-${lastEntry(half)}).`); return finish(); }
   if (state.halted) { lines.push("No new entries: daily loss limit reached today."); return finish(); }
   if (P.avoidBands.includes(band)) { lines.push(`🧠 No new entries: the system learned that ${band} scans lose money.`); return finish(); }
@@ -278,9 +293,9 @@ export async function runManage(ctx) {
   failed.push(...f1);
   await checkExits(ctx, stocks, lines, failed);
   for (const sym of Object.keys(w.positions)) { const m = moveToBreakeven(w, sym, stocks[sym]?.price); if (m) lines.push(m); }
-  const prices = Object.fromEntries(Object.values(stocks).map((s) => [s.symbol, s.price]));
-  dailyLoss(ctx, prices, lines, alerts);
+  markAndCheck(ctx, stocks, lines, alerts);
   if (!lines.length) lines.push(`Holding: ${Object.keys(w.positions).join(", ")}. No exits, no stop changes.`);
+  if (openLine(w)) lines.push(openLine(w));
   return { lines: [...lines, `Data: ${snap.note} · Yahoo requests: ${ctx.yahoo}`, ...failed], alerts };
 }
 
@@ -305,6 +320,8 @@ export async function runClose(ctx) {
   const prices = Object.fromEntries(Object.values(stocks).map((s) => [s.symbol, s.price]));
   const eq = equity(w, prices);
   recordEquity(w, date, eq, stocks.SPY.price);
+  const ds = ctx.state.dayStartEquity;
+  ctx.state.mark = { ts: stocks.SPY.time ?? ctx.nowSec, equity: eq, dayPct: ds ? r2(((eq - ds) / ds) * 100) : null };
   const first = w.equityLog[0];
   const pct = (a, b) => (b ? `${(((a / b) - 1) * 100).toFixed(2)}%` : "n/a");
   const startCash = RULES.startingCash; // the wallet started with this; the first saved close is already after day one

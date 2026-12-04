@@ -597,3 +597,42 @@ test("🌐 in the scans: marked in the report, recorded with its own source, and
   e.outcome = { date: D, r: 1.5 };
   assert.deepEqual(bySource(ctx.journal), ["morning list: no trades", "🌐 market-wide: 1 trade, 100% wins, average +1.5R", "🔥 hot movers: no trades"]);
 });
+
+// ---------- live value of open positions and the "Today" numbers ----------
+import { equity, openPnl, markPositions } from "./wallet.mjs";
+const r2t = (x) => Math.round(x * 100) / 100;
+test("live value: a scan saves each position's price and time; value, open P&L and R use it", async () => {
+  const wd = world(); const ctx = ctxFor(wd, { auto: true }); ctx.journal = { entries: [] }; ctx.learning = defaultLearning();
+  ctx.state.dayStartEquity = 10000;
+  await runScan(ctx);
+  const p = ctx.w.positions.AAA;
+  assert.ok(p && p.last === p.entry && Number.isFinite(p.lastTs), "a new position starts at its buy price");
+  const risk = p.entry - p.initStop;
+  wd.quotes.AAA.price = r2t(p.entry + risk); wd.quotes.AAA.time = NOW + 540; // +1R
+  const r = await runScan({ ...ctx, nowSec: NOW + 600 });
+  assert.equal(p.last, wd.quotes.AAA.price); assert.equal(p.lastTs, NOW + 540);
+  const o = openPnl(p);
+  assert.ok(Math.abs(o.r - 1) < 0.02, JSON.stringify(o));
+  assert.equal(o.usd, r2t((p.last - p.entry) * p.qty - p.buyFee));
+  assert.equal(equity(ctx.w), r2t(ctx.w.cash + p.qty * p.last));
+  assert.ok(r.lines.some((l) => /^Open: AAA \+[\d.]+\$ \(\+1(\.0\d?)?R\)/.test(l)), r.lines.join("\n"));
+  const m = ctx.state.mark;
+  assert.equal(m.equity, equity(ctx.w)); assert.equal(m.dayPct, r2t(((m.equity - 10000) / 10000) * 100));
+});
+test("live value: a missing price keeps the last saved one, never the buy price", () => {
+  const w = fresh(); w.cash = 9000; w.positions.X = { qty: 10, entry: 100, initStop: 95, stop: 95, buyFee: 2.5, last: 104, lastTs: 5 };
+  assert.equal(equity(w, {}), 10040);
+  markPositions(w, { X: { price: NaN } }, 9); assert.equal(w.positions.X.last, 104); assert.equal(w.positions.X.lastTs, 5);
+  markPositions(w, { X: { price: 101, time: 7 } }, 9); assert.deepEqual([w.positions.X.last, w.positions.X.lastTs], [101, 7]);
+  assert.deepEqual(openPnl(w.positions.X), { usd: 7.5, r: 0.2 });
+  assert.deepEqual(openPnl({ qty: 1, entry: 10, stop: 10, initStop: 10 }), { usd: 0, r: null }); // no risk: R unknown, never a crash
+});
+test("today: the daily loss limit uses the same live value the app shows", async () => {
+  const wd = world(); const ctx = ctxFor(wd, { auto: true }); ctx.journal = { entries: [] }; ctx.learning = defaultLearning();
+  ctx.state.dayStartEquity = 10000;
+  ctx.w.cash = 5000; ctx.w.positions.AAA = { qty: 50, entry: 100, stop: 90, initStop: 90, target: 120, buyFee: 2.5, checkedTs: NOW, date: D, sector: "Tech", last: 100, lastTs: NOW - 600 };
+  wd.quotes.AAA.price = 95.5; // 50 x -4.5 = -225, plus 2.5 fee spent = -2.25% of the day start
+  const r = await runScan(ctx);
+  assert.equal(ctx.state.halted, true); assert.equal(ctx.state.mark.dayPct, -2.25);
+  assert.ok(r.lines.some((l) => /🛑 Daily loss limit: down 2\.25%/.test(l)), r.lines.join("\n"));
+});

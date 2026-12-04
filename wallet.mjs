@@ -65,7 +65,7 @@ export function fillPending(w, symbol, price, date, ts) {
   if (qty < 1) return `${symbol}: order cancelled, not enough cash`;
   const f = fee(qty, px);
   w.cash = r2(w.cash - qty * px - f);
-  w.positions[symbol] = { qty, entry: px, stop: p.stop, initStop: p.stop, jid: p.jid ?? null, target: p.target, date, agents: p.agents, buyFee: f, checkedTs: ts, sector: p.sector ?? null };
+  w.positions[symbol] = { qty, entry: px, stop: p.stop, initStop: p.stop, jid: p.jid ?? null, target: p.target, date, agents: p.agents, buyFee: f, checkedTs: ts, sector: p.sector ?? null, last: px, lastTs: ts };
   w.log.push({ date, type: "buy", symbol, qty, price: px, fee: f, agents: p.agents, reason: p.reason });
   return `BOUGHT ${qty} ${symbol} at ${px}, fee ${f}`;
 }
@@ -97,8 +97,22 @@ export const sellAtClose = (w, symbol, price, date) =>
   w.positions[symbol] ? sell(w, symbol, r2(price * (1 - RULES.slippagePct / 100)), date, "close") : null;
 export const cancelPending = (w) => { for (const k of Object.keys(w.pending)) delete w.pending[k]; };
 
-export const equity = (w, prices) =>
-  r2(w.cash + Object.entries(w.positions).reduce((s, [k, p]) => s + p.qty * (prices[k] ?? p.entry), 0));
+// Value now: each position at this run's price, else the last saved price, else the buy price.
+export const equity = (w, prices = {}) =>
+  r2(w.cash + Object.entries(w.positions).reduce((s, [k, p]) => s + p.qty * (prices[k] ?? p.last ?? p.entry), 0));
+
+// Saves the current price of every open position, so the app (which can't call Yahoo) shows real values.
+export function markPositions(w, stocks, nowSec) {
+  for (const [sym, p] of Object.entries(w.positions)) {
+    const s = stocks[sym];
+    if (s && Number.isFinite(s.price) && s.price > 0) { p.last = s.price; p.lastTs = Number.isFinite(s.time) ? s.time : nowSec; }
+  }
+}
+// Open P&L of a position at its last price: dollars (after the buy fee, like the wallet value) and R (against the first stop).
+export function openPnl(p) {
+  const px = p.last ?? p.entry, risk = p.entry - (p.initStop ?? p.stop);
+  return { usd: r2((px - p.entry) * p.qty - (p.buyFee || 0)), r: risk > 0 ? r2((px - p.entry) / risk) : null };
+}
 export function recordEquity(w, date, eq, spy) {
   const row = { date, equity: eq, spy };
   const i = w.equityLog.findIndex((e) => e.date === date);
