@@ -1,12 +1,12 @@
 # Paper wallet: all data
-Updated 2026-12-04 10:31 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-04 10:41 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.5% · daily loss limit 2% · max 5 trades a day
 
 ## Wallet
 Value $10000.00 (+0% since the start) · cash $10000.00 · realized $0.00 · 0 closed trades, 0 wins
-Today: +0% (limit -2%) · 0/5 trades · 3 AI calls
+Today: +0% (limit -2%) · 0/5 trades · 4 AI calls
 
 ## Open positions (0)
 none
@@ -29,7 +29,7 @@ Now: judge confidence 7 · screen score 5 · trend margin 0% · skipping nothing
 
 ## Last trades
 
-## Today's reports (8 runs)
+## Today's reports (9 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -191,4 +191,23 @@ Market (view from 21 min ago): AGAINST_LONG. SPY and QQQ both gapped down and tr
 Market veto: no new buys.
 
 Data: snapshot of 510 stocks OK · Yahoo requests this scan: 8 · newest price 10:31 NY
+```
+
+### 10:41 NY · scan (scan-10:40)
+```
+🟢 AUTO ON · risk 0.5% · daily limit 2% · trades 0/5
+Scan 10:41 NY 2026-12-04 (simulated, sp500)
+🔥 Hot movers: SNDK (volume x2.58, +3.98% from open, gap -4.4%), VEEV (volume x2.11, +11.15% from open, gap -8.86%), ACN (volume x2, +4.05% from open, gap 1.72%)
+
+Screen: VEEV🔥 10, VSXY🌐 9, SNDK🔥 9, DOCU🌐 8, S🌐 7, ACN🔥 7, GEV 6, BE 6, LRCX 5, CGON🌐 5, AMAT 4, KLAC 4, CPRT 4, ECHO 4, HAS 3, CGAU🌐 2
+
+VEEV🔥: above trend (price 270.96, EMA20 270.23, VWAP 266.1)
+
+VSXY🌐: above trend (price 76.82, EMA20 75.3, VWAP 75.45)
+
+Market: AGAINST_LONG. SPY and QQQ both gapped down and trade below the 50-day SMA, VWAP and 20-EMA, QQQ is below its 200-day SMA and broke below the opening range on heavy 4.5x relative volume, and a negative jobs print, rate-hike worries and OpenAI-driven tech weakness add to the pressure.
+
+Market veto: no new buys.
+
+Data: snapshot of 510 stocks OK · Yahoo requests this scan: 14 · newest price 10:41 NY
 ```
