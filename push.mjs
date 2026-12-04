@@ -49,9 +49,10 @@ export function cleanSub(s) {
   if (!(typeof s.keys?.p256dh === "string" && unb64u(s.keys.p256dh).length === 65 && typeof s.keys?.auth === "string" && unb64u(s.keys.auth).length === 16)) throw new Error("bad notification keys");
   return { endpoint: s.endpoint, keys: { p256dh: s.keys.p256dh, auth: s.keys.auth } };
 }
-export const loadSubs = (file = SUBS) => { try { const j = JSON.parse(fs.readFileSync(file, "utf8")); return (Array.isArray(j) ? j : []).flatMap((s) => { try { return [cleanSub(s)]; } catch { return []; } }); } catch { return []; } };
+const readJson = (file) => JSON.parse(fs.readFileSync(file, "utf8").replace(/^\uFEFF/, "")); // a file saved on Windows may start with a BOM
+export const loadSubs = (file = SUBS) => { try { const j = readJson(file); return (Array.isArray(j) ? j : []).flatMap((s) => { try { return [cleanSub(s)]; } catch { return []; } }); } catch { return []; } };
 export const saveSubs = (list, file = SUBS) => fs.writeFileSync(file, JSON.stringify(list.slice(-5), null, 2));
-export const loadPublicKey = (file = KEYFILE) => { try { return JSON.parse(fs.readFileSync(file, "utf8")).publicKey || null; } catch { return null; } };
+export const loadPublicKey = (file = KEYFILE) => { try { return readJson(file).publicKey || null; } catch { return null; } };
 
 // Sends one notification to every registered phone. Returns {sent, gone}: gone = addresses the phone no longer uses.
 export async function sendPush(note, { subs = loadSubs(), publicKey = loadPublicKey(), privateKey = (process.env.VAPID_PRIVATE_KEY || "").trim(), fetcher = fetch } = {}) {

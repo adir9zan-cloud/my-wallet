@@ -5,7 +5,7 @@
 import { tg } from "./telegram.mjs";
 import { nyNow, toMin } from "./schedule.mjs";
 import { overdueSlots, overdueText } from "./watchdog.mjs";
-import { sendPush } from "./push.mjs";
+import { sendPush, cleanSub } from "./push.mjs";
 
 const CHAT = (process.env.TELEGRAM_CHAT_ID || "").trim();
 const REPO = process.env.GITHUB_REPOSITORY;
@@ -51,12 +51,18 @@ let inflight = null; // { batch, items, at }
 let lastCheck = 0;
 const alerted = new Set(); // slots already reported as missed
 let lastWatch = 0, lastAlert = 0;
-// state.json as it is on GitHub right now (the wallet runs save it there)
-async function stateNow() {
-  const r = await gh("contents/state.json?ref=main", {});
+// a file as it is on GitHub right now (the wallet runs save there; this listener's own copy is hours old)
+async function fileNow(name) {
+  const r = await gh(`contents/${name}?ref=main`, {});
   if (!r.ok) return null;
   const j = await r.json();
   try { return JSON.parse(Buffer.from(j.content || "", "base64").toString("utf8")); } catch { return null; }
+}
+const stateNow = () => fileNow("state.json");
+// the phones registered right now (a phone added after this listener started still gets the warning)
+async function subsNow() {
+  const l = await fileNow("push-subscription.json").catch(() => null);
+  return (Array.isArray(l) ? l : []).flatMap((s) => { try { return [cleanSub(s)]; } catch { return []; } });
 }
 
 while (open() && Date.now() - started < MAX_MS) {
@@ -107,7 +113,7 @@ while (open() && Date.now() - started < MAX_MS) {
       if (late.length && Date.now() - lastAlert >= 60 * 60e3 && !(await walletQueued().catch(() => false))) { // a run waiting in line is not missed yet
         late.forEach((s) => alerted.add(s.id)); lastAlert = Date.now();
         await tg("sendMessage", { chat_id: CHAT, text: overdueText(late, `https://github.com/${REPO}/actions`) });
-        await sendPush({ title: "⚠️ Missed run", body: `${late.map((s) => s.t).join(", ")} NY did not run. The outside clock or GitHub may be down.` }).catch(() => {});
+        await sendPush({ title: "⚠️ Missed run", body: `${late.map((s) => s.t).join(", ")} NY did not run. The outside clock or GitHub may be down.` }, { subs: await subsNow() }).catch(() => {});
         console.log(`watchdog: missed ${late.map((s) => s.id).join(", ")}`);
       }
     } catch (e) { console.log(`watchdog: ${e.message}`); }
