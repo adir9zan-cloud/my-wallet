@@ -1,8 +1,8 @@
 // Data from Yahoo Finance, plus the plain arithmetic: averages, volume, screen score, stock profile.
 export const BASE = "https://query1.finance.yahoo.com";
 
-export async function getJson(url) {
-  const res = await fetch(url, { headers: { "user-agent": "Mozilla/5.0" } });
+export async function getJson(url, { fetcher = fetch, timeoutMs = 20000 } = {}) {
+  const res = await fetcher(url, { headers: { "user-agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(timeoutMs) }); // a hung request never stalls a run
   if (!res.ok) throw new Error(`HTTP ${res.status} from ${new URL(url).host}`);
   return res.json();
 }
@@ -12,14 +12,15 @@ export function toBars(chart) {
   const q = r.indicators.quote[0];
   const bars = [];
   (r.timestamp || []).forEach((t, i) => {
-    if (q.close[i] > 0 && q.open[i] > 0) {
+    // a bar with any price missing is skipped (a null low would look like a crash through the stop)
+    if (q.close[i] > 0 && q.open[i] > 0 && q.high[i] > 0 && q.low[i] > 0) {
       bars.push({ t, o: q.open[i], h: q.high[i], l: q.low[i], c: q.close[i], v: q.volume[i] || 0 });
     }
   });
   return { bars, off: r.meta.gmtoffset || 0 };
 }
 export const fetchBars = async (symbol, range, interval) =>
-  toBars(await getJson(`${BASE}/v8/finance/chart/${symbol}?range=${range}&interval=${interval}`));
+  toBars(await getJson(`${BASE}/v8/finance/chart/${encodeURIComponent(symbol)}?range=${range}&interval=${interval}`));
 // Pre-market view of one stock: one request, 5-minute bars with extended hours.
 // Regular session = 09:30-16:00 exchange time. Bars before 09:30 today are the pre-market.
 export function premarketFromBars(bars, off) {
@@ -43,7 +44,7 @@ export function premarketFromBars(bars, off) {
   };
 }
 export const fetchPremarket = async (symbol) => {
-  const c = toBars(await getJson(`${BASE}/v8/finance/chart/${symbol}?range=1mo&interval=5m&includePrePost=true`));
+  const c = toBars(await getJson(`${BASE}/v8/finance/chart/${encodeURIComponent(symbol)}?range=1mo&interval=5m&includePrePost=true`));
   return premarketFromBars(c.bars, c.off);
 };
 
@@ -70,7 +71,7 @@ export async function pool(items, limit, fn, { retries = 2, baseMs = 400, gapMs 
 }
 
 export async function fetchHeadlines(symbol) {
-  const j = await getJson(`${BASE}/v1/finance/search?q=${symbol}&newsCount=5&quotesCount=0`);
+  const j = await getJson(`${BASE}/v1/finance/search?q=${encodeURIComponent(symbol)}&newsCount=5&quotesCount=0`);
   return (j.news || []).map((n) => n.title);
 }
 

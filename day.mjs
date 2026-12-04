@@ -433,6 +433,7 @@ export async function runClose(ctx) {
 // id = "<batch>:ap|SYM~t,rj|SYM~t,auto_off"
 export async function runApprove(ctx, id) {
   const lines = [], alerts = [];
+  applySettings(ctx.settings, false, learned(ctx)); // your risk setting sizes the trade (an approval runs on its own, not inside a scan)
   const items = String(id || "").split(":").slice(1).join(":").split(",").filter(Boolean);
   for (const it of items) {
     if (it === "auto_off") {

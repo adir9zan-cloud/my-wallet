@@ -160,7 +160,7 @@ export function propose(w, symbol, price, nowSec, extra = {}) {
   delete w.pending[symbol];
   w.proposals ||= {};
   const id = `${symbol}~${Math.floor(nowSec).toString(36)}`;
-  w.proposals[symbol] = { ...p, ...extra, id, created: Math.floor(nowSec), price, qty: sizeFor(w, price, p.stop) };
+  w.proposals[symbol] = { ...p, ...extra, id, created: Math.floor(nowSec), price, qty: sizeFor(w, r2(price * (1 + RULES.slippagePct / 100)), p.stop) }; // sized at the fill price (with slippage), like the fill
   return w.proposals[symbol];
 }
 export const APPROVE_SEC = 600;      // 10 minutes to answer

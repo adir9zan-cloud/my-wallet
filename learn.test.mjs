@@ -919,3 +919,22 @@ test("veto: a proposal says it is against the market; with the exception off not
   const wd3 = world(); wd3.quotes.AAA.open = 96; const c3 = ctxFor(wd3, { auto: true }); await runScan(c3);
   assert.ok(c3.w.positions.AAA && !c3.w.positions.AAA.against);
 });
+
+// ---------- review 3 ----------
+test("review 3: an approved proposal is sized with your risk setting, the same shares as the proposal said", async () => {
+  const wd = world(); const ctx = ctxFor(wd, { settings: { auto: false, risk: 0.25, loss: 3, trades: 5 } });
+  await runScan(ctx);
+  const p = ctx.w.proposals.AAA, shown = p.qty;
+  assert.ok(shown < 20, `risk 0.25% must decide the size, not the 20% cap (${shown})`);
+  RULES.riskPct = 0.5; // what a fresh approval run starts with (the default in rules.mjs)
+  await runApprove({ ...ctx, nowSec: NOW + 60 }, `b1:ap|${p.id}|${NOW + 30}`);
+  assert.equal(ctx.w.positions.AAA.qty, shown, `proposal said ${shown}, bought ${ctx.w.positions.AAA?.qty}`);
+});
+import { toBars, getJson } from "./data.mjs";
+test("review 3: a Yahoo bar with a missing high or low is skipped (it would look like a stop hit); requests have a timeout", async () => {
+  const chart = { chart: { result: [{ meta: { gmtoffset: 0 }, timestamp: [1, 2, 3], indicators: { quote: [{ open: [10, 10, 10], high: [11, null, 11], low: [9, 9, null], close: [10, 10, 10], volume: [1, 1, 1] }] } }] } };
+  assert.deepEqual(toBars(chart).bars.map((b) => b.t), [1]);
+  let sig;
+  await getJson("https://x.test/a", { fetcher: async (u, o) => { sig = o.signal; return { ok: true, json: async () => ({}) }; } });
+  assert.ok(sig instanceof AbortSignal);
+});

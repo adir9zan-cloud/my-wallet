@@ -267,7 +267,7 @@ async function main() {
     const since = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
     const week = stats(w, since), all = stats(w);
     let text;
-    try { text = await ask(`You review a simulated trading wallet. Write in Hebrew, max 150 words, plain text: what worked, what did not, which agent helped or hurt, and one change to try. Use only the numbers below.\nTHIS WEEK: ${JSON.stringify(week)}\nALL TIME: ${JSON.stringify(all)}\nLAST TRADES: ${JSON.stringify(w.log.slice(-20))}`, "sonnet"); }
+    try { text = await ask(`You review a simulated trading wallet. Write in Hebrew, max 150 words, plain text: what worked, what did not, which agent helped or hurt, and one change to try. Use only the numbers below.\nTHIS WEEK: ${JSON.stringify(week)}\nALL TIME: ${JSON.stringify(all)}\nLAST TRADES: ${JSON.stringify(w.log.slice(-20).map(({ votes, ...x }) => x))}`, "sonnet"); }
     catch (e) { text = ctl.hit ? "⚠️ AI limit reached, written review skipped." : `Written review failed (${e.message}).`; }
     const eqs = w.equityLog;
     const line = eqs.length >= 1 ? `Equity ${((eqs.at(-1).equity / RULES.startingCash - 1) * 100).toFixed(2)}% vs SPY ${((eqs.at(-1).spy / eqs[0].spy - 1) * 100).toFixed(2)}% since the start.` : "";
