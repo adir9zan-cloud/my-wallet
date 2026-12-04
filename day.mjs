@@ -132,7 +132,7 @@ function expire(ctx, lines, alerts) {
 
 export function proposalText(sym, p) {
   const rr = (p.target - p.entry) / (p.entry - p.stop);
-  return `🟡 Trade proposal (answer within 10 min)\n${p.hot ? "🔥 hot mover\n" : ""}${sym} · LONG · ${p.qty} shares (~$${Math.round(p.qty * p.price)})\n` +
+  return `🟡 Trade proposal (answer within 10 min)\n${p.hot ? "🔥 hot mover\n" : ""}${p.global ? "🌐 market-wide premarket mover\n" : ""}${sym} · LONG · ${p.qty} shares (~$${Math.round(p.qty * p.price)})\n` +
     `Entry ${p.entry} · Stop ${p.stop} · Target ${p.target}\nRisk ≈ $${Math.round((p.price - p.stop) * p.qty)} · reward/risk ${rr.toFixed(1)}\n` +
     `Why: ${p.reason ?? ""}\nAgents: ${(p.agents || []).join(", ") || "-"}`;
 }
@@ -169,8 +169,14 @@ export async function runScan(ctx) {
   expire(ctx, lines, alerts);
   markAndCheck(ctx, stocks, lines, alerts);
 
+  // near misses (information only): saved during the scan, listed in every report that ends after the screen
+  const nearCount = { n: 0 }, nearNew = [];
+  const src = (sym) => (globalSet.has(sym) ? "global" : hotSet.has(sym) ? "hot" : "morning");
+  const near = (sym, stage, check, plan) => { if (sym !== "SPY" && sym !== "QQQ" && addNearMiss(w, { date, ts: stocks[sym]?.time ?? nowSec, symbol: sym, src: src(sym), stage, check, plan }, nearCount)) nearNew.push(`${sym}${mark(sym)} (${check})`); };
+  const nearLine = () => (nearNew.length ? [`🎯 Near misses: ${nearNew.join(", ")}`] : []);
+
   // 3. may this scan open anything?
-  const finish = () => ({ lines: [...lines, ...(openLine(w) ? [openLine(w)] : []), dataLine(), ...failedAll], alerts, hot });
+  const finish = () => ({ lines: [...lines, ...nearLine(), ...(openLine(w) ? [openLine(w)] : []), dataLine(), ...failedAll], alerts, hot });
   if (!rules.entries) { lines.push(`No new entries at ${now.hm} NY (new positions only 09:30-${lastEntry(half)}).`); return finish(); }
   if (state.halted) { lines.push("No new entries: daily loss limit reached today."); return finish(); }
   if (P.avoidBands.includes(band)) { lines.push(`🧠 No new entries: the system learned that ${band} scans lose money.`); return finish(); }
@@ -185,13 +191,9 @@ export async function runScan(ctx) {
   if (hot.length) lines.push("🔥 Hot movers: " + hot.map((h) => `${h.symbol} (volume x${h.rvol}, ${h.move >= 0 ? "+" : ""}${h.move}% from open, gap ${h.gap}%)`).join(", "));
   lines.push(`Screen${rules.strict ? " (midday: needs 7+)" : ""}: ` + ranked.map((r) => `${r.s.symbol}${mark(r.s.symbol)} ${r.score}`).join(", "));
   const passed = ranked.filter((r) => r.score >= RULES.screenMin);
-  // near misses (information only): one point short of the screen
-  const nearCount = { n: 0 }, nearNew = [];
-  const src = (sym) => (globalSet.has(sym) ? "global" : hotSet.has(sym) ? "hot" : "morning");
-  const near = (sym, stage, check, plan) => { if (sym !== "SPY" && sym !== "QQQ" && addNearMiss(w, { date, ts: stocks[sym]?.time ?? nowSec, symbol: sym, src: src(sym), stage, check, plan }, nearCount)) nearNew.push(`${sym}${mark(sym)} (${check})`); };
-  const nearLine = () => (nearNew.length ? [`🎯 Near misses: ${nearNew.join(", ")}`] : []);
+  // near misses: one point short of the screen
   for (const r of ranked.filter((r) => r.score === RULES.screenMin - 1)) near(r.s.symbol, "screen", `screen score ${r.score} (needs ${RULES.screenMin})`, standardPlan(r.s.price, r.s.atr));
-  if (!passed.length) { lines.push("No stock passed the screen. No agents were called.", ...nearLine()); return finish(); }
+  if (!passed.length) { lines.push("No stock passed the screen. No agents were called."); return finish(); }
 
   // 4b. trend filter (plain code): price must be above both EMA20 (5-minute bars) and today's VWAP.
   // Up to RULES.trendChecks screened stocks are checked, until RULES.screenTop of them are above trend.
@@ -211,7 +213,7 @@ export async function runScan(ctx) {
       if (!seenToday(J(ctx), sym, date, "BELOW_TREND")) addEntry(J(ctx), { date, ts: nowSec, symbol: sym, action: "BELOW_TREND", ...features({ s: r.s, trend: t, score: r.score, hot: hotSet.has(sym), global: globalSet.has(sym), band, slot: ctx.slotId }) });
     }
   }
-  if (!picks.length) { lines.push("No stock above trend (EMA20 and VWAP). No agents were called.", ...nearLine()); return finish(); }
+  if (!picks.length) { lines.push("No stock above trend (EMA20 and VWAP). No agents were called."); return finish(); }
 
   // 5. the agents. All answers first; orders only if the whole AI part finished (never half-decided).
   const decided = [];
@@ -312,7 +314,6 @@ export async function runScan(ctx) {
       alerts.push({ text: proposalText(sym, p), buttons: approveButtons(p.id), proposal: sym });
     }
   }
-  lines.push(...nearLine());
   return finish();
 }
 

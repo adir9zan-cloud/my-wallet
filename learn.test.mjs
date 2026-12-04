@@ -783,3 +783,44 @@ test("near misses: stop is checked first in a bar; flat by the close; no data; o
   assert.match(nearLines(w, D2).at(-1), /All near misses so far: 4 · would have won 50% \/ lost 25% · average \+0.38R/);
   assert.equal(standardPlan(0, 2), null);
 });
+
+// ---------- full review fixes ----------
+import { proposalText } from "./day.mjs";
+import { toGics, fetchSector } from "./global.mjs";
+test("review: the 🎯 line is in the report even when the market veto stops the scan, and appears once", async () => {
+  const wd = world(); const ctx = ctxFor(wd, { auto: true }); ctx.journal = { entries: [] }; ctx.learning = defaultLearning(); ctx.learning.params.screenMin = 6;
+  ctx.state.market = { stance: "AGAINST_LONG", reason: "weak", ts: NOW };
+  const r = await runScan(ctx);
+  assert.ok(r.lines.some((l) => /Market veto/.test(l)), r.lines.join("\n"));
+  assert.equal(r.lines.filter((l) => /🎯 Near misses: BBB/.test(l)).length, 1, r.lines.join("\n"));
+  const ctx2 = ctxFor(world(), { auto: true }); ctx2.journal = { entries: [] }; ctx2.learning = defaultLearning(); ctx2.learning.params.screenMin = 6;
+  const r2 = await runScan(ctx2); // the normal path still shows it exactly once
+  assert.equal(r2.lines.filter((l) => /🎯 Near misses/.test(l)).length, 1, r2.lines.join("\n"));
+});
+test("review: a 🌐 proposal says it is a market-wide mover", () => {
+  const p = { entry: 10, stop: 9.5, target: 11, qty: 10, reason: "r", global: true };
+  assert.match(proposalText("XYZ", p), /🌐 market-wide/);
+  assert.doesNotMatch(proposalText("XYZ", { ...p, global: false }), /🌐/);
+});
+test("review: 🌐 sectors use the S&P names, so the one-per-sector rule sees them", async () => {
+  assert.equal(toGics("Technology"), "Information Technology"); assert.equal(toGics("Healthcare"), "Health Care");
+  assert.equal(toGics("Financial Services"), "Financials"); assert.equal(toGics("Consumer Cyclical"), "Consumer Discretionary");
+  assert.equal(toGics("Consumer Defensive"), "Consumer Staples"); assert.equal(toGics("Basic Materials"), "Materials");
+  assert.equal(toGics("Energy"), "Energy"); assert.equal(toGics(""), null); assert.equal(toGics(undefined), null);
+  const fetcher = async (url) => ({ ok: true, json: async () => ({ quoteSummary: { result: [{ assetProfile: { sector: url.includes("DOCU") ? "Technology" : undefined } }] } }) });
+  assert.equal(await fetchSector("DOCU", { fetcher, sess: { crumb: "c", cookie: "k" } }), "Information Technology");
+  assert.equal(await fetchSector("ZZZ", { fetcher, sess: { crumb: "c", cookie: "k" } }), null);
+  await assert.rejects(fetchSector("X", { fetcher: async () => ({ ok: false, status: 404 }), sess: { crumb: "c", cookie: "k" } }), /sector HTTP 404/);
+});
+import { tg } from "./telegram.mjs";
+test("review: Telegram retries a network blip and a 429, but not a refusal", async () => {
+  const sleep = async () => {};
+  let n = 0;
+  const flaky = async () => { n++; if (n === 1) throw new TypeError("fetch failed"); if (n === 2) return { status: 429, json: async () => ({ ok: false, error_code: 429, description: "Too Many Requests: retry after 1", parameters: { retry_after: 1 } }) }; return { status: 200, json: async () => ({ ok: true, result: { message_id: 5 } }) }; };
+  assert.deepEqual(await tg("sendMessage", { text: "x" }, { fetcher: flaky, sleep }), { message_id: 5 }); assert.equal(n, 3);
+  let m = 0;
+  const refused = async () => { m++; return { status: 400, json: async () => ({ ok: false, error_code: 400, description: "Bad Request: chat not found" }) }; };
+  await assert.rejects(tg("sendMessage", { text: "x" }, { fetcher: refused, sleep }), /chat not found/); assert.equal(m, 1);
+  const down = async () => { throw new TypeError("fetch failed"); };
+  await assert.rejects(tg("sendMessage", {}, { fetcher: down, sleep }), /Telegram sendMessage: fetch failed/);
+});

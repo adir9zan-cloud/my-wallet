@@ -85,6 +85,19 @@ export async function fetchScreener(body, { fetcher = fetch, sess } = {}) {
   return quotes;
 }
 
+// Yahoo sector names → the S&P 500 (GICS) names used in sp500.json, so the one-per-sector rule sees 🌐 stocks too.
+export const GICS = { Technology: "Information Technology", Healthcare: "Health Care", "Financial Services": "Financials",
+  "Consumer Cyclical": "Consumer Discretionary", "Consumer Defensive": "Consumer Staples", "Basic Materials": "Materials" };
+export const toGics = (x) => (typeof x === "string" && x.trim() ? GICS[x.trim()] ?? x.trim() : null);
+// One request per stock (quoteSummary assetProfile). null if Yahoo has no sector.
+export async function fetchSector(symbol, { fetcher = fetch, sess } = {}) {
+  sess ||= await yahooSession(fetcher, AbortSignal.timeout(20000));
+  const r = await fetcher(`${BASE}/v10/finance/quoteSummary/${encodeURIComponent(symbol)}?modules=assetProfile&crumb=${encodeURIComponent(sess.crumb)}`,
+    { headers: { ...UA, cookie: sess.cookie }, signal: AbortSignal.timeout(15000) });
+  if (!r.ok) throw new Error(`sector HTTP ${r.status}`);
+  return toGics((await r.json())?.quoteSummary?.result?.[0]?.assetProfile?.sector);
+}
+
 // Finds the 🌐 stocks. Way A: the screener sorted by today's premarket change. Way B (if A fails or finds nothing):
 // the 500 most liquid stocks, checked one by one. Returns { picks, way, calls, note }.
 export async function findPremarketMovers({ fetcher = fetch, exclude = [], previous = [], nowSec = Math.floor(Date.now() / 1000), g = GLOBAL } = {}) {
@@ -112,6 +125,12 @@ export async function findPremarketMovers({ fetcher = fetch, exclude = [], previ
     }
     skipped = [];
     picks = pickGlobal(quotes, { exclude, previous, nowSec, g, skipped });
+  }
+  // the sector of each pick (Yahoo's screener rows don't carry it), so the sector limit applies to 🌐 stocks as well
+  for (const p of picks) {
+    if (p.q.sector) { p.q.sector = toGics(p.q.sector); continue; }
+    try { p.q.sector = await fetchSector(p.q.symbol, { fetcher, sess }); } catch { p.q.sector = null; }
+    calls++;
   }
   return { picks, way, calls, note, checked: quotes.length, earningsSkipped: skipped };
 }

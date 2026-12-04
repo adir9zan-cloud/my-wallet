@@ -314,6 +314,7 @@ async function main() {
   logRun({ date, ny: now.hm, ts: nowSec, mode, slot, text: messages.filter((m) => m.text).map((m) => m.text).join("\n---\n") }); // every run is kept
   writeSnapshot({ w, settings, state, journal, learning, date, now: now.hm, startCash: RULES.startingCash }); // DATA.md: everything in one file
   const telegramErrors = await deliver(messages, w);
+  if (telegramErrors.length && mode !== "settings") { state.telegramError = { ts: nowSec, ny: now.hm, mode, text: telegramErrors[0].slice(0, 200) }; saveState(state); } // kept so the cause can be checked later (no token in it)
   // the same events as app notifications: buys, sells, proposals, daily loss limit
   const notes = walletChanged ? notesFromRun(before, w, { halted: state.halted && !wasHalted }) : [];
   const pushErrors = [];

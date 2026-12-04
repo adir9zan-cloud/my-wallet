@@ -2,14 +2,27 @@
 // The bot token comes only from the TELEGRAM_BOT_TOKEN secret and is never printed.
 const cfg = () => ({ token: (process.env.TELEGRAM_BOT_TOKEN || "").trim(), chat: (process.env.TELEGRAM_CHAT_ID || "").trim() });
 
-export async function tg(method, body) {
+// Retries a network failure, a timeout, Telegram's "too many requests" (429, waiting what it asks) and its 5xx errors.
+// A refusal (400/401/403: bad chat, bad token, blocked bot) is not retried: it would only fail again.
+export async function tg(method, body, { fetcher = fetch, tries = 3, waitMs = 1500, sleep = (ms) => new Promise((r) => setTimeout(r, ms)) } = {}) {
   const { token } = cfg();
-  const res = await fetch(`https://api.telegram.org/bot${token}/${method}`, {
-    method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body),
-  });
-  const j = await res.json().catch(() => ({ ok: false, description: `HTTP ${res.status}` }));
-  if (!j.ok) throw new Error(`Telegram ${method}: ${j.description}`);
-  return j.result;
+  let last;
+  for (let i = 0; i < tries; i++) {
+    let res, j;
+    try {
+      res = await fetcher(`https://api.telegram.org/bot${token}/${method}`, {
+        method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body),
+        signal: AbortSignal.timeout(method === "getUpdates" ? ((body?.timeout ?? 0) + 15) * 1000 : 20000),
+      });
+      j = await res.json().catch(() => ({ ok: false, description: `HTTP ${res.status}` }));
+    } catch (e) { last = new Error(`Telegram ${method}: ${e.name === "TimeoutError" ? "no answer in time" : e.message}`); if (i < tries - 1) await sleep(waitMs * (i + 1)); continue; }
+    if (j.ok) return j.result;
+    last = new Error(`Telegram ${method}: ${j.description || `HTTP ${res.status}`}`);
+    const code = j.error_code ?? res.status;
+    if (code !== 429 && !(code >= 500)) break;
+    if (i < tries - 1) await sleep(Math.min(30, j.parameters?.retry_after ?? 0) * 1000 || waitMs * (i + 1));
+  }
+  throw last;
 }
 
 // Returns the message id (needed to remove buttons later), or null when Telegram is not configured.
