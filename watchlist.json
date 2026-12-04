@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-04",
+  "source": "sp500 (503 loaded, 5 chosen by the agent)",
+  "symbols": [
+    "AMAT",
+    "LRCX",
+    "KLAC",
+    "GEV",
+    "CPRT",
+    "BE",
+    "ECHO",
+    "HAS",
+    "DOCU",
+    "S",
+    "CGAU",
+    "VSXY",
+    "CGON"
+  ],
+  "reasons": {
+    "AMAT": "תחזית חזקה לציוד שבבים ל-2027 והמגזר התאושש בעבר; פער שלילי עשוי להציע כניסה לאחר ירידה",
+    "LRCX": "שדרוג חיובי של גולדמן ומומנטום בציוד שבבים; פער שלילי של 6% עם פוטנציאל ריבאונד",
+    "KLAC": "תחזית 2027 חיובית לציוד שבבים ו-BofA לא רואה האטה בביקוש; פער שלילי כהזדמנות לריבאונד",
+    "GEV": "הנהלה העלתה תחזית הזמנות ל-Q4, צבר הזמנות של 250 מיליארד דולר וחוק אנרגיה למרכזי נתונים",
+    "CPRT": "אחד הבודדים עם פער חיובי (3.5%) והוא מגזר שונה שמפזר סיכון",
+    "BE": "filled by code ranking",
+    "ECHO": "filled by code ranking",
+    "HAS": "filled by code ranking",
+    "DOCU": "🌐 premarket +9.95% · earnings just reported · Stock Market Today: Dow Rises, Nasdaq Tumbles Amid Jobs Report Stunner; OpenAI News Hits A",
+    "S": "🌐 premarket +8.52% · earnings just reported · SentinelOne Stock Has More Than Doubled Since April. Time to Take Profits?",
+    "CGAU": "🌐 premarket +5.44% · Kestrel Gold Reports Field Program Updates from Centerra Gold's 2026 Exploration Program a",
+    "VSXY": "🌐 premarket +5.34% · earnings just reported · UBS Upgrades Victoria's Secret to Buy From Neutral, Price Target is $110",
+    "CGON": "🌐 premarket +4.43% · CG Oncology Insider Bought Shares Worth $1,706,400, According to a Recent SEC Filing"
+  },
+  "global": [
+    {
+      "symbol": "DOCU",
+      "gap": 9.95,
+      "kept": false,
+      "sector": null,
+      "name": "DocuSign, Inc.",
+      "reason": "premarket +9.95% · earnings just reported · Stock Market Today: Dow Rises, Nasdaq Tumbles Amid Jobs Report Stunner; OpenAI News Hits A"
+    },
+    {
+      "symbol": "S",
+      "gap": 8.52,
+      "kept": false,
+      "sector": null,
+      "name": "SentinelOne, Inc.",
+      "reason": "premarket +8.52% · earnings just reported · SentinelOne Stock Has More Than Doubled Since April. Time to Take Profits?"
+    },
+    {
+      "symbol": "CGAU",
+      "gap": 5.44,
+      "kept": false,
+      "sector": null,
+      "name": "Centerra Gold Inc.",
+      "reason": "premarket +5.44% · Kestrel Gold Reports Field Program Updates from Centerra Gold's 2026 Exploration Program a"
+    },
+    {
+      "symbol": "VSXY",
+      "gap": 5.34,
+      "kept": false,
+      "sector": null,
+      "name": "Victorias Secret & Co.",
+      "reason": "premarket +5.34% · earnings just reported · UBS Upgrades Victoria's Secret to Buy From Neutral, Price Target is $110"
+    },
+    {
+      "symbol": "CGON",
+      "gap": 4.43,
+      "kept": false,
+      "sector": null,
+      "name": "CG Oncology, Inc.",
+      "reason": "premarket +4.43% · CG Oncology Insider Bought Shares Worth $1,706,400, According to a Recent SEC Filing"
+    }
+  ],
+  "sectors": {}
+}
