@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert";
+import { buildSnapshot } from "./snapshot.mjs";
 import { RULES } from "./rules.mjs";
 import { toMin } from "./schedule.mjs";
 import { freshState } from "./state.mjs";
@@ -452,7 +453,7 @@ test("v2: the scan uses the weight for today's market view and time of day", asy
 });
 
 // ---------- DATA.md ----------
-import { buildSnapshot } from "./snapshot.mjs";
+
 test("DATA.md: one file with settings, wallet, learning, decisions with agent votes, trades", async () => {
   const wd = world(); const ctx = ctxFor(wd, { auto: true }); ctx.journal = { entries: [] }; ctx.learning = defaultLearning();
   await runScan(ctx);
@@ -823,4 +824,44 @@ test("review: Telegram retries a network blip and a 429, but not a refusal", asy
   await assert.rejects(tg("sendMessage", { text: "x" }, { fetcher: refused, sleep }), /chat not found/); assert.equal(m, 1);
   const down = async () => { throw new TypeError("fetch failed"); };
   await assert.rejects(tg("sendMessage", {}, { fetcher: down, sleep }), /Telegram sendMessage: fetch failed/);
+});
+
+// ---------- every agent's vote and reason, kept with the deal ----------
+import { compactVotes, votesLine } from "./day.mjs";
+
+test("votes: a proposal carries all six agents (for and against, with reasons), the bear and the judge; they follow the trade", async () => {
+  const wd = world(); const base = wd.base;
+  wd.base = async (p, m) => {
+    const r = await base(p, m);
+    if (p.includes('"symbol":"AAA"') && p.includes('"action":"LONG" or "NONE"')) { const o = JSON.parse(r); o.why = o.action === "LONG" ? "מגמה חזקה" : "אין סיבה"; return JSON.stringify(o); }
+    return r;
+  };
+  const ctx = ctxFor(wd); ctx.journal = { entries: [] }; ctx.learning = defaultLearning();
+  const r = await runScan(ctx);
+  const v = ctx.w.proposals.AAA.votes;
+  assert.ok(v, r.lines.join("\n"));
+  assert.equal(Object.keys(v.agents).length, 6);
+  assert.deepEqual(Object.entries(v.agents).filter(([, x]) => x.vote).map(([a]) => a).sort(), ["momentum", "volume"]);
+  assert.equal(v.agents.momentum.why, "מגמה חזקה"); assert.equal(v.agents.news.why, "אין סיבה"); assert.equal(v.agents.news.vote, false);
+  assert.equal(v.bear, "bear"); assert.deepEqual([v.judge.action, v.judge.confidence], ["BUY", 8]); assert.equal(v.needed, RULES.minAgree);
+  const tgText = r.alerts.find((a) => a.proposal === "AAA").text;
+  assert.match(tgText, /For \(2\/6\): momentum, volume · Against: /); assert.match(tgText, /reason: in the app/);
+  const e = ctx.journal.entries.find((x) => x.symbol === "AAA"); assert.equal(e.detail.answers.news.why, "אין סיבה");
+  await runApprove({ ...ctx, nowSec: NOW + 60 }, `b1:ap|${ctx.w.proposals.AAA.id}|${NOW + 30}`);
+  assert.equal(ctx.w.positions.AAA.votes.agents.momentum.why, "מגמה חזקה");
+  assert.equal(ctx.w.log.find((x) => x.type === "buy" && x.symbol === "AAA").votes.judge.confidence, 8);
+  const md = buildSnapshot({ w: ctx.w, settings: ctx.settings, state: ctx.state, journal: ctx.journal, learning: ctx.learning, date: D, now: "10:05", startCash: 10000, historyDir: "/nonexistent" });
+  assert.match(md, /- news: אין סיבה/);
+});
+test("votes: a verdict reused from the last 30 minutes still has its votes; an auto trade keeps them", async () => {
+  const wd = world(); const ctx = ctxFor(wd, { auto: true }); ctx.journal = { entries: [] }; ctx.learning = defaultLearning();
+  await runScan(ctx);
+  assert.equal(Object.keys(ctx.w.positions.AAA.votes.agents).length, 6);
+  assert.ok(ctx.state.memory.AAA.decision.votes.agents.momentum.vote);
+});
+test("votes: compact form and the Telegram line handle failed agents and missing data", () => {
+  assert.equal(compactVotes(null), null); assert.equal(votesLine(null), "");
+  const v = compactVotes({ answers: { a: { action: "LONG", vote: true, confidence: 8, why: "x", evidence: ["1", "2", "3", "4"] }, b: { failed: true }, c: { action: "NONE", confidence: 2 } }, support: 1, bear: null, judge: null }, 2);
+  assert.deepEqual(v.agents.a.evidence, ["1", "2", "3"]); assert.equal(v.agents.c.vote, false); assert.equal(v.judge, null);
+  assert.equal(votesLine(v), "For (1/3): a · Against: c · No answer: b");
 });

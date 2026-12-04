@@ -43,7 +43,7 @@ export const METHODS = {
   breakout: "You trade the opening range breakout. orHigh and orLow are the high and low of the first 30 minutes. LONG only if orBreak is \"above\" and barsSinceOpen is at least 8. Put the stop at or just under orHigh (or orLow if the range is tight), never wider than the range. If orBreak is null or \"inside\", or the range is not complete yet, answer NONE.",
   volume: "You trade unusual volume. Look at relVol, the gap and the move since the open. High volume with price moving the same way supports a trade. High volume without price movement is a warning, not a signal. If relVol is null, answer NONE.",
 };
-const FORMAT = `Answer with JSON only: {"action":"LONG" or "NONE","confidence":0-10,"evidence":["short fact","short fact"],"entry":number,"stop":number,"target":number,"invalidation":"what cancels the idea"}
+const FORMAT = `Answer with JSON only: {"action":"LONG" or "NONE","confidence":0-10,"evidence":["short fact","short fact"],"entry":number,"stop":number,"target":number,"invalidation":"what cancels the idea","why":"one short sentence in Hebrew: why you say LONG or NONE"}
 NONE is the right answer most of the time. Use only numbers from the facts. Never invent prices.`;
 
 export const methodPrompt = (name, s, record) =>
@@ -97,7 +97,8 @@ export async function runPipeline(stock, market, ask = askClaude, methods = Obje
   const support = Math.round(votes.reduce((s, v) => s + weightOf(v.agent), 0) * 100) / 100;
   // every agent's answer, kept for the journal (what each one saw and said, not only the LONG votes)
   const answers = Object.fromEntries(raw.map(([n, o]) => [n, o ? { action: o.action ?? null, confidence: o.confidence ?? null, entry: o.entry ?? null, stop: o.stop ?? null, target: o.target ?? null,
-    evidence: (Array.isArray(o.evidence) ? o.evidence : []).slice(0, 3).map((x) => String(x).slice(0, 100)), weight: weightOf(n) } : { failed: true }]));
+    evidence: (Array.isArray(o.evidence) ? o.evidence : []).slice(0, 3).map((x) => String(x).slice(0, 100)), why: typeof o.why === "string" ? o.why.slice(0, 200) : null,
+    vote: validVote(o) && o.confidence >= 6, weight: weightOf(n) } : { failed: true }]));
   if (support < RULES.minAgree) {
     return { decision: { action: "PASS", reason: `${votes.length} of ${names.length} agents for it` }, votes, bear: null, support, answers };
   }

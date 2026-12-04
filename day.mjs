@@ -130,11 +130,28 @@ function expire(ctx, lines, alerts) {
   }
 }
 
+// Every agent's answer for one deal, kept with the proposal, the position and the trade (the app shows it).
+// detail = the journal detail of a fresh decision: { answers, support, bear, judge }.
+export function compactVotes(detail, needed = RULES.minAgree) {
+  if (!detail?.answers) return null;
+  const agents = Object.fromEntries(Object.entries(detail.answers).map(([a, x]) => [a, x.failed ? { failed: true }
+    : { action: x.action ?? null, vote: x.vote ?? (x.action === "LONG"), confidence: x.confidence ?? null, why: x.why ?? null, evidence: (x.evidence || []).slice(0, 3) }]));
+  const j = detail.judge;
+  return { agents, support: detail.support ?? null, needed, bear: detail.bear ? String(detail.bear).slice(0, 600) : null,
+    judge: j ? { action: j.action ?? null, confidence: j.confidence ?? null, reason: j.reason ?? null } : null };
+}
+// "For: momentum, volume · Against: news, levels" (the full reasons are in the app)
+export function votesLine(v) {
+  if (!v?.agents) return "";
+  const e = Object.entries(v.agents), yes = e.filter(([, x]) => x.vote).map(([a]) => a), no = e.filter(([, x]) => !x.vote && !x.failed).map(([a]) => a), off = e.filter(([, x]) => x.failed).map(([a]) => a);
+  return `For (${yes.length}/${e.length}): ${yes.join(", ") || "-"} · Against: ${no.join(", ") || "-"}${off.length ? ` · No answer: ${off.join(", ")}` : ""}`;
+}
+
 export function proposalText(sym, p) {
   const rr = (p.target - p.entry) / (p.entry - p.stop);
   return `🟡 Trade proposal (answer within 10 min)\n${p.hot ? "🔥 hot mover\n" : ""}${p.global ? "🌐 market-wide premarket mover\n" : ""}${sym} · LONG · ${p.qty} shares (~$${Math.round(p.qty * p.price)})\n` +
     `Entry ${p.entry} · Stop ${p.stop} · Target ${p.target}\nRisk ≈ $${Math.round((p.price - p.stop) * p.qty)} · reward/risk ${rr.toFixed(1)}\n` +
-    `Why: ${p.reason ?? ""}\nAgents: ${(p.agents || []).join(", ") || "-"}`;
+    `Why: ${p.reason ?? ""}\n${p.votes ? `${votesLine(p.votes)}\nEvery agent's reason: in the app` : `Agents: ${(p.agents || []).join(", ") || "-"}`}`;
 }
 
 // ---------- a scan ----------
@@ -243,7 +260,8 @@ export async function runScan(ctx) {
           ema20: trend.ema20, vwap: trend.vwap }); // extra context for the agents
         const r = await runPipeline(f, market, ctx.ask, ctx.methods, learn);
         if (ctx.ctl.hit) throw new AiLimitError("limit");
-        remember(state, s.symbol, s.price, { ...r.decision, agents: r.votes.map((v) => v.agent) }, nowSec);
+        const det = { answers: r.answers, support: r.support, bear: r.bear, judge: r.bear ? r.decision : null };
+        remember(state, s.symbol, s.price, { ...r.decision, agents: r.votes.map((v) => v.agent), votes: compactVotes(det) }, nowSec);
         decided.push({ stock: f, decision: r.decision, price: s.price, time: s.time, pick, votes: r.votes.map((v) => v.agent),
           detail: { answers: r.answers, support: r.support, bear: r.bear ? String(r.bear).slice(0, 600) : null,
             judge: r.bear ? { ...r.decision, agents: undefined } : null, market: { stance: market.stance, reason: market.reason },
@@ -296,6 +314,7 @@ export async function runScan(ctx) {
     if (!ordered && !d.cached) nearFromDecision(d, res);
     if (!ordered) { lines.push(`${tag}${res}${d.cached ? " (verdict from the last 30 min)" : ""}\n${reason}`); continue; }
     w.pending[sym].jid = jid;
+    w.pending[sym].votes = d.detail ? compactVotes(d.detail) : d.decision.votes ?? null; // every agent's answer, for the app
     w.pending[sym].src = globalSet.has(sym) ? "global" : hotSet.has(sym) ? "hot" : "morning"; // which list it came from
     if (settings.auto) {
       const p = w.pending[sym];
