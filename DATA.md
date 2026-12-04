@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-04 13:01 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-04 13:30 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.5% · daily loss limit 2% · max 5 trades a day
@@ -27,6 +27,7 @@ Now: judge confidence 7 · screen score 5 · trend margin 0% · skipping nothing
 - GEV · screen score 4 (needs 5) · plan 788.01/753.26/857.51 (standard) · open
 - VEEV 🔥 · below trend by 0.14% · plan 269.46/262.15/284.07 (standard) · open
 - VSXY 🌐 · screen score 6 (needs 7) · plan 76.27/70.39/88.03 (standard) · open
+- COHR 🔥 · screen score 6 (needs 7) · plan 254.25/235.39/291.98 (standard) · open
 
 ## Last 3 decisions (newest first)
 - 2026-12-04 DOCU 🌐 BELOW_TREND · screen 8 · late-morning
@@ -35,7 +36,7 @@ Now: judge confidence 7 · screen score 5 · trend margin 0% · skipping nothing
 
 ## Last trades
 
-## Today's reports (16 runs)
+## Today's reports (17 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -361,4 +362,27 @@ Market veto: no new buys.
 🎯 Near misses: VSXY🌐 (screen score 6 (needs 7))
 
 Data: snapshot of 510 stocks OK · Yahoo requests this scan: 15 · newest price 13:01 NY
+```
+
+### 13:30 NY · scan (scan-13:30)
+```
+🟢 AUTO ON · risk 0.5% · daily limit 2% · trades 0/5
+Scan 13:30 NY 2026-12-04 (simulated, sp500)
+🔥 Hot movers: SNDK (volume x1.39, +7.33% from open, gap -4.4%), VEEV (volume x1.3, +11.2% from open, gap -8.86%), COHR (volume x1.02, +3.46% from open, gap -8.99%)
+
+Screen (midday: needs 7+): DOCU🌐 8, S🌐 8, SNDK🔥 8, VEEV🔥 8, VSXY🌐 6, CGON🌐 6, COHR🔥 6, AMAT 5, LRCX 5, KLAC 5, CPRT 5, BE 5, GEV 3, ECHO 3, CGAU🌐 3, HAS 2
+
+DOCU🌐: below trend (price 88.89, EMA20 89.03, VWAP 90.16)
+
+S🌐: above trend (price 31.66, EMA20 31.11, VWAP 30.89)
+
+SNDK🔥: above trend (price 103.76, EMA20 102.77, VWAP 101.1)
+
+Market (view from 30 min ago): AGAINST_LONG. SPY and QQQ both gapped down, broke below the opening range, trade under VWAP, EMA20 and the 50-day SMA on heavy relative volume (3x and 6.7x), and QQQ is also below its 200-day, so intraday and trend conditions favor sellers.
+
+Market veto: no new buys.
+
+🎯 Near misses: COHR🔥 (screen score 6 (needs 7))
+
+Data: snapshot of 510 stocks OK · Yahoo requests this scan: 10 · newest price 13:30 NY
 ```
