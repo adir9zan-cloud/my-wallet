@@ -214,11 +214,11 @@ export function toQuote(q) {
   };
 }
 // One snapshot for many symbols, about 150 per request. Throws if it fails or takes longer than timeoutMs.
-export async function fetchQuotes(symbols, { fetcher = fetch, chunk = 150, timeoutMs = 20000 } = {}) {
+export async function fetchQuotes(symbols, { fetcher = fetch, chunk = 150, timeoutMs = 20000, sess = null } = {}) {
   const signal = AbortSignal.timeout(timeoutMs);
-  const sess = await yahooSession(fetcher, signal);
+  let calls = sess ? 0 : 2; // a session from earlier in this run is reused (cookie + crumb)
+  sess ||= await yahooSession(fetcher, signal);
   const out = {};
-  let calls = 2;
   for (let i = 0; i < symbols.length; i += chunk) {
     const list = symbols.slice(i, i + chunk).join(",");
     const res = await fetcher(`${BASE}/v7/finance/quote?symbols=${encodeURIComponent(list)}&crumb=${encodeURIComponent(sess.crumb)}`, { headers: { ...UA, cookie: sess.cookie }, signal });
@@ -228,7 +228,7 @@ export async function fetchQuotes(symbols, { fetcher = fetch, chunk = 150, timeo
     for (const q of j?.quoteResponse?.result || []) if (q?.symbol) out[q.symbol] = toQuote(q);
   }
   if (Object.keys(out).length < symbols.length * 0.5) throw new Error(`batch quote returned only ${Object.keys(out).length} of ${symbols.length}`);
-  return { quotes: out, calls };
+  return { quotes: out, calls, sess };
 }
 
 // Daily numbers that do not change during the day. Computed once per symbol per day and cached.

@@ -64,6 +64,17 @@ export function hotScore(q, minutesSinceOpen) {
   return { score, rvol: r(rvol), move: r(move), gap: r(gap) };
 }
 // Top n liquid movers that are not already in today's list (and are not the index ETFs).
+// Market breadth from the S&P 500 snapshot (no extra requests): how many stocks are up today and since the open.
+export function breadthOf(quotes, symbols) {
+  const qs = symbols.map((s) => quotes?.[s]).filter((q) => q && q.price > 0 && q.prevClose > 0 && q.open > 0 && q.symbol !== "SPY" && q.symbol !== "QQQ");
+  if (qs.length < 50) return null; // too few prices to say anything
+  const pct = (n) => Math.round((n / qs.length) * 100), r2 = (x) => Math.round(x * 100) / 100;
+  const chg = qs.map((q) => (q.price / q.prevClose - 1) * 100).sort((a, b) => a - b);
+  return { stocks: qs.length, upTodayPct: pct(qs.filter((q) => q.price > q.prevClose).length), upSinceOpenPct: pct(qs.filter((q) => q.price > q.open).length),
+    medianChangePct: r2(chg[Math.floor(chg.length / 2)]), downMoreThan2Pct: pct(chg.filter((x) => x < -2).length), upMoreThan2Pct: pct(chg.filter((x) => x > 2).length) };
+}
+export const breadthText = (b) => b ? `Breadth: ${b.upTodayPct}% of S&P stocks up today, ${b.upSinceOpenPct}% up since the open, median ${b.medianChangePct >= 0 ? "+" : ""}${b.medianChangePct}%` : "";
+
 export function pickHotMovers(quotes, exclude, minutesSinceOpen, n = 3) {
   const skip = new Set([...exclude, "SPY", "QQQ"]);
   return Object.values(quotes)

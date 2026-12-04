@@ -21,19 +21,23 @@ export const LEARN = {
   bounds: { minConfidence: [7, 9], screenMin: [5, 8], trendMarginPct: [0, 1] },
   step: { minConfidence: 1, screenMin: 1, trendMarginPct: 0.25 },
 };
-export const DEFAULT_PARAMS = { minConfidence: 7, screenMin: 5, trendMarginPct: 0, avoidBands: [] };
+export const DEFAULT_PARAMS = { minConfidence: 7, screenMin: 5, trendMarginPct: 0, avoidBands: [], be1R: false };
+// be1R: move the stop to the entry once a trade reaches +1R (an exit style, learned from real and shadow trades).
+LEARN.exitMinSamples = 30;   // trades (real + shadow) with both exit styles replayed, before the exit style may change
+LEARN.exitMinGainR = 0.1;    // the other style must be better by at least this much average R
 const BANDS = ["open", "late-morning", "midday", "late"];
 const FILE = "learning.json";
 const r2 = (x) => Math.round(x * 100) / 100;
 const days = (a, b) => (Date.parse(b) - Date.parse(a)) / 864e5;
 const clamp = (v, [lo, hi]) => Math.min(hi, Math.max(lo, v));
 
-export const defaultLearning = () => ({ params: { ...DEFAULT_PARAMS, avoidBands: [] }, weights: {}, ctxWeights: {}, combos: [], votes: {}, records: {}, lessons: [], trial: null, history: [], lastChange: null, updated: null, trades: 0, graded: 0 });
+export const defaultLearning = () => ({ params: { ...DEFAULT_PARAMS, avoidBands: [] }, weights: {}, ctxWeights: {}, combos: [], votes: {}, calls: {}, records: {}, lessons: [], trial: null, history: [], lastChange: null, updated: null, trades: 0, graded: 0, shadows: 0, exits: null });
 
 export function cleanParams(p) {
   const o = { ...DEFAULT_PARAMS, avoidBands: [] };
   for (const k of ["minConfidence", "screenMin", "trendMarginPct"]) { const v = Number(p?.[k]); if (Number.isFinite(v)) o[k] = clamp(v, LEARN.bounds[k]); }
   if (Array.isArray(p?.avoidBands)) o.avoidBands = p.avoidBands.filter((b) => BANDS.includes(b)).slice(0, LEARN.maxAvoid);
+  o.be1R = p?.be1R === true;
   return o;
 }
 export function loadLearning(file = FILE) {
@@ -43,7 +47,7 @@ export function loadLearning(file = FILE) {
     const obj = (x) => x && typeof x === "object" && !Array.isArray(x);
     // a damaged file never stops trading: every field is checked, anything wrong falls back to the default
     const weights = obj(l.weights) ? Object.fromEntries(Object.entries(l.weights).filter(([, v]) => Number.isFinite(v)).map(([k, v]) => [k, clamp(v, [0.5, 1.5])])) : {};
-    const trial = obj(l.trial) && ["minConfidence", "screenMin", "trendMarginPct", "avoidBands"].includes(l.trial.param) && typeof l.trial.date === "string" ? l.trial : null;
+    const trial = obj(l.trial) && ["minConfidence", "screenMin", "trendMarginPct", "avoidBands", "be1R"].includes(l.trial.param) && typeof l.trial.date === "string" ? l.trial : null;
     return {
       ...d, params: cleanParams(l.params), weights, trial,
       records: obj(l.records) ? Object.fromEntries(Object.entries(l.records).filter(([, v]) => typeof v === "string")) : {},
@@ -54,6 +58,8 @@ export function loadLearning(file = FILE) {
       ctxWeights: obj(l.ctxWeights) ? Object.fromEntries(Object.entries(l.ctxWeights).filter(([, v]) => obj(v)).map(([a, v]) => [a, Object.fromEntries(Object.entries(v).filter(([, x]) => Number.isFinite(x)).map(([k, x]) => [k, clamp(x, [0.5, 1.5])]))])) : {},
       combos: Array.isArray(l.combos) ? l.combos.filter((c) => obj(c) && typeof c.agents === "string") : [],
       votes: obj(l.votes) ? Object.fromEntries(Object.entries(l.votes).filter(([, v]) => obj(v) && Number.isFinite(v.n))) : {},
+      calls: obj(l.calls) ? Object.fromEntries(Object.entries(l.calls).filter(([, v]) => obj(v))) : {},
+      shadows: Number.isFinite(l.shadows) ? l.shadows : 0, exits: obj(l.exits) ? l.exits : null,
     };
   } catch { return defaultLearning(); }
 }
@@ -96,9 +102,43 @@ export function buildLessons(j) {
     const up = skipped.filter((e) => e.follow.retClose > 1).length;
     lines.push(`Skipped ideas: ${skipped.length}, ${Math.round((up / skipped.length) * 100)}% rose more than 1% by the close (average ${r2(skipped.reduce((s, e) => s + e.follow.retClose, 0) / skipped.length)}%)`);
   }
-  const records = {}, weights = {}, ctxWeights = {}, votes = {};
+  // shadow trades: every idea not taken, played out with its plan (simulated, labeled so)
+  const SH = j.entries.filter((e) => e.shadow && Number.isFinite(e.shadow.r)), sh = (list) => summarize(list.map((e) => ({ outcome: { r: e.shadow.r } })));
+  if (SH.length >= min) {
+    lines.push(line("Shadow trades (simulated: ideas not taken)", sh(SH)));
+    const by = (fn) => { const m = {}; for (const e of SH) { const k = fn(e); if (k != null) (m[k] ||= []).push(e); } return m; };
+    for (const [title, g] of Object.entries({ "judge confidence": by((e) => confBucket(e.judgeConf)), "decision": by((e) => e.action), "source": by((e) => sourceOf(e)) }))
+      for (const [k, list] of Object.entries(g)) if (list.length >= min) lines.push(line(`Shadow, ${title} ${k}`, sh(list)));
+  }
+  // exits: the same trades replayed with "as planned" and "stop to entry at +1R" (real trades and shadow trades)
+  const EX = [...T.filter((e) => e.exitSim).map((e) => e.exitSim), ...SH.filter((e) => Number.isFinite(e.shadow.rBE)).map((e) => ({ r: e.shadow.r, rBE: e.shadow.rBE }))];
+  const exits = EX.length ? { n: EX.length, plan: r2(EX.reduce((t, x) => t + x.r, 0) / EX.length), be1R: r2(EX.reduce((t, x) => t + x.rBE, 0) / EX.length) } : null;
+  if (exits && exits.n >= LEARN.exitMinSamples) lines.push(`Exits (${exits.n} real + simulated trades): as planned average ${exits.plan >= 0 ? "+" : ""}${exits.plan}R, stop to entry at +1R average ${exits.be1R >= 0 ? "+" : ""}${exits.be1R}R`);
+  const mfe = T.filter((e) => Number.isFinite(e.outcome.mfeR));
+  if (mfe.length >= min) {
+    const reached = mfe.filter((e) => e.outcome.mfeR >= 1), gaveBack = reached.filter((e) => e.outcome.r < 0.5);
+    lines.push(`Real trades reaching +1R: ${Math.round((reached.length / mfe.length) * 100)}%; of those, ${reached.length ? Math.round((gaveBack.length / reached.length) * 100) : 0}% ended below +0.5R`);
+  }
+  const records = {}, weights = {}, ctxWeights = {}, votes = {}, calls = {};
+  // every answer graded, LONG and NONE: did the stock win (its shadow trade, a real result, or +0.5% by the close)?
+  const wonOf = (e) => e.outcome && Number.isFinite(e.outcome.r) ? e.outcome.r > 0 : e.shadow && Number.isFinite(e.shadow.r) ? e.shadow.r > 0 : Number.isFinite(e.follow?.retClose) ? e.follow.retClose > 0.5 : null;
+  for (const e of j.entries) {
+    const won = e.detail?.answers ? wonOf(e) : null;
+    if (won == null) continue;
+    for (const [a, x] of Object.entries(e.detail.answers)) {
+      if (!x || x.failed) continue;
+      const c = (calls[a] ||= { longN: 0, longRight: 0, noneN: 0, noneMissed: 0 }), said = x.vote ?? (x.action === "LONG" && x.confidence >= 6);
+      if (said) { c.longN++; if (won) c.longRight++; } else { c.noneN++; if (won) c.noneMissed++; }
+    }
+  }
+  for (const c of Object.values(calls)) {
+    c.longPct = c.longN ? Math.round((c.longRight / c.longN) * 100) : null;
+    c.noneMissedPct = c.noneN ? Math.round((c.noneMissed / c.noneN) * 100) : null;
+    // balanced accuracy: right when saying LONG, and right when saying NONE, equally weighted
+    c.acc = c.longN && c.noneN ? Math.round(((c.longRight / c.longN + (1 - c.noneMissed / c.noneN)) / 2) * 100) : null;
+  }
   const w1 = (v) => Math.round(clamp(v, [0.5, 1.5]) * 10) / 10;
-  const agents = [...new Set(j.entries.flatMap((e) => e.votes || []))];
+  const agents = [...new Set([...j.entries.flatMap((e) => e.votes || []), ...j.entries.flatMap((e) => Object.keys(e.detail?.answers || {}))])];
   // every LONG vote is graded against what the price did by the close, traded or not (many more samples than trades)
   const graded = j.entries.filter((e) => !e.traded && (e.votes || []).length && Number.isFinite(e.follow?.retClose));
   for (const a of agents) {
@@ -119,9 +159,13 @@ export function buildLessons(j) {
         for (const e of mine) { const k = key(e); if (k) (by[k] ||= []).push(e); }
         for (const [k, list] of Object.entries(by)) if (list.length >= min) (ctxWeights[a] ||= {})[`${dim}:${k}`] = w1(1 + summarize(list).avgR);
       }
+    } else if (calls[a] && calls[a].acc != null && calls[a].longN >= 5 && calls[a].noneN >= 5 && calls[a].longN + calls[a].noneN >= LEARN.minVotes) {
+      weights[a] = Math.round(clamp(1 + (calls[a].acc - 50) / 100, [0.75, 1.25]) * 100) / 100; // all its calls, LONG and NONE (at most +-0.25)
     } else if (votes[a]?.n >= LEARN.minVotes) {
       weights[a] = Math.round(clamp(1 + votes[a].avgRet * 0.25, [0.75, 1.25]) * 100) / 100; // votes alone: smaller effect (at most +-0.25)
     }
+    const c = calls[a];
+    if (c && c.longN + c.noneN >= LEARN.minVotes && c.noneN >= 5) parts.push(`when you said NONE, the stock still won ${c.noneMissedPct}% of ${c.noneN} times${c.longN ? `; when you said LONG it won ${c.longPct}% of ${c.longN}` : ""}`);
     if (votes[a]?.n >= LEARN.minVotes) parts.push(`of ${votes[a].n} LONG calls that were not traded, the price rose more than 0.5% by the close ${votes[a].hit}% of the time (average ${votes[a].avgRet >= 0 ? "+" : ""}${votes[a].avgRet}%)`);
     if (parts.length) records[a] = parts.join("; ");
   }
@@ -135,7 +179,7 @@ export function buildLessons(j) {
   for (const c of combos.slice(0, 3)) lines.push(line(`Agents together ${c.agents}`, c));
   if (combos.length > 3) lines.push(line(`Weakest pair ${combos.at(-1).agents}`, combos.at(-1)));
   for (const [a, cw] of Object.entries(ctxWeights)) for (const [k, v] of Object.entries(cw)) if (Math.abs(v - (weights[a] ?? 1)) >= 0.3) lines.push(`${a} in ${k.replace(":", " ")}: vote weight ${v} (overall ${weights[a]})`);
-  return { lines, records, weights, ctxWeights, combos, votes, graded: graded.length, trades: T.length };
+  return { lines, records, weights, ctxWeights, combos, votes, calls, exits, shadows: SH.length, graded: graded.length, trades: T.length };
 }
 
 // The vote weight of one agent right now: its record in this market view and time of day if there is enough of it,
@@ -173,6 +217,12 @@ export function proposeChange(j, params, today) {
     const avg = r2(missed.reduce((s, e) => s + e.follow.retClose, 0) / missed.length);
     if (avg > 0.8) return { param: "minConfidence", from: p.minConfidence, to: p.minConfidence - 1, why: `${missed.length} BUY ideas at confidence ${p.minConfidence - 1} were blocked but rose ${avg}% on average by the close` };
   }
+  // exit style: real + shadow trades replayed both ways
+  const ex = buildExits(j);
+  if (ex && ex.n >= LEARN.exitMinSamples) {
+    if (!p.be1R && ex.be1R >= ex.plan + LEARN.exitMinGainR) return { param: "be1R", from: false, to: true, why: `${ex.n} real + simulated trades: moving the stop to the entry at +1R averaged ${ex.be1R}R vs ${ex.plan}R as planned` };
+    if (p.be1R && ex.plan >= ex.be1R + LEARN.exitMinGainR) return { param: "be1R", from: true, to: false, why: `${ex.n} real + simulated trades: as planned averaged ${ex.plan}R vs ${ex.be1R}R with the stop moved to the entry at +1R` };
+  }
   const recent = T.filter((e) => days(e.outcome.date, today) <= 14).length;
   if (recent < 2 && j.entries.some((e) => days(e.date, today) <= 14)) {
     if (p.minConfidence > DEFAULT_PARAMS.minConfidence) return { param: "minConfidence", from: p.minConfidence, to: p.minConfidence - 1, why: "almost no trades in 2 weeks: relaxing a stricter setting" };
@@ -182,7 +232,11 @@ export function proposeChange(j, params, today) {
   return null;
 }
 
-const fmt = (param, v) => param === "avoidBands" ? (v.length ? `skip ${v.join(", ")}` : "skip nothing")
+function buildExits(j) {
+  const EX = [...closedTrades(j).filter((e) => e.exitSim).map((e) => e.exitSim), ...j.entries.filter((e) => e.shadow && Number.isFinite(e.shadow.r) && Number.isFinite(e.shadow.rBE)).map((e) => ({ r: e.shadow.r, rBE: e.shadow.rBE }))];
+  return EX.length ? { n: EX.length, plan: r2(EX.reduce((t, x) => t + x.r, 0) / EX.length), be1R: r2(EX.reduce((t, x) => t + x.rBE, 0) / EX.length) } : null;
+}
+const fmt = (param, v) => param === "be1R" ? (v ? "stop to entry at +1R" : "exits as planned") : param === "avoidBands" ? (v.length ? `skip ${v.join(", ")}` : "skip nothing")
   : param === "trendMarginPct" ? `${v}% above trend` : param === "minConfidence" ? `judge confidence ${v}` : `screen score ${v}`;
 
 // The daily (close) and weekly run. allowChange: only the weekly run may change settings.
@@ -190,7 +244,7 @@ export function runLearning(j, L, today, { allowChange = false } = {}) {
   const messages = [];
   let judged = false;
   const b = buildLessons(j);
-  Object.assign(L, { lessons: b.lines, records: b.records, weights: b.weights, ctxWeights: b.ctxWeights, combos: b.combos, votes: b.votes, graded: b.graded, trades: b.trades, updated: today });
+  Object.assign(L, { lessons: b.lines, records: b.records, weights: b.weights, ctxWeights: b.ctxWeights, combos: b.combos, votes: b.votes, calls: b.calls, exits: b.exits, shadows: b.shadows, graded: b.graded, trades: b.trades, updated: today });
   const T = closedTrades(j);
   // a change on trial: keep it or undo it
   const markUndone = (t) => { const h = [...L.history].reverse().find((x) => x.type === "changed" && x.param === t.param && x.date === t.date); if (h) h.type = "changed (undone)"; };

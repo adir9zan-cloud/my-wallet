@@ -139,7 +139,8 @@ test("learning: stricter judge confidence when trades at the minimum lose and hi
 
 test("learning: settings stay inside fixed bounds whatever is in learning.json", () => {
   const p = cleanParams({ minConfidence: 3, screenMin: 99, trendMarginPct: 5, avoidBands: ["open", "midday", "late", "bogus"] });
-  assert.deepEqual(p, { minConfidence: 7, screenMin: 8, trendMarginPct: 1, avoidBands: ["open", "midday"] });
+  assert.deepEqual(p, { minConfidence: 7, screenMin: 8, trendMarginPct: 1, avoidBands: ["open", "midday"], be1R: false });
+  assert.equal(cleanParams({ be1R: "yes" }).be1R, false); assert.equal(cleanParams({ be1R: true }).be1R, true); // only a real true turns it on
 });
 
 test("learning: one change a week, 2-week trial, undone automatically when results get worse", () => {
@@ -937,4 +938,111 @@ test("review 3: a Yahoo bar with a missing high or low is skipped (it would look
   let sig;
   await getJson("https://x.test/a", { fetcher: async (u, o) => { sig = o.signal; return { ok: true, json: async () => ({}) }; } });
   assert.ok(sig instanceof AbortSignal);
+});
+
+// ---------- upgrades: shadow trades, exit style, NONE grading, breadth ----------
+import { simulate, planFor, gradeShadows, shadowLines } from "./shadow.mjs";
+import { breadthOf } from "./universe.mjs";
+import { marketPrompt } from "./agents.mjs";
+import { fillPending } from "./wallet.mjs";
+const bar = (t, o, h, l, c) => ({ t, o, h, l, c });
+test("shadow: the simulator checks the stop first, and 'stop to entry at +1R' turns a later stop-out into breakeven", () => {
+  const plan = { entry: 100, stop: 98, target: 104 };
+  assert.deepEqual(simulate(plan, [bar(1, 100, 104.5, 97.5, 101)], 0), { result: "stop", r: -1 });   // both in one bar: stop
+  assert.deepEqual(simulate(plan, [bar(1, 100, 104.2, 99, 104)], 0), { result: "target", r: 2 });
+  const path = [bar(1, 100, 102.1, 99.5, 102), bar(2, 102, 102.5, 97.9, 98)];                    // +1R, then down through the stop
+  assert.deepEqual(simulate(plan, path, 0), { result: "stop", r: -1 });
+  assert.deepEqual(simulate(plan, path, 0, { be1R: true }), { result: "breakeven", r: 0 });
+  assert.deepEqual(simulate(plan, [bar(1, 100, 101, 99, 101)], 0), { result: "flat", r: 0.5 });
+  assert.deepEqual(simulate(plan, [bar(1, 100, 101, 99, 101)], 5), { result: "flat", r: 0 });     // no bars after the idea
+  assert.equal(simulate({ entry: 100, stop: 101, target: 104 }, path, 0), null);
+});
+test("shadow: the plan is the judge's BUY, else an agent's LONG levels, else a standard plan from price and ATR", () => {
+  const ans = { momentum: { action: "LONG", entry: 50, stop: 49, target: 53 } };
+  assert.equal(planFor({ detail: { judge: { action: "BUY", entry: 10, stop: 9, target: 12 }, answers: ans } }).from, "judge");
+  assert.equal(planFor({ detail: { judge: { action: "PASS" }, answers: ans } }).from, "agent");
+  assert.deepEqual(planFor({ price: 100, atr: 2 }), { entry: 100, stop: 98.5, target: 103, from: "standard" });
+  assert.equal(planFor({ price: 100 }), null);
+});
+test("shadow: the close grades today's ideas not taken and replays real trades both ways; lessons label them simulated", async () => {
+  const wd = world(); const ctx = ctxFor(wd, { auto: true }); ctx.journal = { entries: [] }; ctx.learning = defaultLearning();
+  await runScan(ctx); // AAA bought, HOT/BBB recorded as ideas
+  const idea = ctx.journal.entries.find((e) => !e.traded && e.atr > 0);
+  assert.ok(idea, JSON.stringify(ctx.journal.entries.map((e) => [e.symbol, e.action, e.atr])));
+  const p = ctx.w.positions.AAA;
+  wd.data.bars5m = async (sym) => [bar(NOW + 300, 100, 200, 99.9, 150)]; // everything hits its target
+  const c = await runClose({ ...ctx, nowSec: NOW + 3600 });
+  assert.equal(idea.shadow.result, "target", JSON.stringify(idea.shadow)); assert.ok(idea.shadow.r > 0);
+  assert.ok(c.lines.some((l) => /👥 Shadow trades \(ideas not taken, simulated\): \d+ · would have won \d+/.test(l)), c.lines.join("\n"));
+  const te = ctx.journal.entries.find((e) => e.traded); assert.ok(te.exitSim, JSON.stringify(te)); assert.ok(!te.shadow, "real trades never get a shadow");
+  assert.ok(p);
+});
+test("exit style: enough real + shadow trades where 'stop to entry at +1R' wins turn it on (on trial); a position then uses it", () => {
+  const j = { entries: [] }, L = defaultLearning();
+  for (let i = 0; i < 30; i++) addEntry(j, { date: "2026-11-20", ts: NOW + i, symbol: `S${i}`, action: "PASS", price: 10, shadow: { r: i % 2 ? -1 : 0.5, rBE: i % 2 ? 0 : 0.5 } });
+  const m = runLearning(j, L, "2026-12-05", { allowChange: true }).messages;
+  assert.equal(L.params.be1R, true, JSON.stringify(m)); assert.match(m[0], /exits as planned → stop to entry at \+1R/);
+  assert.ok(L.lessons.some((l) => /Shadow trades \(simulated: ideas not taken\): 30 trades/.test(l)), L.lessons.join("\n"));
+  assert.ok(L.lessons.some((l) => /Exits \(30 real \+ simulated trades\): as planned average -0\.25R, stop to entry at \+1R average \+0\.25R/.test(l)), L.lessons.join("\n"));
+  applySettings({ risk: 0.5, loss: 2, trades: 5 }, false, L.params);
+  const w = fresh(); w.pending.X = { entry: 100, stop: 98, target: 104, date: D };
+  fillPending(w, "X", 100, D, 1000);
+  assert.equal(w.positions.X.be1R, true);
+  checkExit(w, "X", [bar(1300, 100, 102.2, 99.8, 102)], D);
+  assert.equal(w.positions.X.stop, w.positions.X.entry, "stop moved to the entry after +1R");
+  assert.match(checkExit(w, "X", [bar(1600, 101, 101.5, 99, 99.5)], D), /SOLD X/);
+  assert.equal(w.log.at(-1).exit, "breakeven");
+  applySettings({ risk: 0.5, loss: 2, trades: 5 }, false, null); // back to the default for the other tests
+});
+test("agents: NONE answers are graded too; an agent that wrongly says no often loses vote weight", () => {
+  const j = { entries: [] };
+  for (let i = 0; i < 40; i++) {
+    const won = i % 2 === 0; // half the stocks win
+    addEntry(j, { date: "2026-11-20", ts: NOW + i, symbol: `S${i}`, action: "PASS", price: 10, shadow: { r: won ? 1 : -1, rBE: 0 },
+      detail: { answers: { cautious: { action: "NONE", confidence: 2 }, sharp: { action: won ? "LONG" : "NONE", vote: won, confidence: won ? 8 : 2 }, broken: { failed: true } } } });
+  }
+  const b = buildLessons(j);
+  assert.deepEqual([b.calls.cautious.noneN, b.calls.cautious.noneMissedPct, b.calls.cautious.longN], [40, 50, 0]);
+  assert.deepEqual([b.calls.sharp.longPct, b.calls.sharp.noneMissedPct, b.calls.sharp.acc], [100, 0, 100]);
+  assert.equal(b.weights.sharp, 1.25); assert.equal(b.weights.cautious, undefined, "never said LONG: not enough to judge its weight");
+  assert.ok(!b.calls.broken, "a failed answer is not graded");
+  assert.match(b.records.sharp, /when you said NONE, the stock still won 0% of 20 times; when you said LONG it won 100% of 20/);
+});
+test("breadth: counted from the snapshot and given to the market agent", () => {
+  const q = {}; for (let i = 0; i < 60; i++) q[`S${i}`] = { symbol: `S${i}`, price: i < 45 ? 103 : 97, open: 100, prevClose: 100 };
+  const b = breadthOf(q, Object.keys(q));
+  assert.deepEqual([b.stocks, b.upTodayPct, b.upSinceOpenPct, b.medianChangePct, b.upMoreThan2Pct, b.downMoreThan2Pct], [60, 75, 75, 3, 75, 25]);
+  assert.equal(breadthOf(q, ["S1", "S2"]), null);
+  assert.match(marketPrompt([{ symbol: "SPY" }], b), /BREADTH \(all S&P 500 stocks right now, computed by code\): \{"stocks":60,"upTodayPct":75/);
+  assert.doesNotMatch(marketPrompt([{ symbol: "SPY" }], null), /BREADTH/);
+});
+import { fetchIntradayMovers } from "./global.mjs";
+test("hot movers: stocks moving across the whole market join the S&P snapshot; marked 🔥🌐, sector looked up once", async () => {
+  const wd = world(); let secCalls = 0;
+  wd.data.intraday = async () => ({ calls: 1, quotes: { WIDE: Q("WIDE", 60, 50, 49, 2e7, 3e6, NOW - 60), AAA: wd.quotes.AAA } });
+  wd.data.sector = async () => { secCalls++; return "Information Technology"; };
+  const dly = wd.data.daily; wd.data.daily = async (sym) => sym === "WIDE" ? ds(49) : dly(sym);
+  const ctx = ctxFor(wd); ctx.journal = { entries: [] }; ctx.learning = defaultLearning();
+  const r = await runScan(ctx);
+  assert.ok(r.lines.some((l) => /🔥 Hot movers: .*WIDE🌐 \(volume/.test(l)), r.lines.join("\n"));
+  assert.ok(r.lines.some((l) => /\+ 1 market-wide movers/.test(l)), "AAA is in the S&P 500, so only WIDE counts");
+  assert.equal(ctx.sectors.WIDE, "Information Technology"); assert.equal(ctx.cache.sectors.WIDE, "Information Technology");
+  await runScan({ ...ctx, nowSec: NOW + 600 }); assert.equal(secCalls, 1, "sector looked up once a day");
+  const e = ctx.journal.entries.find((x) => x.symbol === "WIDE"); if (e) assert.equal(e.wide, true);
+});
+test("hot movers: if the market-wide list fails, the S&P 500 alone is used and the report says so", async () => {
+  const wd = world(); wd.data.intraday = async () => { throw new Error("screener HTTP 500"); };
+  const ctx = ctxFor(wd); ctx.journal = { entries: [] }; ctx.learning = defaultLearning();
+  const r = await runScan(ctx);
+  assert.ok(r.lines.some((l) => /market-wide hot list failed \(screener HTTP 500\), S&P 500 only/.test(l)), r.lines.join("\n"));
+  assert.ok(r.lines.some((l) => /🔥 Hot movers: HOT/.test(l)));
+});
+test("hot movers: the screener rows are filtered (no ETF, no OTC, price, size, volume)", async () => {
+  const row = (o) => ({ symbol: "X", quoteType: "EQUITY", exchange: "NMS", regularMarketPrice: 30, marketCap: 5e9, regularMarketOpen: 29, regularMarketPreviousClose: 28, averageDailyVolume3Month: 2e6, regularMarketVolume: 1e6, ...o });
+  const rows = [row({ symbol: "OK1" }), row({ symbol: "ETF1", quoteType: "ETF" }), row({ symbol: "OTC1", exchange: "PNK" }), row({ symbol: "CHEAP", regularMarketPrice: 5 }),
+    row({ symbol: "SMALL", marketCap: 1e9 }), row({ symbol: "THIN", averageDailyVolume3Month: 2e5 })];
+  const fetcher = async (url) => ({ ok: true, json: async () => ({ finance: { result: [{ quotes: rows }] } }) });
+  const r = await fetchIntradayMovers({ fetcher, sess: { crumb: "c", cookie: "k" } });
+  assert.deepEqual(Object.keys(r.quotes), ["OK1"]); assert.equal(r.calls, 1, "the run's Yahoo login is reused");
+  assert.deepEqual([r.quotes.OK1.price, r.quotes.OK1.open, r.quotes.OK1.prevClose], [30, 29, 28]);
 });

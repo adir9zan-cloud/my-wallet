@@ -2,7 +2,7 @@
 // Found with Yahoo's screener; every stock is then checked here against the rules below, so a screener that
 // misbehaves can never let a wrong stock in. Yahoo gives no premarket volume, so liquidity (average daily volume
 // and market cap) stands in for it; real volume is checked by the scans after the open.
-import { BASE, UA, yahooSession } from "./data.mjs";
+import { BASE, UA, yahooSession, toQuote } from "./data.mjs";
 import { earningsInfo, earningsSoon } from "./earnings.mjs";
 
 export const GLOBAL = {
@@ -96,6 +96,24 @@ export async function fetchSector(symbol, { fetcher = fetch, sess } = {}) {
     { headers: { ...UA, cookie: sess.cookie }, signal: AbortSignal.timeout(15000) });
   if (!r.ok) throw new Error(`sector HTTP ${r.status}`);
   return toGics((await r.json())?.quoteSummary?.result?.[0]?.assetProfile?.sector);
+}
+
+// Intraday: stocks across the whole US market moving today (regular session), for the 🔥 hot movers.
+// One screener request sorted by today's % change; the same filters as the 🌐 morning list (price, volume, size,
+// NYSE/NASDAQ only, no ETF, no OTC). Returns { quotes (in the batch-quote shape), calls, sess }.
+export async function fetchIntradayMovers({ fetcher = fetch, sess = null, g = GLOBAL } = {}) {
+  let calls = 0;
+  if (!sess) { sess = await yahooSession(fetcher, AbortSignal.timeout(20000)); calls += 2; }
+  const rows = await fetchScreener(screenerBody("percentchange", { size: 100, g }), { fetcher, sess }); calls++;
+  const quotes = {};
+  for (const q of rows) {
+    if (!q || typeof q.symbol !== "string" || (q.quoteType && q.quoteType !== "EQUITY")) continue;
+    if (!g.exchanges.includes(q.exchange) || !(q.regularMarketPrice >= g.minPrice) || !((q.marketCap ?? 0) >= g.minCap)) continue;
+    const t = toQuote(q);
+    if (!(t.avgVolume >= g.minAvgVolume) || !(t.open > 0) || !(t.prevClose > 0)) continue;
+    quotes[q.symbol] = t;
+  }
+  return { quotes, calls, sess };
 }
 
 // Finds the 🌐 stocks. Way A: the screener sorted by today's premarket change. Way B (if A fails or finds nothing):

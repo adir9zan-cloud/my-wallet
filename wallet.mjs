@@ -67,8 +67,8 @@ export function fillPending(w, symbol, price, date, ts) {
   if (qty < 1) return `${symbol}: order cancelled, not enough cash`;
   const f = fee(qty, px);
   w.cash = r2(w.cash - qty * px - f);
-  w.positions[symbol] = { qty, entry: px, stop: p.stop, initStop: p.stop, jid: p.jid ?? null, target: p.target, date, agents: p.agents, buyFee: f, checkedTs: ts, sector: p.sector ?? null, last: px, lastTs: ts, openTs: ts, src: p.src ?? "morning", votes: p.votes ?? null, ...(p.against ? { against: true } : {}) };
-  w.log.push({ date, type: "buy", symbol, qty, price: px, fee: f, agents: p.agents, reason: p.reason, ts, jid: p.jid ?? null, src: p.src ?? "morning", stop: p.stop, target: p.target, votes: p.votes ?? null, ...(p.against ? { against: true } : {}) });
+  w.positions[symbol] = { qty, entry: px, stop: p.stop, initStop: p.stop, jid: p.jid ?? null, target: p.target, date, agents: p.agents, buyFee: f, checkedTs: ts, sector: p.sector ?? null, last: px, lastTs: ts, openTs: ts, src: p.src ?? "morning", votes: p.votes ?? null, ...(p.against ? { against: true } : {}), ...(p.wide ? { wide: true } : {}), ...(RULES.be1R ? { be1R: true } : {}) };
+  w.log.push({ date, type: "buy", symbol, qty, price: px, fee: f, agents: p.agents, reason: p.reason, ts, jid: p.jid ?? null, src: p.src ?? "morning", stop: p.stop, target: p.target, votes: p.votes ?? null, ...(p.against ? { against: true } : {}), ...(p.wide ? { wide: true } : {}) });
   return `BOUGHT ${qty} ${symbol} at ${px}, fee ${f}`;
 }
 
@@ -85,7 +85,7 @@ function sell(w, symbol, px, date, why, ts) {
     exit: why === "stop" && p.stop >= p.entry ? "breakeven" : why, entry: p.entry, initStop: p.initStop ?? p.stop, target: p.target ?? null,
     r: risk > 0 ? r2((px - p.entry) / risk) : null, ts: Number.isFinite(ts) ? ts : null, openTs: opened,
     heldMin: Number.isFinite(ts) && Number.isFinite(opened) ? Math.max(0, Math.round((ts - opened) / 60)) : null,
-    src: p.src ?? "morning", jid: p.jid ?? null, ...(p.against ? { against: true } : {}) });
+    src: p.src ?? "morning", jid: p.jid ?? null, ...(p.against ? { against: true } : {}), ...(p.wide ? { wide: true } : {}) });
   return `SOLD ${symbol} at ${px} (${why}), net ${pnl}$`;
 }
 
@@ -97,6 +97,9 @@ export function checkExit(w, symbol, bars, date) {
     if (b.t <= p.checkedTs) continue;
     if (b.l <= p.stop) return sell(w, symbol, r2(Math.min(p.stop, b.o) * (1 - RULES.slippagePct / 100)), date, "stop", b.t);
     if (b.h >= p.target) return sell(w, symbol, r2(Math.max(p.target, b.o)), date, "target", b.t);
+    // learned exit style: once the price reached +1R, the stop moves to the entry (from the next bar, like the simulation)
+    const risk = p.entry - (p.initStop ?? p.stop);
+    if (p.be1R && risk > 0 && p.stop < p.entry && b.h >= p.entry + risk) p.stop = p.entry;
     p.checkedTs = b.t;
   }
   return null;

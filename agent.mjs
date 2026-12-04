@@ -12,7 +12,7 @@ import { loadState, saveState } from "./state.mjs";
 import { loadJournal, saveJournal, logRun } from "./journal.mjs";
 import { writeSnapshot } from "./snapshot.mjs";
 import { loadExpiries, expiryWarnings } from "./watchdog.mjs";
-import { findPremarketMovers, reasonFor, GLOBAL } from "./global.mjs";
+import { findPremarketMovers, reasonFor, GLOBAL, fetchIntradayMovers, fetchSector } from "./global.mjs";
 import { sendPush, notesFromRun, loadSubs, saveSubs, cleanSub } from "./push.mjs";
 import { detectIssues, dueIssues } from "./issues.mjs";
 import { loadLearning, saveLearning, runLearning, undoLast, bySource } from "./learn.mjs";
@@ -122,8 +122,11 @@ export async function morningPick(date, ask, deps = {}) {
 
 // ---- 4. the modes ----
 export { sendTelegram };
+let yahooSess = null; // one Yahoo login (cookie + crumb) per run, shared by the snapshot, the screener and sector lookups
 const realData = {
-  quotes: (syms) => fetchQuotes(syms),
+  quotes: async (syms) => { const r = await fetchQuotes(syms, { sess: yahooSess }); yahooSess = r.sess; return r; },
+  intraday: async () => { const r = await fetchIntradayMovers({ sess: yahooSess }); yahooSess = r.sess; return r; },
+  sector: (sym) => fetchSector(sym, { sess: yahooSess ?? undefined }),
   daily: (sym, today) => fetchDailyStats(sym, today),
   bars5m: async (sym) => (await fetchBars(sym, "1d", "5m")).bars,
   lastPrice: (sym) => fetchLastPrice(sym),
