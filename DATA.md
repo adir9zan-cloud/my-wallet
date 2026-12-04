@@ -19,10 +19,16 @@ Now: judge confidence 7 · screen score 5 · trend margin 0% · skipping nothing
 
 ## Last trades
 
-## Today's reports (1 runs)
+## Today's reports (2 runs)
 
 ### 19:25 NY · settings
 ```
 🔔 App notifications are ON.
+🟢 AUTO ON · risk 0.5% · daily limit 2% · trades 0/5
+```
+
+### 19:25 NY · settings
+```
+🔔 Test notification sent to 1 phone(s).
 🟢 AUTO ON · risk 0.5% · daily limit 2% · trades 0/5
 ```
