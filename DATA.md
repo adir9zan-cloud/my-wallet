@@ -1,12 +1,12 @@
 # Paper wallet: all data
-Updated 2026-12-04 14:30 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-04 14:43 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
-Auto-trade ON · risk 0.5% · daily loss limit 2% · max 5 trades a day
+Auto-trade ON · risk 0.5% · daily loss limit 2% · max 8 trades a day
 
 ## Wallet
 Value $9995.86 (-0.04% since the start) · cash $8680.99 · realized $0.00 · 0 closed trades, 0 wins
-Today: -0.04% (limit -2%) · 1/5 trades · 28 AI calls
+Today: -0.04% (limit -2%) · 1/8 trades · 28 AI calls
 
 ## Open positions (1)
 - S: 41 @ 32.11 · now 32.07 (14:30 NY) · open $-4.14 -0.03R · stop 30.9 · target 34.5 · agents momentum, strength, breakout, volume
@@ -65,7 +65,7 @@ Now: judge confidence 7 · screen score 5 · trend margin 0% · skipping nothing
 ## Last trades
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (21 runs)
+## Today's reports (22 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -537,4 +537,10 @@ Market veto, except strong stocks: SNDK🔥 +10.11% vs SPY, VEEV🔥 +12.16% vs 
 Open: S -4.14$ (-0.03R)
 
 Data: snapshot of 510 stocks OK · Yahoo requests this scan: 10 · newest price 14:30 NY
+```
+
+### 14:43 NY · settings
+```
+⚙️ Settings saved. They apply from the next scan.
+🟢 AUTO ON · risk 0.5% · daily limit 2% · trades 1/8
 ```
