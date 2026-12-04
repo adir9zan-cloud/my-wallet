@@ -258,6 +258,7 @@ export async function runScan(ctx) {
     });
     if (!ordered) { lines.push(`${tag}${res}${d.cached ? " (verdict from the last 30 min)" : ""}\n${reason}`); continue; }
     w.pending[sym].jid = jid;
+    w.pending[sym].src = globalSet.has(sym) ? "global" : hotSet.has(sym) ? "hot" : "morning"; // which list it came from
     if (settings.auto) {
       const p = w.pending[sym];
       const f = fillPending(w, sym, d.price, date, d.time ?? nowSec);
@@ -314,7 +315,7 @@ export async function runClose(ctx) {
   if (!stocks.SPY?.time || ctx.nowSec - stocks.SPY.time > 180 * 60) return { lines: ["No trading data today (holiday?). Nothing done.", ...failed], alerts, noData: true };
   await checkExits(ctx, stocks, lines, failed);
   const beforeFlat = structuredClone(w.positions);
-  if (RULES.flatAtClose) for (const sym of Object.keys(w.positions)) { const s = stocks[sym]; if (s) { const c = sellAtClose(w, sym, s.price, date); if (c) lines.push(c); } }
+  if (RULES.flatAtClose) for (const sym of Object.keys(w.positions)) { const s = stocks[sym]; if (s) { const c = sellAtClose(w, sym, s.price, date, s.time ?? ctx.nowSec); if (c) lines.push(c); } }
   recordExits(J(ctx), w, beforeFlat, date);
   cancelPending(w);
   const prices = Object.fromEntries(Object.values(stocks).map((s) => [s.symbol, s.price]));

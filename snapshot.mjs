@@ -39,7 +39,7 @@ export function buildSnapshot({ w, settings, state, journal, learning, date, now
       `${e.outcome ? ` · RESULT ${signed(e.outcome.r)}R (${e.outcome.why}, ${money(e.outcome.pnl)})` : ""}${e.follow?.retClose != null ? ` · price by close ${signed(e.follow.retClose)}%` : ""}` +
       `${ans ? `\n  agents: ${ans}` : ""}${d?.judge?.reason ? `\n  judge: ${d.judge.reason}` : ""}${e.gate && !/ORDER/.test(e.gate) ? `\n  gate: ${e.gate}` : ""}`);
   }
-  out.push("", `## Last trades`, ...w.log.slice(-30).reverse().map((x) => `- ${x.date} ${x.type.toUpperCase()} ${x.symbol} ${x.qty} @ ${x.price}${x.type === "sell" ? ` (${x.why}) net ${money(x.pnl)}` : ""}`));
+  out.push("", `## Last trades`, ...w.log.slice(-30).reverse().map((x) => `- ${x.date} ${x.type.toUpperCase()} ${x.symbol} ${x.qty} @ ${x.price}${x.type === "sell" ? ` (${x.exit ?? x.why}) net ${money(x.pnl)}${x.r != null ? ` ${signed(x.r)}R` : ""}${x.heldMin != null ? ` · held ${x.heldMin} min` : ""}` : ""}${x.src === "global" ? " 🌐" : x.src === "hot" ? " 🔥" : ""}`));
   // today's reports, from the run log
   try {
     const f = `${historyDir}/runs-${date.slice(0, 7)}.jsonl`;

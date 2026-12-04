@@ -65,18 +65,25 @@ export function fillPending(w, symbol, price, date, ts) {
   if (qty < 1) return `${symbol}: order cancelled, not enough cash`;
   const f = fee(qty, px);
   w.cash = r2(w.cash - qty * px - f);
-  w.positions[symbol] = { qty, entry: px, stop: p.stop, initStop: p.stop, jid: p.jid ?? null, target: p.target, date, agents: p.agents, buyFee: f, checkedTs: ts, sector: p.sector ?? null, last: px, lastTs: ts };
-  w.log.push({ date, type: "buy", symbol, qty, price: px, fee: f, agents: p.agents, reason: p.reason });
+  w.positions[symbol] = { qty, entry: px, stop: p.stop, initStop: p.stop, jid: p.jid ?? null, target: p.target, date, agents: p.agents, buyFee: f, checkedTs: ts, sector: p.sector ?? null, last: px, lastTs: ts, openTs: ts, src: p.src ?? "morning" };
+  w.log.push({ date, type: "buy", symbol, qty, price: px, fee: f, agents: p.agents, reason: p.reason, ts, jid: p.jid ?? null, src: p.src ?? "morning", stop: p.stop, target: p.target });
   return `BOUGHT ${qty} ${symbol} at ${px}, fee ${f}`;
 }
 
-function sell(w, symbol, px, date, why) {
+// The sell row carries the whole trade (entry, first stop, R, time held, why it ended), so the app can show one row per trade.
+// exit: stop / target / breakeven (the stop had been moved to the entry) / close.
+function sell(w, symbol, px, date, why, ts) {
   const p = w.positions[symbol];
   const f = fee(p.qty, px);
   const pnl = r2((px - p.entry) * p.qty - p.buyFee - f);
   w.cash = r2(w.cash + p.qty * px - f);
   delete w.positions[symbol];
-  w.log.push({ date, type: "sell", symbol, qty: p.qty, price: px, fee: f, pnl, why, agents: p.agents });
+  const risk = p.entry - (p.initStop ?? p.stop), opened = p.openTs ?? null;
+  w.log.push({ date, type: "sell", symbol, qty: p.qty, price: px, fee: f, pnl, why, agents: p.agents,
+    exit: why === "stop" && p.stop >= p.entry ? "breakeven" : why, entry: p.entry, initStop: p.initStop ?? p.stop, target: p.target ?? null,
+    r: risk > 0 ? r2((px - p.entry) / risk) : null, ts: Number.isFinite(ts) ? ts : null, openTs: opened,
+    heldMin: Number.isFinite(ts) && Number.isFinite(opened) ? Math.max(0, Math.round((ts - opened) / 60)) : null,
+    src: p.src ?? "morning", jid: p.jid ?? null });
   return `SOLD ${symbol} at ${px} (${why}), net ${pnl}$`;
 }
 
@@ -86,15 +93,15 @@ export function checkExit(w, symbol, bars, date) {
   if (!p) return null;
   for (const b of bars) {
     if (b.t <= p.checkedTs) continue;
-    if (b.l <= p.stop) return sell(w, symbol, r2(Math.min(p.stop, b.o) * (1 - RULES.slippagePct / 100)), date, "stop");
-    if (b.h >= p.target) return sell(w, symbol, r2(Math.max(p.target, b.o)), date, "target");
+    if (b.l <= p.stop) return sell(w, symbol, r2(Math.min(p.stop, b.o) * (1 - RULES.slippagePct / 100)), date, "stop", b.t);
+    if (b.h >= p.target) return sell(w, symbol, r2(Math.max(p.target, b.o)), date, "target", b.t);
     p.checkedTs = b.t;
   }
   return null;
 }
 
-export const sellAtClose = (w, symbol, price, date) =>
-  w.positions[symbol] ? sell(w, symbol, r2(price * (1 - RULES.slippagePct / 100)), date, "close") : null;
+export const sellAtClose = (w, symbol, price, date, ts) =>
+  w.positions[symbol] ? sell(w, symbol, r2(price * (1 - RULES.slippagePct / 100)), date, "close", ts) : null;
 export const cancelPending = (w) => { for (const k of Object.keys(w.pending)) delete w.pending[k]; };
 
 // Value now: each position at this run's price, else the last saved price, else the buy price.

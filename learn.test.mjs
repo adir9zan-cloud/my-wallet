@@ -599,7 +599,7 @@ test("🌐 in the scans: marked in the report, recorded with its own source, and
 });
 
 // ---------- live value of open positions and the "Today" numbers ----------
-import { equity, openPnl, markPositions } from "./wallet.mjs";
+import { equity, openPnl, markPositions, checkExit } from "./wallet.mjs";
 const r2t = (x) => Math.round(x * 100) / 100;
 test("live value: a scan saves each position's price and time; value, open P&L and R use it", async () => {
   const wd = world(); const ctx = ctxFor(wd, { auto: true }); ctx.journal = { entries: [] }; ctx.learning = defaultLearning();
@@ -635,4 +635,31 @@ test("today: the daily loss limit uses the same live value the app shows", async
   const r = await runScan(ctx);
   assert.equal(ctx.state.halted, true); assert.equal(ctx.state.mark.dayPct, -2.25);
   assert.ok(r.lines.some((l) => /🛑 Daily loss limit: down 2\.25%/.test(l)), r.lines.join("\n"));
+});
+
+// ---------- one row per trade: the sell row carries the whole trade ----------
+test("trade rows: the sell row has entry, first stop, R, time held, exit and source", async () => {
+  const wd = world(); const ctx = ctxFor(wd, { auto: true }); ctx.journal = { entries: [] }; ctx.learning = defaultLearning();
+  ctx.today.global = ["AAA"]; // as if AAA were a 🌐 pick this morning
+  await runScan(ctx);
+  const p = ctx.w.positions.AAA, buy = ctx.w.log.find((x) => x.type === "buy");
+  assert.deepEqual([p.src, buy.src, buy.ts, buy.jid], ["global", "global", p.openTs, p.jid]);
+  const risk = p.entry - p.initStop;
+  wd.quotes.AAA.price = r2t(p.entry + 0.5 * risk); wd.quotes.AAA.time = NOW + 3600;
+  await runClose({ ...ctx, nowSec: NOW + 3700 });
+  const s = ctx.w.log.find((x) => x.type === "sell");
+  assert.equal(s.exit, "close"); assert.equal(s.src, "global"); assert.equal(s.entry, p.entry); assert.equal(s.initStop, p.initStop);
+  assert.equal(s.ts, NOW + 3600); assert.equal(s.heldMin, Math.round((NOW + 3600 - p.openTs) / 60));
+  assert.ok(Math.abs(s.r - 0.5) < 0.05, String(s.r)); assert.equal(s.jid, p.jid);
+});
+test("trade rows: a stop hit after the stop was moved to the entry is a breakeven exit", () => {
+  const w = fresh(); w.cash = 9000;
+  w.positions.X = { qty: 10, entry: 100, stop: 100, initStop: 96, target: 110, buyFee: 2.5, checkedTs: 0, openTs: 0, src: "hot" };
+  checkExit(w, "X", [{ t: 600, o: 100.5, h: 101, l: 99.9, c: 100 }], D);
+  const s = w.log.at(-1);
+  assert.deepEqual([s.exit, s.why, s.src, s.heldMin], ["breakeven", "stop", "hot", 10]);
+  assert.ok(Math.abs(s.r) < 0.02);
+  w.positions.Y = { qty: 10, entry: 100, stop: 96, initStop: 96, target: 110, buyFee: 2.5, checkedTs: 0 };
+  checkExit(w, "Y", [{ t: 60, o: 99, h: 99, l: 95, c: 95 }], D);
+  assert.deepEqual([w.log.at(-1).exit, w.log.at(-1).src, w.log.at(-1).heldMin], ["stop", "morning", null]); // an old position without a start time
 });
