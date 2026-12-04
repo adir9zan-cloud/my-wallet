@@ -19,9 +19,10 @@
     "scan-13:30",
     "scan-14:00",
     "scan-14:30",
-    "scan-14:45"
+    "scan-14:45",
+    "scan-15:00"
   ],
-  "aiCalls": 35,
+  "aiCalls": 41,
   "aiLimitHits": 0,
   "market": {
     "stance": "AGAINST_LONG",
@@ -210,8 +211,8 @@
       }
     },
     "VEEV": {
-      "ts": 1796411777,
-      "price": 271.04,
+      "ts": 1796414457,
+      "price": 272.43,
       "decision": {
         "action": "PASS",
         "reason": "0 of 6 agents for it",
@@ -221,67 +222,67 @@
             "momentum": {
               "action": "NONE",
               "vote": false,
-              "confidence": 3,
-              "why": "המחיר מתחת לממוצע 50 יום, התנועה היא התאוששות אחרי דוח ולא המשך מגמה, והשוק נגד לונגים, לכן אין עסקה.",
+              "confidence": 4,
+              "why": "המניה מתחת לממוצע 50 יום, והעלייה היא התאוששות אחרי פער שלילי בדוחות ולא המשך מגמה, ולכן אין כניסה ללונג כשהשוק נגד.",
               "evidence": [
-                "Price 271.04 is below the 50-day average (293.66), though above the 200-day (219.24)",
-                "Move is a post-earnings gap recovery: gapped -8.86% and rallied 11.19% from the open, not a clean tr",
-                "Price is still inside the opening range (orHigh 274.03), with no breakout"
+                "Price 272.42 is below the 50-day SMA of 293.66, so it is not a clean uptrend",
+                "Above the 200-day SMA of 219.24 (+24.26%), but still 16% below the 52-week high of 325.99",
+                "Gap down of -8.86% on earnings, then +11.75% recovery since the open, which is a rebound and not a t"
               ]
             },
             "levels": {
               "action": "NONE",
               "vote": false,
               "confidence": 3,
-              "why": "המחיר כבר רץ 11% מהפתיחה, נמצא בתוך טווח הפתיחה ומתחת ל-sma50, והשוק נגד לונגים, ולכן אין סטאפ נקי.",
+              "why": "אין כאן פריצה נקייה או ריטסט מוכח: המחיר כבר רחוק מהרמה, מתחת ל-SMA50, והשוק נגד לונגים, ולכן עדיף לא לסחור.",
               "evidence": [
-                "Price 271.04 is only just above prevHigh 269.96, after an 11% run from the open, so this is a late e",
-                "Price is inside the opening range (orHigh 274.03, orLow 242.35), with no break",
-                "Price is below sma50 293.66, which is overhead resistance"
+                "Price 272.42 is already well above prevHigh 269.96, after a gap down of -8.86% and a +11.75% move fr",
+                "Price is inside the opening range (orLow 242.35 to orHigh 274.03), just under orHigh, with no clean ",
+                "Price is below sma50 293.66, which is overhead resistance about 7.8% away"
               ]
             },
             "news": {
               "action": "NONE",
               "vote": false,
               "confidence": 2,
-              "why": "אין קטליזטור חדש וחשוב: הדוחות כבר תומחרו בתנועה חדה, הכותרות הן רק עדכוני מחיר יעד קלים, והשוק נגד לונגים.",
+              "why": "הקטליזטור היחיד (דוחות) כבר תומחר בתנועה חדה של כ-12%, והכותרות חסרות חשיבות והשוק נגד לונגים, ולכן אין עסקה.",
               "evidence": [
-                "Earnings were reported 12-03; the price already moved +11.19% from the open after an -8.86% gap, so ",
-                "Headlines are only minor price target adjustments (Canaccord $315 to $300, Citigroup $273 to $276) a",
-                "Market is against new longs and the price is inside the opening range (orBreak inside)"
+                "The only catalyst is the Q3 earnings report, which came out 12-03 after the close, and the price alr",
+                "Headlines are only minor analyst price target changes ($300 from $315, $276 from $273) and routine i",
+                "The market is against new longs and the price is inside the opening range (orBreak inside), so a tra"
               ]
             },
             "strength": {
               "action": "NONE",
               "vote": false,
-              "confidence": 4,
-              "why": "VEEV חזקה מאוד מול SPY ומעל ממוצע 200, אבל המחיר מתחת ל-SMA50 עדיין בתוך טווח הפתיחה והשוק נגד לונגים, ולכן אין ביטחון מספיק (8) לכניסה.",
+              "confidence": 6,
+              "why": "המניה מכה את SPY בבירור והפכה את הגאפ, אבל היא עדיין בתוך טווח הפתיחה, מתחת ל-SMA50 והשוק נגד לונגים, אז אין מספיק ביטחון לכניסה אחרי שהמהלך כבר רץ.",
               "evidence": [
-                "vsSpyPct +11.83% and movePct +11.19% post-earnings gap recovery",
-                "aboveSma200Pct 23.63% but price below sma50 (271.04 vs 293.66)",
-                "orBreak inside: price below orHigh 274.03"
+                "vsSpyPct +12.55: clearly beats SPY, gap down -8.86% fully reversed to above prevClose",
+                "Price 272.42 is above VWAP 269 and EMA20 271.26, and 24.26% above SMA200",
+                "Price is still below SMA50 293.66 and inside the opening range (orHigh 274.03), with no breakout"
               ]
             },
             "breakout": {
               "action": "NONE",
               "vote": false,
               "confidence": 0,
-              "why": "המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל orHigh, והשוק נגד פוזיציות לונג, ולכן אין עסקה.",
+              "why": "המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל orHigh, וגם השוק נגד פוזיציות לונג, ולכן אין עסקה.",
               "evidence": [
                 "orBreak is inside, not above",
-                "Price 271.04 is below orHigh 274.03",
-                "Market is against new longs today"
+                "price 272.42 is below orHigh 274.03",
+                "barsSinceOpen 67 meets the minimum but there is no breakout"
               ]
             },
             "volume": {
               "action": "NONE",
               "vote": false,
               "confidence": 3,
-              "why": "אין כאן סיגנל נקי: המחיר רק סגר את הגאפ אחרי הדוחות, נשאר בתוך טווח הפתיחה, והשוק נגד לונגים, ולכן עדיף לא להיכנס.",
+              "why": "הנפח גבוה והמחיר עולה, אבל זה בעיקר סגירת גאפ למטה, המחיר עדיין בתוך טווח הפתיחה והשוק נגד לונגים, ולכן אין ביטחון מספיק לעסקה.",
               "evidence": [
-                "relVol 1.88 is elevated and the move since open is +11.19%, but the gap was -8.86% from a post-earni",
-                "Price 271.04 is inside the opening range (orHigh 274.03, orLow 242.35), with no breakout",
-                "Price is only slightly above VWAP 268.47 and EMA20 269.94, and well below SMA50 293.66"
+                "relVol 2.05 with price +11.75% since open supports direction, but the move is mostly a recovery from",
+                "Price 272.42 is still inside the opening range (orHigh 274.03), with no breakout",
+                "Market is against new longs; strict threshold of confidence 8 is not met"
               ]
             }
           },
@@ -296,9 +297,9 @@
   "dayStartEquity": 10000,
   "halted": false,
   "mark": {
-    "ts": 1796413546,
-    "equity": 9991.76,
-    "dayPct": -0.08
+    "ts": 1796414457,
+    "equity": 9995.86,
+    "dayPct": -0.04
   },
   "alerts": {
     "telegram": 1796398254
