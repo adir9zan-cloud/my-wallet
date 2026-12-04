@@ -12,6 +12,7 @@ import { loadState, saveState } from "./state.mjs";
 import { loadJournal, saveJournal, logRun } from "./journal.mjs";
 import { writeSnapshot } from "./snapshot.mjs";
 import { loadExpiries, expiryWarnings } from "./watchdog.mjs";
+import { sendPush, notesFromRun, loadSubs, saveSubs, cleanSub } from "./push.mjs";
 import { loadLearning, saveLearning, runLearning, undoLast } from "./learn.mjs";
 import { makeAsk } from "./ai.mjs";
 import { sendTelegram, removeButtons } from "./telegram.mjs";
@@ -162,6 +163,7 @@ async function main() {
   }
   const w = load();
   w.proposals ||= {};
+  const before = structuredClone(w), wasHalted = !!state.halted; // to notify the app about what this run changed
   const tuning = loadTuning();
   let universe = [], sectors = { SPY: "ETF", QQQ: "ETF" };
   try { universe = loadUniverse(); sectors = sectorMap(universe); } catch (e) { console.log(`sp500.json: ${e.message}`); }
@@ -186,6 +188,22 @@ async function main() {
     walletChanged = !out.noData;
   } else if (mode === "approve") {
     out = await runApprove(ctx, process.env.IN_ID);
+  } else if (mode === "settings" && process.env.IN_PUSH) {
+    // notifications: the app sends its address ("on"), asks for a test, or turns them off
+    const v = process.env.IN_PUSH.trim();
+    let text;
+    if (v === "off") { saveSubs([]); text = "🔕 App notifications are OFF."; }
+    else if (v === "test") { const r = await sendPush({ title: "🔔 Test", body: "Notifications from your wallet work." }); text = r.skipped ? "🔔 Test not sent: notifications are not set up yet (run setup-push.ps1, then enable them in the app)." : `🔔 Test notification sent to ${r.sent} phone(s).`; }
+    else {
+      try {
+        const sub = cleanSub(JSON.parse(Buffer.from(v, "base64url").toString("utf8")));
+        saveSubs([...loadSubs().filter((s) => s.endpoint !== sub.endpoint), sub]);
+        const r = await sendPush({ title: "🔔 Notifications are ON", body: "You will get a notification for every trade, proposal and important alert." });
+        text = r.skipped ? "🔔 Phone registered, but the private key is missing: run setup-push.ps1 on your PC." : "🔔 App notifications are ON.";
+      } catch (e) { text = `🔔 Notifications NOT changed: ${e.message}`; }
+    }
+    out = { lines: [], alerts: [{ text }], silent: true };
+    walletChanged = false;
   } else if (mode === "settings" && undo) {
     out = { lines: [], alerts: [{ text: undoLast(learning, date) }], silent: true };
     walletChanged = false;
@@ -265,6 +283,12 @@ async function main() {
   logRun({ date, ny: now.hm, ts: nowSec, mode, slot, text: messages.filter((m) => m.text).map((m) => m.text).join("\n---\n") }); // every run is kept
   writeSnapshot({ w, settings, state, journal, learning, date, now: now.hm, startCash: RULES.startingCash }); // DATA.md: everything in one file
   await deliver(messages, w);
+  // the same events as app notifications: buys, sells, proposals, daily loss limit
+  const notes = walletChanged ? notesFromRun(before, w, { halted: state.halted && !wasHalted }) : [];
+  for (const n of notes) {
+    const r = await sendPush(n);
+    if (r.gone?.length) saveSubs(loadSubs().filter((s) => !r.gone.includes(s.endpoint))); // the phone dropped that address
+  }
   if (walletChanged && Object.values(w.proposals).some((p) => p.msgId)) save(w); // keep the message ids for removing buttons later
 }
 

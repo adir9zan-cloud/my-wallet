@@ -481,3 +481,34 @@ test("keys: warnings 14 days ahead, and after expiry", () => {
   assert.match(expiryWarnings(e, "2026-12-25")[0], /cron token expires in 8 days \(2027-01-02\)/);
   assert.match(expiryWarnings(e, "2027-01-03")[0], /⛔ cron token EXPIRED/);
 });
+
+// ---------- app notifications ----------
+import { notesFromRun, cleanSub, sendPush, encrypt, newKeys } from "./push.mjs";
+import crypto from "node:crypto";
+test("push: buys, sells, new proposals and the loss limit become notifications; nothing else does", () => {
+  const before = { log: [{ type: "buy", symbol: "OLD" }], positions: {}, proposals: { KEEP: { id: "K~1" } } };
+  const after = { log: [...before.log, { type: "buy", symbol: "AAA", qty: 19, price: 100.25 }, { type: "sell", symbol: "BBB", qty: 5, price: 50, pnl: -12.5, why: "stop" }],
+    positions: { AAA: { stop: 99.6, target: 101.5 } }, proposals: { KEEP: { id: "K~1" }, CCC: { id: "C~2", qty: 3, entry: 40, stop: 39, target: 42 } } };
+  const n = notesFromRun(before, after, { halted: true });
+  assert.deepEqual(n.map((x) => x.title), ["🟢 Bought AAA", "🔻 Sold BBB (stop)", "🟡 Trade proposal: CCC", "🛑 Daily loss limit reached"]);
+  assert.match(n[0].body, /19 shares at \$100.25 · stop 99.6 · target 101.5/);
+  assert.deepEqual(notesFromRun(after, after, {}), []); // a run that changed nothing sends nothing
+});
+test("push: only real https notification addresses with both keys are accepted", () => {
+  const p = crypto.createECDH("prime256v1"); p.generateKeys();
+  const ok = { endpoint: "https://web.push.apple.com/abc", keys: { p256dh: p.getPublicKey().toString("base64url"), auth: crypto.randomBytes(16).toString("base64url") }, extra: "x" };
+  assert.deepEqual(Object.keys(cleanSub(ok)), ["endpoint", "keys"]);
+  for (const bad of [{ ...ok, endpoint: "http://x/y" }, { ...ok, endpoint: "javascript:alert(1)" }, { ...ok, keys: { p256dh: "short", auth: ok.keys.auth } }, null]) assert.throws(() => cleanSub(bad));
+});
+test("push: sends a signed, encrypted message; a phone that dropped its address is reported; no key = nothing sent", async () => {
+  const p = crypto.createECDH("prime256v1"); p.generateKeys(); const k = newKeys();
+  const sub = { endpoint: "https://web.push.apple.com/abc", keys: { p256dh: p.getPublicKey().toString("base64url"), auth: crypto.randomBytes(16).toString("base64url") } };
+  const calls = [];
+  const fetcher = async (url, o) => { calls.push(o); return { ok: true, status: 201 }; };
+  const r = await sendPush({ title: "t", body: "b" }, { subs: [sub], publicKey: k.publicKey, privateKey: k.privateKey, fetcher });
+  assert.equal(r.sent, 1); assert.equal(calls[0].headers["Content-Encoding"], "aes128gcm"); assert.match(calls[0].headers.Authorization, /^vapid t=.+, k=/);
+  assert.ok(calls[0].body.length > 86);
+  const g = await sendPush({ title: "t" }, { subs: [sub], publicKey: k.publicKey, privateKey: k.privateKey, fetcher: async () => ({ ok: false, status: 410 }) });
+  assert.deepEqual(g.gone, [sub.endpoint]);
+  assert.equal((await sendPush({ title: "t" }, { subs: [sub], publicKey: k.publicKey, privateKey: "", fetcher })).skipped, true);
+});

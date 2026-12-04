@@ -29,6 +29,9 @@ on:
       undo:
         description: "settings: 1 = undo the last learned change"
         default: ""
+      push:
+        description: "settings: app notifications (address from the app, test or off)"
+        default: ""
 permissions:
   contents: write              # saves wallet.json, state.json, settings.json and the other runtime files
 jobs:
@@ -58,7 +61,9 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           WHAT: The scheduler (slot picker)
           LINK: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
         run: |
+          [ -f push.mjs ] && node push.mjs "⚠️ ${WHAT} failed" "Its results may not have been saved. Open Telegram for details." || true
           curl -s -o /dev/null --max-time 20 "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
             --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
             --data-urlencode "text=⚠️ ${WHAT} FAILED at $(TZ=America/New_York date +%H:%M) NY. Its results may not have been saved. Details: ${LINK}" || true
@@ -92,6 +97,8 @@ jobs:
           IN_LOSS: ${{ inputs.loss }}
           IN_TRADES: ${{ inputs.trades }}
           IN_UNDO: ${{ inputs.undo }}
+          IN_PUSH: ${{ inputs.push }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -101,7 +108,7 @@ jobs:
         run: |
           git config user.name wallet-bot
           git config user.email wallet-bot@users.noreply.github.com
-          for f in wallet.json tuning.json watchlist.json state.json settings.json daily-cache.json journal.json learning.json DATA.md; do [ -f "$f" ] && git add "$f"; done
+          for f in wallet.json tuning.json watchlist.json state.json settings.json daily-cache.json journal.json learning.json DATA.md push-subscription.json; do [ -f "$f" ] && git add "$f"; done
           [ -d history ] && git add history   # the permanent record: every run and every archived journal entry
           git diff --cached --quiet || git commit -m "wallet $MODE $(date -u +%F)"
           for i in 1 2 3; do
@@ -116,7 +123,9 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           WHAT: Wallet run '${{ needs.pick.outputs.mode }} ${{ needs.pick.outputs.slot }}'
           LINK: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
         run: |
+          [ -f push.mjs ] && node push.mjs "⚠️ ${WHAT} failed" "Its results may not have been saved. Open Telegram for details." || true
           curl -s -o /dev/null --max-time 20 "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
             --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
             --data-urlencode "text=⚠️ ${WHAT} FAILED at $(TZ=America/New_York date +%H:%M) NY. Its results may not have been saved. Details: ${LINK}" || true

@@ -5,6 +5,7 @@
 import { tg } from "./telegram.mjs";
 import { nyNow, toMin } from "./schedule.mjs";
 import { overdueSlots, overdueText } from "./watchdog.mjs";
+import { sendPush } from "./push.mjs";
 
 const CHAT = (process.env.TELEGRAM_CHAT_ID || "").trim();
 const REPO = process.env.GITHUB_REPOSITORY;
@@ -106,6 +107,7 @@ while (open() && Date.now() - started < MAX_MS) {
       if (late.length && Date.now() - lastAlert >= 60 * 60e3 && !(await walletQueued().catch(() => false))) { // a run waiting in line is not missed yet
         late.forEach((s) => alerted.add(s.id)); lastAlert = Date.now();
         await tg("sendMessage", { chat_id: CHAT, text: overdueText(late, `https://github.com/${REPO}/actions`) });
+        await sendPush({ title: "⚠️ Missed run", body: `${late.map((s) => s.t).join(", ")} NY did not run. The outside clock or GitHub may be down.` }).catch(() => {});
         console.log(`watchdog: missed ${late.map((s) => s.id).join(", ")}`);
       }
     } catch (e) { console.log(`watchdog: ${e.message}`); }
