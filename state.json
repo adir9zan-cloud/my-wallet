@@ -20,7 +20,8 @@
     "scan-14:00",
     "scan-14:30",
     "scan-14:45",
-    "scan-15:00"
+    "scan-15:00",
+    "manage"
   ],
   "aiCalls": 41,
   "aiLimitHits": 0,
@@ -297,9 +298,9 @@
   "dayStartEquity": 10000,
   "halted": false,
   "mark": {
-    "ts": 1796414457,
-    "equity": 9995.86,
-    "dayPct": -0.04
+    "ts": 1796416251,
+    "equity": 9997.91,
+    "dayPct": -0.02
   },
   "alerts": {
     "telegram": 1796398254

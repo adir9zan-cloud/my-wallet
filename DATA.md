@@ -1,15 +1,15 @@
 # Paper wallet: all data
-Updated 2026-12-04 15:00 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-04 15:30 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.5% · daily loss limit 2% · max 8 trades a day
 
 ## Wallet
-Value $9995.86 (-0.04% since the start) · cash $8680.99 · realized $0.00 · 0 closed trades, 0 wins
-Today: -0.04% (limit -2%) · 1/8 trades · 41 AI calls
+Value $9997.91 (-0.02% since the start) · cash $8680.99 · realized $0.00 · 0 closed trades, 0 wins
+Today: -0.02% (limit -2%) · 1/8 trades · 41 AI calls
 
 ## Open positions (1)
-- S: 41 @ 32.11 · now 32.07 (15:00 NY) · open $-4.14 -0.03R · stop 30.9 · target 34.5 · agents momentum, strength, breakout, volume
+- S: 41 @ 32.11 · now 32.12 (15:30 NY) · open $-2.09 +0.01R · stop 30.9 · target 34.5 · agents momentum, strength, breakout, volume
 
 ## Learning
 0 closed trades · 0 agent calls graded · updated -
@@ -85,7 +85,7 @@ Now: judge confidence 7 · screen score 5 · trend margin 0% · skipping nothing
 ## Last trades
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (24 runs)
+## Today's reports (25 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -618,4 +618,15 @@ Market veto, except strong stocks: VEEV🔥 +12.55% vs SPY (judge needs 8).
 Open: S -4.14$ (-0.03R)
 
 Data: snapshot of 510 stocks OK · Yahoo requests this scan: 13 · newest price 15:00 NY
+```
+
+### 15:30 NY · manage (manage)
+```
+🟢 AUTO ON · risk 0.5% · daily limit 2% · trades 1/8
+Management 15:30 NY 2026-12-04 (exits and stops only, no new positions)
+Holding: S. No exits, no stop changes.
+
+Open: S -2.09$ (+0.01R)
+
+Data: snapshot of 2 stocks OK · Yahoo requests: 4
 ```
