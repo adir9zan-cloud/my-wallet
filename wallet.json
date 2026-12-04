@@ -142,6 +142,19 @@
         "target": 284.07,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-04",
+        "ts": 1796407258,
+        "symbol": "VSXY",
+        "src": "global",
+        "stage": "screen",
+        "check": "screen score 6 (needs 7)",
+        "entry": 76.27,
+        "stop": 70.39,
+        "target": 88.03,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {}

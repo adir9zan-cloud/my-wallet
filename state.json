@@ -14,20 +14,21 @@
     "scan-11:20",
     "scan-11:40",
     "scan-12:00",
-    "scan-12:30"
+    "scan-12:30",
+    "scan-13:00"
   ],
-  "aiCalls": 6,
+  "aiCalls": 7,
   "aiLimitHits": 0,
   "market": {
     "stance": "AGAINST_LONG",
-    "reason": "SPY and QQQ both gap down and trade below their VWAP, the 50-day SMA and (for QQQ) the 200-day SMA, with SPY slightly under its 200-day; heavy relative volume (2.51x SPY, 7.08x QQQ) on a weak jobs report and tech/OpenAI revenue worries points to distribution, and both are stuck inside the opening range without a bullish breakout.",
-    "ts": 1796403666
+    "reason": "SPY and QQQ both gapped down, broke below the opening range, trade under VWAP, EMA20 and the 50-day SMA on heavy relative volume (3x and 6.7x), and QQQ is also below its 200-day, so intraday and trend conditions favor sellers.",
+    "ts": 1796407269
   },
   "memory": {},
   "dayStartEquity": 10000,
   "halted": false,
   "mark": {
-    "ts": 1796405454,
+    "ts": 1796407268,
     "equity": 10000,
     "dayPct": 0
   },
