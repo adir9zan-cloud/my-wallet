@@ -721,3 +721,65 @@ test("🌐 earnings: already reported (the gap's reason) is picked; reporting to
   assert.deepEqual(skipped.map((x) => [x.symbol, x.why]), [["TONITE", "reports tonight after the close"]]);
   assert.match(reasonFor(picks[0].q, picks[0].gap, T, ""), /earnings just reported/);
 });
+
+// ---------- near misses: information only ----------
+import { addNearMiss, gradeNearMisses, nearLines, standardPlan, NEAR } from "./nearmiss.mjs";
+test("near misses: one point short of the screen is saved with a standard plan and graded at the close (target hit)", async () => {
+  const wd = world(); const ctx = ctxFor(wd, { auto: true }); ctx.journal = { entries: [] }; ctx.learning = defaultLearning(); ctx.learning.params.screenMin = 6;
+  const r = await runScan(ctx);
+  const i = ctx.w.near.items.find((x) => x.symbol === "BBB");
+  assert.ok(i, JSON.stringify(ctx.w.near)); assert.equal(i.stage, "screen"); assert.equal(i.check, "screen score 5 (needs 6)");
+  assert.deepEqual([i.entry, i.stop, i.target, i.plan], [50, 48.5, 53, "standard"]); // ATR 2: stop 0.75 ATR, target 2R
+  assert.ok(r.lines.some((l) => /🎯 Near misses: BBB \(screen score 5 \(needs 6\)\)/.test(l)), r.lines.join("\n"));
+  assert.ok(!ctx.w.near.items.some((x) => x.symbol === "SPY"));
+  await runScan({ ...ctx, nowSec: NOW + 600 }); // the next scan does not repeat it
+  assert.equal(ctx.w.near.items.filter((x) => x.symbol === "BBB").length, 1);
+  const before = JSON.stringify(ctx.learning.params);
+  wd.data.bars5m = async (sym) => sym === "BBB" ? [{ t: i.ts + 300, o: 50, h: 51, l: 49.8, c: 50.5 }, { t: i.ts + 600, o: 50.5, h: 53.2, l: 50.4, c: 53 }] : [];
+  const c = await runClose({ ...ctx, nowSec: NOW + 3600 });
+  assert.deepEqual([i.status, i.result, i.r], ["done", "target", 2]);
+  assert.ok(c.lines.some((l) => /🎯 Near misses today: 1 · would have won 1, lost 0 · average \+2R/.test(l)), c.lines.join("\n"));
+  assert.ok(c.lines.some((l) => /- BBB: screen score 5 \(needs 6\) → hit target \+2R/.test(l)));
+  assert.ok(c.lines.some((l) => /All near misses so far: 1 · would have won 100% \/ lost 0% .*thresholds unchanged/.test(l)));
+  assert.equal(JSON.stringify(ctx.learning.params), before, "near misses never change what was learned");
+});
+test("near misses: judge confidence one point short keeps the judge's plan; a far miss is not saved", async () => {
+  const wd = world(); const ctx = ctxFor(wd, { auto: true }); ctx.journal = { entries: [] }; ctx.learning = defaultLearning(); ctx.learning.params.minConfidence = 9;
+  await runScan(ctx);
+  const i = ctx.w.near.items.find((x) => x.symbol === "AAA");
+  assert.deepEqual([i.stage, i.check, i.entry, i.stop, i.target, i.plan], ["judge", "judge confidence 8 (needs 9)", 100, 98.5, 103.5, "judge"]);
+  const wd2 = world(); const c2 = ctxFor(wd2, { auto: true }); c2.journal = { entries: [] }; c2.learning = defaultLearning(); c2.learning.params.minConfidence = 9;
+  wd2.base = async (p, m) => p.includes("You are the judge") ? JSON.stringify({ action: "BUY", confidence: 6, entry: 100, stop: 98.5, target: 103.5, independent: 2, reason: "x" }) : wd.base(p, m);
+  const c2b = ctxFor(wd2, { auto: true }); c2b.journal = { entries: [] }; c2b.learning = c2.learning;
+  await runScan(c2b);
+  assert.ok(!(c2b.w.near?.items || []).some((x) => x.symbol === "AAA" && x.stage === "judge"), "6 vs 9 is not a near miss");
+});
+test("near misses: one agent short uses that agent's levels", async () => {
+  const wd = world(); const ctx = ctxFor(wd, { auto: true }); ctx.journal = { entries: [] }; ctx.learning = defaultLearning();
+  const base = wd.base;
+  wd.base = async (p, m) => (p.includes('"symbol":"HOT"') && p.includes("momentum and trend")) ? JSON.stringify({ action: "LONG", confidence: 7, evidence: ["e"], entry: 41, stop: 40, target: 43, invalidation: "x" }) : base(p, m);
+  const c = ctxFor(wd, { auto: true }); c.journal = { entries: [] }; c.learning = ctx.learning;
+  await runScan(c);
+  const i = c.w.near.items.find((x) => x.symbol === "HOT");
+  assert.ok(i, JSON.stringify(c.w.near)); assert.equal(i.stage, "agents"); assert.match(i.check, /agents for it 1 \(needs 2\)/);
+  assert.deepEqual([i.entry, i.stop, i.target, i.plan, i.src], [41, 40, 43, "agent", "hot"]);
+});
+test("near misses: stop is checked first in a bar; flat by the close; no data; old days expire; at most 5 per scan", () => {
+  const w = fresh(), D2 = "2026-12-04", plan = { entry: 100, stop: 98, target: 104, from: "standard" };
+  const cnt = { n: 0 };
+  for (const s of ["A", "B", "C", "D", "E", "F"]) addNearMiss(w, { date: D2, ts: 100, symbol: s, stage: "screen", check: "x", plan }, cnt);
+  assert.equal(w.near.items.length, NEAR.perScan);
+  addNearMiss(w, { date: "2026-12-03", ts: 1, symbol: "OLD", stage: "screen", check: "x", plan });
+  assert.equal(addNearMiss(w, { date: D2, ts: 1, symbol: "A", stage: "judge", check: "y", plan }), false, "one per symbol per day");
+  assert.equal(addNearMiss(w, { date: D2, ts: 1, symbol: "Z", stage: "judge", check: "y", plan: { entry: 100, stop: 101, target: 104 } }), false, "a broken plan is not saved");
+  gradeNearMisses(w, D2, { A: [{ t: 200, o: 100, h: 104.5, l: 97.5, c: 100 }], B: [{ t: 200, o: 100, h: 101, l: 99, c: 101 }], C: [{ t: 50, o: 1, h: 1, l: 1, c: 1 }], D: [{ t: 200, o: 100, h: 104, l: 99, c: 104 }] });
+  const by = Object.fromEntries(w.near.items.map((i) => [i.symbol, i]));
+  assert.deepEqual([by.A.result, by.A.r], ["stop", -1]); // both in one bar: the stop counts
+  assert.deepEqual([by.B.result, by.B.r], ["flat", 0.5]);
+  assert.deepEqual([by.C.result, by.C.r], ["flat", 0]); // no bar after it
+  assert.deepEqual([by.D.result, by.D.r], ["target", 2]);
+  assert.equal(by.E.status, "nodata"); assert.equal(by.OLD.status, "expired");
+  assert.deepEqual(w.near.totals.screen, { n: 4, won: 2, lost: 1, sumR: 1.5 });
+  assert.match(nearLines(w, D2).at(-1), /All near misses so far: 4 · would have won 50% \/ lost 25% · average \+0.38R/);
+  assert.equal(standardPlan(0, 2), null);
+});

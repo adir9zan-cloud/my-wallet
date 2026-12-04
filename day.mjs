@@ -18,6 +18,7 @@ import { addEntry, findEntry, features, trackRange, recordExits, updateFollowUps
 import { DEFAULT_PARAMS, runLearning, lessonsForJudge, weightFor } from "./learn.mjs";
 import { loadExpiries, expiryWarnings } from "./watchdog.mjs";
 import { earningsInfo, earningsSoon, earningsText } from "./earnings.mjs";
+import { addNearMiss, standardPlan, gradeNearMisses, nearLines, NEAR } from "./nearmiss.mjs";
 
 const BASE = { screenMin: RULES.screenMin, minConfidence: RULES.minConfidence };
 const r2 = (x) => Math.round(x * 100) / 100;
@@ -184,7 +185,13 @@ export async function runScan(ctx) {
   if (hot.length) lines.push("🔥 Hot movers: " + hot.map((h) => `${h.symbol} (volume x${h.rvol}, ${h.move >= 0 ? "+" : ""}${h.move}% from open, gap ${h.gap}%)`).join(", "));
   lines.push(`Screen${rules.strict ? " (midday: needs 7+)" : ""}: ` + ranked.map((r) => `${r.s.symbol}${mark(r.s.symbol)} ${r.score}`).join(", "));
   const passed = ranked.filter((r) => r.score >= RULES.screenMin);
-  if (!passed.length) { lines.push("No stock passed the screen. No agents were called."); return finish(); }
+  // near misses (information only): one point short of the screen
+  const nearCount = { n: 0 }, nearNew = [];
+  const src = (sym) => (globalSet.has(sym) ? "global" : hotSet.has(sym) ? "hot" : "morning");
+  const near = (sym, stage, check, plan) => { if (sym !== "SPY" && sym !== "QQQ" && addNearMiss(w, { date, ts: stocks[sym]?.time ?? nowSec, symbol: sym, src: src(sym), stage, check, plan }, nearCount)) nearNew.push(`${sym}${mark(sym)} (${check})`); };
+  const nearLine = () => (nearNew.length ? [`🎯 Near misses: ${nearNew.join(", ")}`] : []);
+  for (const r of ranked.filter((r) => r.score === RULES.screenMin - 1)) near(r.s.symbol, "screen", `screen score ${r.score} (needs ${RULES.screenMin})`, standardPlan(r.s.price, r.s.atr));
+  if (!passed.length) { lines.push("No stock passed the screen. No agents were called.", ...nearLine()); return finish(); }
 
   // 4b. trend filter (plain code): price must be above both EMA20 (5-minute bars) and today's VWAP.
   // Up to RULES.trendChecks screened stocks are checked, until RULES.screenTop of them are above trend.
@@ -198,10 +205,13 @@ export async function runScan(ctx) {
     if (aboveTrend(r.s.price, t, P.trendMarginPct)) { picks.push({ ...r, trend: t }); lines.push(`${sym}${tag}: above trend (${fmt})`); }
     else {
       lines.push(`${sym}${tag}: below trend (${fmt}${P.trendMarginPct ? `, needs +${P.trendMarginPct}%` : ""})`);
+      const lvl = Math.max(...[t.ema20, t.vwap].filter(Number.isFinite)) * (1 + (P.trendMarginPct || 0) / 100);
+      const short = Number.isFinite(lvl) && lvl > 0 ? ((lvl - r.s.price) / lvl) * 100 : Infinity;
+      if (short > 0 && short <= NEAR.trendPct) near(sym, "trend", `below trend by ${r2(short)}%`, standardPlan(r.s.price, r.s.atr));
       if (!seenToday(J(ctx), sym, date, "BELOW_TREND")) addEntry(J(ctx), { date, ts: nowSec, symbol: sym, action: "BELOW_TREND", ...features({ s: r.s, trend: t, score: r.score, hot: hotSet.has(sym), global: globalSet.has(sym), band, slot: ctx.slotId }) });
     }
   }
-  if (!picks.length) { lines.push("No stock above trend (EMA20 and VWAP). No agents were called."); return finish(); }
+  if (!picks.length) { lines.push("No stock above trend (EMA20 and VWAP). No agents were called.", ...nearLine()); return finish(); }
 
   // 5. the agents. All answers first; orders only if the whole AI part finished (never half-decided).
   const decided = [];
@@ -252,6 +262,23 @@ export async function runScan(ctx) {
 
   // 6. the gate decides; then either an automatic order or a proposal for approval
   const market = state.market;
+  // near misses from the agents' part: one agent short, judge confidence within 1 point, or one gate rule
+  // (thresholds only: capacity limits like sector, open positions or the daily limits are not near misses)
+  const THRESHOLD_RULES = /reward\/risk|independent evidence|stop distance|entry far/;
+  function nearFromDecision(d, res) {
+    const sym = d.stock.symbol, dec = d.decision, sup = d.detail?.support;
+    const judgePlan = { entry: dec.entry, stop: dec.stop, target: dec.target, from: "judge" };
+    if (dec.action !== "BUY") {
+      if (Number.isFinite(sup) && sup >= RULES.minAgree - 1 && sup < RULES.minAgree) {
+        const v = Object.values(d.detail?.answers || {}).find((a) => a && a.action === "LONG" && a.stop < a.entry && a.entry < a.target);
+        near(sym, "agents", `agents for it ${sup} (needs ${RULES.minAgree})`, v ? { entry: v.entry, stop: v.stop, target: v.target, from: "agent" } : standardPlan(d.price, d.stock.atr));
+      }
+      return;
+    }
+    const conf = dec.confidence;
+    if (Number.isFinite(conf) && conf < RULES.minConfidence && conf >= RULES.minConfidence - 1) near(sym, "judge", `judge confidence ${conf} (needs ${RULES.minConfidence})`, judgePlan);
+    else if (THRESHOLD_RULES.test(res)) near(sym, "gate", res.replace(`${sym}: blocked, `, ""), judgePlan);
+  }
   for (const d of decided) {
     const sym = d.stock.symbol, tag = mark(sym) ? `${mark(sym)} ` : "";
     const res = tryOrder(w, d.stock, d.decision, date);
@@ -264,6 +291,7 @@ export async function runScan(ctx) {
       judgeAction: d.decision.action ?? null, judgeConf: Number.isFinite(d.decision.confidence) ? d.decision.confidence : null, gate: res, detail: d.detail ?? null,
       ...features({ s: d.pick.s, trend: d.pick.trend, score: d.pick.score, hot: hotSet.has(sym), global: globalSet.has(sym), market, band, slot: ctx.slotId }),
     });
+    if (!ordered && !d.cached) nearFromDecision(d, res);
     if (!ordered) { lines.push(`${tag}${res}${d.cached ? " (verdict from the last 30 min)" : ""}\n${reason}`); continue; }
     w.pending[sym].jid = jid;
     w.pending[sym].src = globalSet.has(sym) ? "global" : hotSet.has(sym) ? "hot" : "morning"; // which list it came from
@@ -284,6 +312,7 @@ export async function runScan(ctx) {
       alerts.push({ text: proposalText(sym, p), buttons: approveButtons(p.id), proposal: sym });
     }
   }
+  lines.push(...nearLine());
   return finish();
 }
 
@@ -337,6 +366,11 @@ export async function runClose(ctx) {
   const sells = w.log.filter((x) => x.type === "sell" && x.date === date);
   const dayNet = r2(sells.reduce((s, x) => s + (x.pnl || 0), 0));
   updateFollowUps(J(ctx), snap.quotes, ctx.nowSec, { close: true, date });
+  // near misses of today: what they would have done (5-minute bars, one request per stock)
+  const nearSyms = [...new Set((w.near?.items || []).filter((i) => i.status === "open" && i.date === date).map((i) => i.symbol))].slice(0, 20);
+  const nearBars = {};
+  for (const sym of nearSyms) { try { nearBars[sym] = await ctx.data.bars5m(sym); ctx.yahoo += 1; } catch (e) { failed.push(`${sym}: near-miss bars FAILED, ${e.message}`); } }
+  gradeNearMisses(w, date, nearBars);
   let learnLine = "";
   if (ctx.learning) {
     const l = runLearning(J(ctx), ctx.learning, date, { allowChange: false });
@@ -353,6 +387,7 @@ export async function runClose(ctx) {
       `SPY since the start: ${pct(stocks.SPY.price, first.spy)}`,
       `AI calls today: ${ctx.state.aiCalls}${ctx.state.aiLimitHits ? ` (AI limit reached ${ctx.state.aiLimitHits}x)` : ""}`,
       ...(learnLine ? [learnLine] : []),
+      ...nearLines(w, date),
       ...expiryWarnings(ctx.expiries ?? loadExpiries(), date), // keys that stop working soon
       ...failed,
     ], alerts,

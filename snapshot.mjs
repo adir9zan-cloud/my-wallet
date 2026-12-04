@@ -30,6 +30,13 @@ export function buildSnapshot({ w, settings, state, journal, learning, date, now
   for (const c of L.combos || []) out.push(`- pair ${c.agents}: ${c.n} trades, ${c.winRate}% wins, ${signed(c.avgR)}R`);
   if ((L.lessons || []).length) out.push("", "Lessons:", ...L.lessons.map((l) => `- ${l}`));
   if ((L.history || []).length) out.push("", "Changes the system made:", ...L.history.slice(-10).map((h) => `- ${h.date} ${h.type}: ${h.param} ${JSON.stringify(h.from)} → ${JSON.stringify(h.to)} (${h.why})`));
+  // near misses (information only)
+  const nm = (w.near?.items || []).filter((i) => i.date === date);
+  if (nm.length || Object.keys(w.near?.totals || {}).length) {
+    out.push("", `## Near misses (information only, they never change a threshold)`);
+    for (const i of nm) out.push(`- ${i.symbol}${i.src === "global" ? " 🌐" : i.src === "hot" ? " 🔥" : ""} · ${i.check} · plan ${i.entry}/${i.stop}/${i.target} (${i.plan}) · ${i.status === "done" ? `${i.result} ${signed(i.r)}R` : i.status}`);
+    for (const [k, t] of Object.entries(w.near?.totals || {})) out.push(`- all time, ${k}: ${t.n} graded, ${t.won} would have won, ${t.lost} lost, average ${signed(Math.round((t.sumR / t.n) * 100) / 100)}R`);
+  }
   // recent decisions and trades
   const recent = (journal?.entries || []).slice(-40).reverse();
   out.push("", `## Last ${recent.length} decisions (newest first)`);
