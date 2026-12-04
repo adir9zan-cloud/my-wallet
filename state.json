@@ -294,8 +294,8 @@
   "dayStartEquity": 10000,
   "halted": false,
   "mark": {
-    "ts": 1796411776,
-    "equity": 9993.81,
+    "ts": 1796411814,
+    "equity": 9994.22,
     "dayPct": -0.06
   },
   "alerts": {
