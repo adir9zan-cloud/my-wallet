@@ -6,7 +6,7 @@ import { HISTORY } from "./journal.mjs";
 const money = (x) => (Number.isFinite(x) ? `$${x.toFixed(2)}` : "-");
 const signed = (x) => (Number.isFinite(x) ? `${x >= 0 ? "+" : ""}${x}` : "-");
 
-export function buildSnapshot({ w, settings, state, journal, learning, date, now, startCash }) {
+export function buildSnapshot({ w, settings, state, journal, learning, date, now, startCash, historyDir = HISTORY }) {
   const out = [];
   const sells = w.log.filter((x) => x.type === "sell"), realized = sells.reduce((s, x) => s + (x.pnl || 0), 0);
   const value = w.cash + Object.values(w.positions).reduce((s, p) => s + p.qty * p.entry, 0);
@@ -41,7 +41,7 @@ export function buildSnapshot({ w, settings, state, journal, learning, date, now
   out.push("", `## Last trades`, ...w.log.slice(-30).reverse().map((x) => `- ${x.date} ${x.type.toUpperCase()} ${x.symbol} ${x.qty} @ ${x.price}${x.type === "sell" ? ` (${x.why}) net ${money(x.pnl)}` : ""}`));
   // today's reports, from the run log
   try {
-    const f = `${HISTORY}/runs-${date.slice(0, 7)}.jsonl`;
+    const f = `${historyDir}/runs-${date.slice(0, 7)}.jsonl`;
     const today = fs.existsSync(f) ? fs.readFileSync(f, "utf8").split("\n").filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter((r) => r && r.date === date) : [];
     out.push("", `## Today's reports (${today.length} runs)`);
     for (const r of today) out.push("", `### ${r.ny} NY · ${r.mode}${r.slot && r.slot !== "manual" ? ` (${r.slot})` : ""}`, "```", r.text || "(no message)", "```");

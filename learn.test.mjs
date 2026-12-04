@@ -60,6 +60,7 @@ function ctxFor(wd, { auto = false, hm = "10:02", state = freshState(D), w = fre
     data: wd.data, universe: [{ symbol: "AAA" }, { symbol: "BBB" }, { symbol: "HOT" }], sectors: { AAA: "Tech", BBB: "Energy", HOT: "Health" },
     cache: { date: D, stats: {} }, methods: ["momentum", "levels", "news", "strength", "breakout", "volume"],
     today: { symbols: ["SPY", "AAA", "BBB"], source: "sp500" },
+    expiries: {}, // tests never read the real expiries.json
   };
 }
 
@@ -455,7 +456,7 @@ import { buildSnapshot } from "./snapshot.mjs";
 test("DATA.md: one file with settings, wallet, learning, decisions with agent votes, trades", async () => {
   const wd = world(); const ctx = ctxFor(wd, { auto: true }); ctx.journal = { entries: [] }; ctx.learning = defaultLearning();
   await runScan(ctx);
-  const md = buildSnapshot({ w: ctx.w, settings: ctx.settings, state: ctx.state, journal: ctx.journal, learning: ctx.learning, date: D, now: "10:02", startCash: 10000 });
+  const md = buildSnapshot({ w: ctx.w, settings: ctx.settings, state: ctx.state, journal: ctx.journal, learning: ctx.learning, date: D, now: "10:02", startCash: 10000, historyDir: tmp("no-history") }); // never the real history/
   for (const s of ["## Settings", "Auto-trade ON", "## Wallet", "## Open positions (1)", "- AAA:", "## Learning", "AAA TRADE · judge BUY 8", "agents: momentum LONG 8", "## Last trades", "BUY AAA"]) assert.ok(md.includes(s), s);
   assert.doesNotMatch(md, /NaN|undefined/);
 });

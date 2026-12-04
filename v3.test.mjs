@@ -187,6 +187,7 @@ function ctxFor(wd, { auto = false, hm = "10:02", state = freshState(D), w = fre
     data: wd.data, universe: [{ symbol: "AAA" }, { symbol: "BBB" }, { symbol: "HOT" }], sectors: { AAA: "Tech", BBB: "Energy", HOT: "Health" },
     cache: { date: D, stats: {} }, methods: ["momentum", "levels", "news", "strength", "breakout", "volume"],
     today: { symbols: ["SPY", "AAA", "BBB"], source: "sp500" },
+    expiries: {}, // tests never read the real expiries.json
   };
 }
 test("scan, Auto-trade OFF: the trade becomes a proposal with Approve/Reject buttons, nothing is bought", async () => {

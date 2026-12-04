@@ -1,5 +1,6 @@
 {
   "_note": "Dates when the system's keys stop working. The daily close and the weekly review warn 14 days ahead. Change a date here after renewing.",
   "cron-job.org GitHub token (the outside clock)": "2027-01-02",
-  "Claude token (CLAUDE_CODE_OAUTH_TOKEN, about one year)": "2027-12-01"
+  "Claude token (CLAUDE_CODE_OAUTH_TOKEN, about one year)": "2027-12-01",
+  "Backup holiday list in schedule.mjs (ends with 2028: ask Claude to add 2029)": "2028-12-01"
 }
