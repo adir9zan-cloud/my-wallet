@@ -116,6 +116,32 @@
         "target": 95.44,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-04",
+        "ts": 1796403664,
+        "symbol": "GEV",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 788.01,
+        "stop": 753.26,
+        "target": 857.51,
+        "plan": "standard",
+        "status": "open"
+      },
+      {
+        "date": "2026-12-04",
+        "ts": 1796403661,
+        "symbol": "VEEV",
+        "src": "hot",
+        "stage": "trend",
+        "check": "below trend by 0.14%",
+        "entry": 269.46,
+        "stop": 262.15,
+        "target": 284.07,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {}
