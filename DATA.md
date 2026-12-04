@@ -1,15 +1,15 @@
 # Paper wallet: all data
-Updated 2026-12-04 14:01 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-04 14:16 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.5% · daily loss limit 2% · max 5 trades a day
 
 ## Wallet
-Value $9997.50 (-0.02% since the start) · cash $8680.99 · realized $0.00 · 0 closed trades, 0 wins
-Today: +0% (limit -2%) · 1/5 trades · 22 AI calls
+Value $9993.81 (-0.06% since the start) · cash $8680.99 · realized $0.00 · 0 closed trades, 0 wins
+Today: -0.06% (limit -2%) · 1/5 trades · 28 AI calls
 
 ## Open positions (1)
-- S: 41 @ 32.11 · now 32.11 (14:01 NY) · open $-2.50 +0R · stop 30.9 · target 34.5 · agents momentum, strength, breakout, volume
+- S: 41 @ 32.11 · now 32.02 (14:16 NY) · open $-6.19 -0.07R · stop 30.9 · target 34.5 · agents momentum, strength, breakout, volume
 
 ## Learning
 0 closed trades · 0 agent calls graded · updated -
@@ -30,7 +30,16 @@ Now: judge confidence 7 · screen score 5 · trend margin 0% · skipping nothing
 - COHR 🔥 · screen score 6 (needs 7) · plan 254.25/235.39/291.98 (standard) · open
 - AKAM 🔥 · screen score 6 (needs 7) · plan 108.71/104.91/116.32 (standard) · open
 
-## Last 5 decisions (newest first)
+## Last 6 decisions (newest first)
+- 2026-12-04 VEEV 🔥 ⚡ PASS · screen 8 · midday
+  agents: momentum NONE 3, levels NONE 3, news NONE 2, strength NONE 4, breakout NONE 0, volume NONE 3
+  - momentum: המחיר מתחת לממוצע 50 יום, התנועה היא התאוששות אחרי דוח ולא המשך מגמה, והשוק נגד לונגים, לכן אין עסקה.
+  - levels: המחיר כבר רץ 11% מהפתיחה, נמצא בתוך טווח הפתיחה ומתחת ל-sma50, והשוק נגד לונגים, ולכן אין סטאפ נקי.
+  - news: אין קטליזטור חדש וחשוב: הדוחות כבר תומחרו בתנועה חדה, הכותרות הן רק עדכוני מחיר יעד קלים, והשוק נגד לונגים.
+  - strength: VEEV חזקה מאוד מול SPY ומעל ממוצע 200, אבל המחיר מתחת ל-SMA50 עדיין בתוך טווח הפתיחה והשוק נגד לונגים, ולכן אין ביטחון מספיק (8) לכניסה.
+  - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל orHigh, והשוק נגד פוזיציות לונג, ולכן אין עסקה.
+  - volume: אין כאן סיגנל נקי: המחיר רק סגר את הגאפ אחרי הדוחות, נשאר בתוך טווח הפתיחה, והשוק נגד לונגים, ולכן עדיף לא להיכנס.
+  gate: VEEV: PASS
 - 2026-12-04 SNDK 🔥 ⚡ PASS · screen 8 · midday
   agents: momentum NONE 2, levels NONE 3, news NONE 2, strength NONE 2, breakout NONE 5, volume NONE 4
   - momentum: המניה מתחת לממוצעים של 50 ו-200 יום בתוך מגמת ירידה, והעלייה היום היא רק קפיצה נגד השוק ולא המשך מגמה, לכן אין עסקה.
@@ -56,7 +65,7 @@ Now: judge confidence 7 · screen score 5 · trend margin 0% · skipping nothing
 ## Last trades
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (18 runs)
+## Today's reports (19 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -441,4 +450,33 @@ Data: snapshot of 510 stocks OK · Yahoo requests this scan: 19 · newest price 
 🌐 ⚡ BOUGHT 41 S at 32.11, fee 2.5
 Stop 30.9 · Target 34.5
 Why: פריצת המשך אחרי דוחות עם תחזית מועלית, נפח פי 7.6, שיא חדש מעל השיא השנתי, פריצה של טווח הפתיחה מאוחר ביום מעל VWAP וחוזק יחסי חריג מול שוק יורד עם רוטציה לתוכנות אבטחה; ההתמתחות סבירה (כ-0.8 ATR מעל VWAP) והסטופ מתחת ל-VWAP נותן יחס סיכוי-סיכון של כ-2:1, ולכן זה עובר את הרף המחמיר, אם כי בקושי.
+```
+
+### 14:16 NY · scan
+```
+🟢 AUTO ON · risk 0.5% · daily limit 2% · trades 1/5
+Scan 14:16 NY 2026-12-04 (simulated, sp500)
+🔥 Hot movers: SNDK (volume x1.26, +8.96% from open, gap -4.4%), VEEV (volume x1.25, +11.19% from open, gap -8.86%), AKAM (volume x1.23, +4.25% from open, gap 3.66%)
+
+Screen (midday: needs 7+): DOCU🌐 8, SNDK🔥 8, VEEV🔥 8, CPRT 6, CGON🌐 6, AKAM🔥 6, AMAT 5, LRCX 5, KLAC 5, BE 5, VSXY🌐 5, GEV 3, ECHO 3, CGAU🌐 3, HAS 2
+
+DOCU🌐: below trend (price 88.59, EMA20 88.75, VWAP 90.07)
+
+SNDK🔥: above trend (price 105.34, EMA20 103.84, VWAP 100.82)
+
+VEEV🔥: above trend (price 271.04, EMA20 269.94, VWAP 268.47)
+
+Market (view from 15 min ago): AGAINST_LONG. SPY and QQQ both gapped down, broke below the opening range, trade under VWAP, EMA20 and the 50-day SMA (QQQ also below its 200-day, SPY just under it) on elevated relative volume with weak jobs data and tech/OpenAI concerns, so the intraday and trend backdrop favors sellers.
+
+Market veto, except strong stocks: SNDK🔥 +9.6% vs SPY, VEEV🔥 +11.83% vs SPY (judge needs 8).
+
+🔥 ⚡ SNDK: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+🔥 ⚡ VEEV: PASS
+0 of 6 agents for it
+
+Open: S -6.19$ (-0.07R)
+
+Data: snapshot of 510 stocks OK · Yahoo requests this scan: 12 · newest price 14:16 NY
 ```

@@ -19,7 +19,7 @@
     "scan-13:30",
     "scan-14:00"
   ],
-  "aiCalls": 22,
+  "aiCalls": 28,
   "aiLimitHits": 0,
   "market": {
     "stance": "AGAINST_LONG",
@@ -206,14 +206,97 @@
           "judge": null
         }
       }
+    },
+    "VEEV": {
+      "ts": 1796411777,
+      "price": 271.04,
+      "decision": {
+        "action": "PASS",
+        "reason": "0 of 6 agents for it",
+        "agents": [],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "המחיר מתחת לממוצע 50 יום, התנועה היא התאוששות אחרי דוח ולא המשך מגמה, והשוק נגד לונגים, לכן אין עסקה.",
+              "evidence": [
+                "Price 271.04 is below the 50-day average (293.66), though above the 200-day (219.24)",
+                "Move is a post-earnings gap recovery: gapped -8.86% and rallied 11.19% from the open, not a clean tr",
+                "Price is still inside the opening range (orHigh 274.03), with no breakout"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "המחיר כבר רץ 11% מהפתיחה, נמצא בתוך טווח הפתיחה ומתחת ל-sma50, והשוק נגד לונגים, ולכן אין סטאפ נקי.",
+              "evidence": [
+                "Price 271.04 is only just above prevHigh 269.96, after an 11% run from the open, so this is a late e",
+                "Price is inside the opening range (orHigh 274.03, orLow 242.35), with no break",
+                "Price is below sma50 293.66, which is overhead resistance"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "אין קטליזטור חדש וחשוב: הדוחות כבר תומחרו בתנועה חדה, הכותרות הן רק עדכוני מחיר יעד קלים, והשוק נגד לונגים.",
+              "evidence": [
+                "Earnings were reported 12-03; the price already moved +11.19% from the open after an -8.86% gap, so ",
+                "Headlines are only minor price target adjustments (Canaccord $315 to $300, Citigroup $273 to $276) a",
+                "Market is against new longs and the price is inside the opening range (orBreak inside)"
+              ]
+            },
+            "strength": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 4,
+              "why": "VEEV חזקה מאוד מול SPY ומעל ממוצע 200, אבל המחיר מתחת ל-SMA50 עדיין בתוך טווח הפתיחה והשוק נגד לונגים, ולכן אין ביטחון מספיק (8) לכניסה.",
+              "evidence": [
+                "vsSpyPct +11.83% and movePct +11.19% post-earnings gap recovery",
+                "aboveSma200Pct 23.63% but price below sma50 (271.04 vs 293.66)",
+                "orBreak inside: price below orHigh 274.03"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 0,
+              "why": "המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל orHigh, והשוק נגד פוזיציות לונג, ולכן אין עסקה.",
+              "evidence": [
+                "orBreak is inside, not above",
+                "Price 271.04 is below orHigh 274.03",
+                "Market is against new longs today"
+              ]
+            },
+            "volume": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "אין כאן סיגנל נקי: המחיר רק סגר את הגאפ אחרי הדוחות, נשאר בתוך טווח הפתיחה, והשוק נגד לונגים, ולכן עדיף לא להיכנס.",
+              "evidence": [
+                "relVol 1.88 is elevated and the move since open is +11.19%, but the gap was -8.86% from a post-earni",
+                "Price 271.04 is inside the opening range (orHigh 274.03, orLow 242.35), with no breakout",
+                "Price is only slightly above VWAP 268.47 and EMA20 269.94, and well below SMA50 293.66"
+              ]
+            }
+          },
+          "support": 0,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
     }
   },
   "dayStartEquity": 10000,
   "halted": false,
   "mark": {
-    "ts": 1796410867,
-    "equity": 10000,
-    "dayPct": 0
+    "ts": 1796411776,
+    "equity": 9993.81,
+    "dayPct": -0.06
   },
   "alerts": {
     "telegram": 1796398254
