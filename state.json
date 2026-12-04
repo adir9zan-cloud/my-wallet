@@ -1,12 +1,22 @@
 {
   "date": "2026-12-04",
   "slotsDone": [
-    "premarket"
+    "premarket",
+    "scan-09:40"
   ],
-  "aiCalls": 1,
+  "aiCalls": 2,
   "aiLimitHits": 0,
-  "market": null,
+  "market": {
+    "stance": "AGAINST_LONG",
+    "reason": "SPY and QQQ both gapped down (-0.68% and -1.69%) on OpenAI revenue worries, trade below their 50-day and VWAP/EMA20 on light relative volume (0.66-0.75), with QQQ also below its 200-day and SPY barely at its 200-day, so the tape does not support new longs.",
+    "ts": 1796395243
+  },
   "memory": {},
   "dayStartEquity": 10000,
-  "halted": false
+  "halted": false,
+  "mark": {
+    "ts": 1796395243,
+    "equity": 10000,
+    "dayPct": 0
+  }
 }

@@ -10,5 +10,62 @@
       "spy": 739.27
     }
   ],
-  "proposals": {}
+  "proposals": {},
+  "near": {
+    "items": [
+      {
+        "date": "2026-12-04",
+        "ts": 1796395239,
+        "symbol": "AMAT",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 319.59,
+        "stop": 300.28,
+        "target": 358.22,
+        "plan": "standard",
+        "status": "open"
+      },
+      {
+        "date": "2026-12-04",
+        "ts": 1796395232,
+        "symbol": "CPRT",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 28.84,
+        "stop": 27.98,
+        "target": 30.57,
+        "plan": "standard",
+        "status": "open"
+      },
+      {
+        "date": "2026-12-04",
+        "ts": 1796395230,
+        "symbol": "ECHO",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 92.71,
+        "stop": 89.28,
+        "target": 99.58,
+        "plan": "standard",
+        "status": "open"
+      },
+      {
+        "date": "2026-12-04",
+        "ts": 1796395221,
+        "symbol": "CGAU",
+        "src": "global",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 20.29,
+        "stop": 19.61,
+        "target": 21.65,
+        "plan": "standard",
+        "status": "open"
+      }
+    ],
+    "totals": {}
+  }
 }

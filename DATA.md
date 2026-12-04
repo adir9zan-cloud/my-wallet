@@ -1,12 +1,12 @@
 # Paper wallet: all data
-Updated 2026-12-04 09:01 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-04 09:40 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.5% · daily loss limit 2% · max 5 trades a day
 
 ## Wallet
 Value $10000.00 (+0% since the start) · cash $10000.00 · realized $0.00 · 0 closed trades, 0 wins
-Today: 0/5 trades · 1 AI calls
+Today: +0% (limit -2%) · 0/5 trades · 2 AI calls
 
 ## Open positions (0)
 none
@@ -15,11 +15,18 @@ none
 0 closed trades · 0 agent calls graded · updated -
 Now: judge confidence 7 · screen score 5 · trend margin 0% · skipping nothing
 
-## Last 0 decisions (newest first)
+## Near misses (information only, they never change a threshold)
+- AMAT · screen score 4 (needs 5) · plan 319.59/300.28/358.22 (standard) · open
+- CPRT · screen score 4 (needs 5) · plan 28.84/27.98/30.57 (standard) · open
+- ECHO · screen score 4 (needs 5) · plan 92.71/89.28/99.58 (standard) · open
+- CGAU 🌐 · screen score 4 (needs 5) · plan 20.29/19.61/21.65 (standard) · open
+
+## Last 1 decisions (newest first)
+- 2026-12-04 BE BELOW_TREND · screen 8 · open
 
 ## Last trades
 
-## Today's reports (1 runs)
+## Today's reports (2 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -46,4 +53,25 @@ S (SentinelOne, Inc.): premarket +8.52% · earnings just reported · SentinelOne
 CGAU (Centerra Gold Inc.): premarket +5.44% · Kestrel Gold Reports Field Program Updates from Centerra Gold's 2026 Exploration Program a
 VSXY (Victorias Secret & Co.): premarket +5.34% · earnings just reported · UBS Upgrades Victoria's Secret to Buy From Neutral, Price Target is $110
 CGON (CG Oncology, Inc.): premarket +4.43% · CG Oncology Insider Bought Shares Worth $1,706,400, According to a Recent SEC Filing
+```
+
+### 09:40 NY · scan (scan-09:40)
+```
+🟢 AUTO ON · risk 0.5% · daily limit 2% · trades 0/5
+Scan 09:40 NY 2026-12-04 (simulated, sp500)
+🔥 Hot movers: SNDK (volume x3.61, +2.09% from open, gap -4.4%), CRM (volume x2.4, +9.14% from open, gap -5.84%), AKAM (volume x3, +1.1% from open, gap 3.66%)
+
+Screen: CRM🔥 9, BE 8, DOCU🌐 8, S🌐 8, VSXY🌐 8, SNDK🔥 7, AKAM🔥 7, GEV 6, LRCX 5, KLAC 5, CGON🌐 5, AMAT 4, CPRT 4, ECHO 4, CGAU🌐 4, HAS 3
+
+CRM🔥: above trend (price 188.19, EMA20 183.2, VWAP 187.34)
+
+BE: below trend (price 214.46, EMA20 225.65, VWAP 215.3)
+
+DOCU🌐: above trend (price 91.53, EMA20 80.25, VWAP 90.37)
+
+Market: AGAINST_LONG. SPY and QQQ both gapped down (-0.68% and -1.69%) on OpenAI revenue worries, trade below their 50-day and VWAP/EMA20 on light relative volume (0.66-0.75), with QQQ also below its 200-day and SPY barely at its 200-day, so the tape does not support new longs.
+
+Market veto: no new buys.
+
+Data: snapshot of 510 stocks OK · Yahoo requests this scan: 33 · newest price 09:40 NY
 ```
