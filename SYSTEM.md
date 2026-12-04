@@ -129,7 +129,7 @@ All are in the my-wallet repo, which is public.
 | 3b. Earnings | Yahoo dates from the snapshot | reporting before the next open, or unclear | 📅 skipped (see Q10, check 9) |
 | 4. Screen | light data | score 0–10 (Q7), need **≥5** (learned 5–8; midday at least 7) | score below the threshold |
 | 4b. Trend filter | 5-minute bars, 1 month (1 request per stock) | price must be above **both** EMA20 (5-minute closes) and today's VWAP, by the learned margin (0–1%, default 0). Up to **4** screened stocks are checked, best score first, until **2** pass (`screenTop`). | below either line, or not among the first 4 checked |
-| 5a. Market agent | full facts for SPY and QQQ | **sonnet**; `SUPPORTS_LONG` / `NEUTRAL` / `AGAINST_LONG`. Reused for 30 minutes. | `AGAINST_LONG` stops all new buys this scan |
+| 5a. Market agent | full facts for SPY and QQQ | **sonnet**; `SUPPORTS_LONG` / `NEUTRAL` / `AGAINST_LONG`. Reused for 30 minutes. | `AGAINST_LONG` stops new buys this scan, except a stock beating SPY by 3%+ since the open (above trend): it still goes to the agents, needs judge confidence 8, and is tagged ⚡ "against the market". Stopped stocks are saved as `MARKET_VETO` in the journal. Turn off: `marketException.on` in rules.mjs |
 | 5b. Memory | `state.memory` | a verdict on the same stock from the last 30 minutes is reused if the price moved less than 0.5 ATR (no AI calls) | — |
 | 5c. Method agents | full facts (Q8) | 6 × **sonnet**, in parallel. A vote counts if it says LONG with confidence ≥6 and has numeric entry, stop and target. | support (weighted votes) < **2** → PASS |
 | 5d. Bear | facts + the first vote's entry | **sonnet**, max 100 words: the strongest reason it fails | — (never decides alone) |

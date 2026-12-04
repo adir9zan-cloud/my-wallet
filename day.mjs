@@ -149,7 +149,7 @@ export function votesLine(v) {
 
 export function proposalText(sym, p) {
   const rr = (p.target - p.entry) / (p.entry - p.stop);
-  return `🟡 Trade proposal (answer within 10 min)\n${p.hot ? "🔥 hot mover\n" : ""}${p.global ? "🌐 market-wide premarket mover\n" : ""}${sym} · LONG · ${p.qty} shares (~$${Math.round(p.qty * p.price)})\n` +
+  return `🟡 Trade proposal (answer within 10 min)\n${p.hot ? "🔥 hot mover\n" : ""}${p.global ? "🌐 market-wide premarket mover\n" : ""}${p.against ? `⚡ against the market: the market is weak today, this stock beats SPY${Number.isFinite(p.vsSpy) ? ` by ${p.vsSpy}%` : ""}\n` : ""}${sym} · LONG · ${p.qty} shares (~$${Math.round(p.qty * p.price)})\n` +
     `Entry ${p.entry} · Stop ${p.stop} · Target ${p.target}\nRisk ≈ $${Math.round((p.price - p.stop) * p.qty)} · reward/risk ${rr.toFixed(1)}\n` +
     `Why: ${p.reason ?? ""}\n${p.votes ? `${votesLine(p.votes)}\nEvery agent's reason: in the app` : `Agents: ${(p.agents || []).join(", ") || "-"}`}`;
 }
@@ -172,7 +172,7 @@ export async function runScan(ctx) {
   const hotSet = new Set(hot.map((h) => h.symbol));
   const globalSet = new Set(ctx.today.global || []); // 🌐 market-wide premarket movers of today
   const mark = (sym) => `${hotSet.has(sym) ? "🔥" : ""}${globalSet.has(sym) ? "🌐" : ""}`;
-  const tradable = [...new Set([...ctx.today.symbols, ...hot.map((h) => h.symbol)])];
+  const tradable = [...new Set([...ctx.today.symbols, ...hot.map((h) => h.symbol)])].filter((s) => s !== "SPY" && s !== "QQQ"); // market gauges, never traded
   const needed = [...new Set(["SPY", "QQQ", ...tradable, ...Object.keys(w.positions), ...Object.keys(w.pending), ...Object.keys(w.proposals || {})])];
   const { stocks, failed } = await loadStocks(needed, ctx, snap.quotes);
   failedAll.push(...failed);
@@ -247,7 +247,21 @@ export async function runScan(ctx) {
       state.market = { ...market, ts: nowSec };
       lines.push(`Market: ${market.stance}. ${market.reason}`);
     }
-    if (market.stance === "AGAINST_LONG") { lines.push("Market veto: no new buys."); return finish(); }
+    if (market.stance === "AGAINST_LONG") {
+      // the veto stays, except for a stock clearly beating SPY since the open (relative strength); stricter bar for those
+      const X = RULES.marketException || {};
+      const vs = (s) => (Number.isFinite(s.movePct) && Number.isFinite(spyMove) ? r2(s.movePct - spyMove) : null);
+      const strong = X.on ? picks.filter((p) => vs(p.s) != null && vs(p.s) >= X.minVsSpyPct) : [];
+      for (const p of picks.filter((x) => !strong.includes(x))) { // recorded, so the app shows who was stopped and the close shows what they did
+        const sym = p.s.symbol;
+        if (!seenToday(J(ctx), sym, date, "MARKET_VETO")) addEntry(J(ctx), { date, ts: nowSec, symbol: sym, action: "MARKET_VETO", gate: `market against longs${vs(p.s) != null ? `, ${vs(p.s) >= 0 ? "+" : ""}${vs(p.s)}% vs SPY (needs +${X.minVsSpyPct}%)` : ""}`,
+          ...features({ s: p.s, trend: p.trend, score: p.score, hot: hotSet.has(sym), global: globalSet.has(sym), market, band, slot: ctx.slotId }) });
+      }
+      if (!strong.length) { lines.push(`Market veto: no new buys${X.on ? ` (no stock beats SPY by ${X.minVsSpyPct}%+ since the open)` : ""}.`); return finish(); }
+      lines.push(`Market veto, except strong stocks: ${strong.map((p) => `${p.s.symbol}${mark(p.s.symbol)} ${vs(p.s) >= 0 ? "+" : ""}${vs(p.s)}% vs SPY`).join(", ")} (judge needs ${Math.max(RULES.minConfidence, X.minConfidence)}).`);
+      for (const p of strong) { p.s.againstMarket = true; p.vsSpy = vs(p.s); }
+      picks.splice(0, picks.length, ...strong);
+    }
     const learn = { records: ctx.learning?.records, weights: ctx.learning?.weights, lessons: ctx.learning ? lessonsForJudge(ctx.learning) : "",
       weightFor: (a) => weightFor(ctx.learning, a, { market: market.stance, band }) }; // an agent's weight in today's market and time of day
     for (const pick of picks) {
@@ -256,6 +270,7 @@ export async function runScan(ctx) {
       if (mem) { decided.push({ stock: s, decision: mem, cached: true, price: s.price, time: s.time, pick, votes: mem.agents || [] }); continue; }
       try {
         const f = await data.facts(s.symbol, { spyCloses: ctx.cache.stats.SPY?.closes31, intra: trend.intra }); ctx.yahoo += trend.intra ? 2 : 3;
+        if (s.againstMarket) Object.assign(f, { againstMarket: true, marketNote: `The market is AGAINST new longs today. This stock is considered only because it beats SPY by ${pick.vsSpy}% since the open. Be strict: a trade needs judge confidence ${Math.max(RULES.minConfidence, RULES.marketException.minConfidence)}.` });
         Object.assign(f, { sector: s.sector, nextEarnings: s.nextEarnings, earn: s.earn, earnSoon: s.earnSoon, vsSpyPct: Number.isFinite(spyMove) ? r2(f.movePct - spyMove) : null,
           ema20: trend.ema20, vwap: trend.vwap }); // extra context for the agents
         const r = await runPipeline(f, market, ctx.ask, ctx.methods, learn);
@@ -295,12 +310,12 @@ export async function runScan(ctx) {
       }
       return;
     }
-    const conf = dec.confidence;
-    if (Number.isFinite(conf) && conf < RULES.minConfidence && conf >= RULES.minConfidence - 1) near(sym, "judge", `judge confidence ${conf} (needs ${RULES.minConfidence})`, judgePlan);
+    const conf = dec.confidence, need = d.stock.againstMarket ? Math.max(RULES.minConfidence, RULES.marketException.minConfidence) : RULES.minConfidence;
+    if (Number.isFinite(conf) && conf < need && conf >= need - 1) near(sym, "judge", `judge confidence ${conf} (needs ${need}${d.stock.againstMarket ? ", market against" : ""})`, judgePlan);
     else if (THRESHOLD_RULES.test(res)) near(sym, "gate", res.replace(`${sym}: blocked, `, ""), judgePlan);
   }
   for (const d of decided) {
-    const sym = d.stock.symbol, tag = mark(sym) ? `${mark(sym)} ` : "";
+    const sym = d.stock.symbol, tag = `${mark(sym) ? `${mark(sym)} ` : ""}${d.stock.againstMarket ? "⚡ " : ""}`;
     const res = tryOrder(w, d.stock, d.decision, date);
     const reason = d.decision.reason ?? "";
     const ordered = res.includes(": ORDER");
@@ -309,7 +324,7 @@ export async function runScan(ctx) {
       date, ts: nowSec, symbol: sym, cached: !!d.cached, votes: d.votes || [],
       action: d.decision.action !== "BUY" ? "PASS" : ordered ? (settings.auto ? "TRADE" : "PROPOSED") : "BLOCKED",
       judgeAction: d.decision.action ?? null, judgeConf: Number.isFinite(d.decision.confidence) ? d.decision.confidence : null, gate: res, detail: d.detail ?? null,
-      ...features({ s: d.pick.s, trend: d.pick.trend, score: d.pick.score, hot: hotSet.has(sym), global: globalSet.has(sym), market, band, slot: ctx.slotId }),
+      ...features({ s: d.pick.s, trend: d.pick.trend, score: d.pick.score, hot: hotSet.has(sym), global: globalSet.has(sym), market, band, slot: ctx.slotId, against: !!d.stock.againstMarket }),
     });
     if (!ordered && !d.cached) nearFromDecision(d, res);
     if (!ordered) { lines.push(`${tag}${res}${d.cached ? " (verdict from the last 30 min)" : ""}\n${reason}`); continue; }
@@ -323,7 +338,7 @@ export async function runScan(ctx) {
       lines.push(`${tag}${f}\n${reason}`);
       if (f.startsWith("BOUGHT")) alerts.push({ text: `🟢 AUTO order placed\n${tag}${f}\nStop ${p.stop} · Target ${p.target}\nWhy: ${reason}` });
     } else {
-      const p = propose(w, sym, d.price, ctx.clock ? ctx.clock() : nowSec, { hot: hotSet.has(sym), global: globalSet.has(sym) }); // the 10 minutes start when it is sent
+      const p = propose(w, sym, d.price, ctx.clock ? ctx.clock() : nowSec, { hot: hotSet.has(sym), global: globalSet.has(sym), ...(d.stock.againstMarket ? { vsSpy: d.pick.vsSpy } : {}) }); // the 10 minutes start when it is sent
       if (!p || p.qty < 1) {
         delete w.proposals?.[sym]; lines.push(`${tag}${sym}: not enough cash for this trade.`);
         const e = findEntry(J(ctx), jid); if (e) { e.action = "BLOCKED"; e.gate = "not enough cash"; }

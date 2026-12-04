@@ -40,6 +40,10 @@ export const RULES = {
   // The agents and the gate.
   minAgree: 2,           // method agents that must say LONG (confidence 6+) before the bear is called
   minConfidence: 7,      // the judge's confidence needed to place an order
+  // On an AGAINST_LONG market day new buys are vetoed, except a stock that beats SPY by this much since the open
+  // (and is above trend). Such a trade needs the higher judge confidence and is tagged "against the market".
+  // Set on: false to turn the exception off.
+  marketException: { on: true, minVsSpyPct: 3, minConfidence: 8 },
   midday: { screenMin: 7, minConfidence: 8 }, // stricter for the 12:30-14:30 scans (lower volume, more false breakouts)
   minRR: 2,              // reward divided by risk
 

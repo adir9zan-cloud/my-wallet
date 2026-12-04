@@ -19,7 +19,8 @@ export function tryOrder(w, stock, v, date) {
   const s = stock.symbol;
   const no = (why) => `${s}: blocked, ${why}`;
   if (v.action !== "BUY") return `${s}: PASS`;
-  if (!Number.isFinite(v.confidence) || v.confidence < RULES.minConfidence) return no(`confidence ${v.confidence}`);
+  const minConf = stock.againstMarket ? Math.max(RULES.minConfidence, RULES.marketException?.minConfidence ?? 8) : RULES.minConfidence;
+  if (!Number.isFinite(v.confidence) || v.confidence < minConf) return no(`confidence ${v.confidence}${stock.againstMarket ? ` (market against, needs ${minConf})` : ""}`);
   if (![v.entry, v.stop, v.target].every(Number.isFinite) || !(v.stop < v.entry && v.entry < v.target)) return no("bad entry, stop or target");
   const rr = (v.target - v.entry) / (v.entry - v.stop);
   if (rr < RULES.minRR) return no(`reward/risk ${rr.toFixed(2)}`);
@@ -41,7 +42,7 @@ export function tryOrder(w, stock, v, date) {
   if (Object.keys(w.positions).length + Object.keys(waiting(w)).length >= RULES.maxOpen) return no("too many open positions");
   if (tradesToday(w, date) >= RULES.maxTradesPerDay) return no("daily trade limit");
   if (realizedToday(w, date) <= -(RULES.startingCash * RULES.dailyLossPct) / 100) return no("daily loss limit");
-  w.pending[s] = { entry: v.entry, stop: v.stop, target: v.target, date, agents: v.agents || [], reason: v.reason, sector: stock.sector ?? null };
+  w.pending[s] = { entry: v.entry, stop: v.stop, target: v.target, date, agents: v.agents || [], reason: v.reason, sector: stock.sector ?? null, ...(stock.againstMarket ? { against: true } : {}) };
   return `${s}: ORDER entry ${v.entry}, stop ${v.stop}, target ${v.target}`;
 }
 
@@ -66,8 +67,8 @@ export function fillPending(w, symbol, price, date, ts) {
   if (qty < 1) return `${symbol}: order cancelled, not enough cash`;
   const f = fee(qty, px);
   w.cash = r2(w.cash - qty * px - f);
-  w.positions[symbol] = { qty, entry: px, stop: p.stop, initStop: p.stop, jid: p.jid ?? null, target: p.target, date, agents: p.agents, buyFee: f, checkedTs: ts, sector: p.sector ?? null, last: px, lastTs: ts, openTs: ts, src: p.src ?? "morning", votes: p.votes ?? null };
-  w.log.push({ date, type: "buy", symbol, qty, price: px, fee: f, agents: p.agents, reason: p.reason, ts, jid: p.jid ?? null, src: p.src ?? "morning", stop: p.stop, target: p.target, votes: p.votes ?? null });
+  w.positions[symbol] = { qty, entry: px, stop: p.stop, initStop: p.stop, jid: p.jid ?? null, target: p.target, date, agents: p.agents, buyFee: f, checkedTs: ts, sector: p.sector ?? null, last: px, lastTs: ts, openTs: ts, src: p.src ?? "morning", votes: p.votes ?? null, ...(p.against ? { against: true } : {}) };
+  w.log.push({ date, type: "buy", symbol, qty, price: px, fee: f, agents: p.agents, reason: p.reason, ts, jid: p.jid ?? null, src: p.src ?? "morning", stop: p.stop, target: p.target, votes: p.votes ?? null, ...(p.against ? { against: true } : {}) });
   return `BOUGHT ${qty} ${symbol} at ${px}, fee ${f}`;
 }
 
@@ -84,7 +85,7 @@ function sell(w, symbol, px, date, why, ts) {
     exit: why === "stop" && p.stop >= p.entry ? "breakeven" : why, entry: p.entry, initStop: p.initStop ?? p.stop, target: p.target ?? null,
     r: risk > 0 ? r2((px - p.entry) / risk) : null, ts: Number.isFinite(ts) ? ts : null, openTs: opened,
     heldMin: Number.isFinite(ts) && Number.isFinite(opened) ? Math.max(0, Math.round((ts - opened) / 60)) : null,
-    src: p.src ?? "morning", jid: p.jid ?? null });
+    src: p.src ?? "morning", jid: p.jid ?? null, ...(p.against ? { against: true } : {}) });
   return `SOLD ${symbol} at ${px} (${why}), net ${pnl}$`;
 }
 

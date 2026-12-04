@@ -42,11 +42,11 @@ export function buildSnapshot({ w, settings, state, journal, learning, date, now
   out.push("", `## Last ${recent.length} decisions (newest first)`);
   for (const e of recent) {
     const d = e.detail, ans = d?.answers ? Object.entries(d.answers).map(([a, x]) => `${a} ${x.failed ? "failed" : `${x.action ?? "?"}${x.confidence != null ? " " + x.confidence : ""}`}`).join(", ") : "";
-    out.push(`- ${e.date} ${e.symbol}${e.global ? " 🌐" : e.hot ? " 🔥" : ""} ${e.action}${e.judgeConf != null ? ` · judge ${e.judgeAction} ${e.judgeConf}` : ""}${e.screen != null ? ` · screen ${e.screen}` : ""}${e.band ? ` · ${e.band}` : ""}` +
+    out.push(`- ${e.date} ${e.symbol}${e.global ? " 🌐" : e.hot ? " 🔥" : ""}${e.against ? " ⚡" : ""} ${e.action}${e.judgeConf != null ? ` · judge ${e.judgeAction} ${e.judgeConf}` : ""}${e.screen != null ? ` · screen ${e.screen}` : ""}${e.band ? ` · ${e.band}` : ""}` +
       `${e.outcome ? ` · RESULT ${signed(e.outcome.r)}R (${e.outcome.why}, ${money(e.outcome.pnl)})` : ""}${e.follow?.retClose != null ? ` · price by close ${signed(e.follow.retClose)}%` : ""}` +
       `${ans ? `\n  agents: ${ans}` : ""}${d?.answers ? Object.entries(d.answers).filter(([, x]) => x.why).map(([a, x]) => `\n  - ${a}: ${x.why}`).join("") : ""}${d?.judge?.reason ? `\n  judge: ${d.judge.reason}` : ""}${e.gate && !/ORDER/.test(e.gate) ? `\n  gate: ${e.gate}` : ""}`);
   }
-  out.push("", `## Last trades`, ...w.log.slice(-30).reverse().map((x) => `- ${x.date} ${x.type.toUpperCase()} ${x.symbol} ${x.qty} @ ${x.price}${x.type === "sell" ? ` (${x.exit ?? x.why}) net ${money(x.pnl)}${x.r != null ? ` ${signed(x.r)}R` : ""}${x.heldMin != null ? ` · held ${x.heldMin} min` : ""}` : ""}${x.src === "global" ? " 🌐" : x.src === "hot" ? " 🔥" : ""}`));
+  out.push("", `## Last trades`, ...w.log.slice(-30).reverse().map((x) => `- ${x.date} ${x.type.toUpperCase()} ${x.symbol} ${x.qty} @ ${x.price}${x.type === "sell" ? ` (${x.exit ?? x.why}) net ${money(x.pnl)}${x.r != null ? ` ${signed(x.r)}R` : ""}${x.heldMin != null ? ` · held ${x.heldMin} min` : ""}` : ""}${x.src === "global" ? " 🌐" : x.src === "hot" ? " 🔥" : ""}${x.against ? " ⚡ against the market" : ""}`));
   // today's reports, from the run log
   try {
     const f = `${historyDir}/runs-${date.slice(0, 7)}.jsonl`;

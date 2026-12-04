@@ -865,3 +865,57 @@ test("votes: compact form and the Telegram line handle failed agents and missing
   assert.deepEqual(v.agents.a.evidence, ["1", "2", "3"]); assert.equal(v.agents.c.vote, false); assert.equal(v.judge, null);
   assert.equal(votesLine(v), "For (1/3): a · Against: c · No answer: b");
 });
+
+// ---------- market veto with the relative-strength exception ----------
+const against = (wd, opts = {}) => { const ctx = ctxFor(wd, opts); ctx.journal = { entries: [] }; ctx.learning = defaultLearning(); ctx.state.market = { stance: "AGAINST_LONG", reason: "weak", ts: NOW }; return ctx; };
+test("veto: on an AGAINST_LONG day ordinary stocks are stopped and recorded (no agents called)", async () => {
+  const wd = world(); const ctx = against(wd); // AAA +2.04% from open, SPY +0.29%: beats SPY by 1.76% only
+  const r = await runScan(ctx);
+  assert.ok(r.lines.some((l) => /Market veto: no new buys \(no stock beats SPY by 3%\+ since the open\)/.test(l)), r.lines.join("\n"));
+  assert.equal(wd.prompts.filter((p) => p.includes('"action":"LONG" or "NONE"')).length, 0, "method agents not called");
+  const e = ctx.journal.entries.find((x) => x.symbol === "AAA" && x.action === "MARKET_VETO");
+  assert.ok(e, JSON.stringify(ctx.journal.entries)); assert.match(e.gate, /market against longs, \+1\.75% vs SPY \(needs \+3%\)/); assert.equal(e.market, "AGAINST_LONG");
+  await runScan({ ...ctx, nowSec: NOW + 600 }); // recorded once a day
+  assert.equal(ctx.journal.entries.filter((x) => x.symbol === "AAA" && x.action === "MARKET_VETO").length, 1);
+});
+test("veto: a stock beating SPY by 3%+ still goes to the agents; the judge is told; the trade is tagged against the market", async () => {
+  const wd = world(); wd.quotes.AAA.open = 96; // +4.17% from open vs SPY +0.29% -> +3.88%
+  const ctx = against(wd, { auto: true });
+  const r = await runScan(ctx);
+  assert.ok(r.lines.some((l) => /Market veto, except strong stocks: AAA \+3\.88% vs SPY \(judge needs 8\)/.test(l)), r.lines.join("\n"));
+  const judge = wd.prompts.find((p) => p.includes("You are the judge"));
+  assert.match(judge, /MARKET: AGAINST_LONG/); assert.match(judge, /beats SPY by 3\.88% since the open/);
+  const p = ctx.w.positions.AAA; assert.ok(p, r.lines.join("\n")); assert.equal(p.against, true);
+  assert.equal(ctx.w.log.find((x) => x.type === "buy").against, true);
+  assert.ok(r.lines.some((l) => /⚡ BOUGHT/.test(l)));
+  const e = ctx.journal.entries.find((x) => x.symbol === "AAA" && x.action === "TRADE"); assert.equal(e.against, true);
+  wd.quotes.AAA.price = p.entry + 1;
+  await runClose({ ...ctx, nowSec: NOW + 3600 });
+  const sell = ctx.w.log.find((x) => x.type === "sell"); assert.equal(sell.against, true);
+  assert.ok(bySource(ctx.journal).some((l) => /⚡ against the market \(any source\): 1 trade/.test(l)), bySource(ctx.journal).join("\n"));
+});
+test("veto: against the market the judge needs 8; a 7 is blocked and saved as a judge near miss", async () => {
+  const wd = world(); wd.quotes.AAA.open = 96;
+  const base = wd.base; wd.base = async (p, m) => p.includes("You are the judge") ? JSON.stringify({ action: "BUY", confidence: 7, entry: 100, stop: 98.5, target: 103.5, independent: 2, reason: "x" }) : base(p, m);
+  const ctx = against(wd, { auto: true });
+  const r = await runScan(ctx);
+  assert.ok(!ctx.w.positions.AAA);
+  assert.ok(r.lines.some((l) => /AAA: blocked, confidence 7 \(market against, needs 8\)/.test(l)), r.lines.join("\n"));
+  assert.ok(ctx.w.near.items.some((i) => i.symbol === "AAA" && i.stage === "judge" && /needs 8, market against/.test(i.check)));
+});
+test("veto: a proposal says it is against the market; with the exception off nothing passes", async () => {
+  const wd = world(); wd.quotes.AAA.open = 96;
+  const ctx = against(wd);
+  const r = await runScan(ctx);
+  assert.equal(ctx.w.proposals.AAA.against, true);
+  assert.match(r.alerts.find((a) => a.proposal === "AAA").text, /⚡ against the market: the market is weak today, this stock beats SPY by 3\.88%/);
+  const old = RULES.marketException.on; RULES.marketException.on = false;
+  try {
+    const wd2 = world(); wd2.quotes.AAA.open = 96; const c2 = against(wd2);
+    const r2 = await runScan(c2);
+    assert.ok(r2.lines.some((l) => /^Market veto: no new buys\.$/.test(l)), r2.lines.join("\n")); assert.ok(!c2.w.proposals?.AAA);
+  } finally { RULES.marketException.on = old; }
+  // a normal day: no tag
+  const wd3 = world(); wd3.quotes.AAA.open = 96; const c3 = ctxFor(wd3, { auto: true }); await runScan(c3);
+  assert.ok(c3.w.positions.AAA && !c3.w.positions.AAA.against);
+});
