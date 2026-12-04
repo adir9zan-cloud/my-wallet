@@ -1,15 +1,15 @@
 # Paper wallet: all data
-Updated 2026-12-04 13:30 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-04 14:01 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.5% · daily loss limit 2% · max 5 trades a day
 
 ## Wallet
-Value $10000.00 (+0% since the start) · cash $10000.00 · realized $0.00 · 0 closed trades, 0 wins
-Today: +0% (limit -2%) · 0/5 trades · 7 AI calls
+Value $9997.50 (-0.02% since the start) · cash $8680.99 · realized $0.00 · 0 closed trades, 0 wins
+Today: +0% (limit -2%) · 1/5 trades · 22 AI calls
 
-## Open positions (0)
-none
+## Open positions (1)
+- S: 41 @ 32.11 · now 32.11 (14:01 NY) · open $-2.50 +0R · stop 30.9 · target 34.5 · agents momentum, strength, breakout, volume
 
 ## Learning
 0 closed trades · 0 agent calls graded · updated -
@@ -28,15 +28,35 @@ Now: judge confidence 7 · screen score 5 · trend margin 0% · skipping nothing
 - VEEV 🔥 · below trend by 0.14% · plan 269.46/262.15/284.07 (standard) · open
 - VSXY 🌐 · screen score 6 (needs 7) · plan 76.27/70.39/88.03 (standard) · open
 - COHR 🔥 · screen score 6 (needs 7) · plan 254.25/235.39/291.98 (standard) · open
+- AKAM 🔥 · screen score 6 (needs 7) · plan 108.71/104.91/116.32 (standard) · open
 
-## Last 3 decisions (newest first)
+## Last 5 decisions (newest first)
+- 2026-12-04 SNDK 🔥 ⚡ PASS · screen 8 · midday
+  agents: momentum NONE 2, levels NONE 3, news NONE 2, strength NONE 2, breakout NONE 5, volume NONE 4
+  - momentum: המניה מתחת לממוצעים של 50 ו-200 יום בתוך מגמת ירידה, והעלייה היום היא רק קפיצה נגד השוק ולא המשך מגמה, לכן אין עסקה.
+  - levels: אין טווח הדוק לפני הפריצה, השוק נגד לונגים, המניה מתחת ל-sma50 ול-sma200, והסטופ הצמוד קטן מדי ביחס ל-ATR, ולכן אין כאן עסקה איכותית.
+  - news: אין קטליזטור ברור וחשוב ל-SNDK בכותרות, המחיר כבר זז חזק (7%), והשוק נגד פוזיציות לונג, ולכן אין עסקה.
+  - strength: הנייר חזק מאוד מול SPY היום, אבל הוא במגמת ירידה ברורה (הרבה מתחת ל-SMA200) והשוק נגד לונגים, ולכן אין כניסה.
+  - breakout: הפריצה מעל טווח הפתיחה תקינה טכנית, אבל השוק נגד לונגים, המניה בטרנד ירידה ארוך וכבר עלתה 7% מהפתיחה, ולכן אין ביטחון של 8 הנדרש.
+  - volume: נפח חריג עם תנועה חיובית, אבל זה רק התאוששות מהגאפ במגמת ירידה ובשוק חלש, ולכן אין ביטחון מספיק (נדרש 8) ללונג.
+  gate: SNDK: PASS
+- 2026-12-04 S 🌐 ⚡ TRADE · judge BUY 8 · screen 8 · midday
+  agents: momentum LONG 8, levels NONE 5, news NONE 3, strength LONG 8, breakout LONG 8, volume LONG 8
+  - momentum: המניה פרצה לשיא חדש בגאפ של דוחות עם נפח חריג, מעל כל הממוצעים וה-VWAP, והיא חזקה בהרבה מהשוק, ולכן זו המשכיות מגמה, אם כי מורחקת והשוק נגדה ולכן הביטחון רק 8.
+  - levels: המניה כבר מתוחה אחרי גאפ, הפריצה מעל טווח הפתיחה רחב אינה מהטווח הצר, השוק נגד לונגים, ואין ריטסט נקי, לכן עדיף לא להיכנס.
+  - news: הבשורה מהדוחות כבר תומחרה בקפיצה של כ-10% והשוק נגד לונגים, ולכן אין יתרון מספיק לכניסה.
+  - strength: המניה חזקה בהרבה מ-SPY (+10.66%) אחרי דוחות ועלייה בתחזית, במגמת עלייה ברורה ופריצה מעל טווח הפתיחה, למרות שוק חלש, ולכן LONG עם סיכון מוגדר מתחת ל-VWAP.
+  - breakout: הפריצה מעל טווח הפתיחה מאושרת עם נפח חריג, מחיר מעל VWAP ו-EMA20 וחוזק יחסי חזק מול השוק, והסטופ הצמוד ב-31.9 שומר על סיכון קטן.
+  - volume: נפח חריג של פי 7.6 יחד עם תנועה חזקה באותו כיוון, פריצה מעל טווח הפתיחה ו-VWAP והחזקה חזקה מול שוק חלש, אחרי דוחות מצוינים, תומכים בלונג.
+  judge: פריצת המשך אחרי דוחות עם תחזית מועלית, נפח פי 7.6, שיא חדש מעל השיא השנתי, פריצה של טווח הפתיחה מאוחר ביום מעל VWAP וחוזק יחסי חריג מול שוק יורד עם רוטציה לתוכנות אבטחה; ההתמתחות סבירה (כ-0.8 ATR מעל VWAP) והסטופ מתחת ל-VWAP נותן יחס סיכוי-סיכון של כ-2:1, ולכן זה עובר את הרף המחמיר, אם כי בקושי.
 - 2026-12-04 DOCU 🌐 BELOW_TREND · screen 8 · late-morning
 - 2026-12-04 VEEV 🔥 BELOW_TREND · screen 9 · late-morning
 - 2026-12-04 BE BELOW_TREND · screen 8 · open
 
 ## Last trades
+- 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (17 runs)
+## Today's reports (18 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -385,4 +405,40 @@ Market veto: no new buys.
 🎯 Near misses: COHR🔥 (screen score 6 (needs 7))
 
 Data: snapshot of 510 stocks OK · Yahoo requests this scan: 10 · newest price 13:30 NY
+```
+
+### 14:01 NY · scan (scan-14:00)
+```
+🟢 AUTO ON · risk 0.5% · daily limit 2% · trades 1/5
+Scan 14:01 NY 2026-12-04 (simulated, sp500)
+🔥 Hot movers: SNDK (volume x1.29, +7.07% from open, gap -4.4%), VEEV (volume x1.25, +10.29% from open, gap -8.86%), AKAM (volume x1.23, +3.38% from open, gap 3.66%)
+
+Screen (midday: needs 7+): DOCU🌐 8, S🌐 8, SNDK🔥 8, VEEV🔥 8, CPRT 6, CGON🌐 6, AKAM🔥 6, AMAT 5, LRCX 5, KLAC 5, BE 5, VSXY🌐 5, GEV 3, ECHO 3, CGAU🌐 3, HAS 2
+
+DOCU🌐: below trend (price 88.46, EMA20 88.76, VWAP 90.09)
+
+S🌐: above trend (price 32.09, EMA20 31.51, VWAP 30.94)
+
+SNDK🔥: above trend (price 103.51, EMA20 103.26, VWAP 101.14)
+
+Market: AGAINST_LONG. SPY and QQQ both gapped down, broke below the opening range, trade under VWAP, EMA20 and the 50-day SMA (QQQ also below its 200-day, SPY just under it) on elevated relative volume with weak jobs data and tech/OpenAI concerns, so the intraday and trend backdrop favors sellers.
+
+Market veto, except strong stocks: S🌐 +10.66% vs SPY, SNDK🔥 +7.87% vs SPY (judge needs 8).
+
+🌐 ⚡ BOUGHT 41 S at 32.11, fee 2.5
+פריצת המשך אחרי דוחות עם תחזית מועלית, נפח פי 7.6, שיא חדש מעל השיא השנתי, פריצה של טווח הפתיחה מאוחר ביום מעל VWAP וחוזק יחסי חריג מול שוק יורד עם רוטציה לתוכנות אבטחה; ההתמתחות סבירה (כ-0.8 ATR מעל VWAP) והסטופ מתחת ל-VWAP נותן יחס סיכוי-סיכון של כ-2:1, ולכן זה עובר את הרף המחמיר, אם כי בקושי.
+
+🔥 ⚡ SNDK: PASS
+0 of 6 agents for it
+
+🎯 Near misses: AKAM🔥 (screen score 6 (needs 7))
+
+Open: S -2.5$ (+0R)
+
+Data: snapshot of 510 stocks OK · Yahoo requests this scan: 19 · newest price 14:01 NY
+---
+🟢 AUTO order placed
+🌐 ⚡ BOUGHT 41 S at 32.11, fee 2.5
+Stop 30.9 · Target 34.5
+Why: פריצת המשך אחרי דוחות עם תחזית מועלית, נפח פי 7.6, שיא חדש מעל השיא השנתי, פריצה של טווח הפתיחה מאוחר ביום מעל VWAP וחוזק יחסי חריג מול שוק יורד עם רוטציה לתוכנות אבטחה; ההתמתחות סבירה (כ-0.8 ATR מעל VWAP) והסטופ מתחת ל-VWAP נותן יחס סיכוי-סיכון של כ-2:1, ולכן זה עובר את הרף המחמיר, אם כי בקושי.
 ```
