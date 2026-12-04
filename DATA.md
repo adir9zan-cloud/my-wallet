@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-04 12:01 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-04 12:30 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.5% · daily loss limit 2% · max 5 trades a day
@@ -34,7 +34,7 @@ Now: judge confidence 7 · screen score 5 · trend margin 0% · skipping nothing
 
 ## Last trades
 
-## Today's reports (14 runs)
+## Today's reports (15 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -318,4 +318,23 @@ Market: AGAINST_LONG. SPY and QQQ both gap down and trade below their VWAP, the 
 Market veto: no new buys.
 
 Data: snapshot of 510 stocks OK · Yahoo requests this scan: 16 · newest price 12:01 NY
+```
+
+### 12:30 NY · scan (scan-12:30)
+```
+🟢 AUTO ON · risk 0.5% · daily limit 2% · trades 0/5
+Scan 12:30 NY 2026-12-04 (simulated, sp500)
+🔥 Hot movers: SNDK (volume x1.62, +6.96% from open, gap -4.4%), VEEV (volume x1.51, +10.76% from open, gap -8.86%), NRG (volume x2.39, +0.73% from open, gap -3.79%)
+
+Screen (midday: needs 7+): SNDK🔥 9, VEEV🔥 9, DOCU🌐 8, S🌐 8, VSXY🌐 7, NRG🔥 7, AMAT 5, LRCX 5, KLAC 5, CPRT 5, BE 5, CGON🌐 5, GEV 3, ECHO 3, HAS 3, CGAU🌐 3
+
+SNDK🔥: above trend (price 103.4, EMA20 102.72, VWAP 100.32)
+
+VEEV🔥: above trend (price 270.01, EMA20 269.96, VWAP 268.05)
+
+Market (view from 30 min ago): AGAINST_LONG. SPY and QQQ both gap down and trade below their VWAP, the 50-day SMA and (for QQQ) the 200-day SMA, with SPY slightly under its 200-day; heavy relative volume (2.51x SPY, 7.08x QQQ) on a weak jobs report and tech/OpenAI revenue worries points to distribution, and both are stuck inside the opening range without a bullish breakout.
+
+Market veto: no new buys.
+
+Data: snapshot of 510 stocks OK · Yahoo requests this scan: 9 · newest price 12:30 NY
 ```
