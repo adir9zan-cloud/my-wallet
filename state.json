@@ -10,20 +10,21 @@
     "scan-10:30",
     "scan-10:40",
     "scan-10:50",
-    "scan-11:00"
+    "scan-11:00",
+    "scan-11:20"
   ],
-  "aiCalls": 4,
+  "aiCalls": 5,
   "aiLimitHits": 0,
   "market": {
     "stance": "AGAINST_LONG",
-    "reason": "SPY and QQQ both gapped down and trade below the 50-day SMA, VWAP and 20-EMA, QQQ is below its 200-day SMA and broke below the opening range on heavy 4.5x relative volume, and a negative jobs print, rate-hike worries and OpenAI-driven tech weakness add to the pressure.",
-    "ts": 1796398861
+    "reason": "SPY and QQQ are gapping down on heavy relative volume (2.4x), trading below their 50-day SMAs with QQQ also below its 200-day SMA, sitting inside the opening range at or below VWAP, and facing a negative jobs surprise, rate-hike worries and tech revenue concerns.",
+    "ts": 1796401250
   },
   "memory": {},
   "dayStartEquity": 10000,
   "halted": false,
   "mark": {
-    "ts": 1796400056,
+    "ts": 1796401250,
     "equity": 10000,
     "dayPct": 0
   },

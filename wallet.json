@@ -103,6 +103,19 @@
         "target": 118.38,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-04",
+        "ts": 1796401250,
+        "symbol": "DOCU",
+        "src": "global",
+        "stage": "trend",
+        "check": "below trend by 0.14%",
+        "entry": 90.23,
+        "stop": 87.63,
+        "target": 95.44,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {}

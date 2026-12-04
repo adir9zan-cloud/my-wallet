@@ -1,12 +1,12 @@
 # Paper wallet: all data
-Updated 2026-12-04 11:00 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-04 11:20 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.5% · daily loss limit 2% · max 5 trades a day
 
 ## Wallet
 Value $10000.00 (+0% since the start) · cash $10000.00 · realized $0.00 · 0 closed trades, 0 wins
-Today: +0% (limit -2%) · 0/5 trades · 4 AI calls
+Today: +0% (limit -2%) · 0/5 trades · 5 AI calls
 
 ## Open positions (0)
 none
@@ -23,13 +23,16 @@ Now: judge confidence 7 · screen score 5 · trend margin 0% · skipping nothing
 - CGON 🌐 · screen score 4 (needs 5) · plan 86.3/81.1/96.71 (standard) · open
 - KLAC · screen score 4 (needs 5) · plan 144.27/136.01/160.8 (standard) · open
 - HAS · screen score 4 (needs 5) · plan 113.65/111.29/118.38 (standard) · open
+- DOCU 🌐 · below trend by 0.14% · plan 90.23/87.63/95.44 (standard) · open
 
-## Last 1 decisions (newest first)
+## Last 3 decisions (newest first)
+- 2026-12-04 DOCU 🌐 BELOW_TREND · screen 8 · late-morning
+- 2026-12-04 VEEV 🔥 BELOW_TREND · screen 9 · late-morning
 - 2026-12-04 BE BELOW_TREND · screen 8 · open
 
 ## Last trades
 
-## Today's reports (11 runs)
+## Today's reports (12 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -248,4 +251,27 @@ Market (view from 20 min ago): AGAINST_LONG. SPY and QQQ both gapped down and tr
 Market veto: no new buys.
 
 Data: snapshot of 510 stocks OK · Yahoo requests this scan: 8 · newest price 11:00 NY
+```
+
+### 11:20 NY · scan (scan-11:20)
+```
+🟢 AUTO ON · risk 0.5% · daily limit 2% · trades 0/5
+Scan 11:20 NY 2026-12-04 (simulated, sp500)
+🔥 Hot movers: SNDK (volume x2.1, +6.19% from open, gap -4.4%), VEEV (volume x1.79, +10.25% from open, gap -8.86%), ACN (volume x1.85, +3.36% from open, gap 1.72%)
+
+Screen: SNDK🔥 10, VEEV🔥 9, DOCU🌐 8, S🌐 8, VSXY🌐 8, BE 6, ACN🔥 6, LRCX 5, KLAC 5, GEV 5, CGON🌐 5, AMAT 4, ECHO 4, CPRT 3, HAS 3, CGAU🌐 1
+
+SNDK🔥: above trend (price 102.66, EMA20 100.79, VWAP 99.46)
+
+VEEV🔥: below trend (price 268.76, EMA20 270.43, VWAP 267.44)
+
+DOCU🌐: below trend (price 90.23, EMA20 88.78, VWAP 90.36)
+
+S🌐: above trend (price 30.67, EMA20 29.97, VWAP 30.49)
+
+Market: AGAINST_LONG. SPY and QQQ are gapping down on heavy relative volume (2.4x), trading below their 50-day SMAs with QQQ also below its 200-day SMA, sitting inside the opening range at or below VWAP, and facing a negative jobs surprise, rate-hike worries and tech revenue concerns.
+
+Market veto: no new buys.
+
+Data: snapshot of 510 stocks OK · Yahoo requests this scan: 16 · newest price 11:20 NY
 ```
