@@ -1,110 +1,6 @@
 {
-  "cash": 8680.99,
-  "positions": {
-    "S": {
-      "qty": 41,
-      "entry": 32.11,
-      "stop": 30.9,
-      "initStop": 30.9,
-      "jid": "2026-12-04~S~tpjbhx",
-      "target": 34.5,
-      "date": "2026-12-04",
-      "agents": [
-        "momentum",
-        "strength",
-        "breakout",
-        "volume"
-      ],
-      "buyFee": 2.5,
-      "checkedTs": 1796416250,
-      "sector": "unknown",
-      "last": 32.12,
-      "lastTs": 1796416251,
-      "openTs": 1796410868,
-      "src": "global",
-      "votes": {
-        "agents": {
-          "momentum": {
-            "action": "LONG",
-            "vote": true,
-            "confidence": 8,
-            "why": "המניה פרצה לשיא חדש בגאפ של דוחות עם נפח חריג, מעל כל הממוצעים וה-VWAP, והיא חזקה בהרבה מהשוק, ולכן זו המשכיות מגמה, אם כי מורחקת והשוק נגדה ולכן הביטחון רק 8.",
-            "evidence": [
-              "Price 32.09 is above the 50-day (23.91) and 200-day (18.75) averages, 71% above the 200-day",
-              "Earnings gap of +9.89% held and extended: +9.86% since open, above the opening-range high of 31.9",
-              "New 52-week high: the prior high was 27.66, and price is above VWAP (30.94) and EMA20 (31.51)"
-            ]
-          },
-          "levels": {
-            "action": "NONE",
-            "vote": false,
-            "confidence": 5,
-            "why": "המניה כבר מתוחה אחרי גאפ, הפריצה מעל טווח הפתיחה רחב אינה מהטווח הצר, השוק נגד לונגים, ואין ריטסט נקי, לכן עדיף לא להיכנס.",
-            "evidence": [
-              "Price 32.09 is only 0.19 above the opening-range high of 31.9, so a stop just under that level would",
-              "The opening range of 28.65-31.9 is wide, not tight, so this is not a tight-range breakout",
-              "Price is up 9.86% on the day and 0.58 above the 31.51 EMA20, so entering now is a chase, not a retes"
-            ]
-          },
-          "news": {
-            "action": "NONE",
-            "vote": false,
-            "confidence": 3,
-            "why": "הבשורה מהדוחות כבר תומחרה בקפיצה של כ-10% והשוק נגד לונגים, ולכן אין יתרון מספיק לכניסה.",
-            "evidence": [
-              "Earnings catalyst (record margin, raised outlook) reported 12-03; stock already gapped +9.89% and is",
-              "Headline says stock jumped 14.82%, so the move is largely priced in",
-              "Market is against new longs (Nasdaq tumbling); stock only qualifies on relative strength, requiring "
-            ]
-          },
-          "strength": {
-            "action": "LONG",
-            "vote": true,
-            "confidence": 8,
-            "why": "המניה חזקה בהרבה מ-SPY (+10.66%) אחרי דוחות ועלייה בתחזית, במגמת עלייה ברורה ופריצה מעל טווח הפתיחה, למרות שוק חלש, ולכן LONG עם סיכון מוגדר מתחת ל-VWAP.",
-            "evidence": [
-              "vsSpyPct +10.66% while the market is weak: very strong relative strength",
-              "Post-earnings gap of 9.89% on relVol 7.64, with a raised outlook",
-              "Price 32.09 is above the opening-range high 31.9, VWAP 30.94 and EMA20 31.51"
-            ]
-          },
-          "breakout": {
-            "action": "LONG",
-            "vote": true,
-            "confidence": 8,
-            "why": "הפריצה מעל טווח הפתיחה מאושרת עם נפח חריג, מחיר מעל VWAP ו-EMA20 וחוזק יחסי חזק מול השוק, והסטופ הצמוד ב-31.9 שומר על סיכון קטן.",
-            "evidence": [
-              "orBreak is above: price 32.09 vs orHigh 31.9, 56 bars since open (at least 8)",
-              "Price is above VWAP 30.94 and EMA20 31.51",
-              "relVol 7.64 after record earnings and a raised outlook, gap 9.89%"
-            ]
-          },
-          "volume": {
-            "action": "LONG",
-            "vote": true,
-            "confidence": 8,
-            "why": "נפח חריג של פי 7.6 יחד עם תנועה חזקה באותו כיוון, פריצה מעל טווח הפתיחה ו-VWAP והחזקה חזקה מול שוק חלש, אחרי דוחות מצוינים, תומכים בלונג.",
-            "evidence": [
-              "relVol 7.64 with price up 9.86% since the open, same direction as the 9.89% gap",
-              "Price 32.09 is above the opening-range high 31.9, VWAP 30.94 and EMA20 31.51",
-              "Above the 52-week high 27.66, just after a record-margin earnings report and raised outlook"
-            ]
-          }
-        },
-        "support": 4,
-        "needed": 2,
-        "bear": "The long is chasing an exhausted gap. S is up 9.86% on a 7.6x relative-volume earnings gap. It trades at 32.09, near the opening-range high of 31.9, and 1.15 above VWAP (about 0.8 ATR). It is 34% over its 50-day average and 71% over its 200-day, and it sits well above the prior 52-week high of 27.66. Entering after 56 bars means paying the post-earnings pop's top, with no nearby support except VWAP and the 20-EMA at about 31.5. The Nasdaq is selling off on AI fears, so a risk-off reversal could erase the gap quickly. The market is against longs, and the bar is strict.",
-        "judge": {
-          "action": "BUY",
-          "confidence": 8,
-          "reason": "פריצת המשך אחרי דוחות עם תחזית מועלית, נפח פי 7.6, שיא חדש מעל השיא השנתי, פריצה של טווח הפתיחה מאוחר ביום מעל VWAP וחוזק יחסי חריג מול שוק יורד עם רוטציה לתוכנות אבטחה; ההתמתחות סבירה (כ-0.8 ATR מעל VWAP) והסטופ מתחת ל-VWAP נותן יחס סיכוי-סיכון של כ-2:1, ולכן זה עובר את הרף המחמיר, אם כי בקושי."
-        }
-      },
-      "against": true,
-      "hi": 32.29999923706055,
-      "lo": 31.809999465942383
-    }
-  },
+  "cash": 9990.9,
+  "positions": {},
   "pending": {},
   "log": [
     {
@@ -205,6 +101,33 @@
         }
       },
       "against": true
+    },
+    {
+      "date": "2026-12-04",
+      "type": "sell",
+      "symbol": "S",
+      "qty": 41,
+      "price": 32.01,
+      "fee": 2.5,
+      "pnl": -9.1,
+      "why": "close",
+      "agents": [
+        "momentum",
+        "strength",
+        "breakout",
+        "volume"
+      ],
+      "exit": "close",
+      "entry": 32.11,
+      "initStop": 30.9,
+      "target": 34.5,
+      "r": -0.08,
+      "ts": 1796417438,
+      "openTs": 1796410868,
+      "heldMin": 110,
+      "src": "global",
+      "jid": "2026-12-04~S~tpjbhx",
+      "against": true
     }
   ],
   "equityLog": [
@@ -212,6 +135,11 @@
       "date": "2026-12-03",
       "equity": 10000,
       "spy": 739.27
+    },
+    {
+      "date": "2026-12-04",
+      "equity": 9990.9,
+      "spy": 728.7
     }
   ],
   "proposals": {},
@@ -228,7 +156,10 @@
         "stop": 300.28,
         "target": 358.22,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": 0.16,
+        "at": 1796417437
       },
       {
         "date": "2026-12-04",
@@ -241,7 +172,10 @@
         "stop": 27.98,
         "target": 30.57,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": -0.6,
+        "at": 1796417439
       },
       {
         "date": "2026-12-04",
@@ -254,7 +188,10 @@
         "stop": 89.28,
         "target": 99.58,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": -0.73,
+        "at": 1796417437
       },
       {
         "date": "2026-12-04",
@@ -267,7 +204,10 @@
         "stop": 19.61,
         "target": 21.65,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": 0.38,
+        "at": 1796417422
       },
       {
         "date": "2026-12-04",
@@ -280,7 +220,10 @@
         "stop": 81.1,
         "target": 96.71,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": -0.3,
+        "at": 1796417433
       },
       {
         "date": "2026-12-04",
@@ -293,7 +236,10 @@
         "stop": 136.01,
         "target": 160.8,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": 0.18,
+        "at": 1796417439
       },
       {
         "date": "2026-12-04",
@@ -306,7 +252,10 @@
         "stop": 111.29,
         "target": 118.38,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": -0.56,
+        "at": 1796417433
       },
       {
         "date": "2026-12-04",
@@ -319,7 +268,10 @@
         "stop": 87.63,
         "target": 95.44,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "stop",
+        "r": -1,
+        "at": 1796412900
       },
       {
         "date": "2026-12-04",
@@ -332,7 +284,10 @@
         "stop": 753.26,
         "target": 857.51,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": 0.09,
+        "at": 1796417438
       },
       {
         "date": "2026-12-04",
@@ -345,7 +300,10 @@
         "stop": 262.15,
         "target": 284.07,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": 0.67,
+        "at": 1796417439
       },
       {
         "date": "2026-12-04",
@@ -358,7 +316,10 @@
         "stop": 70.39,
         "target": 88.03,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": -0.12,
+        "at": 1796417438
       },
       {
         "date": "2026-12-04",
@@ -371,7 +332,10 @@
         "stop": 235.39,
         "target": 291.98,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": -0.39,
+        "at": 1796417440
       },
       {
         "date": "2026-12-04",
@@ -384,9 +348,25 @@
         "stop": 104.91,
         "target": 116.32,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": 0.28,
+        "at": 1796417436
       }
     ],
-    "totals": {}
+    "totals": {
+      "screen": {
+        "n": 11,
+        "won": 5,
+        "lost": 6,
+        "sumR": -1.61
+      },
+      "trend": {
+        "n": 2,
+        "won": 1,
+        "lost": 1,
+        "sumR": -0.33
+      }
+    }
   }
 }

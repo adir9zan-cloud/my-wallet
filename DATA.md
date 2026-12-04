@@ -1,37 +1,42 @@
 # Paper wallet: all data
-Updated 2026-12-04 15:30 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-04 15:50 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.5% · daily loss limit 2% · max 8 trades a day
 
 ## Wallet
-Value $9997.91 (-0.02% since the start) · cash $8680.99 · realized $0.00 · 0 closed trades, 0 wins
-Today: -0.02% (limit -2%) · 1/8 trades · 41 AI calls
+Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1 closed trades, 0 wins
+Today: -0.09% (limit -2%) · 1/8 trades · 41 AI calls
 
-## Open positions (1)
-- S: 41 @ 32.11 · now 32.12 (15:30 NY) · open $-2.09 +0.01R · stop 30.9 · target 34.5 · agents momentum, strength, breakout, volume
+## Open positions (0)
+none
 
 ## Learning
-0 closed trades · 0 agent calls graded · updated -
+1 closed trades · 0 agent calls graded · updated 2026-12-04
 Now: judge confidence 7 · screen score 5 · trend margin 0% · skipping nothing
 
+Lessons:
+- All trades: 1 trade, 0% wins, average -0.08R
+
 ## Near misses (information only, they never change a threshold)
-- AMAT · screen score 4 (needs 5) · plan 319.59/300.28/358.22 (standard) · open
-- CPRT · screen score 4 (needs 5) · plan 28.84/27.98/30.57 (standard) · open
-- ECHO · screen score 4 (needs 5) · plan 92.71/89.28/99.58 (standard) · open
-- CGAU 🌐 · screen score 4 (needs 5) · plan 20.29/19.61/21.65 (standard) · open
-- CGON 🌐 · screen score 4 (needs 5) · plan 86.3/81.1/96.71 (standard) · open
-- KLAC · screen score 4 (needs 5) · plan 144.27/136.01/160.8 (standard) · open
-- HAS · screen score 4 (needs 5) · plan 113.65/111.29/118.38 (standard) · open
-- DOCU 🌐 · below trend by 0.14% · plan 90.23/87.63/95.44 (standard) · open
-- GEV · screen score 4 (needs 5) · plan 788.01/753.26/857.51 (standard) · open
-- VEEV 🔥 · below trend by 0.14% · plan 269.46/262.15/284.07 (standard) · open
-- VSXY 🌐 · screen score 6 (needs 7) · plan 76.27/70.39/88.03 (standard) · open
-- COHR 🔥 · screen score 6 (needs 7) · plan 254.25/235.39/291.98 (standard) · open
-- AKAM 🔥 · screen score 6 (needs 7) · plan 108.71/104.91/116.32 (standard) · open
+- AMAT · screen score 4 (needs 5) · plan 319.59/300.28/358.22 (standard) · flat +0.16R
+- CPRT · screen score 4 (needs 5) · plan 28.84/27.98/30.57 (standard) · flat -0.6R
+- ECHO · screen score 4 (needs 5) · plan 92.71/89.28/99.58 (standard) · flat -0.73R
+- CGAU 🌐 · screen score 4 (needs 5) · plan 20.29/19.61/21.65 (standard) · flat +0.38R
+- CGON 🌐 · screen score 4 (needs 5) · plan 86.3/81.1/96.71 (standard) · flat -0.3R
+- KLAC · screen score 4 (needs 5) · plan 144.27/136.01/160.8 (standard) · flat +0.18R
+- HAS · screen score 4 (needs 5) · plan 113.65/111.29/118.38 (standard) · flat -0.56R
+- DOCU 🌐 · below trend by 0.14% · plan 90.23/87.63/95.44 (standard) · stop -1R
+- GEV · screen score 4 (needs 5) · plan 788.01/753.26/857.51 (standard) · flat +0.09R
+- VEEV 🔥 · below trend by 0.14% · plan 269.46/262.15/284.07 (standard) · flat +0.67R
+- VSXY 🌐 · screen score 6 (needs 7) · plan 76.27/70.39/88.03 (standard) · flat -0.12R
+- COHR 🔥 · screen score 6 (needs 7) · plan 254.25/235.39/291.98 (standard) · flat -0.39R
+- AKAM 🔥 · screen score 6 (needs 7) · plan 108.71/104.91/116.32 (standard) · flat +0.28R
+- all time, screen: 11 graded, 5 would have won, 6 lost, average -0.15R
+- all time, trend: 2 graded, 1 would have won, 1 lost, average -0.16R
 
 ## Last 10 decisions (newest first)
-- 2026-12-04 VEEV 🔥 ⚡ PASS · screen 8 · late
+- 2026-12-04 VEEV 🔥 ⚡ PASS · screen 8 · late · price by close +0.81%
   agents: momentum NONE 4, levels NONE 3, news NONE 2, strength NONE 6, breakout NONE 0, volume NONE 3
   - momentum: המניה מתחת לממוצע 50 יום, והעלייה היא התאוששות אחרי פער שלילי בדוחות ולא המשך מגמה, ולכן אין כניסה ללונג כשהשוק נגד.
   - levels: אין כאן פריצה נקייה או ריטסט מוכח: המחיר כבר רחוק מהרמה, מתחת ל-SMA50, והשוק נגד לונגים, ולכן עדיף לא לסחור.
@@ -40,9 +45,9 @@ Now: judge confidence 7 · screen score 5 · trend margin 0% · skipping nothing
   - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל orHigh, וגם השוק נגד פוזיציות לונג, ולכן אין עסקה.
   - volume: הנפח גבוה והמחיר עולה, אבל זה בעיקר סגירת גאפ למטה, המחיר עדיין בתוך טווח הפתיחה והשוק נגד לונגים, ולכן אין ביטחון מספיק לעסקה.
   gate: VEEV: PASS
-- 2026-12-04 CGON 🌐 BELOW_TREND · screen 6 · late
-- 2026-12-04 SNDK 🔥 BELOW_TREND · screen 8 · late
-- 2026-12-04 SNDK 🔥 ⚡ PASS · screen 8 · late
+- 2026-12-04 CGON 🌐 BELOW_TREND · screen 6 · late · price by close -0.18%
+- 2026-12-04 SNDK 🔥 BELOW_TREND · screen 8 · late · price by close -1.58%
+- 2026-12-04 SNDK 🔥 ⚡ PASS · screen 8 · late · price by close -2.35%
   agents: momentum NONE 2, levels NONE 3, news NONE 2, strength NONE 3, breakout NONE 5, volume NONE 3
   - momentum: המניה מתחת לממוצעים של 50 ו-200 יום במגמת ירידה, והעלייה היום היא רק קפיצה נגד השוק ולא המשך מגמה, ולכן אין עסקת לונג.
   - levels: אין עסקה: הפריצה כבר מתוחה, המניה מתחת לממוצעים הארוכים, והשוק נגד לונגים, ולכן הסיכוי לא מצדיק כניסה.
@@ -51,7 +56,7 @@ Now: judge confidence 7 · screen score 5 · trend margin 0% · skipping nothing
   - breakout: הפריצה מעל טווח הפתיחה תקפה טכנית, אבל השוק נגד לונגים, המניה בטרנד ירידה חד מתחת ל-SMA50 ו-SMA200 והכניסה מתוחה, ולכן הביטחון נמוך מ-8.
   - volume: הנפח היחסי נמוך (1.38) והשוק נגד לונגים, והמניה במגמת ירידה מתחת לממוצעים, ולכן אין כאן סיגנל חזק מספיק לעסקה.
   gate: SNDK: PASS
-- 2026-12-04 VEEV 🔥 ⚡ PASS · screen 8 · midday
+- 2026-12-04 VEEV 🔥 ⚡ PASS · screen 8 · midday · price by close +1.33%
   agents: momentum NONE 3, levels NONE 3, news NONE 2, strength NONE 4, breakout NONE 0, volume NONE 3
   - momentum: המחיר מתחת לממוצע 50 יום, התנועה היא התאוששות אחרי דוח ולא המשך מגמה, והשוק נגד לונגים, לכן אין עסקה.
   - levels: המחיר כבר רץ 11% מהפתיחה, נמצא בתוך טווח הפתיחה ומתחת ל-sma50, והשוק נגד לונגים, ולכן אין סטאפ נקי.
@@ -60,7 +65,7 @@ Now: judge confidence 7 · screen score 5 · trend margin 0% · skipping nothing
   - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל orHigh, והשוק נגד פוזיציות לונג, ולכן אין עסקה.
   - volume: אין כאן סיגנל נקי: המחיר רק סגר את הגאפ אחרי הדוחות, נשאר בתוך טווח הפתיחה, והשוק נגד לונגים, ולכן עדיף לא להיכנס.
   gate: VEEV: PASS
-- 2026-12-04 SNDK 🔥 ⚡ PASS · screen 8 · midday
+- 2026-12-04 SNDK 🔥 ⚡ PASS · screen 8 · midday · price by close -1.02%
   agents: momentum NONE 2, levels NONE 3, news NONE 2, strength NONE 2, breakout NONE 5, volume NONE 4
   - momentum: המניה מתחת לממוצעים של 50 ו-200 יום בתוך מגמת ירידה, והעלייה היום היא רק קפיצה נגד השוק ולא המשך מגמה, לכן אין עסקה.
   - levels: אין טווח הדוק לפני הפריצה, השוק נגד לונגים, המניה מתחת ל-sma50 ול-sma200, והסטופ הצמוד קטן מדי ביחס ל-ATR, ולכן אין כאן עסקה איכותית.
@@ -69,7 +74,7 @@ Now: judge confidence 7 · screen score 5 · trend margin 0% · skipping nothing
   - breakout: הפריצה מעל טווח הפתיחה תקינה טכנית, אבל השוק נגד לונגים, המניה בטרנד ירידה ארוך וכבר עלתה 7% מהפתיחה, ולכן אין ביטחון של 8 הנדרש.
   - volume: נפח חריג עם תנועה חיובית, אבל זה רק התאוששות מהגאפ במגמת ירידה ובשוק חלש, ולכן אין ביטחון מספיק (נדרש 8) ללונג.
   gate: SNDK: PASS
-- 2026-12-04 S 🌐 ⚡ TRADE · judge BUY 8 · screen 8 · midday
+- 2026-12-04 S 🌐 ⚡ TRADE · judge BUY 8 · screen 8 · midday · RESULT -0.08R (close, $-9.10)
   agents: momentum LONG 8, levels NONE 5, news NONE 3, strength LONG 8, breakout LONG 8, volume LONG 8
   - momentum: המניה פרצה לשיא חדש בגאפ של דוחות עם נפח חריג, מעל כל הממוצעים וה-VWAP, והיא חזקה בהרבה מהשוק, ולכן זו המשכיות מגמה, אם כי מורחקת והשוק נגדה ולכן הביטחון רק 8.
   - levels: המניה כבר מתוחה אחרי גאפ, הפריצה מעל טווח הפתיחה רחב אינה מהטווח הצר, השוק נגד לונגים, ואין ריטסט נקי, לכן עדיף לא להיכנס.
@@ -78,14 +83,15 @@ Now: judge confidence 7 · screen score 5 · trend margin 0% · skipping nothing
   - breakout: הפריצה מעל טווח הפתיחה מאושרת עם נפח חריג, מחיר מעל VWAP ו-EMA20 וחוזק יחסי חזק מול השוק, והסטופ הצמוד ב-31.9 שומר על סיכון קטן.
   - volume: נפח חריג של פי 7.6 יחד עם תנועה חזקה באותו כיוון, פריצה מעל טווח הפתיחה ו-VWAP והחזקה חזקה מול שוק חלש, אחרי דוחות מצוינים, תומכים בלונג.
   judge: פריצת המשך אחרי דוחות עם תחזית מועלית, נפח פי 7.6, שיא חדש מעל השיא השנתי, פריצה של טווח הפתיחה מאוחר ביום מעל VWAP וחוזק יחסי חריג מול שוק יורד עם רוטציה לתוכנות אבטחה; ההתמתחות סבירה (כ-0.8 ATR מעל VWAP) והסטופ מתחת ל-VWAP נותן יחס סיכוי-סיכון של כ-2:1, ולכן זה עובר את הרף המחמיר, אם כי בקושי.
-- 2026-12-04 DOCU 🌐 BELOW_TREND · screen 8 · late-morning
-- 2026-12-04 VEEV 🔥 BELOW_TREND · screen 9 · late-morning
-- 2026-12-04 BE BELOW_TREND · screen 8 · open
+- 2026-12-04 DOCU 🌐 BELOW_TREND · screen 8 · late-morning · price by close -2.53%
+- 2026-12-04 VEEV 🔥 BELOW_TREND · screen 9 · late-morning · price by close +2.19%
+- 2026-12-04 BE BELOW_TREND · screen 8 · open · price by close +0.78%
 
 ## Last trades
+- 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (25 runs)
+## Today's reports (26 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -629,4 +635,44 @@ Holding: S. No exits, no stop changes.
 Open: S -2.09$ (+0.01R)
 
 Data: snapshot of 2 stocks OK · Yahoo requests: 4
+```
+
+### 15:50 NY · close (close)
+```
+🟢 AUTO ON · risk 0.5% · daily limit 2% · trades 1/8
+Close 2026-12-04 (simulated)
+SOLD S at 32.01 (close), net -9.1$
+
+
+Today: 1 new trades, 1 closed, net -9.1$
+
+Equity: 9990.9$ (-0.09% since the start)
+
+SPY since the start: -1.43%
+
+AI calls today: 41
+
+🧠 Journal: 10 decisions today · 1 closed trades · 0 agent votes graded (trade lessons from 20).
+
+🎯 Near misses today: 13 · would have won 6, lost 7 · average -0.15R
+
+- AMAT: screen score 4 (needs 5) → neither +0.16R
+
+- CPRT: screen score 4 (needs 5) → neither -0.6R
+
+- ECHO: screen score 4 (needs 5) → neither -0.73R
+
+- CGAU🌐: screen score 4 (needs 5) → neither +0.38R
+
+- CGON🌐: screen score 4 (needs 5) → neither -0.3R
+
+- KLAC: screen score 4 (needs 5) → neither +0.18R
+
+- HAS: screen score 4 (needs 5) → neither -0.56R
+
+- DOCU🌐: below trend by 0.14% → hit stop -1R
+
+- +5 more in the app (Trades tab)
+
+All near misses so far: 13 · would have won 46% / lost 54% · average -0.15R (information only, thresholds unchanged)
 ```

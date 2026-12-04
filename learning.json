@@ -1,0 +1,85 @@
+{
+  "params": {
+    "minConfidence": 7,
+    "screenMin": 5,
+    "trendMarginPct": 0,
+    "avoidBands": [],
+    "be1R": false
+  },
+  "weights": {},
+  "ctxWeights": {},
+  "combos": [],
+  "votes": {},
+  "calls": {
+    "momentum": {
+      "longN": 1,
+      "longRight": 0,
+      "noneN": 4,
+      "noneMissed": 2,
+      "longPct": 0,
+      "noneMissedPct": 50,
+      "acc": 25
+    },
+    "levels": {
+      "longN": 0,
+      "longRight": 0,
+      "noneN": 5,
+      "noneMissed": 2,
+      "longPct": null,
+      "noneMissedPct": 40,
+      "acc": null
+    },
+    "news": {
+      "longN": 0,
+      "longRight": 0,
+      "noneN": 5,
+      "noneMissed": 2,
+      "longPct": null,
+      "noneMissedPct": 40,
+      "acc": null
+    },
+    "strength": {
+      "longN": 1,
+      "longRight": 0,
+      "noneN": 4,
+      "noneMissed": 2,
+      "longPct": 0,
+      "noneMissedPct": 50,
+      "acc": 25
+    },
+    "breakout": {
+      "longN": 1,
+      "longRight": 0,
+      "noneN": 4,
+      "noneMissed": 2,
+      "longPct": 0,
+      "noneMissedPct": 50,
+      "acc": 25
+    },
+    "volume": {
+      "longN": 1,
+      "longRight": 0,
+      "noneN": 4,
+      "noneMissed": 2,
+      "longPct": 0,
+      "noneMissedPct": 50,
+      "acc": 25
+    }
+  },
+  "records": {},
+  "lessons": [
+    "All trades: 1 trade, 0% wins, average -0.08R"
+  ],
+  "trial": null,
+  "history": [],
+  "lastChange": null,
+  "updated": "2026-12-04",
+  "trades": 1,
+  "graded": 0,
+  "shadows": 0,
+  "exits": {
+    "n": 1,
+    "plan": -0.06,
+    "be1R": -0.06
+  }
+}
