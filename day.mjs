@@ -69,7 +69,11 @@ async function loadStocks(symbols, ctx, quotes) {
       stocks[sym].earn = info;
       stocks[sym].earnSoon = info ? earningsSoon(info, ctx.nowSec, ctx.date) : null;
       stocks[sym].nextEarnings = info ? earningsText(info, ctx.nowSec) : RULES.earnings[sym] ?? "unknown";
-    } catch (e) { failed.push(`${sym}: FAILED, ${e.message}`); }
+    } catch (e) {
+      // a young stock (under a year of history) is not a data problem: skipped quietly, not counted as a Yahoo failure
+      if (/not enough history/.test(e.message)) failed.push(`${sym}: skipped, less than a year of price history`);
+      else failed.push(`${sym}: FAILED, ${e.message}`);
+    }
   }
   return { stocks, failed };
 }
@@ -174,7 +178,8 @@ export async function runScan(ctx) {
   // if the market-wide list fails, the S&P 500 alone is used. Only while new entries are possible.
   const uniSet = new Set(ctx.universe.map((u) => u.symbol));
   let wide = {}, wideNote = "";
-  if (snap.quotes && ctx.data.intraday && rules.entries && !state.halted) {
+  const canEnter = rules.entries && !state.halted && !P.avoidBands.includes(band) && buysToday(w, date) + Object.keys(w.proposals || {}).length < settings.trades;
+  if (snap.quotes && ctx.data.intraday && canEnter) {
     try { const r = await ctx.data.intraday(); ctx.yahoo += r.calls; wide = Object.fromEntries(Object.entries(r.quotes || {}).filter(([s]) => !uniSet.has(s))); }
     catch (e) { wideNote = `market-wide hot list failed (${e.message}), S&P 500 only`; }
   }
@@ -302,7 +307,8 @@ export async function runScan(ctx) {
             facts: { price: f.price, atr: f.atr, relVol: f.relVol, gapPct: f.gapPct, movePct: f.movePct, vsSpyPct: f.vsSpyPct, ema20: f.ema20, vwap: f.vwap, orBreak: f.orBreak, sma50: f.sma50, sma200: f.sma200 } } });
       } catch (e) {
         if (e instanceof AiLimitError || ctx.ctl.hit) throw new AiLimitError(String(e.message));
-        failedAll.push(`${s.symbol}: FAILED, ${e.message}`);
+        // an unreadable AI answer is an AI problem, not a market-data one (kept out of the "Yahoo failing" count)
+        failedAll.push(`${s.symbol}: ${/JSON/i.test(e.message) ? "AI answer unreadable" : "FAILED"}, ${e.message}`);
       }
     }
   } catch (e) {

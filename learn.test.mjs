@@ -1046,3 +1046,42 @@ test("hot movers: the screener rows are filtered (no ETF, no OTC, price, size, v
   assert.deepEqual(Object.keys(r.quotes), ["OK1"]); assert.equal(r.calls, 1, "the run's Yahoo login is reused");
   assert.deepEqual([r.quotes.OK1.price, r.quotes.OK1.open, r.quotes.OK1.prevClose], [30, 29, 28]);
 });
+
+// ---------- review 4 ----------
+import { fillAt } from "./shadow.mjs";
+test("review 4: a shadow trade fills like a real order (at the price; not at all if the price ran past the plan)", () => {
+  const plan = { entry: 100, stop: 98, target: 104 };
+  assert.equal(fillAt(plan, 99.5), 99.5); assert.equal(fillAt(plan, 100.4), 100.4);
+  assert.equal(fillAt(plan, 101), null, "more than 0.5% above the planned entry: the real order is cancelled");
+  assert.equal(fillAt(plan, 97.5), null, "at or below the stop");
+  const j = { entries: [] }, w = fresh();
+  addEntry(j, { date: D, ts: 100, symbol: "RUN", action: "BLOCKED", price: 103, detail: { judge: { action: "BUY", entry: 100, stop: 98, target: 104 } } });
+  addEntry(j, { date: D, ts: 100, symbol: "LOW", action: "BLOCKED", price: 99, detail: { judge: { action: "BUY", entry: 100, stop: 98, target: 104 } } });
+  gradeShadows(j, w, D, { RUN: [bar(200, 103, 105, 102, 104)], LOW: [bar(200, 99, 104.1, 98.5, 104)] });
+  assert.equal(j.entries[0].shadow.result, "nofill"); assert.equal(j.entries[0].shadow.r, null);
+  assert.deepEqual([j.entries[1].shadow.entry, j.entries[1].shadow.result, j.entries[1].shadow.r], [99, "target", 5]); // risk 1 from the fill at 99
+  assert.equal(shadowLines(j, D)[0].includes(": 1 ·"), true, "a trade that would not have filled is not counted");
+});
+test("review 4: a young stock (under a year of history) is skipped quietly, not reported as a Yahoo failure", async () => {
+  const wd = world(); const dly = wd.data.daily; wd.data.daily = async (sym) => { if (sym === "BBB") throw new Error("not enough history"); return dly(sym); };
+  const ctx = ctxFor(wd); ctx.journal = { entries: [] }; ctx.learning = defaultLearning();
+  const r = await runScan(ctx);
+  assert.ok(r.lines.some((l) => /^BBB: skipped, less than a year of price history$/.test(l)), r.lines.join("\n"));
+  assert.ok(!r.lines.some((l) => /^BBB: FAILED/.test(l)));
+});
+test("review 4: no market-wide screener request when the scan cannot buy anything (daily trade limit reached)", async () => {
+  const wd = world(); let asked = 0; wd.data.intraday = async () => { asked++; return { calls: 1, quotes: {} }; };
+  const ctx = ctxFor(wd, { settings: { auto: false, risk: 0.5, loss: 2, trades: 3 } });
+  for (let i = 0; i < 3; i++) ctx.w.log.push({ date: D, type: "buy", symbol: `X${i}`, qty: 1, price: 10, fee: 0 });
+  await runScan(ctx); assert.equal(asked, 0);
+  const c2 = ctxFor(world()); c2.data.intraday = async () => { asked++; return { calls: 1, quotes: {} }; }; await runScan(c2); assert.equal(asked, 1);
+});
+test("review 4: an unreadable AI answer is reported as an AI problem, not as Yahoo failing", async () => {
+  const wd = world(); const base = wd.base; wd.base = async (p, m) => p.includes("You are the judge") ? "sorry, no idea" : base(p, m);
+  const ctx = ctxFor(wd); ctx.journal = { entries: [] }; ctx.learning = defaultLearning();
+  const r = await runScan(ctx);
+  assert.ok(r.lines.some((l) => /^AAA: AI answer unreadable, /.test(l)), r.lines.join("\n"));
+  const text = "A: AI answer unreadable, no JSON\nB: AI answer unreadable, no JSON\nC: AI answer unreadable, no JSON";
+  const keys = detectIssues(text).map((i) => i.key);
+  assert.ok(keys.includes("ai-errors") && !keys.includes("yahoo-data"), keys.join(","));
+});

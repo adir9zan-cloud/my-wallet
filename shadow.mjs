@@ -4,6 +4,7 @@
 // The same simulator compares two exit styles on real and shadow trades:
 //   plan = stop and target as planned, sold at the close if neither is hit
 //   be1R = the same, but once the price has reached +1R the stop moves to the entry (from the next bar)
+import { RULES } from "./rules.mjs";
 const r2 = (x) => Math.round(x * 100) / 100;
 export const SHADOW = { maxSymbols: 30, stopAtr: 0.75, rr: 2 };
 
@@ -41,15 +42,27 @@ export function shadowSymbols(j, w, date) {
   return [...new Set([...traded, ...ideas])].slice(0, SHADOW.maxSymbols);
 }
 
+// Fills like a real order: at the price when the idea was judged, unless that price had already run more than
+// maxChasePct above the planned entry (the real order is cancelled then) or was at/below the stop.
+export function fillAt(plan, price) {
+  if (!(price > 0)) return plan.entry;
+  if (price > plan.entry * (1 + RULES.maxChasePct / 100) || price <= plan.stop) return null;
+  return r2(Math.min(price, plan.entry * (1 + RULES.maxChasePct / 100)));
+}
+
 // At the close: grades today's ideas (e.shadow) and replays today's real trades with both exit styles (e.exitSim).
 export function gradeShadows(j, w, date, barsBy) {
   let ideas = 0, trades = 0;
   for (const e of j.entries) {
     if (e.date !== date || e.traded || e.shadow) continue;
-    const plan = planFor(e);
-    if (!plan || !barsBy[e.symbol]) continue;
+    const plan0 = planFor(e);
+    if (!plan0 || !barsBy[e.symbol]) continue;
+    const fill = fillAt(plan0, e.price);
+    if (fill == null) { e.shadow = { plan: plan0.from, entry: plan0.entry, stop: plan0.stop, target: plan0.target, result: "nofill", r: null, rBE: null }; ideas++; continue; } // would not have been bought
+    const plan = { ...plan0, entry: fill };
     const a = simulate(plan, barsBy[e.symbol], e.ts), b = simulate(plan, barsBy[e.symbol], e.ts, { be1R: true });
-    e.shadow = { plan: plan.from, entry: plan.entry, stop: plan.stop, target: plan.target, result: a.result, r: a.r, rBE: b.r };
+    if (!a || !b) continue;
+    e.shadow = { plan: plan0.from, entry: plan.entry, stop: plan.stop, target: plan.target, result: a.result, r: a.r, rBE: b.r };
     ideas++;
   }
   for (const buy of w.log.filter((x) => x.type === "buy" && x.date === date && x.jid)) {
@@ -66,7 +79,7 @@ export function gradeShadows(j, w, date, barsBy) {
 
 // Text for the close report.
 export function shadowLines(j, date) {
-  const s = j.entries.filter((e) => e.date === date && e.shadow);
+  const s = j.entries.filter((e) => e.date === date && e.shadow && Number.isFinite(e.shadow.r));
   if (!s.length) return [];
   const won = s.filter((e) => e.shadow.r > 0).length, lost = s.filter((e) => e.shadow.r < 0).length;
   const avg = r2(s.reduce((t, e) => t + e.shadow.r, 0) / s.length);

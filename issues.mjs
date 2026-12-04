@@ -17,6 +17,7 @@ export function detectIssues(text, { aiHit = false, mode = "", slot = "", telegr
   if (snap && mode !== "close") add("yahoo-snapshot", "⚠️ Yahoo batch prices failing", `Fell back to slower per-stock requests (${snap[1].slice(0, 80)}).`);
   if (scheduled && mode === "scan" && /No fresh market data/.test(t)) add("data-stale", "⚠️ No fresh market data", "A scheduled scan found no recent prices. Yahoo may be delayed or down.");
   if (scheduled && mode === "close" && /No trading data today/.test(t)) add("data-stale", "⚠️ No market data at the close", "Positions may still be open. Yahoo may be down.");
+  if (count(/: AI answer unreadable, /g) >= 2) add("ai-errors", "⚠️ AI answers unreadable", `${count(/: AI answer unreadable, /g)} stocks were skipped in this run because an AI answer could not be read.`);
   if (/all method agents failed/.test(t)) add("ai-errors", "⚠️ The AI agents are failing", "All method agents failed on a stock. Claude may be down or the token may be invalid.");
   if (/S&P 500 pick failed|Morning brief failed|Written review failed/.test(t)) add("ai-errors", "⚠️ A Claude step failed", (t.match(/(S&P 500 pick failed|Morning brief failed|Written review failed)[^\n]*/) || [""])[0].slice(0, 160));
   if (telegramErrors.length) add("telegram", "⚠️ Telegram messages are failing", `${telegramErrors[0].slice(0, 120)}. Reports and Approve buttons are not reaching you.`);
