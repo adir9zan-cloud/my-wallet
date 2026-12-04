@@ -535,3 +535,65 @@ test("issues: the same kind of problem is reported at most once every 3 hours", 
   assert.equal(dueIssues(st, [{ key: "exits" }], 1000 + 3600).length, 1); // a new kind still goes out
   assert.equal(dueIssues(st, i, 1000 + 3 * 3600).length, 2);
 });
+
+// ---------- 🌐 market-wide premarket movers ----------
+import { qualifies, pickGlobal, findPremarketMovers, screenerBody, GLOBAL, reasonFor } from "./global.mjs";
+import { bySource } from "./learn.mjs";
+const T0 = 1796383000;
+const gq = (o = {}) => ({ symbol: "XYZ", quoteType: "EQUITY", exchange: "NMS", preMarketChangePercent: 6.2, preMarketPrice: 42, preMarketTime: T0 - 60,
+  averageDailyVolume3Month: 3e6, marketCap: 8e9, firstTradeDateMilliseconds: (T0 - 900 * 86400) * 1000, ...o });
+test("🌐 every rule: gap +3% to +15%, price, volume, market cap, NYSE/NASDAQ, no ETFs, fresh price, a year of history", () => {
+  assert.equal(qualifies(gq(), T0).ok, true);
+  const why = (o) => qualifies(gq(o), T0).why;
+  assert.match(why({ preMarketChangePercent: 2.9 }), /outside 3-15/);
+  assert.match(why({ preMarketChangePercent: 15.1 }), /outside 3-15/);   // big news spikes are left out
+  assert.match(why({ preMarketChangePercent: -6 }), /outside/);          // down-gappers too (the system only buys)
+  assert.equal(qualifies(gq({ preMarketChangePercent: 3 }), T0).ok, true); assert.equal(qualifies(gq({ preMarketChangePercent: 15 }), T0).ok, true);
+  assert.match(why({ preMarketPrice: 9.99 }), /price/);
+  assert.match(why({ averageDailyVolume3Month: 9e5, averageDailyVolume10Day: 0 }), /average volume/);
+  assert.match(why({ marketCap: 1.9e9 }), /market cap/);
+  assert.match(why({ exchange: "PNK" }), /exchange/); assert.match(why({ exchange: "ASE" }), /exchange/);
+  assert.match(why({ quoteType: "ETF" }), /not a stock/);
+  assert.match(why({ preMarketTime: T0 - 4 * 3600 }), /old/);
+  assert.match(why({ firstTradeDateMilliseconds: (T0 - 100 * 86400) * 1000 }), /less than a year/);
+  assert.match(why({ preMarketChangePercent: undefined }), /no premarket price/);
+});
+test("🌐 the pick: at most 5, biggest gaps first, yesterday's stay if they still qualify, today's S&P list excluded", () => {
+  const qs = [["A", 4], ["B", 14], ["C", 9], ["D", 3.5], ["E", 12], ["F", 7], ["G", 20], ["SPYX", 10]].map(([s, g]) => gq({ symbol: s, preMarketChangePercent: g }));
+  const p = pickGlobal(qs, { exclude: ["SPYX"], previous: ["A"], nowSec: T0 });
+  assert.deepEqual(p.map((x) => x.q.symbol), ["A", "B", "E", "C", "F"]); // A stays (kept), then by gap; G (20%) and SPYX out
+  assert.equal(p[0].kept, true);
+});
+test("🌐 finding them: the screener first; if it fails, the most liquid stocks one by one; every stock re-checked here", async () => {
+  const sessFetch = (screener) => async (url, o = {}) => {
+    if (url.includes("fc.yahoo.com")) { const h = new Headers(); h.append("set-cookie", "A3=x"); return { ok: false, status: 404, headers: h, text: async () => "" }; }
+    if (url.includes("getcrumb")) return { ok: true, status: 200, text: async () => "crumb" };
+    if (url.includes("/v7/finance/quote")) return { ok: true, status: 200, json: async () => ({ quoteResponse: { result: [gq({ symbol: "OLD", preMarketChangePercent: 5 })] } }) };
+    if (url.includes("/v1/finance/screener")) return screener(JSON.parse(o.body), url);
+  };
+  const seen = [];
+  const okA = sessFetch((body, url) => { seen.push(body.sortField); assert.match(url, /crumb=crumb/);
+    return { ok: true, json: async () => ({ finance: { result: [{ quotes: [gq({ symbol: "UP", preMarketChangePercent: 8 }), gq({ symbol: "ETF1", quoteType: "ETF", preMarketChangePercent: 9 }), gq({ symbol: "SPIKE", preMarketChangePercent: 40 })] }] } }) }; });
+  const a = await findPremarketMovers({ fetcher: okA, previous: ["OLD"], nowSec: T0 });
+  assert.equal(a.way, "A"); assert.deepEqual(a.picks.map((x) => x.q.symbol), ["OLD", "UP"]); assert.deepEqual(seen, ["full_day_change_percent"]);
+  const failA = sessFetch((body) => body.sortField === "full_day_change_percent" ? { ok: false, status: 400 }
+    : { ok: true, json: async () => ({ finance: { result: [{ quotes: body.offset === 0 ? [gq({ symbol: "LIQ", preMarketChangePercent: 4 })] : [] }] } }) });
+  const b = await findPremarketMovers({ fetcher: failA, nowSec: T0 });
+  assert.equal(b.way, "B"); assert.deepEqual(b.picks.map((x) => x.q.symbol), ["LIQ"]); assert.match(b.note, /way A failed \(screener HTTP 400\)/);
+  const body = screenerBody("full_day_change_percent");
+  assert.ok(JSON.stringify(body.query).includes('"exchange","NYQ"') && JSON.stringify(body.query).includes("intradaymarketcap"));
+});
+test("🌐 reason in the brief: gap and earnings if just reported or today", () => {
+  assert.equal(reasonFor(gq({ earningsTimestamp: T0 - 10 * 3600 }), 6.2, T0, "Beats estimates"), "premarket +6.2% · earnings just reported · Beats estimates");
+  assert.equal(reasonFor(gq({ earningsTimestamp: T0 - 30 * 86400 }), 6.2, T0, ""), "premarket +6.2%");
+});
+test("🌐 in the scans: marked in the report, recorded with its own source, and reported separately", async () => {
+  const wd = world(); const ctx = ctxFor(wd, { auto: true }); ctx.journal = { entries: [] }; ctx.learning = defaultLearning();
+  ctx.today = { ...ctx.today, global: ["AAA"] };
+  const r = await runScan(ctx);
+  assert.ok(r.lines.some((l) => /AAA🌐/.test(l)), r.lines.join("\n"));
+  const e = ctx.journal.entries.find((x) => x.symbol === "AAA");
+  assert.equal(e.global, true); assert.equal(e.source, "🌐 market-wide");
+  e.outcome = { date: D, r: 1.5 };
+  assert.deepEqual(bySource(ctx.journal), ["morning list: no trades", "🌐 market-wide: 1 trade, 100% wins, average +1.5R", "🔥 hot movers: no trades"]);
+});

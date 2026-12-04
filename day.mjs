@@ -131,6 +131,8 @@ export async function runScan(ctx) {
   updateFollowUps(J(ctx), snap.quotes, nowSec); // what skipped ideas did in the last hour
   const hot = snap.quotes ? pickHotMovers(snap.quotes, ctx.today.symbols, rules.minutesSinceOpen) : [];
   const hotSet = new Set(hot.map((h) => h.symbol));
+  const globalSet = new Set(ctx.today.global || []); // 🌐 market-wide premarket movers of today
+  const mark = (sym) => `${hotSet.has(sym) ? "🔥" : ""}${globalSet.has(sym) ? "🌐" : ""}`;
   const tradable = [...new Set([...ctx.today.symbols, ...hot.map((h) => h.symbol)])];
   const needed = [...new Set(["SPY", "QQQ", ...tradable, ...Object.keys(w.positions), ...Object.keys(w.pending), ...Object.keys(w.proposals || {})])];
   const { stocks, failed } = await loadStocks(needed, ctx, snap.quotes);
@@ -157,7 +159,7 @@ export async function runScan(ctx) {
   const busy = (s) => w.positions[s] || w.pending[s] || w.proposals?.[s];
   const ranked = tradable.filter((s) => stocks[s] && !busy(s)).map((s) => ({ s: stocks[s], ...screen(stocks[s]) })).sort((a, b) => b.score - a.score);
   if (hot.length) lines.push("🔥 Hot movers: " + hot.map((h) => `${h.symbol} (volume x${h.rvol}, ${h.move >= 0 ? "+" : ""}${h.move}% from open, gap ${h.gap}%)`).join(", "));
-  lines.push(`Screen${rules.strict ? " (midday: needs 7+)" : ""}: ` + ranked.map((r) => `${r.s.symbol}${hotSet.has(r.s.symbol) ? "🔥" : ""} ${r.score}`).join(", "));
+  lines.push(`Screen${rules.strict ? " (midday: needs 7+)" : ""}: ` + ranked.map((r) => `${r.s.symbol}${mark(r.s.symbol)} ${r.score}`).join(", "));
   const passed = ranked.filter((r) => r.score >= RULES.screenMin);
   if (!passed.length) { lines.push("No stock passed the screen. No agents were called."); return finish(); }
 
@@ -166,14 +168,14 @@ export async function runScan(ctx) {
   const picks = [];
   for (const r of passed.slice(0, RULES.trendChecks ?? 4)) {
     if (picks.length >= RULES.screenTop) break;
-    const sym = r.s.symbol, tag = hotSet.has(sym) ? "🔥" : "";
+    const sym = r.s.symbol, tag = mark(sym);
     let t;
     try { t = await data.trend(sym); ctx.yahoo += 1; } catch (e) { lines.push(`${sym}${tag}: trend check FAILED (${e.message}), skipped`); continue; }
     const fmt = `price ${r.s.price}, EMA20 ${t.ema20 ?? "n/a"}, VWAP ${t.vwap ?? "n/a"}`;
     if (aboveTrend(r.s.price, t, P.trendMarginPct)) { picks.push({ ...r, trend: t }); lines.push(`${sym}${tag}: above trend (${fmt})`); }
     else {
       lines.push(`${sym}${tag}: below trend (${fmt}${P.trendMarginPct ? `, needs +${P.trendMarginPct}%` : ""})`);
-      if (!seenToday(J(ctx), sym, date, "BELOW_TREND")) addEntry(J(ctx), { date, ts: nowSec, symbol: sym, action: "BELOW_TREND", ...features({ s: r.s, trend: t, score: r.score, hot: hotSet.has(sym), band, slot: ctx.slotId }) });
+      if (!seenToday(J(ctx), sym, date, "BELOW_TREND")) addEntry(J(ctx), { date, ts: nowSec, symbol: sym, action: "BELOW_TREND", ...features({ s: r.s, trend: t, score: r.score, hot: hotSet.has(sym), global: globalSet.has(sym), band, slot: ctx.slotId }) });
     }
   }
   if (!picks.length) { lines.push("No stock above trend (EMA20 and VWAP). No agents were called."); return finish(); }
@@ -228,7 +230,7 @@ export async function runScan(ctx) {
   // 6. the gate decides; then either an automatic order or a proposal for approval
   const market = state.market;
   for (const d of decided) {
-    const sym = d.stock.symbol, tag = hotSet.has(sym) ? "🔥 " : "";
+    const sym = d.stock.symbol, tag = mark(sym) ? `${mark(sym)} ` : "";
     const res = tryOrder(w, d.stock, d.decision, date);
     const reason = d.decision.reason ?? "";
     const ordered = res.includes(": ORDER");
@@ -237,7 +239,7 @@ export async function runScan(ctx) {
       date, ts: nowSec, symbol: sym, cached: !!d.cached, votes: d.votes || [],
       action: d.decision.action !== "BUY" ? "PASS" : ordered ? (settings.auto ? "TRADE" : "PROPOSED") : "BLOCKED",
       judgeAction: d.decision.action ?? null, judgeConf: Number.isFinite(d.decision.confidence) ? d.decision.confidence : null, gate: res, detail: d.detail ?? null,
-      ...features({ s: d.pick.s, trend: d.pick.trend, score: d.pick.score, hot: hotSet.has(sym), market, band, slot: ctx.slotId }),
+      ...features({ s: d.pick.s, trend: d.pick.trend, score: d.pick.score, hot: hotSet.has(sym), global: globalSet.has(sym), market, band, slot: ctx.slotId }),
     });
     if (!ordered) { lines.push(`${tag}${res}${d.cached ? " (verdict from the last 30 min)" : ""}\n${reason}`); continue; }
     w.pending[sym].jid = jid;
@@ -248,7 +250,7 @@ export async function runScan(ctx) {
       lines.push(`${tag}${f}\n${reason}`);
       if (f.startsWith("BOUGHT")) alerts.push({ text: `🟢 AUTO order placed\n${tag}${f}\nStop ${p.stop} · Target ${p.target}\nWhy: ${reason}` });
     } else {
-      const p = propose(w, sym, d.price, ctx.clock ? ctx.clock() : nowSec, { hot: hotSet.has(sym) }); // the 10 minutes start when it is sent
+      const p = propose(w, sym, d.price, ctx.clock ? ctx.clock() : nowSec, { hot: hotSet.has(sym), global: globalSet.has(sym) }); // the 10 minutes start when it is sent
       if (!p || p.qty < 1) {
         delete w.proposals?.[sym]; lines.push(`${tag}${sym}: not enough cash for this trade.`);
         const e = findEntry(J(ctx), jid); if (e) { e.action = "BLOCKED"; e.gate = "not enough cash"; }

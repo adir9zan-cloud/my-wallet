@@ -12,9 +12,10 @@ import { loadState, saveState } from "./state.mjs";
 import { loadJournal, saveJournal, logRun } from "./journal.mjs";
 import { writeSnapshot } from "./snapshot.mjs";
 import { loadExpiries, expiryWarnings } from "./watchdog.mjs";
+import { findPremarketMovers, reasonFor, GLOBAL } from "./global.mjs";
 import { sendPush, notesFromRun, loadSubs, saveSubs, cleanSub } from "./push.mjs";
 import { detectIssues, dueIssues } from "./issues.mjs";
-import { loadLearning, saveLearning, runLearning, undoLast } from "./learn.mjs";
+import { loadLearning, saveLearning, runLearning, undoLast, bySource } from "./learn.mjs";
 import { makeAsk } from "./ai.mjs";
 import { sendTelegram, removeButtons } from "./telegram.mjs";
 import { runScan, runManage, runClose, runApprove, runSettings, loadCache, saveCache, applySettings } from "./day.mjs";
@@ -42,7 +43,8 @@ export function readWatchlist(file = WATCHLIST) {
 // "fixed": the (tuned) fixed list. "sp500": today's morning pick; if there is none from today, the fixed list.
 export function symbolsForToday(tuning, watchlist, date, universe = RULES.universe) {
   if (universe === "sp500" && watchlist && watchlist.date === date && Array.isArray(watchlist.symbols) && watchlist.symbols.length) {
-    return { symbols: watchlist.symbols, source: "sp500" };
+    const global = Array.isArray(watchlist.global) ? watchlist.global.map((x) => x.symbol).filter((s) => watchlist.symbols.includes(s)) : [];
+    return { symbols: watchlist.symbols, source: "sp500", global, sectors: watchlist.sectors || {} };
   }
   return { symbols: activeSymbols(tuning), source: universe === "sp500" ? "fixed (fallback)" : "fixed" };
 }
@@ -177,6 +179,7 @@ async function main() {
   const clock = () => Math.floor(Date.now() / 1000);
   const ctx = { w, state, settings, now, half, date, nowSec, clock, ask, ctl, data: realData, universe, sectors, cache, journal, learning, slotId: slot,
     methods: activeMethods(tuning), today: symbolsForToday(tuning, readWatchlist(), date) };
+  Object.assign(ctx.sectors, ctx.today.sectors || {}); // 🌐 stocks are not in the S&P 500 file: their sectors come from the morning pick
 
   let title = "", out = { lines: [], alerts: [] }, walletChanged = true, out_learn = [];
   if (mode === "scan") {
@@ -222,12 +225,32 @@ async function main() {
     let today = symbolsForToday(tuning, null, date, "fixed");
     let note = "";
     if (RULES.universe === "sp500") {
+      let pickReasons = {};
       try {
         const p = await morningPick(date, ask, { universe });
-        fs.writeFileSync(WATCHLIST, JSON.stringify({ date, source: p.source, symbols: p.symbols, reasons: p.reasons }, null, 2));
         today = { symbols: p.symbols, source: p.source };
         note = `${p.brief}\n\n${p.symbols.map((s) => `${s}: ${p.reasons[s]}`).join("\n")}`;
+        pickReasons = p.reasons;
       } catch (e) { note = ctl.hit ? "⚠️ AI limit reached, morning pick skipped. Using the fixed list today." : `S&P 500 pick failed (${e.message}). Using the fixed list today.`; console.log(note); }
+      // 🌐 up to 5 market-wide premarket movers, chosen fresh every morning (yesterday's stay if they still qualify)
+      let global = [], globalNote = "";
+      try {
+        let prevWatch = null; try { prevWatch = JSON.parse(fs.readFileSync(WATCHLIST, "utf8")); } catch {}
+        const g = await findPremarketMovers({ exclude: [...today.symbols, "SPY", "QQQ"], previous: (prevWatch?.global || []).map((x) => x.symbol), nowSec });
+        for (const { q, gap, kept } of g.picks) {
+          let headline = ""; try { headline = (await fetchHeadlines(q.symbol))?.[0] || ""; } catch {}
+          global.push({ symbol: q.symbol, gap, kept, sector: q.sector || null, name: q.shortName || q.longName || q.symbol, reason: reasonFor(q, gap, nowSec, headline) });
+        }
+        globalNote = global.length
+          ? `\n\n🌐 Market-wide premarket movers (+${GLOBAL.minGap}% to +${GLOBAL.maxGap}%):\n${global.map((x) => `${x.symbol} (${x.name}): ${x.reason}${x.kept ? " · stays from yesterday" : ""}`).join("\n")}`
+          : `\n\n🌐 No market-wide premarket movers today (+${GLOBAL.minGap}% to +${GLOBAL.maxGap}%, ${g.checked} stocks checked${g.note ? `; ${g.note}` : ""}).`;
+        console.log(`global: way ${g.way}, ${g.calls} calls, ${g.checked} checked, ${global.length} picked${g.note ? `; ${g.note}` : ""}`);
+      } catch (e) { globalNote = `\n\n🌐 Market-wide movers skipped (${e.message}).`; }
+      const sectorsG = Object.fromEntries(global.filter((x) => x.sector).map((x) => [x.symbol, x.sector]));
+      today = { ...today, symbols: [...today.symbols, ...global.map((x) => x.symbol)], global: global.map((x) => x.symbol) };
+      fs.writeFileSync(WATCHLIST, JSON.stringify({ date, source: today.source, symbols: today.symbols, reasons: { ...pickReasons, ...Object.fromEntries(global.map((x) => [x.symbol, `🌐 ${x.reason}`])) }, global, sectors: sectorsG }, null, 2));
+      Object.assign(sectors, sectorsG);
+      note += globalNote;
     }
     const { stocks, failed } = await loadAll(today.symbols, w, sectors);
     if (!note) {
@@ -252,10 +275,13 @@ async function main() {
     if (dueForReview(tuning, date)) {
       const r = reviewTuning(tuning, w, date);
       saveTuning(r.tuning);
-      review = `\n\nBiweekly review:\n${r.verdicts.join("\n") || "No verdicts."}\n${r.changes.length ? "Changes:\n" + r.changes.join("\n") : "No changes. What works stays."}`;
+      const twoWeeks = new Date(Date.parse(date) - 14 * 864e5).toISOString().slice(0, 10);
+      review = `\n\nBiweekly review:\n${r.verdicts.join("\n") || "No verdicts."}\n${r.changes.length ? "Changes:\n" + r.changes.join("\n") : "No changes. What works stays."}` +
+        `\nBy source, last 2 weeks (🌐 is outside these review rules):\n${bySource(journal, twoWeeks).join("\n")}`;
       const stale = staleEarnings(activeSymbols(tuning), RULES.earnings, date);
       if (stale.length) review += `\n\nEarnings dates missing or past (update earnings.json): ${stale.join(", ")}`;
     } else review = `\n\nNext tuning review: ${tuning.lastReview} + ${RULES.tuning.everyDays} days.`;
+    review += `\n\nResults by source, this week:\n${bySource(journal, since).join("\n")}\nAll time:\n${bySource(journal).join("\n")}`;
     const L = runLearning(journal, learning, date, { allowChange: true });
     const p = learning.params;
     review += `\n\n🧠 Learning (${learning.trades} closed trades, ${learning.graded} agent votes graded${learning.trades < 20 ? ", trade lessons start at 20" : ""}):\n` +

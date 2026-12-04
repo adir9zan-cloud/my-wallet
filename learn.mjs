@@ -6,6 +6,7 @@
 //    Each change is tried for 2 weeks and undone automatically if results got worse.
 //  - Never touched: your risk settings, the 20% cap, paper-only, stop-loss required, the gate itself.
 import fs from "node:fs";
+import { sourceOf } from "./journal.mjs";
 
 export const LEARN = {
   minSamples: 20,        // closed trades a group needs before it counts
@@ -64,7 +65,8 @@ export function summarize(list) {
   const n = list.length, wins = list.filter((e) => e.outcome.r > 0).length;
   return { n, winRate: n ? Math.round((wins / n) * 100) : null, avgR: n ? r2(list.reduce((s, e) => s + e.outcome.r, 0) / n) : null };
 }
-const line = (label, s) => `${label}: ${s.n} trades, ${s.winRate}% wins, average ${s.avgR >= 0 ? "+" : ""}${s.avgR}R`;
+const trades = (n) => `${n} trade${n === 1 ? "" : "s"}`;
+const line = (label, s) => `${label}: ${trades(s.n)}, ${s.winRate}% wins, average ${s.avgR >= 0 ? "+" : ""}${s.avgR}R`;
 const confBucket = (c) => (!Number.isFinite(c) ? null : c >= 9 ? "9-10" : String(c));
 const trendBucket = (d) => (!Number.isFinite(d) ? null : d < 0.3 ? "just above trend (<0.3%)" : d < 1 ? "clearly above trend (0.3-1%)" : "far above trend (>1%)");
 const screenBucket = (s) => (!Number.isFinite(s) ? null : s <= 6 ? "5-6" : s <= 8 ? "7-8" : "9-10");
@@ -74,7 +76,7 @@ function groups(T) {
   return {
     "Judge confidence": by((e) => confBucket(e.judgeConf)),
     "Time of day": by((e) => e.band),
-    "Source": by((e) => (e.hot ? "hot movers" : "morning list")),
+    "Source": by((e) => sourceOf(e)),
     "Market view": by((e) => e.market),
     "Trend strength": by((e) => trendBucket(e.emaDistPct)),
     "Screen score": by((e) => screenBucket(e.screen)),
@@ -238,6 +240,16 @@ export function undoLast(L, today) {
   last.type = "changed (undone by you)";
   L.history.push({ date: today, type: "undone by you", param: last.param, from: last.to, to: last.from, why: "undone in the app" });
   return `🧠 Undone by you: ${fmt(last.param, last.to)} → ${fmt(last.param, last.from)}.`;
+}
+
+// Results by where the idea came from (morning list, 🌐 market-wide, 🔥 hot movers), since a date. For the reviews.
+export function bySource(j, since = "") {
+  const T = closedTrades(j).filter((e) => e.outcome.date >= since), out = [];
+  for (const src of ["morning list", "🌐 market-wide", "🔥 hot movers"]) {
+    const s = summarize(T.filter((e) => sourceOf(e) === src));
+    out.push(s.n ? `${src}: ${trades(s.n)}, ${s.winRate}% wins, average ${s.avgR >= 0 ? "+" : ""}${s.avgR}R` : `${src}: no trades`);
+  }
+  return out;
 }
 
 // The judge's prompt block: the lessons, short.

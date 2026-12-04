@@ -1,5 +1,5 @@
 // Data from Yahoo Finance, plus the plain arithmetic: averages, volume, screen score, stock profile.
-const BASE = "https://query1.finance.yahoo.com";
+export const BASE = "https://query1.finance.yahoo.com";
 
 export async function getJson(url) {
   const res = await fetch(url, { headers: { "user-agent": "Mozilla/5.0" } });
@@ -181,7 +181,7 @@ export function screen(s) {
 }
 
 // ---------- batch snapshot, cached daily statistics, quick prices ----------
-const UA = { "user-agent": "Mozilla/5.0" };
+export const UA = { "user-agent": "Mozilla/5.0" };
 
 // Chart meta only (used for the market calendar).
 export async function fetchMeta(symbol) {
@@ -195,7 +195,7 @@ export async function fetchLastPrice(symbol) {
 }
 
 // Yahoo's batch quote needs a cookie and a "crumb" first.
-async function yahooSession(fetcher, signal) {
+export async function yahooSession(fetcher, signal) {
   const r = await fetcher("https://fc.yahoo.com", { headers: UA, redirect: "manual", signal });
   const cookies = (r.headers.getSetCookie ? r.headers.getSetCookie() : [r.headers.get("set-cookie") || ""]).map((c) => c.split(";")[0]).filter(Boolean);
   if (!cookies.length) throw new Error("no cookie from Yahoo");
