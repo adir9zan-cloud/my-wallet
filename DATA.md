@@ -1,15 +1,15 @@
 # Paper wallet: all data
-Updated 2026-12-04 14:43 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-04 14:45 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.5% · daily loss limit 2% · max 8 trades a day
 
 ## Wallet
-Value $9995.86 (-0.04% since the start) · cash $8680.99 · realized $0.00 · 0 closed trades, 0 wins
-Today: -0.04% (limit -2%) · 1/8 trades · 28 AI calls
+Value $9991.76 (-0.08% since the start) · cash $8680.99 · realized $0.00 · 0 closed trades, 0 wins
+Today: -0.08% (limit -2%) · 1/8 trades · 35 AI calls
 
 ## Open positions (1)
-- S: 41 @ 32.11 · now 32.07 (14:30 NY) · open $-4.14 -0.03R · stop 30.9 · target 34.5 · agents momentum, strength, breakout, volume
+- S: 41 @ 32.11 · now 31.97 (14:45 NY) · open $-8.24 -0.12R · stop 30.9 · target 34.5 · agents momentum, strength, breakout, volume
 
 ## Learning
 0 closed trades · 0 agent calls graded · updated -
@@ -30,7 +30,16 @@ Now: judge confidence 7 · screen score 5 · trend margin 0% · skipping nothing
 - COHR 🔥 · screen score 6 (needs 7) · plan 254.25/235.39/291.98 (standard) · open
 - AKAM 🔥 · screen score 6 (needs 7) · plan 108.71/104.91/116.32 (standard) · open
 
-## Last 6 decisions (newest first)
+## Last 7 decisions (newest first)
+- 2026-12-04 SNDK 🔥 ⚡ PASS · screen 8 · late
+  agents: momentum NONE 2, levels NONE 3, news NONE 2, strength NONE 3, breakout NONE 5, volume NONE 3
+  - momentum: המניה מתחת לממוצעים של 50 ו-200 יום במגמת ירידה, והעלייה היום היא רק קפיצה נגד השוק ולא המשך מגמה, ולכן אין עסקת לונג.
+  - levels: אין עסקה: הפריצה כבר מתוחה, המניה מתחת לממוצעים הארוכים, והשוק נגד לונגים, ולכן הסיכוי לא מצדיק כניסה.
+  - news: אין קטליזטור חשוב וספציפי, המניה כבר עלתה כ-8.5% והשוק נגד לונגים, ולכן עדיף לא לסחור.
+  - strength: למרות חוזק יחסי חזק מול SPY, המניה במגמת ירידה ברורה (הרבה מתחת ל-SMA200) והשוק נגד לונגים, ולכן אין כניסה.
+  - breakout: הפריצה מעל טווח הפתיחה תקפה טכנית, אבל השוק נגד לונגים, המניה בטרנד ירידה חד מתחת ל-SMA50 ו-SMA200 והכניסה מתוחה, ולכן הביטחון נמוך מ-8.
+  - volume: הנפח היחסי נמוך (1.38) והשוק נגד לונגים, והמניה במגמת ירידה מתחת לממוצעים, ולכן אין כאן סיגנל חזק מספיק לעסקה.
+  gate: SNDK: PASS
 - 2026-12-04 VEEV 🔥 ⚡ PASS · screen 8 · midday
   agents: momentum NONE 3, levels NONE 3, news NONE 2, strength NONE 4, breakout NONE 0, volume NONE 3
   - momentum: המחיר מתחת לממוצע 50 יום, התנועה היא התאוששות אחרי דוח ולא המשך מגמה, והשוק נגד לונגים, לכן אין עסקה.
@@ -65,7 +74,7 @@ Now: judge confidence 7 · screen score 5 · trend margin 0% · skipping nothing
 ## Last trades
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (22 runs)
+## Today's reports (23 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -543,4 +552,31 @@ Data: snapshot of 510 stocks OK · Yahoo requests this scan: 10 · newest price 
 ```
 ⚙️ Settings saved. They apply from the next scan.
 🟢 AUTO ON · risk 0.5% · daily limit 2% · trades 1/8
+```
+
+### 14:45 NY · scan (scan-14:45)
+```
+🟢 AUTO ON · risk 0.5% · daily limit 2% · trades 1/8
+Scan 14:45 NY 2026-12-04 (simulated, sp500)
+🔥 Hot movers: VEEV (volume x1.26, +11.89% from open, gap -8.86%), AKAM (volume x1.24, +3.62% from open, gap 3.66%), SNDK (volume x1.24, +8.53% from open, gap -4.4%)
+
+Screen: VEEV🔥 8, SNDK🔥 8, DOCU🌐 7, CGON🌐 6, AKAM🔥 6, AMAT 5, LRCX 5, KLAC 5, CPRT 5, BE 5, VSXY🌐 5, ECHO 4, HAS 4, GEV 3, CGAU🌐 3
+
+VEEV🔥: above trend (price 272.75, EMA20 270.78, VWAP 268.76)
+
+SNDK🔥: above trend (price 104.92, EMA20 104.62, VWAP 101.19)
+
+Market: AGAINST_LONG. SPY and QQQ both gapped down, trade below VWAP and the 50-day SMA on heavy relative volume (3.0x and 3.8x), SPY has broken below its opening range and its 200-day SMA, QQQ is more than 4% below its 200-day, and headlines point to a tech selloff and weak jobs data.
+
+Market veto, except strong stocks: VEEV🔥 +12.53% vs SPY, SNDK🔥 +9.17% vs SPY (judge needs 8).
+
+🔥 ⚡ VEEV: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+🔥 ⚡ SNDK: PASS
+0 of 6 agents for it
+
+Open: S -8.24$ (-0.12R)
+
+Data: snapshot of 510 stocks OK · Yahoo requests this scan: 17 · newest price 14:45 NY
 ```

@@ -16,10 +16,10 @@
         "volume"
       ],
       "buyFee": 2.5,
-      "checkedTs": 1796412651,
+      "checkedTs": 1796413540,
       "sector": "unknown",
-      "last": 32.07,
-      "lastTs": 1796412651,
+      "last": 31.97,
+      "lastTs": 1796413540,
       "openTs": 1796410868,
       "src": "global",
       "votes": {
@@ -102,7 +102,7 @@
       },
       "against": true,
       "hi": 32.22999954223633,
-      "lo": 31.979999542236328
+      "lo": 31.924999237060547
     }
   },
   "pending": {},
