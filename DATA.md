@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-04 10:10 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-04 10:20 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.5% · daily loss limit 2% · max 5 trades a day
@@ -21,13 +21,15 @@ Now: judge confidence 7 · screen score 5 · trend margin 0% · skipping nothing
 - ECHO · screen score 4 (needs 5) · plan 92.71/89.28/99.58 (standard) · open
 - CGAU 🌐 · screen score 4 (needs 5) · plan 20.29/19.61/21.65 (standard) · open
 - CGON 🌐 · screen score 4 (needs 5) · plan 86.3/81.1/96.71 (standard) · open
+- KLAC · screen score 4 (needs 5) · plan 144.27/136.01/160.8 (standard) · open
+- HAS · screen score 4 (needs 5) · plan 113.65/111.29/118.38 (standard) · open
 
 ## Last 1 decisions (newest first)
 - 2026-12-04 BE BELOW_TREND · screen 8 · open
 
 ## Last trades
 
-## Today's reports (5 runs)
+## Today's reports (6 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -132,4 +134,23 @@ Market: AGAINST_LONG. SPY and QQQ both gapped down and trade below VWAP, EMA20 a
 Market veto: no new buys.
 
 Data: snapshot of 510 stocks OK · Yahoo requests this scan: 15 · newest price 10:10 NY
+```
+
+### 10:20 NY · scan (scan-10:20)
+```
+🟢 AUTO ON · risk 0.5% · daily limit 2% · trades 0/5
+Scan 10:20 NY 2026-12-04 (simulated, sp500)
+🔥 Hot movers: SNDK (volume x3.22, +2.6% from open, gap -4.4%), VEEV (volume x2.56, +11.48% from open, gap -8.86%), KR (volume x1.54, +3.88% from open, gap 2.42%)
+
+Screen: VEEV🔥 10, VSXY🌐 9, DOCU🌐 8, S🌐 8, SNDK🔥 7, KR🔥 7, GEV 6, BE 6, LRCX 5, CPRT 5, CGON🌐 5, AMAT 4, KLAC 4, HAS 4, ECHO 3, CGAU🌐 2
+
+VEEV🔥: above trend (price 271.76, EMA20 269.82, VWAP 265.09)
+
+VSXY🌐: above trend (price 76.81, EMA20 74.29, VWAP 75.29)
+
+Market (view from 10 min ago): AGAINST_LONG. SPY and QQQ both gapped down and trade below VWAP, EMA20 and SMA50, with QQQ below its SMA200 and breaking below its opening range on tech/OpenAI revenue worries, while SPY is just under its SMA200 and stuck inside its opening range on light volume.
+
+Market veto: no new buys.
+
+Data: snapshot of 510 stocks OK · Yahoo requests this scan: 9 · newest price 10:20 NY
 ```

@@ -77,6 +77,32 @@
         "target": 96.71,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-04",
+        "ts": 1796397655,
+        "symbol": "KLAC",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 144.27,
+        "stop": 136.01,
+        "target": 160.8,
+        "plan": "standard",
+        "status": "open"
+      },
+      {
+        "date": "2026-12-04",
+        "ts": 1796397656,
+        "symbol": "HAS",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 113.65,
+        "stop": 111.29,
+        "target": 118.38,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {}
