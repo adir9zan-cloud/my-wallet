@@ -43,10 +43,10 @@ jobs:
       slot: ${{ steps.s.outputs.slot }}
       half: ${{ steps.s.outputs.half }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: main            # the newest state, not the commit from when this run was triggered
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
       - id: s
@@ -76,10 +76,10 @@ jobs:
       group: wallet            # never two wallet runs at once
       cancel-in-progress: false
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: main            # the newest state, not the commit from when this run was triggered
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
       - if: contains(fromJSON('["premarket","scan","weekly"]'), needs.pick.outputs.mode)
