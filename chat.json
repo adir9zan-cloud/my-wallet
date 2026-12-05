@@ -23,6 +23,18 @@
       "role": "bot",
       "text": "Partly. It was recorded, but nothing has changed because of it.\n\n- Recorded: the Learning section logs 1 closed trade, 0 wins, average -0.08R. That is the only lesson it holds.\n- Not acted on: 0 agent calls have been graded yet. The current thresholds (judge confidence 7, screen score 5, trend margin 0%) are unchanged, and it is \"skipping nothing\". The near-miss lists are information only and never move a threshold.\n- Why: one trade is too small a sample for the system to draw a conclusion. The data doesn't show whether the veto exception helped or hurt, or whether a judge score of 8 that \"barely\" passed is a weak signal.\n\nThe same pattern showed up again later in the day. SNDK and VEEV came through the veto exception as strong stocks, but all six agents said no and the gate passed on both.\n\nIf you want the bot to act more cautiously now, the lever is yours: I can propose turning the veto exception off. Otherwise it keeps collecting trades until there is enough data to judge. I haven't proposed anything.",
       "ts": 1796433819
+    },
+    {
+      "id": "8xfeeq",
+      "role": "you",
+      "text": "You learned from this ?",
+      "ts": 1796433835
+    },
+    {
+      "id": "ykrxos",
+      "role": "bot",
+      "text": "Short answer: the system recorded it, but nothing has changed because of it, and that's deliberate.\n\n- **Recorded:** the Learning section holds 1 closed trade, 0 wins, average -0.08R.\n- **Not acted on:** 0 agent calls have been graded. The thresholds are unchanged (judge confidence 7, screen score 5, trend margin 0%), and it is \"skipping nothing\". The near-miss lists are information only and never move a threshold.\n- **Why:** one trade of -0.08R is noise, not a lesson. The data doesn't show whether the veto exception helps or hurts.\n\nWhat the rest of the day shows: after S was bought, SNDK and VEEV came through the same exception, and all six agents said no on both. So the agents are cautious against this market, and the S buy looks like a borderline call (judge 8, \"barely\"), not a pattern.\n\nIf you want it to be stricter now, I can propose turning the veto exception off. Otherwise it keeps collecting trades. I haven't proposed anything.",
+      "ts": 1796433843
     }
   ],
   "pending": null
