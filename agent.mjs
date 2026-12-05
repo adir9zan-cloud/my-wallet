@@ -19,6 +19,8 @@ import { loadLearning, saveLearning, runLearning, undoLast, bySource } from "./l
 import { makeAsk } from "./ai.mjs";
 import { sendTelegram, removeButtons } from "./telegram.mjs";
 import { loadIdeas, activeIdeas, loadRequests, saveRequests, takeWatch } from "./owner.mjs";
+import { performance, perfLines } from "./perf.mjs";
+import { saveBars, barsReader, whatIfLines } from "./replay.mjs";
 import { runScan, runManage, runClose, runApprove, runSettings, loadCache, saveCache, applySettings } from "./day.mjs";
 
 const WATCHLIST = "watchlist.json";
@@ -183,6 +185,7 @@ async function main() {
   const undo = mode === "settings" && process.env.IN_UNDO === "1";
   const clock = () => Math.floor(Date.now() / 1000);
   const ctx = { w, state, settings, now, half, date, nowSec, clock, ask, ctl, data: realData, universe, sectors, cache, journal, learning, slotId: slot, ideas: activeIdeas(loadIdeas()),
+    saveBars: (d, b) => saveBars(d, b), bars: barsReader(), // what-if replays: the close saves the day's prices, replays read them
     methods: activeMethods(tuning), today: symbolsForToday(tuning, readWatchlist(), date) };
   Object.assign(ctx.sectors, ctx.today.sectors || {}); // 🌐 stocks are not in the S&P 500 file: their sectors come from the morning pick
 
@@ -255,7 +258,10 @@ async function main() {
       const sectorsG = Object.fromEntries(global.filter((x) => x.sector).map((x) => [x.symbol, x.sector]));
       today = { ...today, symbols: [...today.symbols, ...global.map((x) => x.symbol)], global: global.map((x) => x.symbol) };
       // 👤 stocks you asked for in the app chat join today's list (they still pass the screen, the agents and every rule)
-      const reqs = loadRequests(), asked = takeWatch(reqs, date, today.symbols);
+      let prevW = null; try { prevW = JSON.parse(fs.readFileSync(WATCHLIST, "utf8")); } catch {}
+      const takenBefore = new Set(Array.isArray(prevW?.takenRequests) ? prevW.takenRequests : []);
+      const reqs = loadRequests(), asked = takeWatch(reqs, date, today.symbols, takenBefore);
+      const takenRequests = [...takenBefore, ...asked.map((x) => x.id), ...reqs.watch.filter((x) => x.status === "added" && x.added === date).map((x) => x.id)];
       for (const x of asked) {
         const u = universe.find((s) => s.symbol === x.symbol);
         if (u?.sector) sectorsG[x.symbol] = u.sector;
@@ -263,7 +269,7 @@ async function main() {
       }
       if (asked.length) { saveRequests(reqs); globalNote += `\n\n👤 Your requests added today: ${asked.map((x) => `${x.symbol}${x.note ? ` (${x.note})` : ""}`).join(", ")}`; }
       today = { ...today, symbols: [...today.symbols, ...asked.map((x) => x.symbol)], requested: asked.map((x) => x.symbol) };
-      fs.writeFileSync(WATCHLIST, JSON.stringify({ date, source: today.source, symbols: today.symbols, reasons: { ...pickReasons, ...Object.fromEntries(global.map((x) => [x.symbol, `🌐 ${x.reason}`])), ...Object.fromEntries(asked.map((x) => [x.symbol, `👤 Your request${x.note ? `: ${x.note}` : ""}`])) }, global, requested: today.requested, sectors: sectorsG }, null, 2));
+      fs.writeFileSync(WATCHLIST, JSON.stringify({ date, source: today.source, symbols: today.symbols, reasons: { ...pickReasons, ...Object.fromEntries(global.map((x) => [x.symbol, `🌐 ${x.reason}`])), ...Object.fromEntries(asked.map((x) => [x.symbol, `👤 Your request${x.note ? `: ${x.note}` : ""}`])) }, global, requested: today.requested, takenRequests: [...new Set(takenRequests)].slice(-200), sectors: sectorsG }, null, 2));
       Object.assign(sectors, sectorsG);
       note += globalNote;
     }
@@ -283,8 +289,7 @@ async function main() {
     let text;
     try { text = await ask(`You review a simulated trading wallet. Write in Hebrew, max 150 words, plain text: what worked, what did not, which agent helped or hurt, and one change to try. Use only the numbers below.\nTHIS WEEK: ${JSON.stringify(week)}\nALL TIME: ${JSON.stringify(all)}\nLAST TRADES: ${JSON.stringify(w.log.slice(-20).map(({ votes, ...x }) => x))}`, "sonnet"); }
     catch (e) { text = ctl.hit ? "⚠️ AI limit reached, written review skipped." : `Written review failed (${e.message}).`; }
-    const eqs = w.equityLog;
-    const line = eqs.length >= 1 ? `Equity ${((eqs.at(-1).equity / RULES.startingCash - 1) * 100).toFixed(2)}% vs SPY ${((eqs.at(-1).spy / eqs[0].spy - 1) * 100).toFixed(2)}% since the start.` : "";
+    const line = [...perfLines(performance(w, RULES.startingCash)), "", ...whatIfLines(learning.whatIf)].join("\n"); // the scoreboard and the what-if table
     const warn = all.trades < 30 ? `Only ${all.trades} closed trades so far. Fewer than 30 is not a conclusion.` : "";
     let review = "";
     if (dueForReview(tuning, date)) {

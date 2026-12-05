@@ -139,7 +139,8 @@ test("learning: stricter judge confidence when trades at the minimum lose and hi
 
 test("learning: settings stay inside fixed bounds whatever is in learning.json", () => {
   const p = cleanParams({ minConfidence: 3, screenMin: 99, trendMarginPct: 5, avoidBands: ["open", "midday", "late", "bogus"] });
-  assert.deepEqual(p, { minConfidence: 7, screenMin: 8, trendMarginPct: 1, avoidBands: ["open", "midday"], be1R: false });
+  assert.deepEqual(p, { minConfidence: 7, screenMin: 8, trendMarginPct: 1, avoidBands: ["open", "midday"], be1R: false, minConfBy: {} });
+  assert.deepEqual(cleanParams({ minConfidence: 7, minConfBy: { weak: 8, strong: 6, mixed: 12, bogus: 9 } }).minConfBy, { weak: 8 }, "a market-type bar is only ever stricter, and inside the bounds");
   assert.equal(cleanParams({ be1R: "yes" }).be1R, false); assert.equal(cleanParams({ be1R: true }).be1R, true); // only a real true turns it on
 });
 
@@ -1106,4 +1107,25 @@ test("owner: a stock you asked for is marked 👤 in the scan report", async () 
   const wd = world(); const ctx = ctxFor(wd); ctx.today = { ...ctx.today, requested: ["BBB"] };
   const r = await runScan(ctx);
   assert.ok(r.lines.some((l) => /BBB👤/.test(l)), r.lines.join("\n"));
+});
+
+// ---------- market type and replays in a real scan / close ----------
+test("market type: a learned stricter bar for today's market type applies to the scan (and the entry records its type)", async () => {
+  const wd = world(); const ctx = ctxFor(wd, { auto: true }); ctx.journal = { entries: [] }; ctx.learning = defaultLearning();
+  ctx.state.market = { stance: "NEUTRAL", reason: "flat", ts: NOW }; ctx.learning.params.minConfBy = { mixed: 9 };
+  const r = await runScan(ctx);
+  assert.ok(r.lines.some((l) => /Market type mixed: the judge needs 9 today/.test(l)), r.lines.join("\n"));
+  assert.ok(!ctx.w.positions.AAA, "the judge's 8 is not enough on this market type");
+  assert.equal(ctx.journal.entries.find((e) => e.symbol === "AAA").regime, "mixed");
+  const c2 = ctxFor(world(), { auto: true }); c2.journal = { entries: [] }; c2.learning = defaultLearning(); c2.state.market = { stance: "NEUTRAL", reason: "flat", ts: NOW };
+  c2.learning.params.minConfBy = { weak: 9 }; await runScan(c2); assert.ok(c2.w.positions.AAA, "a bar for another market type changes nothing today");
+});
+test("replay: the close saves the day's prices and refreshes the what-if table", async () => {
+  const wd = world(); const ctx = ctxFor(wd, { auto: true }); ctx.journal = { entries: [] }; ctx.learning = defaultLearning();
+  await runScan(ctx);
+  let saved = null; ctx.saveBars = (d, b) => { saved = { d, syms: Object.keys(b) }; };
+  wd.data.bars5m = async () => [{ t: NOW + 300, o: 100, h: 104, l: 99.5, c: 103 }];
+  await runClose({ ...ctx, nowSec: NOW + 3600 });
+  assert.equal(saved.d, D); assert.ok(saved.syms.includes("AAA"), JSON.stringify(saved));
+  assert.equal(ctx.learning.whatIf.rows[0].label, "Now"); assert.equal(ctx.learning.whatIf.date, D);
 });

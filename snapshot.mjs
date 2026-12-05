@@ -1,5 +1,7 @@
 // DATA.md: one readable file with everything that matters right now, rewritten after every run.
 // The full permanent record stays in history/ (every run and every archived decision).
+import { performance, perfLines } from "./perf.mjs";
+import { whatIfLines } from "./replay.mjs";
 import fs from "node:fs";
 import { HISTORY } from "./journal.mjs";
 import { equity, openPnl } from "./wallet.mjs";
@@ -14,6 +16,7 @@ export function buildSnapshot({ w, settings, state, journal, learning, date, now
   out.push(`# Paper wallet: all data`, `Updated ${date} ${now} New York time. Rewritten after every run. Full record: the history/ folder.`, "");
   out.push(`## Settings`, `Auto-trade ${settings.auto ? "ON" : "OFF"} · risk ${settings.risk}% · daily loss limit ${settings.loss}% · max ${settings.trades} trades a day`, "");
   out.push(`## Wallet`, `Value ${money(value)} (${signed(Math.round((value / startCash - 1) * 10000) / 100)}% since the start) · cash ${money(w.cash)} · realized ${money(realized)} · ${sells.length} closed trades, ${sells.filter((x) => x.pnl > 0).length} wins`);
+  out.push(...perfLines(performance(w, startCash)));
   if (state) out.push(`Today: ${state.mark?.dayPct != null ? `${signed(state.mark.dayPct)}% (limit -${settings.loss}%) · ` : ""}${w.log.filter((x) => x.type === "buy" && x.date === state.date).length}/${settings.trades} trades · ${state.aiCalls || 0} AI calls${state.aiLimitHits ? `, AI limit hit ${state.aiLimitHits}x` : ""}${state.halted ? ", daily loss limit reached" : ""}`);
   const pos = Object.entries(w.positions);
   out.push("", `## Open positions (${pos.length})`, ...(pos.length ? pos.map(([s, p]) => { const o = openPnl(p); return `- ${s}: ${p.qty} @ ${p.entry} · now ${p.last ?? p.entry}${p.lastTs ? ` (${new Intl.DateTimeFormat("en-GB", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit" }).format(new Date(p.lastTs * 1000))} NY)` : ""} · open ${money(o.usd)}${o.r != null ? ` ${signed(o.r)}R` : ""} · stop ${p.stop} · target ${p.target} · agents ${(p.agents || []).join(", ")}`; }) : ["none"]));
@@ -24,6 +27,7 @@ export function buildSnapshot({ w, settings, state, journal, learning, date, now
   out.push("", `## Learning`, `${L.trades ?? 0} closed trades · ${L.graded ?? 0} agent calls graded · updated ${L.updated ?? "-"}`);
   const p = L.params || {};
   out.push(`Now: judge confidence ${p.minConfidence} · screen score ${p.screenMin} · trend margin ${p.trendMarginPct}% · skipping ${p.avoidBands?.length ? p.avoidBands.join(", ") : "nothing"}${L.trial ? ` · on trial since ${L.trial.date}: ${L.trial.param}` : ""}`);
+  out.push(...whatIfLines(L.whatIf));
   if (Object.keys(L.weights || {}).length) out.push(`Vote weights: ${Object.entries(L.weights).map(([a, v]) => `${a} ${v}`).join(", ")}`);
   for (const [a, m] of Object.entries(L.ctxWeights || {})) out.push(`- ${a} by condition: ${Object.entries(m).map(([k, v]) => `${k} ${v}`).join(", ")}`);
   for (const [a, v] of Object.entries(L.votes || {})) out.push(`- ${a} calls: ${v.n} graded, ${v.hit}% rose, average ${signed(v.avgRet)}%`);

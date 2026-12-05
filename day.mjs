@@ -10,12 +10,13 @@ import { screen, lightStock, aboveTrend } from "./data.mjs";
 import { runMarket, runPipeline } from "./agents.mjs";
 import { pickHotMovers, breadthOf, breadthText } from "./universe.mjs";
 import { shadowSymbols, gradeShadows, shadowLines } from "./shadow.mjs";
+import { whatIfTable } from "./replay.mjs";
 import { AiLimitError } from "./ai.mjs";
 import { recall, remember, marketFresh } from "./state.mjs";
 import { scanRules, lastEntry } from "./schedule.mjs";
 import { applyInputs } from "./settings.mjs";
 import { approveButtons } from "./telegram.mjs";
-import { addEntry, findEntry, features, trackRange, recordExits, updateFollowUps, bandOf, seenToday } from "./journal.mjs";
+import { addEntry, findEntry, features, trackRange, recordExits, updateFollowUps, bandOf, seenToday, regimeOf } from "./journal.mjs";
 import { DEFAULT_PARAMS, runLearning, lessonsForJudge, weightFor } from "./learn.mjs";
 import { loadExpiries, expiryWarnings } from "./watchdog.mjs";
 import { earningsInfo, earningsSoon, earningsText } from "./earnings.mjs";
@@ -270,8 +271,12 @@ export async function runScan(ctx) {
       const breadth = snap.quotes ? breadthOf(snap.quotes, ctx.universe.map((u) => u.symbol)) : null;
       market = await runMarket(ctxList, ctx.ask, breadth);
       state.market = { ...market, ts: nowSec, breadth };
+      market = state.market; // with its breadth, so this scan's journal entries carry it too
       lines.push(`Market: ${market.stance}. ${market.reason}${breadth ? `\n${breadthText(breadth)}` : ""}`);
     }
+    // learned: on some market types the judge may need a higher confidence (never lower than everywhere else)
+    const regimeNow = regimeOf(market.breadth?.upTodayPct, market.stance), byRegime = P.minConfBy?.[regimeNow];
+    if (Number.isFinite(byRegime) && byRegime > RULES.minConfidence) { RULES.minConfidence = byRegime; lines.push(`Market type ${regimeNow}: the judge needs ${byRegime} today (learned from this market type).`); }
     if (market.stance === "AGAINST_LONG") {
       // the veto stays, except for a stock clearly beating SPY since the open (relative strength); stricter bar for those
       const X = RULES.marketException || {};
@@ -440,10 +445,12 @@ export async function runClose(ctx) {
     try { nearBars[sym] = await ctx.data.bars5m(sym); ctx.yahoo += 1; } catch (e) { failed.push(`${sym}: shadow bars FAILED, ${e.message}`); }
   }
   gradeShadows(J(ctx), w, date, nearBars);
+  if (ctx.saveBars) { try { ctx.saveBars(date, nearBars); } catch (e) { failed.push(`saving today's prices for replays FAILED, ${e.message}`); } } // for what-if replays
   let learnLine = "";
   if (ctx.learning) {
     const l = runLearning(J(ctx), ctx.learning, date, { allowChange: false });
     const L = ctx.learning;
+    L.whatIf = whatIfTable(J(ctx), { params: { ...DEFAULT_PARAMS, ...(L.params || {}) }, settings: ctx.settings, w, bars: ctx.bars || (() => null), today: date, startCash: RULES.startingCash });
     learnLine = `🧠 Journal: ${J(ctx).entries.filter((e) => e.date === date).length} decisions today · ${L.trades} closed trades · ${L.graded} agent votes graded` +
       (L.trades < 20 ? ` (trade lessons from 20).` : `. ${l.lessons.length} lessons active.`) +
       (Object.keys(L.weights).length ? `\nVote weights: ${Object.entries(L.weights).map(([a, v]) => `${a} ${v}`).join(", ")}` : "");

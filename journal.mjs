@@ -64,13 +64,16 @@ export function addEntry(j, e) {
 export const findEntry = (j, id) => (id ? j.entries.find((x) => x.id === id) : null);
 
 // Numbers that describe the idea when it was judged. These are what the lessons are grouped by.
+// Market type when the decision was made: from breadth (share of S&P 500 stocks up today) if known, else the market agent's view.
+export const regimeOf = (breadthUp, stance) => Number.isFinite(breadthUp) ? (breadthUp < 40 ? "weak" : breadthUp > 60 ? "strong" : "mixed")
+  : stance === "AGAINST_LONG" ? "weak" : stance === "SUPPORTS_LONG" ? "strong" : stance === "NEUTRAL" ? "mixed" : null;
 export function features({ s, trend, score, hot, global, wide, market, band, slot, against }) {
   const pct = (a, b) => (Number.isFinite(a) && b > 0 ? r2((a / b - 1) * 100) : null);
   return {
     price: s.price, sector: s.sector ?? null, hot: !!hot, global: !!global, source: sourceOf({ hot, global }), band, slot: slot ?? null, screen: score ?? null,
     rvol: s.relVol ?? null, gap: s.gapPct ?? null, move: s.movePct ?? null,
     emaDistPct: trend ? pct(s.price, trend.ema20) : null, vwapDistPct: trend ? pct(s.price, trend.vwap) : null,
-    market: market?.stance ?? null, breadthUp: market?.breadth?.upTodayPct ?? null, atr: s.atr ?? null, ...(wide ? { wide: true } : {}), ...(against ? { against: true } : {}),
+    market: market?.stance ?? null, breadthUp: market?.breadth?.upTodayPct ?? null, regime: regimeOf(market?.breadth?.upTodayPct, market?.stance), atr: s.atr ?? null, ...(wide ? { wide: true } : {}), ...(against ? { against: true } : {}),
   };
 }
 

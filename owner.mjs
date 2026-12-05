@@ -32,6 +32,12 @@ export function removeIdea(j, ideaId) {
 // For the judge prompt: the owner's ideas, each with its id (the judge may say which one its decision follows).
 export const ideasText = (list) => list.length ? list.map((x) => `[${x.id}] ${x.text}`).join("\n") : "";
 
+// The chat marks the requests the morning runs already used (their ids are in watchlist.json).
+export function reconcileRequests(j, watchlist) {
+  const taken = new Set(Array.isArray(watchlist?.takenRequests) ? watchlist.takenRequests : []);
+  for (const x of j.watch) if (x.status === "waiting" && taken.has(x.id)) x.status = "added";
+  return j;
+}
 export const loadRequests = (file = REQUESTS) => { const j = read(file, () => ({ watch: [], code: [] })); return { watch: Array.isArray(j.watch) ? j.watch : [], code: Array.isArray(j.code) ? j.code : [] }; };
 export const saveRequests = (j, file = REQUESTS) => fs.writeFileSync(file, JSON.stringify(j, null, 2));
 
@@ -52,9 +58,11 @@ export function addCodeRequest(j, text, date) {
   return x;
 }
 // The morning run: the waiting stock requests join today's list (at most 3 a day, not ones already on it).
-export function takeWatch(j, date, already) {
+// taken: ids already used on earlier mornings (kept in watchlist.json, which the trading runs save; requests.json is saved by the chat).
+export function takeWatch(j, date, already, taken = new Set()) {
   const out = [];
   for (const x of j.watch) {
+    if (taken.has(x.id) && x.status === "waiting") { x.status = "added"; continue; }
     if (x.status !== "waiting" || out.length >= OWNER.maxWatchPerDay) continue;
     x.status = "added"; x.added = date;
     if (!already.includes(x.symbol)) out.push(x);
