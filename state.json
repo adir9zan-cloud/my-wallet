@@ -1,7 +1,9 @@
 {
   "date": "2026-12-05",
-  "slotsDone": [],
-  "aiCalls": 1,
+  "slotsDone": [
+    "weekly"
+  ],
+  "aiCalls": 2,
   "aiLimitHits": 0,
   "market": null,
   "memory": {},
