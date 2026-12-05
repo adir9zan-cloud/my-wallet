@@ -261,7 +261,10 @@ async function main() {
       let prevW = null; try { prevW = JSON.parse(fs.readFileSync(WATCHLIST, "utf8")); } catch {}
       const takenBefore = new Set(Array.isArray(prevW?.takenRequests) ? prevW.takenRequests : []);
       const reqs = loadRequests(), asked = takeWatch(reqs, date, today.symbols, takenBefore);
-      const takenRequests = [...takenBefore, ...asked.map((x) => x.id), ...reqs.watch.filter((x) => x.status === "added" && x.added === date).map((x) => x.id)];
+      // a second morning run on the same day keeps the stocks the first one added for you
+      if (prevW?.date === date && Array.isArray(prevW.requested))
+        for (const sym of prevW.requested) if (!today.symbols.includes(sym) && !asked.some((x) => x.symbol === sym)) asked.push({ id: null, symbol: sym, note: String(prevW.reasons?.[sym] || "").replace(/^👤 Your request:? ?/, "") });
+      const takenRequests = [...takenBefore, ...asked.map((x) => x.id).filter(Boolean), ...reqs.watch.filter((x) => x.status === "added" && x.added === date).map((x) => x.id)];
       for (const x of asked) {
         const u = universe.find((s) => s.symbol === x.symbol);
         if (u?.sector) sectorsG[x.symbol] = u.sector;

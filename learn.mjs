@@ -6,7 +6,7 @@
 //    Each change is tried for 2 weeks and undone automatically if results got worse.
 //  - Never touched: your risk settings, the 20% cap, paper-only, stop-loss required, the gate itself.
 import fs from "node:fs";
-import { sourceOf } from "./journal.mjs";
+import { sourceOf, onePerDay } from "./journal.mjs";
 
 export const LEARN = {
   minSamples: 20,        // closed trades a group needs before it counts
@@ -107,7 +107,7 @@ export function buildLessons(j) {
     lines.push(`Skipped ideas: ${skipped.length}, ${Math.round((up / skipped.length) * 100)}% rose more than 1% by the close (average ${r2(skipped.reduce((s, e) => s + e.follow.retClose, 0) / skipped.length)}%)`);
   }
   // shadow trades: every idea not taken, played out with its plan (simulated, labeled so)
-  const SH = j.entries.filter((e) => e.shadow && Number.isFinite(e.shadow.r)), sh = (list) => summarize(list.map((e) => ({ outcome: { r: e.shadow.r } })));
+  const SH = onePerDay(j.entries.filter((e) => e.shadow && Number.isFinite(e.shadow.r))), sh = (list) => summarize(list.map((e) => ({ outcome: { r: e.shadow.r } })));
   if (SH.length >= min) {
     lines.push(line("Shadow trades (simulated: ideas not taken)", sh(SH)));
     const by = (fn) => { const m = {}; for (const e of SH) { const k = fn(e); if (k != null) (m[k] ||= []).push(e); } return m; };
@@ -230,7 +230,7 @@ export function proposeChange(j, params, today) {
   // market type: the judge's BUYs at the current bar on one type of day (real results, else shadow results)
   for (const g of REGIMES) {
     const cur = p.minConfBy?.[g] ?? p.minConfidence;
-    const judged = j.entries.filter((e) => e.regime === g && e.judgeAction === "BUY" && Number.isFinite(e.judgeConf))
+    const judged = onePerDay(j.entries.filter((e) => e.regime === g && e.judgeAction === "BUY" && Number.isFinite(e.judgeConf)))
       .map((e) => ({ c: e.judgeConf, r: e.outcome && Number.isFinite(e.outcome.r) ? e.outcome.r : e.shadow && Number.isFinite(e.shadow.r) ? e.shadow.r : null })).filter((x) => x.r != null);
     const avg = (xs) => r2(xs.reduce((s, x) => s + x.r, 0) / xs.length);
     const at = judged.filter((x) => x.c === cur), above = judged.filter((x) => x.c > cur), below = judged.filter((x) => x.c === cur - 1);
@@ -257,7 +257,7 @@ export function proposeChange(j, params, today) {
 }
 
 function buildExits(j) {
-  const EX = [...closedTrades(j).filter((e) => e.exitSim).map((e) => e.exitSim), ...j.entries.filter((e) => e.shadow && Number.isFinite(e.shadow.r) && Number.isFinite(e.shadow.rBE)).map((e) => ({ r: e.shadow.r, rBE: e.shadow.rBE }))];
+  const EX = [...closedTrades(j).filter((e) => e.exitSim).map((e) => e.exitSim), ...onePerDay(j.entries.filter((e) => e.shadow && Number.isFinite(e.shadow.r) && Number.isFinite(e.shadow.rBE))).map((e) => ({ r: e.shadow.r, rBE: e.shadow.rBE }))];
   return EX.length ? { n: EX.length, plan: r2(EX.reduce((t, x) => t + x.r, 0) / EX.length), be1R: r2(EX.reduce((t, x) => t + x.rBE, 0) / EX.length) } : null;
 }
 const fmt = (param, v) => param === "minConfBy" ? (Object.keys(v || {}).length ? Object.entries(v).map(([g, c]) => `judge ${c} on ${g}-breadth days`).join(", ") : "the same bar on every market type") : param === "be1R" ? (v ? "stop to entry at +1R" : "exits as planned") : param === "avoidBands" ? (v.length ? `skip ${v.join(", ")}` : "skip nothing")

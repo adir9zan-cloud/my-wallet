@@ -5,6 +5,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { simulate } from "./shadow.mjs";
+import { onePerDay } from "./journal.mjs";
 
 const r2 = (x) => Math.round(x * 100) / 100;
 export const REPLAY = { dir: "history", keepDays: 90, days: 30 };
@@ -62,7 +63,7 @@ function resultOf(e, o, w, bars) {
 export function replay(j, opts, { w = null, bars = () => null, today = new Date().toISOString().slice(0, 10) } = {}) {
   const o = { days: REPLAY.days, startCash: 10000, ...opts };
   const since = new Date(Date.parse(today) - o.days * dayMs).toISOString().slice(0, 10);
-  const taken = judgedIdeas(j, since).filter((e) => e.judgeConf >= o.minConfidence && (e.traded || e.action === "PROPOSED" || e.action === "TRADE" || onlyConfidence(e)) && !(o.veto === false && e.against));
+  const taken = onePerDay(judgedIdeas(j, since).filter((e) => e.judgeConf >= o.minConfidence && (e.traded || e.action === "PROPOSED" || e.action === "TRADE" || onlyConfidence(e)) && !(o.veto === false && e.against)));
   const rs = [], skipped = { n: 0 };
   for (const e of taken) { const r = resultOf(e, o, w, bars); if (r == null) skipped.n++; else rs.push(r); }
   const n = rs.length, total = r2(rs.reduce((s, r) => s + r, 0));

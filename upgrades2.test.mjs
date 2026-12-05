@@ -137,3 +137,22 @@ test("requests: a stock used on an earlier morning is not added again (its id is
   assert.deepEqual(r2.watch.map((x) => x.status), ["added", "waiting"]);
   assert.deepEqual(reconcileRequests({ watch: [{ id: "w1", status: "waiting" }], code: [] }, null).watch[0].status, "waiting");
 });
+
+// ---------- review 5 ----------
+import { onePerDay } from "./journal.mjs";
+import { fitData } from "./chat.mjs";
+test("review 5: the same stock judged in several scans is one possible trade, not several (replay and lessons)", () => {
+  const j = { entries: [] };
+  for (const ts of [1, 2, 3]) addEntry(j, { date: "2026-12-04", ts, symbol: "VEEV", action: "BLOCKED", gate: "VEEV: blocked, confidence 6", judgeAction: "BUY", judgeConf: 6, shadow: { r: 2, rBE: 2 } });
+  addEntry(j, { date: "2026-12-05", ts: 4, symbol: "VEEV", action: "BLOCKED", gate: "VEEV: blocked, confidence 6", judgeAction: "BUY", judgeConf: 6, shadow: { r: -1, rBE: -1 } });
+  const r = replay(j, { minConfidence: 6 }, { today: "2026-12-06" });
+  assert.deepEqual([r.n, r.totalR], [2, 1], "one VEEV idea per day: +2R on the 4th, -1R on the 5th");
+  const k = addEntry(j, { date: "2026-12-05", ts: 5, symbol: "VEEV", action: "TRADE", traded: true, judgeAction: "BUY", judgeConf: 8, outcome: { r: 1, date: "2026-12-05" } });
+  assert.deepEqual(onePerDay(j.entries.filter((e) => e.date === "2026-12-05")).map((e) => e.id), [k], "a real trade that day replaces the simulated idea");
+});
+test("review 5: a long DATA.md keeps its summary and the newest reports for the chat", () => {
+  const s = "SUMMARY " + "x".repeat(200) + " NEWEST";
+  assert.equal(fitData(s, 1000), s);
+  const cut = fitData(s, 100);
+  assert.ok(cut.startsWith("SUMMARY") && cut.endsWith("NEWEST") && cut.includes("older part of today's reports left out"), cut);
+});

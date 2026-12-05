@@ -17,7 +17,9 @@ import { sendPush } from "./push.mjs";
 import { checkAppChange, bumpCache } from "./appcheck.mjs";
 import { replay, barsReader } from "./replay.mjs";
 
-export const CHAT = { file: "chat.json", keep: 200, history: 16, maxText: 1500, dataChars: 30000 };
+export const CHAT = { file: "chat.json", keep: 200, history: 16, maxText: 1500, dataChars: 90000 };
+// DATA.md is cut only if it is very long, and then in the middle: the summary is at the top, the newest reports at the bottom.
+export const fitData = (s, max = CHAT.dataChars) => (s.length <= max ? s : `${s.slice(0, Math.floor(max * 0.4))}\n\n[... older part of today's reports left out ...]\n\n${s.slice(s.length - Math.floor(max * 0.6))}`);
 const r2 = (x) => Math.round(x * 100) / 100;
 const newId = () => Math.random().toString(36).slice(2, 8);
 const nyDate = (d = new Date()) => d.toLocaleDateString("en-CA", { timeZone: "America/New_York" });
@@ -142,7 +144,7 @@ export async function handleMessage(c, text, io) {
   say(c, "you", t);
   const settings = io.settings(), ideasAll = io.ideas(), ideas = activeIdeas(ideasAll).map((x) => ({ id: x.id, text: x.text }));
   const reqs = io.requests(), requests = { watch: reqs.watch.filter((x) => x.status === "waiting"), code: reqs.code.filter((x) => x.status === "open") };
-  const base = { text: t, history, data: io.data().slice(0, CHAT.dataChars), settings, ideas, requests };
+  const base = { text: t, history, data: fitData(io.data()), settings, ideas, requests };
   let ans = parseJson(await io.ask(chatPrompt(base), "sonnet"));
   if (ans?.need && (ans.need.quotes?.length || ans.need.news?.length || ans.need.replay)) {
     const extra = await fetchExtra(ans.need, io);

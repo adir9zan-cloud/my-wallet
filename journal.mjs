@@ -61,6 +61,18 @@ export function addEntry(j, e) {
   j.entries.push({ id, ...e, traded: e.action === "TRADE", outcome: null, follow: null });
   return id;
 }
+// One idea per stock per day for simulated results: the system holds a stock at most once at a time, so the same stock
+// judged in several scans is one possible trade, not several. Real trades always count as they happened.
+export function onePerDay(entries) {
+  const realDays = new Set(entries.filter((e) => e.traded).map((e) => `${e.date}|${e.symbol}`)), seen = new Set(), out = [];
+  for (const e of entries) {
+    const k = `${e.date}|${e.symbol}`;
+    if (e.traded) { out.push(e); continue; }
+    if (realDays.has(k) || seen.has(k)) continue;
+    seen.add(k); out.push(e);
+  }
+  return out;
+}
 export const findEntry = (j, id) => (id ? j.entries.find((x) => x.id === id) : null);
 
 // Numbers that describe the idea when it was judged. These are what the lessons are grouped by.
