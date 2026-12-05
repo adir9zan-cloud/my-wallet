@@ -18,6 +18,7 @@ import { detectIssues, dueIssues } from "./issues.mjs";
 import { loadLearning, saveLearning, runLearning, undoLast, bySource } from "./learn.mjs";
 import { makeAsk } from "./ai.mjs";
 import { sendTelegram, removeButtons } from "./telegram.mjs";
+import { loadIdeas, activeIdeas, loadRequests, saveRequests, takeWatch } from "./owner.mjs";
 import { runScan, runManage, runClose, runApprove, runSettings, loadCache, saveCache, applySettings } from "./day.mjs";
 
 const WATCHLIST = "watchlist.json";
@@ -44,7 +45,8 @@ export function readWatchlist(file = WATCHLIST) {
 export function symbolsForToday(tuning, watchlist, date, universe = RULES.universe) {
   if (universe === "sp500" && watchlist && watchlist.date === date && Array.isArray(watchlist.symbols) && watchlist.symbols.length) {
     const global = Array.isArray(watchlist.global) ? watchlist.global.map((x) => x.symbol).filter((s) => watchlist.symbols.includes(s)) : [];
-    return { symbols: watchlist.symbols, source: "sp500", global, sectors: watchlist.sectors || {} };
+    const requested = Array.isArray(watchlist.requested) ? watchlist.requested.filter((s) => watchlist.symbols.includes(s)) : [];
+    return { symbols: watchlist.symbols, source: "sp500", global, requested, sectors: watchlist.sectors || {} };
   }
   return { symbols: activeSymbols(tuning), source: universe === "sp500" ? "fixed (fallback)" : "fixed" };
 }
@@ -180,7 +182,7 @@ async function main() {
   const journal = loadJournal(), learning = loadLearning();
   const undo = mode === "settings" && process.env.IN_UNDO === "1";
   const clock = () => Math.floor(Date.now() / 1000);
-  const ctx = { w, state, settings, now, half, date, nowSec, clock, ask, ctl, data: realData, universe, sectors, cache, journal, learning, slotId: slot,
+  const ctx = { w, state, settings, now, half, date, nowSec, clock, ask, ctl, data: realData, universe, sectors, cache, journal, learning, slotId: slot, ideas: activeIdeas(loadIdeas()),
     methods: activeMethods(tuning), today: symbolsForToday(tuning, readWatchlist(), date) };
   Object.assign(ctx.sectors, ctx.today.sectors || {}); // 🌐 stocks are not in the S&P 500 file: their sectors come from the morning pick
 
@@ -252,7 +254,16 @@ async function main() {
       } catch (e) { globalNote = `\n\n🌐 Market-wide movers skipped (${e.message}).`; }
       const sectorsG = Object.fromEntries(global.filter((x) => x.sector).map((x) => [x.symbol, x.sector]));
       today = { ...today, symbols: [...today.symbols, ...global.map((x) => x.symbol)], global: global.map((x) => x.symbol) };
-      fs.writeFileSync(WATCHLIST, JSON.stringify({ date, source: today.source, symbols: today.symbols, reasons: { ...pickReasons, ...Object.fromEntries(global.map((x) => [x.symbol, `🌐 ${x.reason}`])) }, global, sectors: sectorsG }, null, 2));
+      // 👤 stocks you asked for in the app chat join today's list (they still pass the screen, the agents and every rule)
+      const reqs = loadRequests(), asked = takeWatch(reqs, date, today.symbols);
+      for (const x of asked) {
+        const u = universe.find((s) => s.symbol === x.symbol);
+        if (u?.sector) sectorsG[x.symbol] = u.sector;
+        else { try { const sec = await fetchSector(x.symbol); if (sec) sectorsG[x.symbol] = sec; } catch {} }
+      }
+      if (asked.length) { saveRequests(reqs); globalNote += `\n\n👤 Your requests added today: ${asked.map((x) => `${x.symbol}${x.note ? ` (${x.note})` : ""}`).join(", ")}`; }
+      today = { ...today, symbols: [...today.symbols, ...asked.map((x) => x.symbol)], requested: asked.map((x) => x.symbol) };
+      fs.writeFileSync(WATCHLIST, JSON.stringify({ date, source: today.source, symbols: today.symbols, reasons: { ...pickReasons, ...Object.fromEntries(global.map((x) => [x.symbol, `🌐 ${x.reason}`])), ...Object.fromEntries(asked.map((x) => [x.symbol, `👤 Your request${x.note ? `: ${x.note}` : ""}`])) }, global, requested: today.requested, sectors: sectorsG }, null, 2));
       Object.assign(sectors, sectorsG);
       note += globalNote;
     }

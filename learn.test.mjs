@@ -910,9 +910,9 @@ test("veto: a proposal says it is against the market; with the exception off not
   const r = await runScan(ctx);
   assert.equal(ctx.w.proposals.AAA.against, true);
   assert.match(r.alerts.find((a) => a.proposal === "AAA").text, /⚡ against the market: the market is weak today, this stock beats SPY by 3\.88%/);
-  const old = RULES.marketException.on; RULES.marketException.on = false;
+  const old = RULES.marketException.on;
   try {
-    const wd2 = world(); wd2.quotes.AAA.open = 96; const c2 = against(wd2);
+    const wd2 = world(); wd2.quotes.AAA.open = 96; const c2 = against(wd2); c2.settings = { ...c2.settings, vetoException: false }; // switched off from the chat
     const r2 = await runScan(c2);
     assert.ok(r2.lines.some((l) => /^Market veto: no new buys\.$/.test(l)), r2.lines.join("\n")); assert.ok(!c2.w.proposals?.AAA);
   } finally { RULES.marketException.on = old; }
@@ -1084,4 +1084,26 @@ test("review 4: an unreadable AI answer is reported as an AI problem, not as Yah
   const text = "A: AI answer unreadable, no JSON\nB: AI answer unreadable, no JSON\nC: AI answer unreadable, no JSON";
   const keys = detectIssues(text).map((i) => i.key);
   assert.ok(keys.includes("ai-errors") && !keys.includes("yahoo-data"), keys.join(","));
+});
+
+// ---------- the owner's chat: ideas and requests in trading ----------
+test("owner: the judge sees your ideas; a decision that follows one is tagged and counted in the weekly review", async () => {
+  const wd = world(); const base = wd.base;
+  wd.base = async (p, m) => {
+    if (p.includes("You are the judge")) { assert.match(p, /THE OWNER'S IDEAS[^\n]*\n\[i1\] prefer strong trends/); return JSON.stringify({ action: "BUY", confidence: 8, entry: 100, stop: 98.5, target: 103.5, independent: 2, reason: "x", idea: "i1" }); }
+    return base(p, m);
+  };
+  const ctx = ctxFor(wd, { auto: true }); ctx.journal = { entries: [] }; ctx.learning = defaultLearning(); ctx.ideas = [{ id: "i1", text: "prefer strong trends" }];
+  await runScan(ctx);
+  const e = ctx.journal.entries.find((x) => x.symbol === "AAA" && x.action === "TRADE"); assert.equal(e.idea, "i1");
+  wd.quotes.AAA.price = ctx.w.positions.AAA.entry + 1; await runClose({ ...ctx, nowSec: NOW + 3600 });
+  assert.ok(bySource(ctx.journal).some((l) => /💡 following your ideas: 1 trade/.test(l)), bySource(ctx.journal).join("\n"));
+  const wd2 = world(); const b2 = wd2.base; wd2.base = async (p, m) => p.includes("You are the judge") ? JSON.stringify({ action: "BUY", confidence: 8, entry: 100, stop: 98.5, target: 103.5, independent: 2, reason: "x", idea: "made-up" }) : b2(p, m);
+  const c2 = ctxFor(wd2, { auto: true }); c2.journal = { entries: [] }; c2.learning = defaultLearning(); c2.ideas = [{ id: "i1", text: "t" }];
+  await runScan(c2); assert.equal(c2.journal.entries.find((x) => x.action === "TRADE").idea, undefined, "an id that is not one of your ideas is ignored");
+});
+test("owner: a stock you asked for is marked 👤 in the scan report", async () => {
+  const wd = world(); const ctx = ctxFor(wd); ctx.today = { ...ctx.today, requested: ["BBB"] };
+  const r = await runScan(ctx);
+  assert.ok(r.lines.some((l) => /BBB👤/.test(l)), r.lines.join("\n"));
 });

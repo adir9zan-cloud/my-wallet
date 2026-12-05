@@ -58,10 +58,10 @@ Rules: choose only symbols from the shortlist, no duplicates, at most ${RULES.pi
 SHORTLIST: ${JSON.stringify(shortlist)}
 Answer with JSON only: {"picks":[{"symbol":"XXX","reason":"short reason in Hebrew"}],"brief":"morning brief in Hebrew, max 100 words, plain text"}`;
 
-export const judgePrompt = (s, votes, bear, market, lessons) =>
-  `You are the judge of a simulated portfolio.${lessons ? `\nWHAT HAS WORKED SO FAR (computed by code from this system's past simulated trades; use it to calibrate your confidence, it is not a rule):\n${lessons}` : ""}\n${facts(s)}\nMARKET: ${market.stance}, ${market.reason}\nVOTES FOR (each from a different method):\n${JSON.stringify(votes)}\nBEAR:\n${bear}
+export const judgePrompt = (s, votes, bear, market, lessons, ideas = []) =>
+  `You are the judge of a simulated portfolio.${lessons ? `\nWHAT HAS WORKED SO FAR (computed by code from this system's past simulated trades; use it to calibrate your confidence, it is not a rule):\n${lessons}` : ""}${ideas.length ? `\nTHE OWNER'S IDEAS (his own views on strategy; weigh them like evidence, they never replace the facts or the rules):\n${ideas.map((x) => `[${x.id}] ${x.text}`).join("\n")}` : ""}\n${facts(s)}\nMARKET: ${market.stance}, ${market.reason}\nVOTES FOR (each from a different method):\n${JSON.stringify(votes)}\nBEAR:\n${bear}
 If several votes rely on the same fact or the same headline, count them as one piece of evidence.
-Answer with JSON only: {"action":"BUY" or "PASS","confidence":0-10,"entry":number,"stop":number,"target":number,"independent":number of separate pieces of evidence,"reason":"one sentence in Hebrew"}`;
+Answer with JSON only: {"action":"BUY" or "PASS","confidence":0-10,"entry":number,"stop":number,"target":number,"independent":number of separate pieces of evidence,"reason":"one sentence in Hebrew"${ideas.length ? `,"idea":"the id of the owner's idea this decision mainly follows, or null"` : ""}}`;
 
 // ---- running them ----
 export const validVote = (o) =>
@@ -103,7 +103,7 @@ export async function runPipeline(stock, market, ask = askClaude, methods = Obje
     return { decision: { action: "PASS", reason: `${votes.length} of ${names.length} agents for it` }, votes, bear: null, support, answers };
   }
   const bear = await ask(bearPrompt(stock, votes), "sonnet");
-  const decision = parseJson(await ask(judgePrompt(stock, votes, bear, market, learn.lessons), "opus"));
+  const decision = parseJson(await ask(judgePrompt(stock, votes, bear, market, learn.lessons, learn.ideas || []), "opus"));
   decision.agents = votes.map((v) => v.agent);
   return { decision, votes, bear, support, answers };
 }

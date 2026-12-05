@@ -303,6 +303,9 @@ export function bySource(j, since = "") {
     const s = summarize(T.filter((e) => sourceOf(e) === src));
     out.push(s.n ? `${src}: ${trades(s.n)}, ${s.winRate}% wins, average ${s.avgR >= 0 ? "+" : ""}${s.avgR}R` : `${src}: no trades`);
   }
+  // trades where the judge said it followed one of the owner's ideas (from the app chat)
+  const idea = summarize(T.filter((e) => e.idea));
+  if (idea.n) out.push(`💡 following your ideas: ${trades(idea.n)}, ${idea.winRate}% wins, average ${idea.avgR >= 0 ? "+" : ""}${idea.avgR}R`);
   // trades taken although the market agent was against longs (the relative-strength exception): do they pay?
   const a = summarize(T.filter((e) => e.against));
   if (a.n) out.push(`⚡ against the market (any source): ${trades(a.n)}, ${a.winRate}% wins, average ${a.avgR >= 0 ? "+" : ""}${a.avgR}R${a.n >= 10 && a.avgR < 0 ? " · losing: consider turning the exception off" : ""}`);

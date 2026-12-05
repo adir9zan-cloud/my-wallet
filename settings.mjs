@@ -3,12 +3,14 @@
 import fs from "node:fs";
 
 export const OPTIONS = { risk: [0.25, 0.5, 0.75, 1], loss: [1, 2, 3], trades: [3, 5, 8, 10] };
-export const DEFAULTS = { auto: false, risk: 0.5, loss: 2, trades: 5 };
+export const DEFAULTS = { auto: false, risk: 0.5, loss: 2, trades: 5, vetoException: true };
+// vetoException: on an AGAINST_LONG day, stocks beating SPY by 3%+ may still go to the agents (changed from the app chat)
 const FILE = "settings.json";
 
 export function clean(s) {
   const o = { ...DEFAULTS };
   if (s && s.auto === true) o.auto = true;
+  o.vetoException = s?.vetoException !== false;
   for (const k of Object.keys(OPTIONS)) {
     const v = Number(s?.[k]);
     if (OPTIONS[k].includes(v)) o[k] = v;
@@ -29,6 +31,9 @@ export function applyInputs(cur, inp) {
   if (inp.auto === "on") o.auto = true;
   else if (inp.auto === "off") o.auto = false;
   else if (inp.auto) throw new Error(`auto: "${inp.auto}" must be on or off`);
+  if (inp.veto === "on") o.vetoException = true;
+  else if (inp.veto === "off") o.vetoException = false;
+  else if (inp.veto) throw new Error(`veto: "${inp.veto}" must be on or off`);
   for (const k of Object.keys(OPTIONS)) {
     if (inp[k] === undefined || inp[k] === "") continue;
     const v = Number(inp[k]);

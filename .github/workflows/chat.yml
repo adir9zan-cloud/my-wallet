@@ -1,0 +1,63 @@
+name: chat
+run-name: chat ${{ inputs.action }}
+
+# The app chat: one run per message, Yes/No on a card, or undo of an app change.
+# Started only by the app with the owner's token. Runs apart from trading (its own concurrency group).
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: message, confirm, cancel or undo_app
+        required: true
+        default: message
+      text:
+        description: the owner's message
+        required: false
+        default: ""
+      card:
+        description: the card id for confirm / cancel
+        required: false
+        default: ""
+
+concurrency:
+  group: chat
+  cancel-in-progress: false
+
+permissions:
+  contents: write              # saves chat.json, and settings.json / ideas.json / requests.json after a Yes
+
+jobs:
+  chat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Install Claude
+        run: npm install -g @anthropic-ai/claude-code@latest
+      - name: Answer
+        env:
+          IN_ACTION: ${{ inputs.action }}
+          IN_TEXT: ${{ inputs.text }}
+          IN_CARD: ${{ inputs.card }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          APP_REPO_TOKEN: ${{ secrets.APP_REPO_TOKEN }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+        run: node chat.mjs
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "wallet-chat"
+          git config user.email "wallet-chat@users.noreply.github.com"
+          for f in chat.json settings.json ideas.json requests.json; do [ -f "$f" ] && git add "$f"; done
+          git diff --cached --quiet && exit 0
+          git commit -q -m "chat ${{ inputs.action }}"
+          for i in 1 2 3; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
+            sleep $((i * 5))
+          done
+          exit 1

@@ -71,7 +71,9 @@ test("calendar: data provider first, backup list for holidays and half-days", ()
 // ---------- settings ----------
 test("settings: only allowed values, safe defaults, wrong input refused", () => {
   assert.deepEqual(clean({ auto: "yes", risk: 5, loss: 2, trades: 8 }), { ...DEFAULTS, trades: 8 });
-  assert.deepEqual(applyInputs(DEFAULTS, { auto: "on", risk: "1", loss: "", trades: "10" }), { auto: true, risk: 1, loss: 2, trades: 10 });
+  assert.deepEqual(applyInputs(DEFAULTS, { auto: "on", risk: "1", loss: "", trades: "10" }), { auto: true, risk: 1, loss: 2, trades: 10, vetoException: true });
+  assert.equal(applyInputs(DEFAULTS, { veto: "off" }).vetoException, false); assert.throws(() => applyInputs(DEFAULTS, { veto: "maybe" }), /veto/);
+  assert.equal(clean({ vetoException: "no" }).vetoException, true, "only a real false turns the exception off");
   assert.throws(() => applyInputs(DEFAULTS, { risk: "2" }), /risk/);
   assert.throws(() => applyInputs(DEFAULTS, { auto: "maybe" }), /auto/);
   assert.equal(header({ auto: true, risk: 0.5, loss: 2, trades: 5 }, 1), "🟢 AUTO ON · risk 0.5% · daily limit 2% · trades 1/5");

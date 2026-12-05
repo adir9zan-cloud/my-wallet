@@ -35,6 +35,7 @@ export function applySettings(settings, strict = false, params = null) {
   RULES.screenMin = strict ? Math.max(RULES.midday.screenMin, scr) : scr;
   RULES.minConfidence = strict ? Math.max(RULES.midday.minConfidence, conf) : conf;
   RULES.be1R = params?.be1R === true; // learned exit style: stop to the entry once a trade reaches +1R
+  RULES.marketException.on = settings?.vetoException !== false; // the owner's switch for the veto exception
 }
 const J = (ctx) => (ctx.journal ||= { entries: [] });
 // An approval tapped in time may wait in line behind a scan; the scan keeps the proposal a little longer for it.
@@ -193,7 +194,8 @@ export async function runScan(ctx) {
     if (ctx.cache.sectors[sym]) ctx.sectors[sym] = ctx.cache.sectors[sym];
   }
   const globalSet = new Set(ctx.today.global || []); // 🌐 market-wide premarket movers of today
-  const mark = (sym) => `${hotSet.has(sym) ? "🔥" : ""}${globalSet.has(sym) || wideSet.has(sym) ? "🌐" : ""}`;
+  const askedSet = new Set(ctx.today.requested || []); // 👤 stocks you asked for in the chat
+  const mark = (sym) => `${hotSet.has(sym) ? "🔥" : ""}${globalSet.has(sym) || wideSet.has(sym) ? "🌐" : ""}${askedSet.has(sym) ? "👤" : ""}`;
   const tradable = [...new Set([...ctx.today.symbols, ...hot.map((h) => h.symbol)])].filter((s) => s !== "SPY" && s !== "QQQ"); // market gauges, never traded
   const needed = [...new Set(["SPY", "QQQ", ...tradable, ...Object.keys(w.positions), ...Object.keys(w.pending), ...Object.keys(w.proposals || {})])];
   const { stocks, failed } = await loadStocks(needed, ctx, allQuotes);
@@ -285,7 +287,7 @@ export async function runScan(ctx) {
       for (const p of strong) { p.s.againstMarket = true; p.vsSpy = vs(p.s); }
       picks.splice(0, picks.length, ...strong);
     }
-    const learn = { records: ctx.learning?.records, weights: ctx.learning?.weights, lessons: ctx.learning ? lessonsForJudge(ctx.learning) : "",
+    const learn = { records: ctx.learning?.records, weights: ctx.learning?.weights, lessons: ctx.learning ? lessonsForJudge(ctx.learning) : "", ideas: ctx.ideas || [],
       weightFor: (a) => weightFor(ctx.learning, a, { market: market.stance, band }) }; // an agent's weight in today's market and time of day
     for (const pick of picks) {
       const { s, trend } = pick;
@@ -348,6 +350,7 @@ export async function runScan(ctx) {
       date, ts: nowSec, symbol: sym, cached: !!d.cached, votes: d.votes || [],
       action: d.decision.action !== "BUY" ? "PASS" : ordered ? (settings.auto ? "TRADE" : "PROPOSED") : "BLOCKED",
       judgeAction: d.decision.action ?? null, judgeConf: Number.isFinite(d.decision.confidence) ? d.decision.confidence : null, gate: res, detail: d.detail ?? null,
+      ...((ctx.ideas || []).some((i) => i.id === d.decision.idea) ? { idea: d.decision.idea } : {}), // the owner's idea this decision followed
       ...features({ s: d.pick.s, trend: d.pick.trend, score: d.pick.score, hot: hotSet.has(sym), global: globalSet.has(sym), wide: wideSet.has(sym), market, band, slot: ctx.slotId, against: !!d.stock.againstMarket }),
     });
     if (!ordered && !d.cached) nearFromDecision(d, res);
