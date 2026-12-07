@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-07 10:01 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-07 10:10 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -30,6 +30,7 @@ Lessons:
 - CON 🌐 · screen score 4 (needs 5) · plan 44.81/43.93/46.57 (standard) · open
 - PRVA 🌐 · below trend by 0.29% · plan 27.05/26.39/28.37 (standard) · open
 - SHOP 🔥 · agents for it 1 (needs 2) · plan 153.49/148.5/161.5 (agent) · open
+- VERX 🌐 · screen score 4 (needs 5) · plan 19.1/18.52/20.27 (standard) · open
 - all time, screen: 11 graded, 5 would have won, 6 lost, average -0.15R
 - all time, trend: 2 graded, 1 would have won, 1 lost, average -0.16R
 
@@ -113,7 +114,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (4 runs)
+## Today's reports (5 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -216,4 +217,30 @@ Market veto, except strong stocks: SHOP🔥🌐 +4.61% vs SPY (judge needs 8).
 1 of 6 agents for it
 
 Data: snapshot of 510 stocks OK + 64 market-wide movers · Yahoo requests this scan: 12 · newest price 10:01 NY
+```
+
+### 10:10 NY · scan (scan-10:10)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 10:10 NY 2026-12-07 (simulated, sp500)
+🔥 Hot movers: SM🌐 (volume x5.9, +6.48% from open, gap 2.36%), IONQ🌐 (volume x5.27, +3.06% from open, gap 1.65%), MGNI🌐 (volume x4.61, +3.05% from open, gap 2.36%)
+
+Screen: PRVA🌐 10, MGNI🔥🌐 9, TCOM🌐 8, SM🔥🌐 8, IONQ🔥🌐 8, RBLX🌐 7, AMD 6, BE 6, P 5, JCI 5, KLAC 4, CAT 4, VERX🌐 4, CON🌐 3, CRH 2
+
+PRVA🌐: below trend (price 27.06, EMA20 26.92, VWAP 27.12)
+
+MGNI🔥🌐: above trend (price 30.44, EMA20 29.75, VWAP 30.4)
+
+TCOM🌐: above trend (price 42.24, EMA20 41.19, VWAP 42.06)
+
+Market (view from 30 min ago): AGAINST_LONG. SPY and QQQ are both gapping down, trading below their 50-day averages, VWAP and EMA20 on light volume, and QQQ sits 6% under its 200-day, while breadth is mixed (only 40% of stocks up since the open, 14% down more than 2% against 7% up more than 2%) and does not offset the weak index trend.
+
+Market veto, except strong stocks: MGNI🔥🌐 +3.21% vs SPY (judge needs 8).
+
+🔥🌐 ⚡ MGNI: PASS (verdict from the last 30 min)
+למרות פריצת שיא 52 שבועות בנפח פי 4 וחוזק מול SPY, שני הקולות נשענים על אותן עובדות, המניה מתוחה אחרי ריצה של 241% וגאפ של 3.9%, רק 3 נרות מהפתיחה בלי טווח פתיחה מבוסס ובמרחק קטן מ-VWAP, והשוק נגד לונגים, ולכן הביטחון לא מגיע לרף 8 הנדרש.
+
+🎯 Near misses: VERX🌐 (screen score 4 (needs 5))
+
+Data: snapshot of 510 stocks OK + 69 market-wide movers · Yahoo requests this scan: 12 · newest price 10:10 NY
 ```

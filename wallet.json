@@ -430,6 +430,19 @@
         "target": 161.5,
         "plan": "agent",
         "status": "open"
+      },
+      {
+        "date": "2026-12-07",
+        "ts": 1796656237,
+        "symbol": "VERX",
+        "src": "global",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 19.1,
+        "stop": 18.52,
+        "target": 20.27,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {

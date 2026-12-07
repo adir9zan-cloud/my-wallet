@@ -4,7 +4,8 @@
     "premarket",
     "scan-09:40",
     "scan-09:50",
-    "scan-10:00"
+    "scan-10:00",
+    "scan-10:10"
   ],
   "aiCalls": 16,
   "aiLimitHits": 0,
@@ -206,7 +207,7 @@
   "dayStartEquity": 9990.9,
   "halted": false,
   "mark": {
-    "ts": 1796655663,
+    "ts": 1796656245,
     "equity": 9990.9,
     "dayPct": 0
   }
