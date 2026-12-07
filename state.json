@@ -16,21 +16,22 @@
     "scan-12:00",
     "scan-12:30",
     "scan-13:00",
-    "scan-13:30"
+    "scan-13:30",
+    "scan-14:00"
   ],
-  "aiCalls": 50,
+  "aiCalls": 57,
   "aiLimitHits": 0,
   "market": {
     "stance": "AGAINST_LONG",
-    "reason": "SPY and QQQ are both below their 50- and 200-day SMAs, SPY has broken below its opening range and sits under VWAP, QQQ gapped down 1.16% on heavy relative volume (5.36x), and breadth is weak (only 34% of stocks up, median -0.46%, 20% down more than 2% vs 4% up more than 2%).",
-    "ts": 1796668250,
+    "reason": "SPY and QQQ are gapping down, trading below the opening range, VWAP and both the 50- and 200-day SMAs, and breadth is weak (only 20% of stocks up since open, median -0.65%, 21% down more than 2% versus 3% up more than 2%), so there is no broad strength to support new longs.",
+    "ts": 1796670056,
     "breadth": {
       "stocks": 503,
-      "upTodayPct": 34,
-      "upSinceOpenPct": 22,
-      "medianChangePct": -0.46,
-      "downMoreThan2Pct": 20,
-      "upMoreThan2Pct": 4
+      "upTodayPct": 30,
+      "upSinceOpenPct": 20,
+      "medianChangePct": -0.65,
+      "downMoreThan2Pct": 21,
+      "upMoreThan2Pct": 3
     }
   },
   "memory": {
@@ -201,8 +202,8 @@
       }
     },
     "SM": {
-      "ts": 1796668250,
-      "price": 32.26,
+      "ts": 1796670056,
+      "price": 32.19,
       "decision": {
         "action": "PASS",
         "reason": "0 of 6 agents for it",
@@ -213,66 +214,66 @@
               "action": "NONE",
               "vote": false,
               "confidence": 3,
-              "why": "המחיר מתחת לממוצע 50 יום, עדיין בתוך טווח הפתיחה והשוק נגד לונגים, ולכן אין המשך מגמה ברור.",
+              "why": "המניה מתחת לממוצע 50 יום, עדיין בתוך טווח הפתיחה, והשוק נגד לונגים, ולכן אין המשך מגמה ברור.",
               "evidence": [
-                "Price 32.26 is below the 50-day average (34.04), so the trend is not clearly up",
-                "Only 2.12% above the 200-day average (31.59), a thin cushion",
-                "Price is inside the opening range (high 32.5) with no breakout, and sits at VWAP 32.17 and EMA20 32."
+                "Price 32.19 is below the 50-day average (34.04), so the trend is not clean",
+                "Only 1.9% above the 200-day average (31.59), a weak margin",
+                "Opening range break is 'inside' (orHigh 32.5), no breakout yet"
               ]
             },
             "levels": {
               "action": "NONE",
               "vote": false,
-              "confidence": 4,
-              "why": "המחיר כבר רחוק מעל הרמה שנפרצה, בתוך טווח הפתיחה ומתחת ל-SMA50, והשוק נגד לונגים, ולכן אין כניסה נקייה עם סטופ הדוק.",
+              "confidence": 3,
+              "why": "המניה כבר פרצה ורצה רחוק מהרמה, היא בתוך טווח הפתיחה מתחת ל-sma50 והשוק נגד לונגים, ולכן אין כניסה נקייה עם סטופ הגיוני.",
               "evidence": [
-                "Price 32.26 is already 6.47% above the open and above prevHigh 29.75, so the breakout is extended an",
-                "Price is inside the opening range (orHigh 32.5, orLow 30.3), with no break above 32.5",
-                "Price is below sma50 34.04, which is overhead resistance about 1.78 away, roughly 1.5 ATR"
+                "Price 32.19 is already far above prevHigh 29.75, so the breakout has happened and there is no tight ",
+                "Up 6.24% from the open with relVol 11.18, which makes this an extended chase entry",
+                "Price is below sma50 34.04, which is overhead resistance, with only about 1.85 of room"
               ]
             },
             "news": {
               "action": "NONE",
               "vote": false,
               "confidence": 2,
-              "why": "אין קטליזטור ברור ל-SM, המחיר כבר זז חזק, והשוק נגד פוזיציות לונג, לכן אין עסקה.",
+              "why": "אין קטליזטור ברור וחדש ל-SM, המחיר כבר עלה בכ-6% עם נפח חריג, והשוק נגד פוזיציות לונג, לכן עדיף לא לסחור.",
               "evidence": [
-                "The headlines concern BKV's $475M stock offering tied to the SM Energy deal, which is news about the",
-                "The price has already moved +6.47% since the open (gap +2.36%) on relVol 12.15, so the move is large",
-                "The market is against new longs today, and the price is inside the opening range (orBreak inside) ne"
+                "The only stock-specific headline is BKV's stock offering for the SM Energy deal, which is an acquire",
+                "The other headlines are generic energy sector updates",
+                "The price is already up 6.24% on the day with a 2.36% gap and relVol of 11.18, so the move is largel"
               ]
             },
             "strength": {
               "action": "NONE",
               "vote": false,
-              "confidence": 5,
-              "why": "המניה חזקה בהרבה מ-SPY, אבל היא מתחת ל-SMA50, בתוך טווח הפתיחה, והשוק נגד לונגים, ולכן אין ביטחון מספיק (8) לעסקה.",
+              "confidence": 4,
+              "why": "המניה חזקה בהרבה מ-SPY, אבל המגמה חלשה (מתחת ל-SMA50, רק 1.9% מעל SMA200), אין פריצה מעל טווח הפתיחה והשוק נגד לונגים, ולכן אין סטאפ חזק מספיק.",
               "evidence": [
-                "vsSpyPct 7.04 and movePct 6.47 with relVol 12.15, so it is clearly stronger than SPY",
-                "aboveSma200Pct is only 2.12, and price 32.26 is below sma50 34.04, so the uptrend is weak",
-                "orBreak is inside: price 32.26 is below orHigh 32.5, with no breakout confirmed"
+                "vsSpyPct 6.91 and movePct 6.24: strong relative strength",
+                "aboveSma200Pct only 1.9, and price 32.19 is below sma50 34.04, so the uptrend is weak",
+                "orBreak is inside: price 32.19 is below orHigh 32.5, with no breakout yet"
               ]
             },
             "breakout": {
               "action": "NONE",
               "vote": false,
               "confidence": 0,
-              "why": "המחיר 32.26 עדיין בתוך טווח הפתיחה (מתחת ל-32.5) ולכן אין פריצה למעלה, והשוק נגד לונגים, אז אין עסקה.",
+              "why": "המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל 32.5, והשוק נגד לונגים, ולכן אין עסקה.",
               "evidence": [
-                "orBreak is \"inside\", not \"above\"",
-                "price 32.26 is below orHigh 32.5",
-                "market is against new longs today"
+                "orBreak is inside, not above",
+                "price 32.19 is below orHigh 32.5",
+                "market is against new longs; strict confidence 8 needed"
               ]
             },
             "volume": {
               "action": "NONE",
               "vote": false,
               "confidence": 4,
-              "why": "הנפח החריג והמהלך חיובי, אבל השוק נגד לונגים, המחיר עדיין בתוך טווח הפתיחה וליד ה-VWAP וצריך ביטחון 8, ולכן עדיף לא להיכנס.",
+              "why": "הנפח החריג והעלייה תומכים, אבל השוק נגד לונגים, המחיר עדיין בתוך טווח הפתיחה ומתחת ל-SMA50, והדרישה לביטחון 8 לא מתקיימת.",
               "evidence": [
-                "relVol 12.15 with move +6.47% since open supports momentum, and beats SPY by 7.04%",
-                "Market is against new longs; strict bar requires confidence 8",
-                "Price 32.26 is inside the opening range (orHigh 32.5), no breakout"
+                "relVol 11.18 with price up 6.24% since open supports momentum, but market is against longs",
+                "Price 32.19 is inside the opening range (orHigh 32.5), with no breakout",
+                "Price is below SMA50 34.04 and only 1.9% above SMA200"
               ]
             }
           },
@@ -287,7 +288,7 @@
   "dayStartEquity": 9990.9,
   "halted": false,
   "mark": {
-    "ts": 1796668250,
+    "ts": 1796670056,
     "equity": 9990.9,
     "dayPct": 0
   }
