@@ -456,6 +456,19 @@
         "target": 144.85,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-07",
+        "ts": 1796658662,
+        "symbol": "AMD",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 426.84,
+        "stop": 395.1,
+        "target": 490.32,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {

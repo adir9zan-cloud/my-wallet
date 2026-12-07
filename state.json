@@ -8,21 +8,22 @@
     "scan-10:10",
     "scan-10:20",
     "scan-10:30",
-    "scan-10:40"
+    "scan-10:40",
+    "scan-10:50"
   ],
-  "aiCalls": 29,
+  "aiCalls": 30,
   "aiLimitHits": 0,
   "market": {
     "stance": "AGAINST_LONG",
-    "reason": "SPY and QQQ gapped down, trade below their 50-day averages and the 200-day (SPY -1.6%, QQQ -5.8%) and below VWAP/EMA20 intraday, and breadth is weak (only 30% of S&P stocks are up since the open, median -0.22%, 15% down over 2% vs 5% up over 2%), with AI-related headline pressure.",
-    "ts": 1796656847,
+    "reason": "SPY and QQQ are both below their 50-day and 200-day SMAs, SPY is trading below its opening range and VWAP, QQQ is gapping down on heavy relative volume, and breadth is weak (35% of stocks up, median -0.44%, 19 stocks down more than 2% against 2 up more than 2%).",
+    "ts": 1796658662,
     "breadth": {
       "stocks": 503,
-      "upTodayPct": 45,
-      "upSinceOpenPct": 30,
-      "medianChangePct": -0.22,
-      "downMoreThan2Pct": 15,
-      "upMoreThan2Pct": 5
+      "upTodayPct": 35,
+      "upSinceOpenPct": 21,
+      "medianChangePct": -0.44,
+      "downMoreThan2Pct": 19,
+      "upMoreThan2Pct": 2
     }
   },
   "memory": {
@@ -196,7 +197,7 @@
   "dayStartEquity": 9990.9,
   "halted": false,
   "mark": {
-    "ts": 1796658053,
+    "ts": 1796658662,
     "equity": 9990.9,
     "dayPct": 0
   }
