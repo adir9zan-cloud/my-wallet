@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-07 09:40 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-07 09:50 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1
 This week: -0.09% · SPY -1.43%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 10 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 16 AI calls
 
 ## Open positions (0)
 none
@@ -25,10 +25,26 @@ Lessons:
 
 ## Near misses (information only, they never change a threshold)
 - CAT · screen score 4 (needs 5) · plan 567.14/548.14/605.14 (standard) · open
+- KLAC · screen score 4 (needs 5) · plan 138.98/130.7/155.54 (standard) · open
+- P · screen score 4 (needs 5) · plan 106.16/98.84/120.8 (standard) · open
+- CON 🌐 · screen score 4 (needs 5) · plan 44.81/43.93/46.57 (standard) · open
+- PRVA 🌐 · below trend by 0.29% · plan 27.05/26.39/28.37 (standard) · open
+- SHOP 🔥 · agents for it 1 (needs 2) · plan 153.49/148.5/161.5 (agent) · open
 - all time, screen: 11 graded, 5 would have won, 6 lost, average -0.15R
 - all time, trend: 2 graded, 1 would have won, 1 lost, average -0.16R
 
-## Last 13 decisions (newest first)
+## Last 15 decisions (newest first)
+- 2026-12-07 SHOP 🔥 ⚡ PASS · screen 10 · open
+  agents: momentum NONE 4, levels NONE 4, news NONE 2, strength NONE 6, breakout NONE 0, volume LONG 6
+  - momentum: המחיר עדיין מתחת לממוצע 50 יום, השוק נגד פוזיציות לונג, ואין אישור המשכיות מספיק חזק לביטחון 8, לכן אין עסקה.
+  - levels: אין טווח הדוק או ריטסט ברור, המחיר מתחת ל-SMA50, והשוק נגד לונגים, ולכן עדיף לא להיכנס.
+  - news: אין קטליזטור חדש וחשוב בכותרות, והמחיר כבר זינק בפער ובתנועה משמעותיים, והשוק נגד לונגים, ולכן NONE.
+  - strength: המניה חזקה בבירור מול SPY ובמגמת עלייה, אבל השוק נגד לונגים, המחיר נתקע מתחת ל-SMA50 והמהלך כבר מתוח אחרי גאפ, ולכן אין ביטחון של 8 הנדרש.
+  - breakout: אין עסקה: טווח הפתיחה עוד לא הושלם, אין פריצה מאושרת ועברו רק 5 נרות, והשוק נגד פוזיציות לונג.
+  - volume: הנפח גבוה והמחיר עולה איתו, אבל השוק נגד לונגים והמניה נתקלת בממוצע 50, ולכן הביטחון נמוך מ-8 ואין כניסה.
+  gate: SHOP: PASS
+- 2026-12-07 TCOM 🌐 MARKET_VETO · screen 8 · open
+  gate: market against longs, +1.69% vs SPY (needs +3%)
 - 2026-12-07 MGNI 🔥 ⚡ PASS · judge PASS 6 · screen 9 · open
   agents: momentum LONG 8, levels NONE 4, news NONE 2, strength LONG 8, breakout NONE 0, volume NONE 4
   - momentum: פריצה לשיא חדש של 52 שבועות עם נפח פי 4, מעל כל הממוצעים ו-VWAP וחזקה מ-SPY, ולכן המשך מגמה בלונג, אם כי השוק חלש והמניה מתוחה.
@@ -97,7 +113,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (2 runs)
+## Today's reports (3 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -150,4 +166,30 @@ Market veto, except strong stocks: MGNI🔥🌐 +4.75% vs SPY (judge needs 8).
 🎯 Near misses: CAT (screen score 4 (needs 5))
 
 Data: snapshot of 510 stocks OK + 62 market-wide movers · Yahoo requests this scan: 38 · newest price 09:40 NY
+```
+
+### 09:50 NY · scan (scan-09:50)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 09:50 NY 2026-12-07 (simulated, sp500)
+🔥 Hot movers: SHOP🌐 (volume x5.74, +3.02% from open, gap 5.17%), COHR (volume x3.1, +3.1% from open, gap -7.1%), SM🌐 (volume x7.39, +5.94% from open, gap 2.35%)
+
+Screen: PRVA🌐 10, SHOP🔥🌐 10, TCOM🌐 8, COHR🔥 8, SM🔥🌐 8, AMD 7, BE 7, CAT 6, JCI 6, RBLX🌐 6, VERX🌐 5, KLAC 4, P 4, CON🌐 4, CRH 2
+
+PRVA🌐: below trend (price 27.05, EMA20 26.84, VWAP 27.13)
+
+SHOP🔥🌐: above trend (price 153.5, EMA20 145.77, VWAP 151.84)
+
+TCOM🌐: above trend (price 42.13, EMA20 40.68, VWAP 42)
+
+Market (view from 10 min ago): AGAINST_LONG. SPY and QQQ are both gapping down, trading below their 50-day averages, VWAP and EMA20 on light volume, and QQQ sits 6% under its 200-day, while breadth is mixed (only 40% of stocks up since the open, 14% down more than 2% against 7% up more than 2%) and does not offset the weak index trend.
+
+Market veto, except strong stocks: SHOP🔥🌐 +3.2% vs SPY (judge needs 8).
+
+🔥🌐 ⚡ SHOP: PASS
+1 of 6 agents for it
+
+🎯 Near misses: KLAC (screen score 4 (needs 5)), P (screen score 4 (needs 5)), CON🌐 (screen score 4 (needs 5)), PRVA🌐 (below trend by 0.29%), SHOP🔥🌐 (agents for it 1 (needs 2))
+
+Data: snapshot of 510 stocks OK + 63 market-wide movers · Yahoo requests this scan: 17 · newest price 09:50 NY
 ```

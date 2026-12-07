@@ -365,6 +365,71 @@
         "target": 605.14,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-07",
+        "ts": 1796655051,
+        "symbol": "KLAC",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 138.98,
+        "stop": 130.7,
+        "target": 155.54,
+        "plan": "standard",
+        "status": "open"
+      },
+      {
+        "date": "2026-12-07",
+        "ts": 1796655046,
+        "symbol": "P",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 106.16,
+        "stop": 98.84,
+        "target": 120.8,
+        "plan": "standard",
+        "status": "open"
+      },
+      {
+        "date": "2026-12-07",
+        "ts": 1796655044,
+        "symbol": "CON",
+        "src": "global",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 44.81,
+        "stop": 43.93,
+        "target": 46.57,
+        "plan": "standard",
+        "status": "open"
+      },
+      {
+        "date": "2026-12-07",
+        "ts": 1796655041,
+        "symbol": "PRVA",
+        "src": "global",
+        "stage": "trend",
+        "check": "below trend by 0.29%",
+        "entry": 27.05,
+        "stop": 26.39,
+        "target": 28.37,
+        "plan": "standard",
+        "status": "open"
+      },
+      {
+        "date": "2026-12-07",
+        "ts": 1796655050,
+        "symbol": "SHOP",
+        "src": "hot",
+        "stage": "agents",
+        "check": "agents for it 1 (needs 2)",
+        "entry": 153.49,
+        "stop": 148.5,
+        "target": 161.5,
+        "plan": "agent",
+        "status": "open"
       }
     ],
     "totals": {
