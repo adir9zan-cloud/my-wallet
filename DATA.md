@@ -1,8 +1,8 @@
 # Paper wallet: all data
-Updated 2026-12-07 09:00 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-07 09:40 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
-Auto-trade ON · risk 0.5% · daily loss limit 2% · max 8 trades a day
+Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
 
 ## Wallet
 Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1 closed trades, 0 wins
@@ -10,23 +10,38 @@ Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1
 This week: -0.09% · SPY -1.43%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: 0/8 trades · 1 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 10 AI calls
 
 ## Open positions (0)
 none
 
 ## Learning
-1 closed trades · 0 agent calls graded · updated 2026-12-05
+1 real closed trades · 0 agent calls graded · updated 2026-12-05
+NOT STARTED: starts at 30 real closed trades. Everything below is suggested, not applied (1 of 30 trades): every vote weight is 1, no lessons or track records reach the prompts, no setting changes.
 Now: judge confidence 7 · screen score 5 · trend margin 0% · skipping nothing
 
 Lessons:
 - All trades: 1 trade, 0% wins, average -0.08R
 
 ## Near misses (information only, they never change a threshold)
+- CAT · screen score 4 (needs 5) · plan 567.14/548.14/605.14 (standard) · open
 - all time, screen: 11 graded, 5 would have won, 6 lost, average -0.15R
 - all time, trend: 2 graded, 1 would have won, 1 lost, average -0.16R
 
-## Last 10 decisions (newest first)
+## Last 13 decisions (newest first)
+- 2026-12-07 MGNI 🔥 ⚡ PASS · judge PASS 6 · screen 9 · open
+  agents: momentum LONG 8, levels NONE 4, news NONE 2, strength LONG 8, breakout NONE 0, volume NONE 4
+  - momentum: פריצה לשיא חדש של 52 שבועות עם נפח פי 4, מעל כל הממוצעים ו-VWAP וחזקה מ-SPY, ולכן המשך מגמה בלונג, אם כי השוק חלש והמניה מתוחה.
+  - levels: הפריצה מעל הרמה כבר קרתה בפער ובלי טווח צפוף או ריטסט, והשוק נגד לונגים, ולכן אין מספיק ביטחון לעסקה.
+  - news: אין קטליזטור חדש וחשוב בכותרות, המחיר כבר זינק ופרץ שיא, והשוק נגד לונגים, ולכן אין עסקה.
+  - strength: המניה חזקה בבירור מול SPY, פורצת שיא של 52 שבועות בנפח גבוה ובמגמת עלייה, ולכן למרות שוק חלש יש כאן לונג זהיר עם סטופ צמוד.
+  - breakout: אין עסקה: טווח הפתיחה עדיין לא הושלם, אין פריצה מאושרת ועברו רק 3 נרות, והשוק נגד פוזיציות לונג.
+  - volume: הנפח גבוה והמחיר מעל השיא השנתי, אבל התנועה מאז הפתיחה קטנה, אין אישור פריצה והשוק נגד לונגים, ולכן אין מספיק ביטחון לעסקה.
+  judge: למרות פריצת שיא 52 שבועות בנפח פי 4 וחוזק מול SPY, שני הקולות נשענים על אותן עובדות, המניה מתוחה אחרי ריצה של 241% וגאפ של 3.9%, רק 3 נרות מהפתיחה בלי טווח פתיחה מבוסס ובמרחק קטן מ-VWAP, והשוק נגד לונגים, ולכן הביטחון לא מגיע לרף 8 הנדרש.
+  gate: MGNI: PASS
+- 2026-12-07 JD 🔥 MARKET_VETO · screen 9 · open
+  gate: market against longs, +2.98% vs SPY (needs +3%)
+- 2026-12-07 PRVA 🌐 BELOW_TREND · screen 10 · open
 - 2026-12-04 VEEV 🔥 ⚡ PASS · screen 8 · late · price by close +0.81%
   agents: momentum NONE 4, levels NONE 3, news NONE 2, strength NONE 6, breakout NONE 0, volume NONE 3
   - momentum: המניה מתחת לממוצע 50 יום, והעלייה היא התאוששות אחרי פער שלילי בדוחות ולא המשך מגמה, ולכן אין כניסה ללונג כשהשוק נגד.
@@ -82,7 +97,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (1 runs)
+## Today's reports (2 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -108,4 +123,31 @@ CON (Concentra Group Holdings Parent): premarket +5.43% · CON or MEDP: Which Is
 PRVA (Privia Health Group, Inc.): premarket +4.75% · Privia Health Announces $150 Million Share Repurchase Program
 TCOM (Trip.com Group Limited): premarket +4.38% · Trip.com Group Named Among HR Asia "Best Companies to Work for in Asia 2026" for Third Con
 VERX (Vertex, Inc.): premarket +4.12% · What Is The Biggest Threat To Vertex Stock?
+```
+
+### 09:40 NY · scan (scan-09:40)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 09:40 NY 2026-12-07 (simulated, sp500)
+🔥 Hot movers: MGNI🌐 (volume x3.48, +3.18% from open, gap 2.36%), MOD🌐 (volume x20.4, +34.52% from open, gap 0.45%), JD🌐 (volume x6.53, +1.41% from open, gap 3.06%)
+
+Screen: PRVA🌐 10, MGNI🔥🌐 9, JD🔥🌐 9, RBLX🌐 8, TCOM🌐 8, CON🌐 7, P 6, AMD 6, CRH 5, KLAC 5, BE 5, VERX🌐 5, MOD🔥🌐 5, CAT 4, JCI 3
+
+PRVA🌐: below trend (price 26.96, EMA20 26.8, VWAP 27.16)
+
+MGNI🔥🌐: above trend (price 30.48, EMA20 29.16, VWAP 30.23)
+
+JD🔥🌐: above trend (price 26.28, EMA20 25.4, VWAP 26.11)
+
+Market: AGAINST_LONG. SPY and QQQ are both gapping down, trading below their 50-day averages, VWAP and EMA20 on light volume, and QQQ sits 6% under its 200-day, while breadth is mixed (only 40% of stocks up since the open, 14% down more than 2% against 7% up more than 2%) and does not offset the weak index trend.
+Breadth: 55% of S&P stocks up today, 40% up since the open, median +0.17%
+
+Market veto, except strong stocks: MGNI🔥🌐 +4.75% vs SPY (judge needs 8).
+
+🔥🌐 ⚡ MGNI: PASS
+למרות פריצת שיא 52 שבועות בנפח פי 4 וחוזק מול SPY, שני הקולות נשענים על אותן עובדות, המניה מתוחה אחרי ריצה של 241% וגאפ של 3.9%, רק 3 נרות מהפתיחה בלי טווח פתיחה מבוסס ובמרחק קטן מ-VWAP, והשוק נגד לונגים, ולכן הביטחון לא מגיע לרף 8 הנדרש.
+
+🎯 Near misses: CAT (screen score 4 (needs 5))
+
+Data: snapshot of 510 stocks OK + 62 market-wide movers · Yahoo requests this scan: 38 · newest price 09:40 NY
 ```

@@ -1,12 +1,126 @@
 {
   "date": "2026-12-07",
   "slotsDone": [
-    "premarket"
+    "premarket",
+    "scan-09:40"
   ],
-  "aiCalls": 1,
+  "aiCalls": 10,
   "aiLimitHits": 0,
-  "market": null,
-  "memory": {},
+  "market": {
+    "stance": "AGAINST_LONG",
+    "reason": "SPY and QQQ are both gapping down, trading below their 50-day averages, VWAP and EMA20 on light volume, and QQQ sits 6% under its 200-day, while breadth is mixed (only 40% of stocks up since the open, 14% down more than 2% against 7% up more than 2%) and does not offset the weak index trend.",
+    "ts": 1796654446,
+    "breadth": {
+      "stocks": 503,
+      "upTodayPct": 55,
+      "upSinceOpenPct": 40,
+      "medianChangePct": 0.17,
+      "downMoreThan2Pct": 14,
+      "upMoreThan2Pct": 7
+    }
+  },
+  "memory": {
+    "MGNI": {
+      "ts": 1796654446,
+      "price": 30.48,
+      "decision": {
+        "action": "PASS",
+        "confidence": 6,
+        "entry": 30.48,
+        "stop": 29.75,
+        "target": 33.04,
+        "independent": 3,
+        "reason": "למרות פריצת שיא 52 שבועות בנפח פי 4 וחוזק מול SPY, שני הקולות נשענים על אותן עובדות, המניה מתוחה אחרי ריצה של 241% וגאפ של 3.9%, רק 3 נרות מהפתיחה בלי טווח פתיחה מבוסס ובמרחק קטן מ-VWAP, והשוק נגד לונגים, ולכן הביטחון לא מגיע לרף 8 הנדרש.",
+        "agents": [
+          "momentum",
+          "strength"
+        ],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 8,
+              "why": "פריצה לשיא חדש של 52 שבועות עם נפח פי 4, מעל כל הממוצעים ו-VWAP וחזקה מ-SPY, ולכן המשך מגמה בלונג, אם כי השוק חלש והמניה מתוחה.",
+              "evidence": [
+                "Price 30.48 broke above the 52-week high of 29.78 and the previous day's high of 29.75",
+                "Price is above the 50-day (25.46), the 200-day (19.26), the 20-day EMA (29.16) and VWAP (30.23)",
+                "Relative volume of 4x confirms the breakout; the 3.9% gap held and the stock is up 1.65% since the o"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 4,
+              "why": "הפריצה מעל הרמה כבר קרתה בפער ובלי טווח צפוף או ריטסט, והשוק נגד לונגים, ולכן אין מספיק ביטחון לעסקה.",
+              "evidence": [
+                "Price 30.48 is above prevHigh 29.75 and the 52-week high 29.78, but only 3 bars after the open, with",
+                "Gap of 3.9% and a 1.65% move leave price extended; the entry would be 0.25 above VWAP 30.23 and 1.32",
+                "The market is against new longs, so a trade needs confidence 8, and the setup does not reach that"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "אין קטליזטור חדש וחשוב בכותרות, המחיר כבר זינק ופרץ שיא, והשוק נגד לונגים, ולכן אין עסקה.",
+              "evidence": [
+                "Headlines are valuation commentary and recap of the past rally, with no new catalyst",
+                "Trade Desk +16% on YouTube hopes is a sector sympathy item, already priced in (gap 3.9%, price above",
+                "Next earnings 2027-02-24 is far away, so no near-term catalyst"
+              ]
+            },
+            "strength": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 8,
+              "why": "המניה חזקה בבירור מול SPY, פורצת שיא של 52 שבועות בנפח גבוה ובמגמת עלייה, ולכן למרות שוק חלש יש כאן לונג זהיר עם סטופ צמוד.",
+              "evidence": [
+                "vsSpyPct +3.22: clearly beating SPY since the open",
+                "Price 30.48 is above the 52-week high of 29.78 (breakout), with relVol 4",
+                "Price is above VWAP 30.23, EMA20 29.16 and SMA50 25.46; 58.26% above SMA200 (strong uptrend)"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 0,
+              "why": "אין עסקה: טווח הפתיחה עדיין לא הושלם, אין פריצה מאושרת ועברו רק 3 נרות, והשוק נגד פוזיציות לונג.",
+              "evidence": [
+                "orBreak is null and orHigh/orLow are null, so the opening range is not complete",
+                "barsSinceOpen is 3, below the required 8",
+                "The market is against new longs today"
+              ]
+            },
+            "volume": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 4,
+              "why": "הנפח גבוה והמחיר מעל השיא השנתי, אבל התנועה מאז הפתיחה קטנה, אין אישור פריצה והשוק נגד לונגים, ולכן אין מספיק ביטחון לעסקה.",
+              "evidence": [
+                "relVol 4 with gap +3.9% and move since open only +1.65%",
+                "Price 30.48 is above the 52-week high of 29.78, extended at about 58% above SMA200",
+                "Market is against new longs; a trade needs confidence 8, and this setup does not reach it"
+              ]
+            }
+          },
+          "support": 2,
+          "needed": 2,
+          "bear": "**Bear case:** The entry at 30.48 is a chase. The stock gapped up 3.9% and is already above the 52-week high (29.78) and 1.28 ATR above the EMA20 (29.16), after a 241% run, so it's extended at 58% above the SMA200. Headlines call it \"fairly valued,\" and the move looks like sympathy from Trade Desk's 16% jump, not stock-specific news. Price is only 0.25 above VWAP (30.23), so a fade back through VWAP and into the gap fill is easy. Correlation to SPY is 0.03, and the market is against longs. The stop has to sit roughly 1 ATR (~4%) below entry, so the reward is poor for a 4% stop.",
+          "judge": {
+            "action": "PASS",
+            "confidence": 6,
+            "reason": "למרות פריצת שיא 52 שבועות בנפח פי 4 וחוזק מול SPY, שני הקולות נשענים על אותן עובדות, המניה מתוחה אחרי ריצה של 241% וגאפ של 3.9%, רק 3 נרות מהפתיחה בלי טווח פתיחה מבוסס ובמרחק קטן מ-VWAP, והשוק נגד לונגים, ולכן הביטחון לא מגיע לרף 8 הנדרש."
+          }
+        }
+      }
+    }
+  },
   "dayStartEquity": 9990.9,
-  "halted": false
+  "halted": false,
+  "mark": {
+    "ts": 1796654445,
+    "equity": 9990.9,
+    "dayPct": 0
+  }
 }

@@ -352,6 +352,19 @@
         "result": "flat",
         "r": 0.28,
         "at": 1796417436
+      },
+      {
+        "date": "2026-12-07",
+        "ts": 1796654444,
+        "symbol": "CAT",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 567.14,
+        "stop": 548.14,
+        "target": 605.14,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {
