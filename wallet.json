@@ -521,6 +521,19 @@
         "target": 44.04,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-07",
+        "ts": 1796668229,
+        "symbol": "MAT",
+        "src": "hot",
+        "stage": "screen",
+        "check": "screen score 6 (needs 7)",
+        "entry": 14.49,
+        "stop": 14.13,
+        "target": 15.21,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {

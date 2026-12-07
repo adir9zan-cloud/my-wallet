@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-07 13:01 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-07 13:30 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1
 This week: -0.09% · SPY -1.43%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 43 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 50 AI calls
 
 ## Open positions (0)
 none
@@ -37,10 +37,20 @@ Lessons:
 - S 🔥 · screen score 6 (needs 7) · plan 32.7/31.35/35.4 (standard) · open
 - SM 🔥 · below trend by 0.19% · plan 32.17/31.26/34 (standard) · open
 - TCOM 🌐 · screen score 6 (needs 7) · plan 42.15/41.21/44.04 (standard) · open
+- MAT 🔥 · screen score 6 (needs 7) · plan 14.49/14.13/15.21 (standard) · open
 - all time, screen: 11 graded, 5 would have won, 6 lost, average -0.15R
 - all time, trend: 2 graded, 1 would have won, 1 lost, average -0.16R
 
-## Last 24 decisions (newest first)
+## Last 25 decisions (newest first)
+- 2026-12-07 SM 🔥 ⚡ PASS · screen 8 · midday
+  agents: momentum NONE 3, levels NONE 4, news NONE 2, strength NONE 5, breakout NONE 0, volume NONE 4
+  - momentum: המחיר מתחת לממוצע 50 יום, עדיין בתוך טווח הפתיחה והשוק נגד לונגים, ולכן אין המשך מגמה ברור.
+  - levels: המחיר כבר רחוק מעל הרמה שנפרצה, בתוך טווח הפתיחה ומתחת ל-SMA50, והשוק נגד לונגים, ולכן אין כניסה נקייה עם סטופ הדוק.
+  - news: אין קטליזטור ברור ל-SM, המחיר כבר זז חזק, והשוק נגד פוזיציות לונג, לכן אין עסקה.
+  - strength: המניה חזקה בהרבה מ-SPY, אבל היא מתחת ל-SMA50, בתוך טווח הפתיחה, והשוק נגד לונגים, ולכן אין ביטחון מספיק (8) לעסקה.
+  - breakout: המחיר 32.26 עדיין בתוך טווח הפתיחה (מתחת ל-32.5) ולכן אין פריצה למעלה, והשוק נגד לונגים, אז אין עסקה.
+  - volume: הנפח החריג והמהלך חיובי, אבל השוק נגד לונגים, המחיר עדיין בתוך טווח הפתיחה וליד ה-VWAP וצריך ביטחון 8, ולכן עדיף לא להיכנס.
+  gate: SM: PASS
 - 2026-12-07 MOD 🔥 BELOW_TREND · screen 8 · midday
 - 2026-12-07 SM 🔥 BELOW_TREND · screen 8 · midday
 - 2026-12-07 SHOP 🔥 BELOW_TREND · screen 9 · late-morning
@@ -161,7 +171,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (15 runs)
+## Today's reports (16 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -549,4 +559,33 @@ No stock above trend (EMA20 and VWAP). No agents were called.
 🎯 Near misses: TCOM🌐 (screen score 6 (needs 7))
 
 Data: snapshot of 510 stocks OK + 73 market-wide movers · Yahoo requests this scan: 11 · newest price 13:01 NY
+```
+
+### 13:30 NY · scan (scan-13:30)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 13:30 NY 2026-12-07 (simulated, sp500)
+🔥 Hot movers: SM🌐 (volume x2.71, +6.47% from open, gap 2.36%), MAT🌐 (volume x2.69, +4.57% from open, gap 0.73%), MOD🌐 (volume x5.97, -6.61% from open, gap 45.7%)
+
+Screen (midday: needs 7+): RBLX🌐 8, SM🔥🌐 8, MOD🔥🌐 8, PRVA🌐 7, TCOM🌐 6, MAT🔥🌐 6, KLAC 5, P 5, JCI 5, AMD 4, BE 4, CAT 3, CON🌐 3, VERX🌐 3, CRH 2
+
+RBLX🌐: below trend (price 63.04, EMA20 62.72, VWAP 63.99)
+
+SM🔥🌐: above trend (price 32.26, EMA20 32.15, VWAP 32.17)
+
+MOD🔥🌐: below trend (price 194.03, EMA20 193.29, VWAP 196.34)
+
+PRVA🌐: below trend (price 26.72, EMA20 26.75, VWAP 26.95)
+
+Market: AGAINST_LONG. SPY and QQQ are both below their 50- and 200-day SMAs, SPY has broken below its opening range and sits under VWAP, QQQ gapped down 1.16% on heavy relative volume (5.36x), and breadth is weak (only 34% of stocks up, median -0.46%, 20% down more than 2% vs 4% up more than 2%).
+Breadth: 34% of S&P stocks up today, 22% up since the open, median -0.46%
+
+Market veto, except strong stocks: SM🔥🌐 +7.04% vs SPY (judge needs 8).
+
+🔥🌐 ⚡ SM: PASS
+0 of 6 agents for it
+
+🎯 Near misses: MAT🔥🌐 (screen score 6 (needs 7))
+
+Data: snapshot of 510 stocks OK + 67 market-wide movers · Yahoo requests this scan: 21 · newest price 13:30 NY
 ```
