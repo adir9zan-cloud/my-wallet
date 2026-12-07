@@ -10,78 +10,182 @@
   "weights": {},
   "ctxWeights": {},
   "combos": [],
-  "votes": {},
+  "votes": {
+    "momentum": {
+      "n": 1,
+      "hit": 0,
+      "avgRet": -1.53
+    },
+    "strength": {
+      "n": 1,
+      "hit": 0,
+      "avgRet": -1.53
+    },
+    "volume": {
+      "n": 1,
+      "hit": 0,
+      "avgRet": -3.73
+    }
+  },
   "calls": {
     "momentum": {
-      "longN": 1,
+      "longN": 2,
       "longRight": 0,
-      "noneN": 4,
+      "noneN": 11,
       "noneMissed": 2,
       "longPct": 0,
-      "noneMissedPct": 50,
-      "acc": 25
+      "noneMissedPct": 18,
+      "acc": 41
     },
     "levels": {
       "longN": 0,
       "longRight": 0,
-      "noneN": 5,
+      "noneN": 13,
       "noneMissed": 2,
       "longPct": null,
-      "noneMissedPct": 40,
+      "noneMissedPct": 15,
       "acc": null
     },
     "news": {
       "longN": 0,
       "longRight": 0,
-      "noneN": 5,
+      "noneN": 13,
       "noneMissed": 2,
       "longPct": null,
-      "noneMissedPct": 40,
+      "noneMissedPct": 15,
       "acc": null
     },
     "strength": {
-      "longN": 1,
+      "longN": 2,
       "longRight": 0,
-      "noneN": 4,
+      "noneN": 11,
       "noneMissed": 2,
       "longPct": 0,
-      "noneMissedPct": 50,
-      "acc": 25
+      "noneMissedPct": 18,
+      "acc": 41
     },
     "breakout": {
       "longN": 1,
       "longRight": 0,
-      "noneN": 4,
+      "noneN": 12,
       "noneMissed": 2,
       "longPct": 0,
-      "noneMissedPct": 50,
-      "acc": 25
+      "noneMissedPct": 17,
+      "acc": 42
     },
     "volume": {
-      "longN": 1,
+      "longN": 2,
       "longRight": 0,
-      "noneN": 4,
+      "noneN": 11,
       "noneMissed": 2,
       "longPct": 0,
-      "noneMissedPct": 50,
-      "acc": 25
+      "noneMissedPct": 18,
+      "acc": 41
     }
   },
   "records": {},
   "lessons": [
-    "All trades: 1 trade, 0% wins, average -0.08R"
+    "All trades: 1 trade, 0% wins, average -0.08R",
+    "Skipped ideas: 25, 12% rose more than 1% by the close (average -1.24%)"
   ],
   "trial": null,
   "history": [],
   "lastChange": null,
-  "updated": "2026-12-05",
+  "updated": "2026-12-07",
   "trades": 1,
-  "graded": 0,
-  "shadows": 0,
+  "graded": 2,
+  "shadows": 8,
   "exits": {
-    "n": 1,
-    "plan": -0.06,
-    "be1R": -0.06
+    "n": 9,
+    "plan": -0.46,
+    "be1R": -0.46
   },
-  "whatIf": null
+  "startedAt": null,
+  "suggested": null,
+  "whatIf": {
+    "date": "2026-12-07",
+    "days": 30,
+    "rows": [
+      {
+        "label": "Now",
+        "n": 1,
+        "winRate": 0,
+        "avgR": -0.08,
+        "totalR": -0.08,
+        "usd": -6,
+        "skipped": 0,
+        "days": 30
+      },
+      {
+        "label": "Judge needs 6",
+        "n": 1,
+        "winRate": 0,
+        "avgR": -0.08,
+        "totalR": -0.08,
+        "usd": -6,
+        "skipped": 0,
+        "days": 30
+      },
+      {
+        "label": "Judge needs 8",
+        "n": 1,
+        "winRate": 0,
+        "avgR": -0.08,
+        "totalR": -0.08,
+        "usd": -6,
+        "skipped": 0,
+        "days": 30
+      },
+      {
+        "label": "Judge needs 9",
+        "n": 0,
+        "winRate": null,
+        "avgR": null,
+        "totalR": 0,
+        "usd": 0,
+        "skipped": 0,
+        "days": 30
+      },
+      {
+        "label": "Stop to entry at +1R",
+        "n": 1,
+        "winRate": 0,
+        "avgR": -0.06,
+        "totalR": -0.06,
+        "usd": -4.5,
+        "skipped": 0,
+        "days": 30
+      },
+      {
+        "label": "Target 1.5R",
+        "n": 0,
+        "winRate": null,
+        "avgR": null,
+        "totalR": 0,
+        "usd": 0,
+        "skipped": 1,
+        "days": 30
+      },
+      {
+        "label": "Target 3R",
+        "n": 0,
+        "winRate": null,
+        "avgR": null,
+        "totalR": 0,
+        "usd": 0,
+        "skipped": 1,
+        "days": 30
+      },
+      {
+        "label": "No ⚡ against-market trades",
+        "n": 0,
+        "winRate": null,
+        "avgR": null,
+        "totalR": 0,
+        "usd": 0,
+        "skipped": 0,
+        "days": 30
+      }
+    ]
+  }
 }

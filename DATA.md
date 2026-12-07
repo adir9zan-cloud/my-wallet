@@ -1,13 +1,13 @@
 # Paper wallet: all data
-Updated 2026-12-07 15:30 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-07 15:50 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
 
 ## Wallet
 Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1 closed trades, 0 wins
-📈 Since the start: -0.09% (-9.1$) · SPY -1.43% · 2 trading days (0 up, 1 down)
-This week: -0.09% · SPY -1.43%
+📈 Since the start: -0.09% (-9.1$) · SPY -2.56% · 3 trading days (0 up, 1 down)
+This week: -0.09% · SPY -2.56%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
 Today: +0% (limit -3%) · 0/8 trades · 57 AI calls
@@ -16,33 +16,47 @@ Today: +0% (limit -3%) · 0/8 trades · 57 AI calls
 none
 
 ## Learning
-1 real closed trades · 0 agent calls graded · updated 2026-12-05
+1 real closed trades · 2 agent calls graded · updated 2026-12-07
 NOT STARTED: starts at 30 real closed trades. Everything below is suggested, not applied (1 of 30 trades): every vote weight is 1, no lessons or track records reach the prompts, no setting changes.
 Now: judge confidence 7 · screen score 5 · trend margin 0% · skipping nothing
+🔁 What-if, last 30 days (real + simulated trades; information only, no setting changes):
+- Now: 1 trades, 0% wins, average -0.08R, total -0.08R (-6$)
+- Judge needs 6: 1 trades, 0% wins, average -0.08R, total -0.08R (-6$)
+- Judge needs 8: 1 trades, 0% wins, average -0.08R, total -0.08R (-6$)
+- Judge needs 9: 0 trades
+- Stop to entry at +1R: 1 trades, 0% wins, average -0.06R, total -0.06R (-4.5$)
+- Target 1.5R: 0 trades · 1 without data
+- Target 3R: 0 trades · 1 without data
+- No ⚡ against-market trades: 0 trades
+- momentum calls: 1 graded, 0% rose, average -1.53%
+- strength calls: 1 graded, 0% rose, average -1.53%
+- volume calls: 1 graded, 0% rose, average -3.73%
 
 Lessons:
 - All trades: 1 trade, 0% wins, average -0.08R
+- Skipped ideas: 25, 12% rose more than 1% by the close (average -1.24%)
 
 ## Near misses (information only, they never change a threshold)
-- CAT · screen score 4 (needs 5) · plan 567.14/548.14/605.14 (standard) · open
-- KLAC · screen score 4 (needs 5) · plan 138.98/130.7/155.54 (standard) · open
-- P · screen score 4 (needs 5) · plan 106.16/98.84/120.8 (standard) · open
-- CON 🌐 · screen score 4 (needs 5) · plan 44.81/43.93/46.57 (standard) · open
-- PRVA 🌐 · below trend by 0.29% · plan 27.05/26.39/28.37 (standard) · open
-- SHOP 🔥 · agents for it 1 (needs 2) · plan 153.49/148.5/161.5 (agent) · open
-- VERX 🌐 · screen score 4 (needs 5) · plan 19.1/18.52/20.27 (standard) · open
-- JCI · screen score 4 (needs 5) · plan 137.51/133.84/144.85 (standard) · open
-- AMD · screen score 4 (needs 5) · plan 426.84/395.1/490.32 (standard) · open
-- BE · screen score 4 (needs 5) · plan 194.86/179.12/226.35 (standard) · open
-- S 🔥 · screen score 6 (needs 7) · plan 32.7/31.35/35.4 (standard) · open
-- SM 🔥 · below trend by 0.19% · plan 32.17/31.26/34 (standard) · open
-- TCOM 🌐 · screen score 6 (needs 7) · plan 42.15/41.21/44.04 (standard) · open
-- MAT 🔥 · screen score 6 (needs 7) · plan 14.49/14.13/15.21 (standard) · open
-- all time, screen: 11 graded, 5 would have won, 6 lost, average -0.15R
-- all time, trend: 2 graded, 1 would have won, 1 lost, average -0.16R
+- CAT · screen score 4 (needs 5) · plan 567.14/548.14/605.14 (standard) · flat -0.21R
+- KLAC · screen score 4 (needs 5) · plan 138.98/130.7/155.54 (standard) · flat +0.22R
+- P · screen score 4 (needs 5) · plan 106.16/98.84/120.8 (standard) · flat +0.27R
+- CON 🌐 · screen score 4 (needs 5) · plan 44.81/43.93/46.57 (standard) · flat -0.23R
+- PRVA 🌐 · below trend by 0.29% · plan 27.05/26.39/28.37 (standard) · stop -1R
+- SHOP 🔥 · agents for it 1 (needs 2) · plan 153.49/148.5/161.5 (agent) · stop -1R
+- VERX 🌐 · screen score 4 (needs 5) · plan 19.1/18.52/20.27 (standard) · flat -0.57R
+- JCI · screen score 4 (needs 5) · plan 137.51/133.84/144.85 (standard) · flat -0.25R
+- AMD · screen score 4 (needs 5) · plan 426.84/395.1/490.32 (standard) · flat +0.01R
+- BE · screen score 4 (needs 5) · plan 194.86/179.12/226.35 (standard) · flat +0.04R
+- S 🔥 · screen score 6 (needs 7) · plan 32.7/31.35/35.4 (standard) · flat -0.44R
+- SM 🔥 · below trend by 0.19% · plan 32.17/31.26/34 (standard) · flat -0.51R
+- TCOM 🌐 · screen score 6 (needs 7) · plan 42.15/41.21/44.04 (standard) · flat +0.07R
+- MAT 🔥 · screen score 6 (needs 7) · plan 14.49/14.13/15.21 (standard) · flat +1.03R
+- all time, screen: 22 graded, 11 would have won, 11 lost, average -0.08R
+- all time, trend: 4 graded, 1 would have won, 3 lost, average -0.46R
+- all time, agents: 1 graded, 0 would have won, 1 lost, average -1R
 
 ## Last 26 decisions (newest first)
-- 2026-12-07 SM 🔥 ⚡ PASS · screen 8 · midday
+- 2026-12-07 SM 🔥 ⚡ PASS · screen 8 · midday · price by close -1.49% · shadow (simulated): flat -0.53R
   agents: momentum NONE 3, levels NONE 3, news NONE 2, strength NONE 4, breakout NONE 0, volume NONE 4
   - momentum: המניה מתחת לממוצע 50 יום, עדיין בתוך טווח הפתיחה, והשוק נגד לונגים, ולכן אין המשך מגמה ברור.
   - levels: המניה כבר פרצה ורצה רחוק מהרמה, היא בתוך טווח הפתיחה מתחת ל-sma50 והשוק נגד לונגים, ולכן אין כניסה נקייה עם סטופ הגיוני.
@@ -51,7 +65,7 @@ Lessons:
   - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל 32.5, והשוק נגד לונגים, ולכן אין עסקה.
   - volume: הנפח החריג והעלייה תומכים, אבל השוק נגד לונגים, המחיר עדיין בתוך טווח הפתיחה ומתחת ל-SMA50, והדרישה לביטחון 8 לא מתקיימת.
   gate: SM: PASS
-- 2026-12-07 SM 🔥 ⚡ PASS · screen 8 · midday
+- 2026-12-07 SM 🔥 ⚡ PASS · screen 8 · midday · price by close -1.7% · shadow (simulated): flat -0.6R
   agents: momentum NONE 3, levels NONE 4, news NONE 2, strength NONE 5, breakout NONE 0, volume NONE 4
   - momentum: המחיר מתחת לממוצע 50 יום, עדיין בתוך טווח הפתיחה והשוק נגד לונגים, ולכן אין המשך מגמה ברור.
   - levels: המחיר כבר רחוק מעל הרמה שנפרצה, בתוך טווח הפתיחה ומתחת ל-SMA50, והשוק נגד לונגים, ולכן אין כניסה נקייה עם סטופ הדוק.
@@ -60,10 +74,10 @@ Lessons:
   - breakout: המחיר 32.26 עדיין בתוך טווח הפתיחה (מתחת ל-32.5) ולכן אין פריצה למעלה, והשוק נגד לונגים, אז אין עסקה.
   - volume: הנפח החריג והמהלך חיובי, אבל השוק נגד לונגים, המחיר עדיין בתוך טווח הפתיחה וליד ה-VWAP וצריך ביטחון 8, ולכן עדיף לא להיכנס.
   gate: SM: PASS
-- 2026-12-07 MOD 🔥 BELOW_TREND · screen 8 · midday
-- 2026-12-07 SM 🔥 BELOW_TREND · screen 8 · midday
-- 2026-12-07 SHOP 🔥 BELOW_TREND · screen 9 · late-morning
-- 2026-12-07 SM 🔥 ⚡ PASS · screen 8 · late-morning
+- 2026-12-07 MOD 🔥 BELOW_TREND · screen 8 · midday · price by close -1.45% · shadow (simulated): flat -0.38R
+- 2026-12-07 SM 🔥 BELOW_TREND · screen 8 · midday · price by close -1.43% · shadow (simulated): flat -0.51R
+- 2026-12-07 SHOP 🔥 BELOW_TREND · screen 9 · late-morning · price by close -2.52% · shadow (simulated): flat -0.61R
+- 2026-12-07 SM 🔥 ⚡ PASS · screen 8 · late-morning · price by close -1.55% · shadow (simulated): flat -0.55R
   agents: momentum NONE 3, levels NONE 4, news NONE 3, strength NONE 4, breakout NONE 2, volume NONE 4
   - momentum: המחיר מתחת לממוצע 50 יום, התנועה מונעת מחדשות ולא מטרנד, והשוק נגד לונגים, ולכן אין כניסה.
   - levels: אין כרגע סטאפ נקי: המחיר רחוק מעל הרמה שנפרצה, בתוך טווח הפתיחה ומתחת ל-sma50, והשוק נגד לונגים, לכן עדיף לא להיכנס.
@@ -72,7 +86,7 @@ Lessons:
   - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל 32.5, והשוק נגד לונגים, ולכן אין עסקה.
   - volume: הנפח גבוה והמחיר עולה, אבל המסחר עדיין בתוך טווח הפתיחה, השוק נגד לונגים, והמניה מתחת ל-SMA50, ולכן אין מספיק ודאות (נדרש 8) לעסקה.
   gate: SM: PASS
-- 2026-12-07 SHOP 🔥 ⚡ PASS · screen 10 · late-morning
+- 2026-12-07 SHOP 🔥 ⚡ PASS · screen 10 · late-morning · price by close -4.52% · shadow (simulated): stop -1R
   agents: momentum NONE 4, levels NONE 4, news NONE 3, strength NONE 6, breakout NONE 2, volume NONE 4
   - momentum: המניה עדיין בתוך טווח הפתיחה, בקושי מעל ממוצע 50 והשוק נגד לונגים, ולכן אין המשך מגמה ברור ואין ביטחון 8.
   - levels: המחיר עדיין בתוך טווח הפתיחה, אין פריצה ברורה או ריטסט נקי, והשוק נגד לונגים ולכן עדיף לא להיכנס.
@@ -81,8 +95,8 @@ Lessons:
   - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל orHigh, והשוק נגד פוזיציות לונג, ולכן אין כניסה.
   - volume: הנפח גבוה והמחיר עולה, אבל המניה עדיין בתוך טווח הפתיחה, צמודה ל-VWAP ולממוצעים, והשוק נגד לונגים, ולכן אין ביטחון מספיק (8) לעסקה.
   gate: SHOP: PASS
-- 2026-12-07 MGNI 🔥 BELOW_TREND · screen 9 · late-morning
-- 2026-12-07 SHOP 🔥 ⚡ PASS · screen 10 · open
+- 2026-12-07 MGNI 🔥 BELOW_TREND · screen 9 · late-morning · price by close -0.68% · shadow (simulated): flat -0.21R
+- 2026-12-07 SHOP 🔥 ⚡ PASS · screen 10 · open · price by close -4.08% · shadow (simulated): stop -1R
   agents: momentum NONE 4, levels NONE 4, news NONE 3, strength NONE 6, breakout NONE 0, volume NONE 5
   - momentum: המניה בטווח הפתיחה ובקושי מעל ממוצע 50, והשוק נגד לונגים, אז אין מספיק ביטחון בהמשך מגמה נקי.
   - levels: אין פריצה נקיה או ריטסט מאושר, המחיר בתוך טווח הפתיחה צמוד ל-sma50 והשוק נגד לונגים, ולכן עדיף לא לסחור.
@@ -91,8 +105,8 @@ Lessons:
   - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל orHigh, ולכן אין תנאי כניסה ללונג.
   - volume: הווליום והמחיר מסכימים, אבל המחיר עדיין בתוך טווח הפתיחה והשוק נגד לונגים, ולכן אין ביטחון מספיק לעסקה.
   gate: SHOP: PASS
-- 2026-12-07 RBLX 🌐 BELOW_TREND · screen 8 · open
-- 2026-12-07 MGNI 🔥 ⚡ PASS · screen 9 · open
+- 2026-12-07 RBLX 🌐 BELOW_TREND · screen 8 · open · price by close +1.24% · shadow (simulated): flat +0.3R
+- 2026-12-07 MGNI 🔥 ⚡ PASS · screen 9 · open · price by close -1.49% · shadow (simulated): flat -0.47R
   agents: momentum NONE 5, levels NONE 4, news NONE 2, strength NONE 4, breakout NONE 0, volume NONE 4
   - momentum: המגמה חזקה, אבל המחיר עדיין בתוך טווח הפתיחה, השוק נגד לונגים והמניה מתוחה, ולכן אין ודאות מספקת (נדרש 8) ועדיף לא להיכנס.
   - levels: אין פריצה ברורה (המחיר בתוך טווח הפתיחה), אין ריטסט מאומת של רמה, והשוק נגד לונגים, ולכן עדיף לא להיכנס.
@@ -101,7 +115,7 @@ Lessons:
   - breakout: המחיר 30.47 עדיין בתוך טווח הפתיחה ולא פרץ מעל 30.81, והשוק נגד פוזיציות לונג, ולכן אין עסקה.
   - volume: הנפח גבוה והמניה חזקה מול השוק, אבל היא עדיין בתוך טווח הפתיחה, השוק נגד לונגים והביטחון נמוך מ-8, ולכן אין עסקה.
   gate: MGNI: PASS
-- 2026-12-07 SHOP 🔥 ⚡ PASS · screen 10 · open
+- 2026-12-07 SHOP 🔥 ⚡ PASS · screen 10 · open · price by close -3.73% · shadow (simulated): stop -1R
   agents: momentum NONE 4, levels NONE 4, news NONE 2, strength NONE 6, breakout NONE 0, volume LONG 6
   - momentum: המחיר עדיין מתחת לממוצע 50 יום, השוק נגד פוזיציות לונג, ואין אישור המשכיות מספיק חזק לביטחון 8, לכן אין עסקה.
   - levels: אין טווח הדוק או ריטסט ברור, המחיר מתחת ל-SMA50, והשוק נגד לונגים, ולכן עדיף לא להיכנס.
@@ -110,9 +124,9 @@ Lessons:
   - breakout: אין עסקה: טווח הפתיחה עוד לא הושלם, אין פריצה מאושרת ועברו רק 5 נרות, והשוק נגד פוזיציות לונג.
   - volume: הנפח גבוה והמחיר עולה איתו, אבל השוק נגד לונגים והמניה נתקלת בממוצע 50, ולכן הביטחון נמוך מ-8 ואין כניסה.
   gate: SHOP: PASS
-- 2026-12-07 TCOM 🌐 MARKET_VETO · screen 8 · open
+- 2026-12-07 TCOM 🌐 MARKET_VETO · screen 8 · open · price by close +0.21% · shadow (simulated): flat +0.1R
   gate: market against longs, +1.69% vs SPY (needs +3%)
-- 2026-12-07 MGNI 🔥 ⚡ PASS · judge PASS 6 · screen 9 · open
+- 2026-12-07 MGNI 🔥 ⚡ PASS · judge PASS 6 · screen 9 · open · price by close -1.53% · shadow (simulated): stop -1R
   agents: momentum LONG 8, levels NONE 4, news NONE 2, strength LONG 8, breakout NONE 0, volume NONE 4
   - momentum: פריצה לשיא חדש של 52 שבועות עם נפח פי 4, מעל כל הממוצעים ו-VWAP וחזקה מ-SPY, ולכן המשך מגמה בלונג, אם כי השוק חלש והמניה מתוחה.
   - levels: הפריצה מעל הרמה כבר קרתה בפער ובלי טווח צפוף או ריטסט, והשוק נגד לונגים, ולכן אין מספיק ביטחון לעסקה.
@@ -122,9 +136,9 @@ Lessons:
   - volume: הנפח גבוה והמחיר מעל השיא השנתי, אבל התנועה מאז הפתיחה קטנה, אין אישור פריצה והשוק נגד לונגים, ולכן אין מספיק ביטחון לעסקה.
   judge: למרות פריצת שיא 52 שבועות בנפח פי 4 וחוזק מול SPY, שני הקולות נשענים על אותן עובדות, המניה מתוחה אחרי ריצה של 241% וגאפ של 3.9%, רק 3 נרות מהפתיחה בלי טווח פתיחה מבוסס ובמרחק קטן מ-VWAP, והשוק נגד לונגים, ולכן הביטחון לא מגיע לרף 8 הנדרש.
   gate: MGNI: PASS
-- 2026-12-07 JD 🔥 MARKET_VETO · screen 9 · open
+- 2026-12-07 JD 🔥 MARKET_VETO · screen 9 · open · price by close -1.37% · shadow (simulated): flat -0.55R
   gate: market against longs, +2.98% vs SPY (needs +3%)
-- 2026-12-07 PRVA 🌐 BELOW_TREND · screen 10 · open
+- 2026-12-07 PRVA 🌐 BELOW_TREND · screen 10 · open · price by close -2.45% · shadow (simulated): stop -1R
 - 2026-12-04 VEEV 🔥 ⚡ PASS · screen 8 · late · price by close +0.81%
   agents: momentum NONE 4, levels NONE 3, news NONE 2, strength NONE 6, breakout NONE 0, volume NONE 3
   - momentum: המניה מתחת לממוצע 50 יום, והעלייה היא התאוששות אחרי פער שלילי בדוחות ולא המשך מגמה, ולכן אין כניסה ללונג כשהשוק נגד.
@@ -180,7 +194,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (21 runs)
+## Today's reports (22 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -682,4 +696,46 @@ Data: snapshot of 510 stocks OK · Yahoo requests this scan: 8 · newest price 1
 🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
 Management 15:30 NY 2026-12-07 (exits and stops only, no new positions)
 No open positions to manage.
+```
+
+### 15:50 NY · close (close)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Close 2026-12-07 (simulated)
+Nothing left to sell at the close.
+
+
+Today: 0 new trades, 0 closed, net 0$
+
+Equity: 9990.9$ (-0.09% since the start)
+
+SPY since the start: -2.56%
+
+AI calls today: 57
+
+🧠 Journal: 16 decisions today · 1 closed trades · 2 agent votes graded. Learning starts after 30 real trades (1 of 30).
+
+🎯 Near misses today: 14 · would have won 6, lost 8 · average -0.18R
+
+- CAT: screen score 4 (needs 5) → neither -0.21R
+
+- KLAC: screen score 4 (needs 5) → neither +0.22R
+
+- P: screen score 4 (needs 5) → neither +0.27R
+
+- CON🌐: screen score 4 (needs 5) → neither -0.23R
+
+- PRVA🌐: below trend by 0.29% → hit stop -1R
+
+- SHOP🔥: agents for it 1 (needs 2) → hit stop -1R
+
+- VERX🌐: screen score 4 (needs 5) → neither -0.57R
+
+- JCI: screen score 4 (needs 5) → neither -0.25R
+
+- +6 more in the app (Trades tab)
+
+All near misses so far: 27 · would have won 44% / lost 56% · average -0.17R (information only, thresholds unchanged)
+
+👥 Shadow trades (ideas not taken, simulated): 16 · would have won 2, lost 14 · average -0.56R (information for learning, not real)
 ```
