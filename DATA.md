@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-07 14:45 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-07 15:01 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -180,7 +180,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (19 runs)
+## Today's reports (20 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -666,4 +666,13 @@ PRVA🌐: below trend (price 26.44, EMA20 26.56, VWAP 26.87)
 No stock above trend (EMA20 and VWAP). No agents were called.
 
 Data: snapshot of 510 stocks OK + 62 market-wide movers · Yahoo requests this scan: 11 · newest price 14:45 NY
+```
+
+### 15:01 NY · scan (scan-15:00)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 15:01 NY 2026-12-07 (simulated, sp500)
+No new entries at 15:01 NY (new positions only 09:30-15:00).
+
+Data: snapshot of 510 stocks OK · Yahoo requests this scan: 8 · newest price 15:01 NY
 ```
