@@ -119,7 +119,7 @@ test("market type: a raised bar comes back down when the blocked ideas would hav
   assert.deepEqual([c.param, c.from, c.to], ["minConfBy", { weak: 8 }, {}]);
 });
 test("market type: the weekly learning puts it on trial; lessons show results by market type", () => {
-  const j = regimeHistory(-0.5, 0.8), L = defaultLearning();
+  const j = regimeHistory(-0.5, 0.8), L = { ...defaultLearning(), startedAt: "2026-01-01" };
   for (let i = 0; i < 20; i++) addEntry(j, { date: "2026-11-21", ts: i, symbol: `T${i}`, action: "TRADE", regime: "strong", traded: true, judgeAction: "BUY", judgeConf: 9, outcome: { r: 1, date: "2026-11-21" } });
   const m = runLearning(j, L, "2026-12-05", { allowChange: true }).messages;
   assert.deepEqual(L.params.minConfBy, { weak: 8 }, JSON.stringify(m)); assert.equal(L.trial.param, "minConfBy");

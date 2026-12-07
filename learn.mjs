@@ -5,6 +5,9 @@
 //  - Self-tuning: at most one change per week, only inside fixed bounds, never while a change is on trial.
 //    Each change is tried for 2 weeks and undone automatically if results got worse.
 //  - Never touched: your risk settings, the 20% cap, paper-only, stop-loss required, the gate itself.
+//  - Nothing learned is APPLIED before LEARN.startAfterTrades real closed trades (shadow trades never count):
+//    until then every number is still computed and shown as "suggested, not applied (X of 30 trades)",
+//    but no setting changes, every vote weight is 1, and no lesson or track record reaches a prompt.
 import fs from "node:fs";
 import { sourceOf, onePerDay } from "./journal.mjs";
 
@@ -20,6 +23,7 @@ export const LEARN = {
   maxAvoid: 2,           // never skip more than 2 parts of the day
   bounds: { minConfidence: [7, 9], screenMin: [5, 8], trendMarginPct: [0, 1] },
   step: { minConfidence: 1, screenMin: 1, trendMarginPct: 0.25 },
+  startAfterTrades: 30,  // real closed trades before anything learned is applied (the owner's rule)
 };
 export const DEFAULT_PARAMS = { minConfidence: 7, screenMin: 5, trendMarginPct: 0, avoidBands: [], be1R: false, minConfBy: {} };
 // minConfBy: a higher judge confidence on one market type ({ weak: 8 }), learned from real + shadow results on that type.
@@ -34,7 +38,12 @@ const r2 = (x) => Math.round(x * 100) / 100;
 const days = (a, b) => (Date.parse(b) - Date.parse(a)) / 864e5;
 const clamp = (v, [lo, hi]) => Math.min(hi, Math.max(lo, v));
 
-export const defaultLearning = () => ({ params: { ...DEFAULT_PARAMS, avoidBands: [], minConfBy: {} }, weights: {}, ctxWeights: {}, combos: [], votes: {}, calls: {}, records: {}, lessons: [], trial: null, history: [], lastChange: null, updated: null, trades: 0, graded: 0, shadows: 0, exits: null });
+export const defaultLearning = () => ({ params: { ...DEFAULT_PARAMS, avoidBands: [], minConfBy: {} }, weights: {}, ctxWeights: {}, combos: [], votes: {}, calls: {}, records: {}, lessons: [], trial: null, history: [], lastChange: null, updated: null, trades: 0, graded: 0, shadows: 0, exits: null, startedAt: null, suggested: null });
+
+// Is learning applied yet? Only after LEARN.startAfterTrades real closed trades. Once started it stays on.
+export const learningOn = (L) => typeof L?.startedAt === "string";
+// "suggested, not applied (12 of 30 trades)" while learning has not started; "" once it has.
+export const notAppliedNote = (L) => learningOn(L) ? "" : `suggested, not applied (${Math.min(L?.trades ?? 0, LEARN.startAfterTrades)} of ${LEARN.startAfterTrades} trades)`;
 
 export function cleanParams(p) {
   const o = { ...DEFAULT_PARAMS, avoidBands: [], minConfBy: {} };
@@ -63,6 +72,7 @@ export function loadLearning(file = FILE) {
       combos: Array.isArray(l.combos) ? l.combos.filter((c) => obj(c) && typeof c.agents === "string") : [],
       votes: obj(l.votes) ? Object.fromEntries(Object.entries(l.votes).filter(([, v]) => obj(v) && Number.isFinite(v.n))) : {},
       calls: obj(l.calls) ? Object.fromEntries(Object.entries(l.calls).filter(([, v]) => obj(v))) : {},
+      startedAt: typeof l.startedAt === "string" ? l.startedAt : null, suggested: obj(l.suggested) && typeof l.suggested.param === "string" ? l.suggested : null,
       shadows: Number.isFinite(l.shadows) ? l.shadows : 0, exits: obj(l.exits) ? l.exits : null, whatIf: obj(l.whatIf) && Array.isArray(l.whatIf.rows) ? l.whatIf : null,
     };
   } catch { return defaultLearning(); }
@@ -195,6 +205,7 @@ export function buildLessons(j) {
 // The vote weight of one agent right now: its record in this market view and time of day if there is enough of it,
 // otherwise its overall record, otherwise 1.
 export function weightFor(L, agent, { market, band } = {}) {
+  if (!learningOn(L)) return 1; // before 30 real trades every agent's vote counts the same
   const c = L?.ctxWeights?.[agent] || {};
   const ks = [c[`market:${market}`], c[`time:${band}`]].filter(Number.isFinite);
   if (ks.length) return Math.round(clamp(ks.reduce((s, x) => s + x, 0) / ks.length, [0.5, 1.5]) * 100) / 100;
@@ -270,9 +281,21 @@ export function runLearning(j, L, today, { allowChange = false } = {}) {
   const b = buildLessons(j);
   Object.assign(L, { lessons: b.lines, records: b.records, weights: b.weights, ctxWeights: b.ctxWeights, combos: b.combos, votes: b.votes, calls: b.calls, exits: b.exits, shadows: b.shadows, graded: b.graded, trades: b.trades, updated: today });
   const T = closedTrades(j);
+  // learning starts after LEARN.startAfterTrades REAL closed trades (shadow trades are not trades), and stays on
+  if (!learningOn(L) && T.length >= LEARN.startAfterTrades) {
+    L.startedAt = today; L.suggested = null;
+    L.history.push({ date: today, type: "started", param: "learning", from: null, to: null, why: `${T.length} real closed trades` });
+    messages.push(`🧠 Learning started: ${T.length} real closed trades.\nFrom now on: vote weights, the judge's lessons and the agents' track records are used, and the weekly run may change one setting a week (2-week trial, undone automatically if results get worse, Undo in the app).\nNever changed by learning: your risk settings, the 20% cap, paper-only, stop-losses.`);
+  }
+  const on = learningOn(L);
+  // before the start: what the weekly run WOULD change, shown but not applied
+  if (!on && allowChange) {
+    const c = proposeChange(j, L.params, today);
+    L.suggested = c ? { ...c, date: today } : null;
+  }
   // a change on trial: keep it or undo it
   const markUndone = (t) => { const h = [...L.history].reverse().find((x) => x.type === "changed" && x.param === t.param && x.date === t.date); if (h) h.type = "changed (undone)"; };
-  if (allowChange && L.trial && days(L.trial.date, today) >= LEARN.trialDays) {
+  if (on && allowChange && L.trial && days(L.trial.date, today) >= LEARN.trialDays) {
     const after = summarize(T.filter((e) => e.outcome.date > L.trial.date));
     if (after.n < LEARN.minTrialTrades && days(L.trial.date, today) >= LEARN.maxTrialDays) {
       // the change left too few trades to judge it: go back rather than stay strict forever
@@ -294,7 +317,7 @@ export function runLearning(j, L, today, { allowChange = false } = {}) {
     }
   }
   // at most one new change per week, never during a trial
-  if (allowChange && !judged && !L.trial && (!L.lastChange || days(L.lastChange, today) >= LEARN.changeEveryDays)) {
+  if (on && allowChange && !judged && !L.trial && (!L.lastChange || days(L.lastChange, today) >= LEARN.changeEveryDays)) {
     const c = proposeChange(j, L.params, today);
     const undoneRecently = c && L.history.some((h) => h.type.startsWith("undone") && h.param === c.param && JSON.stringify(h.from) === JSON.stringify(c.to) && days(h.date, today) < LEARN.noRetryDays);
     if (c && !undoneRecently) {
@@ -337,4 +360,8 @@ export function bySource(j, since = "") {
 }
 
 // The judge's prompt block: the lessons, short.
-export const lessonsForJudge = (L) => (L.lessons || []).slice(0, 14).join("\n");
+export const lessonsForJudge = (L) => learningOn(L) ? (L.lessons || []).slice(0, 14).join("\n") : ""; // none before 30 real trades
+// The agents' own track records for their prompts: none before 30 real trades.
+export const recordsForAgents = (L) => learningOn(L) ? L?.records : undefined;
+// A suggested change, worded for people (reports and the app).
+export const describeChange = (c) => c ? `${fmt(c.param, c.from)} → ${fmt(c.param, c.to)} (${c.why})` : "";

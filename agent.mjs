@@ -15,7 +15,7 @@ import { loadExpiries, expiryWarnings } from "./watchdog.mjs";
 import { findPremarketMovers, reasonFor, GLOBAL, fetchIntradayMovers, fetchSector } from "./global.mjs";
 import { sendPush, notesFromRun, loadSubs, saveSubs, cleanSub } from "./push.mjs";
 import { detectIssues, dueIssues } from "./issues.mjs";
-import { loadLearning, saveLearning, runLearning, undoLast, bySource } from "./learn.mjs";
+import { loadLearning, saveLearning, runLearning, undoLast, bySource, learningOn, notAppliedNote, describeChange, LEARN } from "./learn.mjs";
 import { makeAsk } from "./ai.mjs";
 import { sendTelegram, removeButtons } from "./telegram.mjs";
 import { loadIdeas, activeIdeas, loadRequests, saveRequests, takeWatch } from "./owner.mjs";
@@ -292,24 +292,31 @@ async function main() {
     let text;
     try { text = await ask(`You review a simulated trading wallet. Write in Hebrew, max 150 words, plain text: what worked, what did not, which agent helped or hurt, and one change to try. Use only the numbers below.\nTHIS WEEK: ${JSON.stringify(week)}\nALL TIME: ${JSON.stringify(all)}\nLAST TRADES: ${JSON.stringify(w.log.slice(-20).map(({ votes, ...x }) => x))}`, "sonnet"); }
     catch (e) { text = ctl.hit ? "⚠️ AI limit reached, written review skipped." : `Written review failed (${e.message}).`; }
-    const line = [...perfLines(performance(w, RULES.startingCash)), "", ...whatIfLines(learning.whatIf)].join("\n"); // the scoreboard and the what-if table
+    const sR = (x) => `${x >= 0 ? "+" : ""}${x}R`;
+    const inR = (s) => s.rTrades ? `${sR(s.rTotal)} (average ${sR(s.rAvg)} per trade)` : "no trades";
+    const rLines = [`📏 In R (1R = the money risked on a trade; price move only, before fees; compares fairly across risk settings):`, `This week: ${inR(week)} · ${week.net}$`, `Since the start: ${inR(all)} · ${all.net}$`];
+    const line = [...perfLines(performance(w, RULES.startingCash)), "", ...rLines, "", ...whatIfLines(learning.whatIf)].join("\n"); // the scoreboard and the what-if table
     const warn = all.trades < 30 ? `Only ${all.trades} closed trades so far. Fewer than 30 is not a conclusion.` : "";
     let review = "";
+    const learnOnBefore = learningOn(learning);
     if (dueForReview(tuning, date)) {
-      const r = reviewTuning(tuning, w, date);
+      const r = reviewTuning(tuning, w, date, { apply: learnOnBefore }); // before 30 real trades: suggestions only
       saveTuning(r.tuning);
       const twoWeeks = new Date(Date.parse(date) - 14 * 864e5).toISOString().slice(0, 10);
-      review = `\n\nBiweekly review:\n${r.verdicts.join("\n") || "No verdicts."}\n${r.changes.length ? "Changes:\n" + r.changes.join("\n") : "No changes. What works stays."}` +
+      review = `\n\nBiweekly review${learnOnBefore ? "" : `, ${notAppliedNote(learning)}`}:\n${r.verdicts.join("\n") || "No verdicts."}\n` +
+        (learnOnBefore ? (r.changes.length ? "Changes:\n" + r.changes.join("\n") : "No changes. What works stays.") : (r.suggested.length ? "Would change (not applied):\n" + r.suggested.join("\n") : "Would change nothing.")) +
         `\nBy source, last 2 weeks (🌐 is outside these review rules):\n${bySource(journal, twoWeeks).join("\n")}`;
       // earnings dates now come from Yahoo every scan; earnings.json is only a backup, so no reminder to update it
     } else review = `\n\nNext tuning review: ${tuning.lastReview} + ${RULES.tuning.everyDays} days.`;
     review += `\n\nResults by source, this week:\n${bySource(journal, since).join("\n")}\nAll time:\n${bySource(journal).join("\n")}`;
     const L = runLearning(journal, learning, date, { allowChange: true });
-    const p = learning.params;
-    review += `\n\n🧠 Learning (${learning.trades} closed trades, ${learning.graded} agent votes graded${learning.trades < 20 ? ", trade lessons start at 20" : ""}):\n` +
+    const p = learning.params, on = learningOn(learning);
+    review += `\n\n🧠 Learning (${learning.trades} real closed trades, ${learning.graded} agent votes graded)${on ? "" : `\nNot started: ${notAppliedNote(learning)}. Starts by itself at ${LEARN.startAfterTrades} real trades.`}\n` +
+      (on ? "" : `Lessons, ${notAppliedNote(learning)}:\n`) +
       (L.lessons.length ? L.lessons.join("\n") : "Not enough results yet.") +
+      (on ? "" : `\nSetting change, ${notAppliedNote(learning)}: ${learning.suggested ? describeChange(learning.suggested) : "none"}`) +
       `\nNow: judge confidence ${p.minConfidence}, screen score ${p.screenMin}, trend margin ${p.trendMarginPct}%${p.avoidBands.length ? `, skipping ${p.avoidBands.join(", ")}` : ""}` +
-      (Object.keys(learning.weights).length ? `\nAgent weights: ${Object.entries(learning.weights).map(([a, v]) => `${a} ${v}`).join(", ")}` : "") +
+      (Object.keys(learning.weights).length ? `\nAgent weights${on ? "" : `, ${notAppliedNote(learning)} (all count 1 now)`}: ${Object.entries(learning.weights).map(([a, v]) => `${a} ${v}`).join(", ")}` : "") +
       (learning.trial ? `\nOn trial since ${learning.trial.date}: ${learning.trial.param}` : "");
     out_learn = L.messages;
     const exp = expiryWarnings(loadExpiries(), date, 30); // the weekly review looks 30 days ahead

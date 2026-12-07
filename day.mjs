@@ -17,7 +17,7 @@ import { scanRules, lastEntry } from "./schedule.mjs";
 import { applyInputs } from "./settings.mjs";
 import { approveButtons } from "./telegram.mjs";
 import { addEntry, findEntry, features, trackRange, recordExits, updateFollowUps, bandOf, seenToday, regimeOf } from "./journal.mjs";
-import { DEFAULT_PARAMS, runLearning, lessonsForJudge, weightFor } from "./learn.mjs";
+import { DEFAULT_PARAMS, runLearning, lessonsForJudge, weightFor, recordsForAgents, learningOn, notAppliedNote, LEARN } from "./learn.mjs";
 import { loadExpiries, expiryWarnings } from "./watchdog.mjs";
 import { earningsInfo, earningsSoon, earningsText } from "./earnings.mjs";
 import { addNearMiss, standardPlan, gradeNearMisses, nearLines, NEAR } from "./nearmiss.mjs";
@@ -292,7 +292,7 @@ export async function runScan(ctx) {
       for (const p of strong) { p.s.againstMarket = true; p.vsSpy = vs(p.s); }
       picks.splice(0, picks.length, ...strong);
     }
-    const learn = { records: ctx.learning?.records, weights: ctx.learning?.weights, lessons: ctx.learning ? lessonsForJudge(ctx.learning) : "", ideas: ctx.ideas || [],
+    const learn = { records: recordsForAgents(ctx.learning), weights: learningOn(ctx.learning) ? ctx.learning?.weights : undefined, lessons: ctx.learning ? lessonsForJudge(ctx.learning) : "", ideas: ctx.ideas || [],
       weightFor: (a) => weightFor(ctx.learning, a, { market: market.stance, band }) }; // an agent's weight in today's market and time of day
     for (const pick of picks) {
       const { s, trend } = pick;
@@ -451,9 +451,11 @@ export async function runClose(ctx) {
     const l = runLearning(J(ctx), ctx.learning, date, { allowChange: false });
     const L = ctx.learning;
     L.whatIf = whatIfTable(J(ctx), { params: { ...DEFAULT_PARAMS, ...(L.params || {}) }, settings: ctx.settings, w, bars: ctx.bars || (() => null), today: date, startCash: RULES.startingCash });
+    const on = learningOn(L);
     learnLine = `🧠 Journal: ${J(ctx).entries.filter((e) => e.date === date).length} decisions today · ${L.trades} closed trades · ${L.graded} agent votes graded` +
-      (L.trades < 20 ? ` (trade lessons from 20).` : `. ${l.lessons.length} lessons active.`) +
-      (Object.keys(L.weights).length ? `\nVote weights: ${Object.entries(L.weights).map(([a, v]) => `${a} ${v}`).join(", ")}` : "");
+      (on ? `. ${l.lessons.length} lessons active.` : `. Learning starts after ${LEARN.startAfterTrades} real trades (${Math.min(L.trades, LEARN.startAfterTrades)} of ${LEARN.startAfterTrades}).`) +
+      (Object.keys(L.weights).length ? `\nVote weights${on ? "" : `, ${notAppliedNote(L)}`}: ${Object.entries(L.weights).map(([a, v]) => `${a} ${v}`).join(", ")}` : "");
+    for (const text of l.messages) alerts.push({ text }); // "learning started" goes out as its own message
   }
   return {
     lines: [

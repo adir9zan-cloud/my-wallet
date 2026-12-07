@@ -150,6 +150,10 @@ export function stats(w, sinceDate = "0000-00-00") {
     avgWin: wins.length ? r2(sum(wins) / wins.length) : null,
     avgLoss: losses.length ? r2(sum(losses) / losses.length) : null,
     net: r2(sum(sells)),
+    // results in R (1R = the money risked on that trade), so trades taken at different risk settings compare fairly
+    rTrades: sells.filter((x) => Number.isFinite(x.r)).length,
+    rTotal: r2(sells.filter((x) => Number.isFinite(x.r)).reduce((s, x) => s + x.r, 0)),
+    rAvg: sells.some((x) => Number.isFinite(x.r)) ? r2(sells.filter((x) => Number.isFinite(x.r)).reduce((s, x) => s + x.r, 0) / sells.filter((x) => Number.isFinite(x.r)).length) : null,
     fees: r2(w.log.filter((x) => x.date >= sinceDate).reduce((s, x) => s + (x.fee || 0), 0)),
     byAgent, bySymbol,
   };

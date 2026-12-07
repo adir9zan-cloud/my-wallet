@@ -24,7 +24,9 @@ export function buildSnapshot({ w, settings, state, journal, learning, date, now
   if (props.length) out.push("", `## Waiting for approval`, ...props.map(([s, p]) => `- ${s}: ${p.qty} @ ${p.entry} · stop ${p.stop} · target ${p.target}`));
   // learning
   const L = learning || {};
-  out.push("", `## Learning`, `${L.trades ?? 0} closed trades · ${L.graded ?? 0} agent calls graded · updated ${L.updated ?? "-"}`);
+  const off = !(typeof L.startedAt === "string");
+  out.push("", `## Learning`, `${L.trades ?? 0} real closed trades · ${L.graded ?? 0} agent calls graded · updated ${L.updated ?? "-"}`);
+  out.push(off ? `NOT STARTED: starts at 30 real closed trades. Everything below is suggested, not applied (${Math.min(L.trades ?? 0, 30)} of 30 trades): every vote weight is 1, no lessons or track records reach the prompts, no setting changes.${L.suggested ? ` Would change: ${L.suggested.param} ${JSON.stringify(L.suggested.from)} → ${JSON.stringify(L.suggested.to)} (${L.suggested.why})` : ""}` : `Started ${L.startedAt}.`);
   const p = L.params || {};
   out.push(`Now: judge confidence ${p.minConfidence} · screen score ${p.screenMin} · trend margin ${p.trendMarginPct}% · skipping ${p.avoidBands?.length ? p.avoidBands.join(", ") : "nothing"}${L.trial ? ` · on trial since ${L.trial.date}: ${L.trial.param}` : ""}`);
   out.push(...whatIfLines(L.whatIf));

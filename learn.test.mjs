@@ -118,7 +118,7 @@ test("learning: track records reach the agents and the judge, marked as computed
   assert.match(methodPrompt("momentum", s, "20 of your LONG votes became trades"), /YOUR TRACK RECORD \(from past simulated trades, computed by code\): 20 of your/);
   assert.doesNotMatch(methodPrompt("momentum", s), /TRACK RECORD/);
   assert.match(judgePrompt(s, [], "b", {}, "All trades: 30"), /WHAT HAS WORKED SO FAR[\s\S]*not a rule\):\nAll trades: 30/);
-  const L = defaultLearning(); L.lessons = Array.from({ length: 15 }, (_, i) => `l${i}`);
+  const L = { ...defaultLearning(), startedAt: "2026-01-01" }; L.lessons = Array.from({ length: 15 }, (_, i) => `l${i}`);
   assert.equal(lessonsForJudge(L).split("\n").length, 14);
 });
 
@@ -145,7 +145,7 @@ test("learning: settings stay inside fixed bounds whatever is in learning.json",
 });
 
 test("learning: one change a week, 2-week trial, undone automatically when results get worse", () => {
-  const j = { entries: [] }, L = defaultLearning();
+  const j = { entries: [] }, L = { ...defaultLearning(), startedAt: "2026-01-01" };
   many(j, 20, { r: -0.4, conf: 7, date: "2026-11-20" }); many(j, 10, { r: 0.8, conf: 9, date: "2026-11-20" });
   const w1 = runLearning(j, L, "2026-12-05", { allowChange: true });
   assert.equal(L.params.minConfidence, 8); assert.match(w1.messages[0], /🧠 Learned: judge confidence 7 → judge confidence 8/);
@@ -195,7 +195,7 @@ test("journal: a scan records every decision with its numbers; an auto trade get
   const p = ctx.w.positions.AAA; wd.quotes.AAA.price = p.entry + (p.entry - p.initStop); // +1R at the close
   const c = await runClose({ ...ctx, nowSec: NOW + 600 });
   assert.ok(e.outcome && Math.abs(e.outcome.r - 1) < 0.15, JSON.stringify(e.outcome));
-  assert.ok(c.lines.some((l) => /🧠 Journal: \d+ decisions today · 1 closed trades · \d+ agent votes graded \(trade lessons from 20\)/.test(l)), c.lines.join("\n"));
+  assert.ok(c.lines.some((l) => /🧠 Journal: \d+ decisions today · 1 closed trades · \d+ agent votes graded\. Learning starts after 30 real trades \(1 of 30\)\./.test(l)), c.lines.join("\n"));
   assert.ok(ctx.journal.entries.filter((x) => !x.traded).every((x) => x.follow?.done || x.date !== D || !wd.quotes[x.symbol]));
 });
 
@@ -427,7 +427,7 @@ test("v2: agent pairs that work together, and weights per market view and time o
   assert.equal(b.combos[0].agents, "momentum + volume"); assert.equal(b.combos.at(-1).agents, "momentum + news");
   assert.ok(b.lines.some((l) => /Agents together momentum \+ volume: 20 trades/.test(l)));
   assert.equal(b.ctxWeights.momentum["time:open"], 1.5); assert.equal(b.ctxWeights.momentum["time:midday"], 0.5);
-  const L = { ...defaultLearning(), ...b };
+  const L = { ...defaultLearning(), ...b, startedAt: "2026-01-01" };
   assert.equal(weightFor(L, "momentum", { band: "open" }), 1.5);
   assert.equal(weightFor(L, "momentum", { band: "midday" }), 0.5);
   assert.equal(weightFor(L, "momentum", { band: "late" }), L.weights.momentum); // no record in this context: overall
@@ -448,7 +448,7 @@ test("v2: every vote is graded by what the price did, so agents learn long befor
 
 test("v2: the scan uses the weight for today's market view and time of day", async () => {
   const wd = world(); const ctx = ctxFor(wd); ctx.journal = { entries: [] };
-  ctx.learning = { ...defaultLearning(), ctxWeights: { momentum: { "time:open": 0.5 }, volume: { "time:open": 0.5 } } }; // both weak in the morning
+  ctx.learning = { ...defaultLearning(), startedAt: "2026-01-01", ctxWeights: { momentum: { "time:open": 0.5 }, volume: { "time:open": 0.5 } } }; // both weak in the morning
   const r = await runScan(ctx);
   assert.ok(!ctx.w.proposals?.AAA, r.lines.join("\n")); // 0.5 + 0.5 < 2 agents needed
   assert.equal(ctx.journal.entries.find((e) => e.symbol === "AAA").detail.support, 1);
@@ -979,7 +979,7 @@ test("shadow: the close grades today's ideas not taken and replays real trades b
   assert.ok(p);
 });
 test("exit style: enough real + shadow trades where 'stop to entry at +1R' wins turn it on (on trial); a position then uses it", () => {
-  const j = { entries: [] }, L = defaultLearning();
+  const j = { entries: [] }, L = { ...defaultLearning(), startedAt: "2026-01-01" };
   for (let i = 0; i < 30; i++) addEntry(j, { date: "2026-11-20", ts: NOW + i, symbol: `S${i}`, action: "PASS", price: 10, shadow: { r: i % 2 ? -1 : 0.5, rBE: i % 2 ? 0 : 0.5 } });
   const m = runLearning(j, L, "2026-12-05", { allowChange: true }).messages;
   assert.equal(L.params.be1R, true, JSON.stringify(m)); assert.match(m[0], /exits as planned → stop to entry at \+1R/);

@@ -55,7 +55,16 @@ export const dueForReview = (t, today) => !t.lastReview || days(t.lastReview, to
 
 const worst = (list, key) => list.reduce((a, b) => (a == null || key(b) < key(a) ? b : a), null);
 
-export function reviewTuning(t0, w, today, { reviewStocks = RULES.universe === "fixed" } = {}) {
+// apply=false (before learning starts, 30 real trades): the verdicts and changes are only SUGGESTED.
+// Nothing about the agents changes (no strikes, no removal, no return); only the review date moves on.
+export function reviewTuning(t0, w, today, { reviewStocks = RULES.universe === "fixed", apply = true } = {}) {
+  if (!apply) {
+    const r = reviewTuning(t0, w, today, { reviewStocks, apply: true });
+    const t = JSON.parse(JSON.stringify(t0));
+    t.lastReview = today;
+    t.reviews = [...(t.reviews || []), { date: today, changes: [], suggested: r.changes, verdicts: r.verdicts }].slice(-20);
+    return { tuning: t, changes: [], suggested: r.changes, verdicts: r.verdicts };
+  }
   const R = RULES.tuning;
   const t = JSON.parse(JSON.stringify(t0));
   // trades after the previous review day only, so no trade is judged twice
