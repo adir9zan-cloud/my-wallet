@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-07 12:00 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-07 12:31 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -34,10 +34,14 @@ Lessons:
 - JCI · screen score 4 (needs 5) · plan 137.51/133.84/144.85 (standard) · open
 - AMD · screen score 4 (needs 5) · plan 426.84/395.1/490.32 (standard) · open
 - BE · screen score 4 (needs 5) · plan 194.86/179.12/226.35 (standard) · open
+- S 🔥 · screen score 6 (needs 7) · plan 32.7/31.35/35.4 (standard) · open
+- SM 🔥 · below trend by 0.19% · plan 32.17/31.26/34 (standard) · open
 - all time, screen: 11 graded, 5 would have won, 6 lost, average -0.15R
 - all time, trend: 2 graded, 1 would have won, 1 lost, average -0.16R
 
-## Last 22 decisions (newest first)
+## Last 24 decisions (newest first)
+- 2026-12-07 MOD 🔥 BELOW_TREND · screen 8 · midday
+- 2026-12-07 SM 🔥 BELOW_TREND · screen 8 · midday
 - 2026-12-07 SHOP 🔥 BELOW_TREND · screen 9 · late-morning
 - 2026-12-07 SM 🔥 ⚡ PASS · screen 8 · late-morning
   agents: momentum NONE 3, levels NONE 4, news NONE 3, strength NONE 4, breakout NONE 2, volume NONE 4
@@ -156,7 +160,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (13 runs)
+## Today's reports (14 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -498,4 +502,27 @@ No stock above trend (EMA20 and VWAP). No agents were called.
 🎯 Near misses: BE (screen score 4 (needs 5))
 
 Data: snapshot of 510 stocks OK + 71 market-wide movers · Yahoo requests this scan: 11 · newest price 12:00 NY
+```
+
+### 12:31 NY · scan (scan-12:30)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 12:31 NY 2026-12-07 (simulated, sp500)
+🔥 Hot movers: SM🌐 (volume x3.12, +6.17% from open, gap 2.36%), MOD🌐 (volume x7.26, -6.82% from open, gap 45.7%), S🌐 (volume x2.33, +2.19% from open, gap 0.34%)
+
+Screen (midday: needs 7+): RBLX🌐 9, SM🔥🌐 8, MOD🔥🌐 8, PRVA🌐 7, TCOM🌐 7, S🔥🌐 6, P 5, JCI 5, KLAC 4, AMD 4, CON🌐 4, VERX🌐 4, CAT 3, BE 3, CRH 2
+
+RBLX🌐: below trend (price 61.79, EMA20 62.59, VWAP 64.12)
+
+SM🔥🌐: below trend (price 32.17, EMA20 32.23, VWAP 32.17)
+
+MOD🔥🌐: below trend (price 193.6, EMA20 193.14, VWAP 196.64)
+
+PRVA🌐: below trend (price 26.8, EMA20 26.82, VWAP 26.98)
+
+No stock above trend (EMA20 and VWAP). No agents were called.
+
+🎯 Near misses: S🔥🌐 (screen score 6 (needs 7)), SM🔥🌐 (below trend by 0.19%)
+
+Data: snapshot of 510 stocks OK + 73 market-wide movers · Yahoo requests this scan: 13 · newest price 12:31 NY
 ```

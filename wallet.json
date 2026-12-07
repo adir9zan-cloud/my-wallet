@@ -482,6 +482,32 @@
         "target": 226.35,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-07",
+        "ts": 1796664669,
+        "symbol": "S",
+        "src": "hot",
+        "stage": "screen",
+        "check": "screen score 6 (needs 7)",
+        "entry": 32.7,
+        "stop": 31.35,
+        "target": 35.4,
+        "plan": "standard",
+        "status": "open"
+      },
+      {
+        "date": "2026-12-07",
+        "ts": 1796664668,
+        "symbol": "SM",
+        "src": "hot",
+        "stage": "trend",
+        "check": "below trend by 0.19%",
+        "entry": 32.17,
+        "stop": 31.26,
+        "target": 34,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {
