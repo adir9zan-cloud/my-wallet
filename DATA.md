@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-07 10:20 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-07 10:30 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1
 This week: -0.09% · SPY -1.43%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 23 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 29 AI calls
 
 ## Open positions (0)
 none
@@ -34,7 +34,17 @@ Lessons:
 - all time, screen: 11 graded, 5 would have won, 6 lost, average -0.15R
 - all time, trend: 2 graded, 1 would have won, 1 lost, average -0.16R
 
-## Last 16 decisions (newest first)
+## Last 18 decisions (newest first)
+- 2026-12-07 SHOP 🔥 ⚡ PASS · screen 10 · open
+  agents: momentum NONE 4, levels NONE 4, news NONE 3, strength NONE 6, breakout NONE 0, volume NONE 5
+  - momentum: המניה בטווח הפתיחה ובקושי מעל ממוצע 50, והשוק נגד לונגים, אז אין מספיק ביטחון בהמשך מגמה נקי.
+  - levels: אין פריצה נקיה או ריטסט מאושר, המחיר בתוך טווח הפתיחה צמוד ל-sma50 והשוק נגד לונגים, ולכן עדיף לא לסחור.
+  - news: הקטליזטור כבר מגולם במחיר אחרי גאפ של 5% ותנועה של 3.4%, המניה בתוך טווח הפתיחה והשוק נגד לונגים, ולכן אין כניסה.
+  - strength: המניה חזקה בבירור מול SPY ובמגמת עלייה, אך השוק נגד לונגים והמחיר עדיין בתוך טווח הפתיחה ללא פריצה, ולכן אין ביטחון מספיק (8) לעסקה.
+  - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל orHigh, ולכן אין תנאי כניסה ללונג.
+  - volume: הווליום והמחיר מסכימים, אבל המחיר עדיין בתוך טווח הפתיחה והשוק נגד לונגים, ולכן אין ביטחון מספיק לעסקה.
+  gate: SHOP: PASS
+- 2026-12-07 RBLX 🌐 BELOW_TREND · screen 8 · open
 - 2026-12-07 MGNI 🔥 ⚡ PASS · screen 9 · open
   agents: momentum NONE 5, levels NONE 4, news NONE 2, strength NONE 4, breakout NONE 0, volume NONE 4
   - momentum: המגמה חזקה, אבל המחיר עדיין בתוך טווח הפתיחה, השוק נגד לונגים והמניה מתוחה, ולכן אין ודאות מספקת (נדרש 8) ועדיף לא להיכנס.
@@ -123,7 +133,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (6 runs)
+## Today's reports (7 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -280,4 +290,30 @@ Market veto, except strong stocks: SHOP🔥🌐 +3.92% vs SPY, MGNI🔥🌐 +3.4
 0 of 6 agents for it
 
 Data: snapshot of 510 stocks OK + 68 market-wide movers · Yahoo requests this scan: 18 · newest price 10:20 NY
+```
+
+### 10:30 NY · scan (scan-10:30)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 10:30 NY 2026-12-07 (simulated, sp500)
+🔥 Hot movers: SHOP🌐 (volume x3.65, +3.4% from open, gap 5.17%), SM🌐 (volume x4.68, +7.1% from open, gap 2.36%), MGNI🌐 (volume x4.21, +3.44% from open, gap 2.36%)
+
+Screen: SHOP🔥🌐 10, PRVA🌐 9, RBLX🌐 8, TCOM🌐 8, SM🔥🌐 8, MGNI🔥🌐 8, BE 7, P 5, AMD 5, JCI 5, KLAC 4, CAT 4, CON🌐 3, VERX🌐 3, CRH 2
+
+SHOP🔥🌐: above trend (price 154.06, EMA20 150.59, VWAP 153.2)
+
+PRVA🌐: below trend (price 27, EMA20 26.94, VWAP 27.1)
+
+RBLX🌐: below trend (price 63.13, EMA20 62.81, VWAP 65.42)
+
+TCOM🌐: above trend (price 42.3, EMA20 41.54, VWAP 42.09)
+
+Market (view from 10 min ago): AGAINST_LONG. SPY and QQQ gapped down, trade below their 50-day averages and the 200-day (SPY -1.6%, QQQ -5.8%) and below VWAP/EMA20 intraday, and breadth is weak (only 30% of S&P stocks are up since the open, median -0.22%, 15% down over 2% vs 5% up over 2%), with AI-related headline pressure.
+
+Market veto, except strong stocks: SHOP🔥🌐 +3.63% vs SPY (judge needs 8).
+
+🔥🌐 ⚡ SHOP: PASS
+0 of 6 agents for it
+
+Data: snapshot of 510 stocks OK + 70 market-wide movers · Yahoo requests this scan: 13 · newest price 10:30 NY
 ```
