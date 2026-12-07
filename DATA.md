@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-07 11:01 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-07 11:20 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -145,7 +145,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (10 runs)
+## Today's reports (11 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -411,4 +411,30 @@ Market veto, except strong stocks: SHOP🔥🌐 +4.3% vs SPY (judge needs 8).
 0 of 6 agents for it
 
 Data: snapshot of 510 stocks OK + 69 market-wide movers · Yahoo requests this scan: 13 · newest price 11:01 NY
+```
+
+### 11:20 NY · scan (scan-11:20)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 11:20 NY 2026-12-07 (simulated, sp500)
+🔥 Hot movers: SM🌐 (volume x3.9, +7% from open, gap 2.36%), SHOP🌐 (volume x2.55, +3.74% from open, gap 5.17%), MGNI🌐 (volume x3.49, +2.18% from open, gap 2.36%)
+
+Screen: SHOP🔥🌐 10, MGNI🔥🌐 9, RBLX🌐 8, PRVA🌐 8, TCOM🌐 8, SM🔥🌐 8, P 5, BE 5, KLAC 4, AMD 4, JCI 4, CON🌐 4, VERX🌐 4, CAT 3, CRH 2
+
+SHOP🔥🌐: above trend (price 154.58, EMA20 153.34, VWAP 153.59)
+
+MGNI🔥🌐: below trend (price 30.19, EMA20 30.21, VWAP 30.44)
+
+RBLX🌐: below trend (price 63.25, EMA20 63.12, VWAP 64.25)
+
+PRVA🌐: below trend (price 26.82, EMA20 26.9, VWAP 27.05)
+
+Market (view from 30 min ago): AGAINST_LONG. SPY and QQQ are both below their 50-day and 200-day SMAs, SPY is trading below its opening range and VWAP, QQQ is gapping down on heavy relative volume, and breadth is weak (35% of stocks up, median -0.44%, 19 stocks down more than 2% against 2 up more than 2%).
+
+Market veto, except strong stocks: SHOP🔥🌐 +4.17% vs SPY (judge needs 8).
+
+🔥🌐 ⚡ SHOP: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+Data: snapshot of 510 stocks OK + 69 market-wide movers · Yahoo requests this scan: 11 · newest price 11:20 NY
 ```
