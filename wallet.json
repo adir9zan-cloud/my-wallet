@@ -443,6 +443,19 @@
         "target": 20.27,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-07",
+        "ts": 1796658051,
+        "symbol": "JCI",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 137.51,
+        "stop": 133.84,
+        "target": 144.85,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {

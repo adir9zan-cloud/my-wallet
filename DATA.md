@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-07 10:30 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-07 10:40 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -31,6 +31,7 @@ Lessons:
 - PRVA 🌐 · below trend by 0.29% · plan 27.05/26.39/28.37 (standard) · open
 - SHOP 🔥 · agents for it 1 (needs 2) · plan 153.49/148.5/161.5 (agent) · open
 - VERX 🌐 · screen score 4 (needs 5) · plan 19.1/18.52/20.27 (standard) · open
+- JCI · screen score 4 (needs 5) · plan 137.51/133.84/144.85 (standard) · open
 - all time, screen: 11 graded, 5 would have won, 6 lost, average -0.15R
 - all time, trend: 2 graded, 1 would have won, 1 lost, average -0.16R
 
@@ -133,7 +134,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (7 runs)
+## Today's reports (8 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -316,4 +317,32 @@ Market veto, except strong stocks: SHOP🔥🌐 +3.63% vs SPY (judge needs 8).
 0 of 6 agents for it
 
 Data: snapshot of 510 stocks OK + 70 market-wide movers · Yahoo requests this scan: 13 · newest price 10:30 NY
+```
+
+### 10:40 NY · scan (scan-10:40)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 10:40 NY 2026-12-07 (simulated, sp500)
+🔥 Hot movers: SHOP🌐 (volume x3.35, +3.7% from open, gap 5.17%), SM🌐 (volume x4.55, +8.12% from open, gap 2.36%), MGNI🌐 (volume x4.01, +4.16% from open, gap 2.36%)
+
+Screen: SHOP🔥🌐 10, PRVA🌐 9, RBLX🌐 8, TCOM🌐 8, SM🔥🌐 8, MGNI🔥🌐 8, BE 6, P 5, AMD 5, KLAC 4, JCI 4, CAT 3, CON🌐 3, VERX🌐 3, CRH 2
+
+SHOP🔥🌐: above trend (price 154.52, EMA20 151.4, VWAP 153.32)
+
+PRVA🌐: below trend (price 26.97, EMA20 26.95, VWAP 27.09)
+
+RBLX🌐: below trend (price 62.87, EMA20 62.83, VWAP 65.26)
+
+TCOM🌐: above trend (price 42.26, EMA20 41.67, VWAP 42.1)
+
+Market (view from 20 min ago): AGAINST_LONG. SPY and QQQ gapped down, trade below their 50-day averages and the 200-day (SPY -1.6%, QQQ -5.8%) and below VWAP/EMA20 intraday, and breadth is weak (only 30% of S&P stocks are up since the open, median -0.22%, 15% down over 2% vs 5% up over 2%), with AI-related headline pressure.
+
+Market veto, except strong stocks: SHOP🔥🌐 +3.97% vs SPY (judge needs 8).
+
+🔥🌐 ⚡ SHOP: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+🎯 Near misses: JCI (screen score 4 (needs 5))
+
+Data: snapshot of 510 stocks OK + 71 market-wide movers · Yahoo requests this scan: 11 · newest price 10:40 NY
 ```
