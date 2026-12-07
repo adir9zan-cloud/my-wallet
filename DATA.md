@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-07 14:34 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-07 14:45 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -180,7 +180,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (18 runs)
+## Today's reports (19 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -645,4 +645,25 @@ PRVA🌐: below trend (price 26.47, EMA20 26.59, VWAP 26.88)
 No stock above trend (EMA20 and VWAP). No agents were called.
 
 Data: snapshot of 510 stocks OK + 65 market-wide movers · Yahoo requests this scan: 11 · newest price 14:34 NY
+```
+
+### 14:45 NY · scan (scan-14:45)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 14:45 NY 2026-12-07 (simulated, sp500)
+🔥 Hot movers: SM🌐 (volume x2.39, +5.35% from open, gap 2.36%), MAT🌐 (volume x2.76, +5.56% from open, gap 0.73%), MOD🌐 (volume x5, -7.31% from open, gap 45.7%)
+
+Screen: SM🔥🌐 8, MOD🔥🌐 8, RBLX🌐 7, PRVA🌐 7, MAT🔥🌐 6, KLAC 5, P 5, JCI 5, TCOM🌐 5, AMD 4, BE 4, VERX🌐 4, CAT 3, CON🌐 3, CRH 2
+
+SM🔥🌐: below trend (price 31.92, EMA20 32.08, VWAP 32.16)
+
+MOD🔥🌐: below trend (price 192.57, EMA20 193.61, VWAP 196.15)
+
+RBLX🌐: below trend (price 62.95, EMA20 63.18, VWAP 63.95)
+
+PRVA🌐: below trend (price 26.44, EMA20 26.56, VWAP 26.87)
+
+No stock above trend (EMA20 and VWAP). No agents were called.
+
+Data: snapshot of 510 stocks OK + 62 market-wide movers · Yahoo requests this scan: 11 · newest price 14:45 NY
 ```
