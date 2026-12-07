@@ -469,6 +469,19 @@
         "target": 490.32,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-07",
+        "ts": 1796662856,
+        "symbol": "BE",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 194.86,
+        "stop": 179.12,
+        "target": 226.35,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {

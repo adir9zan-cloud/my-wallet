@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-07 11:40 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-07 12:00 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -33,10 +33,12 @@ Lessons:
 - VERX 🌐 · screen score 4 (needs 5) · plan 19.1/18.52/20.27 (standard) · open
 - JCI · screen score 4 (needs 5) · plan 137.51/133.84/144.85 (standard) · open
 - AMD · screen score 4 (needs 5) · plan 426.84/395.1/490.32 (standard) · open
+- BE · screen score 4 (needs 5) · plan 194.86/179.12/226.35 (standard) · open
 - all time, screen: 11 graded, 5 would have won, 6 lost, average -0.15R
 - all time, trend: 2 graded, 1 would have won, 1 lost, average -0.16R
 
-## Last 21 decisions (newest first)
+## Last 22 decisions (newest first)
+- 2026-12-07 SHOP 🔥 BELOW_TREND · screen 9 · late-morning
 - 2026-12-07 SM 🔥 ⚡ PASS · screen 8 · late-morning
   agents: momentum NONE 3, levels NONE 4, news NONE 3, strength NONE 4, breakout NONE 2, volume NONE 4
   - momentum: המחיר מתחת לממוצע 50 יום, התנועה מונעת מחדשות ולא מטרנד, והשוק נגד לונגים, ולכן אין כניסה.
@@ -154,7 +156,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (12 runs)
+## Today's reports (13 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -473,4 +475,27 @@ Market veto, except strong stocks: SM🔥🌐 +6.99% vs SPY (judge needs 8).
 0 of 6 agents for it
 
 Data: snapshot of 510 stocks OK + 67 market-wide movers · Yahoo requests this scan: 19 · newest price 11:40 NY
+```
+
+### 12:00 NY · scan (scan-12:00)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 12:00 NY 2026-12-07 (simulated, sp500)
+🔥 Hot movers: SM🌐 (volume x3.36, +6.73% from open, gap 2.36%), MGNI🌐 (volume x3.01, +1.68% from open, gap 2.36%), SHOP🌐 (volume x2.3, +1.74% from open, gap 5.17%)
+
+Screen: MGNI🔥🌐 9, SHOP🔥🌐 9, RBLX🌐 8, PRVA🌐 8, SM🔥🌐 8, TCOM🌐 7, P 5, KLAC 4, AMD 4, JCI 4, BE 4, VERX🌐 4, CAT 3, CON🌐 3, CRH 2
+
+MGNI🔥🌐: below trend (price 30.04, EMA20 30.18, VWAP 30.41)
+
+SHOP🔥🌐: below trend (price 151.6, EMA20 152.28, VWAP 153.28)
+
+RBLX🌐: below trend (price 62.89, EMA20 63.14, VWAP 64.22)
+
+PRVA🌐: below trend (price 26.78, EMA20 26.85, VWAP 26.99)
+
+No stock above trend (EMA20 and VWAP). No agents were called.
+
+🎯 Near misses: BE (screen score 4 (needs 5))
+
+Data: snapshot of 510 stocks OK + 71 market-wide movers · Yahoo requests this scan: 11 · newest price 12:00 NY
 ```
