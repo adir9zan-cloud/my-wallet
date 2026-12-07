@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-05",
+  "date": "2026-12-07",
   "slotsDone": [
-    "weekly"
+    "premarket"
   ],
-  "aiCalls": 2,
+  "aiCalls": 1,
   "aiLimitHits": 0,
   "market": null,
   "memory": {},
-  "dayStartEquity": null,
+  "dayStartEquity": 9990.9,
   "halted": false
 }

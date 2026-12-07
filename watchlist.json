@@ -1,77 +1,83 @@
 {
-  "date": "2026-12-04",
-  "source": "sp500 (503 loaded, 5 chosen by the agent)",
+  "date": "2026-12-07",
+  "source": "sp500 (503 loaded, 7 chosen by the agent)",
   "symbols": [
-    "AMAT",
-    "LRCX",
+    "CRH",
     "KLAC",
-    "GEV",
-    "CPRT",
+    "P",
+    "AMD",
+    "CAT",
+    "JCI",
     "BE",
-    "ECHO",
-    "HAS",
-    "DOCU",
-    "S",
-    "CGAU",
-    "VSXY",
-    "CGON"
+    "RBLX",
+    "CON",
+    "PRVA",
+    "TCOM",
+    "VERX"
   ],
   "reasons": {
-    "AMAT": "תחזית חזקה לציוד שבבים ל-2027 והמגזר התאושש בעבר; פער שלילי עשוי להציע כניסה לאחר ירידה",
-    "LRCX": "שדרוג חיובי של גולדמן ומומנטום בציוד שבבים; פער שלילי של 6% עם פוטנציאל ריבאונד",
-    "KLAC": "תחזית 2027 חיובית לציוד שבבים ו-BofA לא רואה האטה בביקוש; פער שלילי כהזדמנות לריבאונד",
-    "GEV": "הנהלה העלתה תחזית הזמנות ל-Q4, צבר הזמנות של 250 מיליארד דולר וחוק אנרגיה למרכזי נתונים",
-    "CPRT": "אחד הבודדים עם פער חיובי (3.5%) והוא מגזר שונה שמפזר סיכון",
-    "BE": "filled by code ranking",
-    "ECHO": "filled by code ranking",
-    "HAS": "filled by code ranking",
-    "DOCU": "🌐 premarket +9.95% · earnings just reported · Stock Market Today: Dow Rises, Nasdaq Tumbles Amid Jobs Report Stunner; OpenAI News Hits A",
-    "S": "🌐 premarket +8.52% · earnings just reported · SentinelOne Stock Has More Than Doubled Since April. Time to Take Profits?",
-    "CGAU": "🌐 premarket +5.44% · Kestrel Gold Reports Field Program Updates from Centerra Gold's 2026 Exploration Program a",
-    "VSXY": "🌐 premarket +5.34% · earnings just reported · UBS Upgrades Victoria's Secret to Buy From Neutral, Price Target is $110",
-    "CGON": "🌐 premarket +4.43% · CG Oncology Insider Bought Shares Worth $1,706,400, According to a Recent SEC Filing"
+    "CRH": "הפער היחיד החיובי ברשימה (+3.2%) עם חדשות על רכישת Karreman באוסטרליה כזרז ברור",
+    "KLAC": "צפי לצמיחה ב-2027 מעל שוק ציוד השבבים ו-backlog גדל; ירידה של 3.2% יכולה להציע כניסה לריבאונד",
+    "P": "צמיחת הכנסות מהיפרסקיילרים וביקוש חזק לאחסון; מורגן סטנלי אופטימי; ירידה של 5.6% מאפשרת ריבאונד",
+    "AMD": "ירידה חדה של 5.8% בעקבות מכירת שבבים רחבה; קריימר רואה בה קנייה; פוטנציאל לריבאונד",
+    "CAT": "ג'יפריז מגדיר נקודת כניסה טובה, והמניה רחוקה מהשיא; ירידה של 3.2% בלי חדשות שליליות ספציפיות",
+    "JCI": "יעד צמיחה ל-2027 ו-backlog של 21 מיליארד דולר בזכות דאטה סנטרים; ירידה מתונה",
+    "BE": "ירידה של 6.8% במניית כוח ל-AI שהובילה בשבוע שעבר; פוטנציאל לריבאונד אך תנודתית מאוד",
+    "RBLX": "🌐 premarket +6.59% · Roblox On Verge Of ‘Major Supply-Side Boom,’ Says BofA – Analyst Raises RBLX Price Target ",
+    "CON": "🌐 premarket +5.43% · CON or MEDP: Which Is the Better Value Stock Right Now?",
+    "PRVA": "🌐 premarket +4.75% · Privia Health Announces $150 Million Share Repurchase Program",
+    "TCOM": "🌐 premarket +4.38% · Trip.com Group Named Among HR Asia \"Best Companies to Work for in Asia 2026\" for Third Con",
+    "VERX": "🌐 premarket +4.12% · What Is The Biggest Threat To Vertex Stock?"
   },
   "global": [
     {
-      "symbol": "DOCU",
-      "gap": 9.95,
+      "symbol": "RBLX",
+      "gap": 6.59,
       "kept": false,
-      "sector": null,
-      "name": "DocuSign, Inc.",
-      "reason": "premarket +9.95% · earnings just reported · Stock Market Today: Dow Rises, Nasdaq Tumbles Amid Jobs Report Stunner; OpenAI News Hits A"
+      "sector": "Communication Services",
+      "name": "Roblox Corporation",
+      "reason": "premarket +6.59% · Roblox On Verge Of ‘Major Supply-Side Boom,’ Says BofA – Analyst Raises RBLX Price Target "
     },
     {
-      "symbol": "S",
-      "gap": 8.52,
+      "symbol": "CON",
+      "gap": 5.43,
       "kept": false,
-      "sector": null,
-      "name": "SentinelOne, Inc.",
-      "reason": "premarket +8.52% · earnings just reported · SentinelOne Stock Has More Than Doubled Since April. Time to Take Profits?"
+      "sector": "Health Care",
+      "name": "Concentra Group Holdings Parent",
+      "reason": "premarket +5.43% · CON or MEDP: Which Is the Better Value Stock Right Now?"
     },
     {
-      "symbol": "CGAU",
-      "gap": 5.44,
+      "symbol": "PRVA",
+      "gap": 4.75,
       "kept": false,
-      "sector": null,
-      "name": "Centerra Gold Inc.",
-      "reason": "premarket +5.44% · Kestrel Gold Reports Field Program Updates from Centerra Gold's 2026 Exploration Program a"
+      "sector": "Health Care",
+      "name": "Privia Health Group, Inc.",
+      "reason": "premarket +4.75% · Privia Health Announces $150 Million Share Repurchase Program"
     },
     {
-      "symbol": "VSXY",
-      "gap": 5.34,
+      "symbol": "TCOM",
+      "gap": 4.38,
       "kept": false,
-      "sector": null,
-      "name": "Victorias Secret & Co.",
-      "reason": "premarket +5.34% · earnings just reported · UBS Upgrades Victoria's Secret to Buy From Neutral, Price Target is $110"
+      "sector": "Consumer Discretionary",
+      "name": "Trip.com Group Limited",
+      "reason": "premarket +4.38% · Trip.com Group Named Among HR Asia \"Best Companies to Work for in Asia 2026\" for Third Con"
     },
     {
-      "symbol": "CGON",
-      "gap": 4.43,
+      "symbol": "VERX",
+      "gap": 4.12,
       "kept": false,
-      "sector": null,
-      "name": "CG Oncology, Inc.",
-      "reason": "premarket +4.43% · CG Oncology Insider Bought Shares Worth $1,706,400, According to a Recent SEC Filing"
+      "sector": "Information Technology",
+      "name": "Vertex, Inc.",
+      "reason": "premarket +4.12% · What Is The Biggest Threat To Vertex Stock?"
     }
   ],
-  "sectors": {}
+  "requested": [],
+  "takenRequests": [],
+  "sectors": {
+    "RBLX": "Communication Services",
+    "CON": "Health Care",
+    "PRVA": "Health Care",
+    "TCOM": "Consumer Discretionary",
+    "VERX": "Information Technology"
+  }
 }

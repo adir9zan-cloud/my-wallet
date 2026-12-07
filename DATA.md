@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-05 11:21 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-07 09:00 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.5% · daily loss limit 2% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1
 This week: -0.09% · SPY -1.43%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: 0/8 trades · 2 AI calls
+Today: 0/8 trades · 1 AI calls
 
 ## Open positions (0)
 none
@@ -82,98 +82,30 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (2 runs)
+## Today's reports (1 runs)
 
-### 02:11 NY · weekly
+### 09:00 NY · premarket (premarket)
 ```
 🟢 AUTO ON · risk 0.5% · daily limit 2% · trades 0/8
-Weekly review 2026-12-05
-Trades this week: 1, net -9.1$, fees 5$
-
-📈 Since the start: -0.09% (-9.1$) · SPY -1.43% · 2 trading days (0 up, 1 down)
-This week: -0.09% · SPY -1.43%
-Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
-Streak: 1 losses in a row · longest: 0 wins, 1 losses
-
-
-Only 1 closed trades so far. Fewer than 30 is not a conclusion.
+Morning 2026-12-07 (sp500 (503 loaded, 7 chosen by the agent))
+Today: CRH, KLAC, P, AMD, CAT, JCI, BE, RBLX, CON, PRVA, TCOM, VERX
 
 
 
-סיכום: עסקה אחת בלבד, ולכן אי אפשר להסיק מסקנות סטטיסטיות.
+הבוקר רוב הרשימה בפער שלילי בגלל מכירת מניות שבבים ו-AI (הורדת דירוג ל-Micron, לחץ על אנבידיה). לכן הבחירה מתמקדת בריבאונדים ובזרזים ברורים: CRH עם רכישה ופער חיובי, KLAC ו-P עם ביקוש חזק, AMD אחרי ירידה חדה, ו-CAT, JCI ו-BE מהתעשייה. שים לב: בגלל מגבלת 3 מניות לסקטור ובגלל שברשימה רק 3 סקטורים, ניתן היה לבחור רק 7 מניות ולא 10. נשארו בחוץ CIEN (דוחות רבעון 4 מתקרבים) ו-GEV (הורדות דירוג). הנפח בפרה-מרקט עדיין אפסי, לכן כדאי לחכות לאישור בפתיחה.
 
-מה עבד: ההפסד היה קטן. המניה S נקנתה ב-32.11 ונמכרה ב-32.01, כלומר הפסד מחיר של כ-0.08R בלבד, והסטופ ב-30.9 לא נפגע. ניהול הסיכון החזיק.
+CRH: הפער היחיד החיובי ברשימה (+3.2%) עם חדשות על רכישת Karreman באוסטרליה כזרז ברור
+KLAC: צפי לצמיחה ב-2027 מעל שוק ציוד השבבים ו-backlog גדל; ירידה של 3.2% יכולה להציע כניסה לריבאונד
+P: צמיחת הכנסות מהיפרסקיילרים וביקוש חזק לאחסון; מורגן סטנלי אופטימי; ירידה של 5.6% מאפשרת ריבאונד
+AMD: ירידה חדה של 5.8% בעקבות מכירת שבבים רחבה; קריימר רואה בה קנייה; פוטנציאל לריבאונד
+CAT: ג'יפריז מגדיר נקודת כניסה טובה, והמניה רחוקה מהשיא; ירידה של 3.2% בלי חדשות שליליות ספציפיות
+JCI: יעד צמיחה ל-2027 ו-backlog של 21 מיליארד דולר בזכות דאטה סנטרים; ירידה מתונה
+BE: ירידה של 6.8% במניית כוח ל-AI שהובילה בשבוע שעבר; פוטנציאל לריבאונד אך תנודתית מאוד
 
-מה לא עבד: הפסד נטו של 9.1 (כולל עמלות של 5), כלומר העמלות היו גדולות מהפסד המחיר עצמו. העסקה נסגרה בסוף היום אחרי 110 דקות, בלי להגיע ליעד 34.5. בנוסף, העסקה סומנה "against", והנימוק עצמו אמר שהיא עוברת את הרף "בקושי".
-
-הסוכנים: momentum, strength, breakout ו-volume הסכימו כולם וקיבלו את אותו הפסד של 9.1. אין הבדל בין הסוכנים, ולכן אי אפשר לומר מי עזר או הזיק. ההסכמה המלאה לא הגנה מפני ההפסד.
-
-שינוי אחד לנסות: לדרוש יחס סיכוי-סיכון גבוה מ-2:1 לעסקאות גבוליות, או להגדיל את גודל העסקה כך שהעמלות יהוו חלק קטן יותר מהרווח הצפוי.
-
-Next tuning review: 2026-12-03 + 13 days.
-
-Results by source, this week:
-morning list: no trades
-🌐 market-wide: 1 trade, 0% wins, average -0.08R
-🔥 hot movers: no trades
-⚡ against the market (any source): 1 trade, 0% wins, average -0.08R
-All time:
-morning list: no trades
-🌐 market-wide: 1 trade, 0% wins, average -0.08R
-🔥 hot movers: no trades
-⚡ against the market (any source): 1 trade, 0% wins, average -0.08R
-
-🧠 Learning (1 closed trades, 0 agent votes graded, trade lessons start at 20):
-All trades: 1 trade, 0% wins, average -0.08R
-Now: judge confidence 7, screen score 5, trend margin 0%
-
-🔑 Keys:
-⚠️ cron-job.org GitHub token (the outside clock) expires in 28 days (2027-01-02). Renew it before then.
-```
-
-### 11:21 NY · weekly (weekly)
-```
-🟢 AUTO ON · risk 0.5% · daily limit 2% · trades 0/8
-Weekly review 2026-12-05
-Trades this week: 1, net -9.1$, fees 5$
-
-📈 Since the start: -0.09% (-9.1$) · SPY -1.43% · 2 trading days (0 up, 1 down)
-This week: -0.09% · SPY -1.43%
-Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
-Streak: 1 losses in a row · longest: 0 wins, 1 losses
-
-
-Only 1 closed trades so far. Fewer than 30 is not a conclusion.
-
-
-
-סיכום: נסחרה עסקה אחת בלבד (S), והיא הפסידה 9.1$ נטו, כלומר אחוז הצלחה 0%. המדגם קטן מדי למסקנות חזקות.
-
-מה עבד: ההפסד הגולמי היה קטן. יציאה ב-32.01 לעומת כניסה ב-32.11 היא R של -0.08 בלבד, והסטופ (30.9) לא נפגע. ההגנה על הסיכון פעלה.
-
-מה לא עבד: העסקה לא הגיעה ליעד (34.5) והוחזקה 110 דקות. העמלות (5$) גדולות מההפסד הגולמי (כ-4.1$), כך שהן אחראיות לרוב ההפסד. בנוסף, העסקה סומנה "against", והנימוק עצמו אמר שהיא עוברת את הרף "בקושי".
-
-סוכנים: momentum, strength, breakout ו-volume הסכימו כולם וקיבלו אותו הפסד (-9.1 כל אחד), ולכן אי אפשר להבחין מי עזר או הזיק. אין כאן הוכחה לסוכן חזק או חלש.
-
-שינוי לנסות: לדלג על עסקאות שעוברות "בקושי" או מסומנות "against", או להקטין את התדירות והגודל כך שהעמלות לא יאכלו את הרווח הפוטנציאלי.
-
-Next tuning review: 2026-12-03 + 13 days.
-
-Results by source, this week:
-morning list: no trades
-🌐 market-wide: 1 trade, 0% wins, average -0.08R
-🔥 hot movers: no trades
-⚡ against the market (any source): 1 trade, 0% wins, average -0.08R
-All time:
-morning list: no trades
-🌐 market-wide: 1 trade, 0% wins, average -0.08R
-🔥 hot movers: no trades
-⚡ against the market (any source): 1 trade, 0% wins, average -0.08R
-
-🧠 Learning (1 closed trades, 0 agent votes graded, trade lessons start at 20):
-All trades: 1 trade, 0% wins, average -0.08R
-Now: judge confidence 7, screen score 5, trend margin 0%
-
-🔑 Keys:
-⚠️ cron-job.org GitHub token (the outside clock) expires in 28 days (2027-01-02). Renew it before then.
+🌐 Market-wide premarket movers (+3% to +15%):
+RBLX (Roblox Corporation): premarket +6.59% · Roblox On Verge Of ‘Major Supply-Side Boom,’ Says BofA – Analyst Raises RBLX Price Target 
+CON (Concentra Group Holdings Parent): premarket +5.43% · CON or MEDP: Which Is the Better Value Stock Right Now?
+PRVA (Privia Health Group, Inc.): premarket +4.75% · Privia Health Announces $150 Million Share Repurchase Program
+TCOM (Trip.com Group Limited): premarket +4.38% · Trip.com Group Named Among HR Asia "Best Companies to Work for in Asia 2026" for Third Con
+VERX (Vertex, Inc.): premarket +4.12% · What Is The Biggest Threat To Vertex Stock?
 ```
