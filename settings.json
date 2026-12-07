@@ -1,8 +1,8 @@
 {
-  "auto": true,
-  "risk": 0.5,
-  "loss": 2,
-  "trades": 8,
-  "updated": "2026-12-04T19:43:50.043Z",
-  "why": "changed in the app"
+    "auto":  true,
+    "risk":  0.75,
+    "loss":  3,
+    "trades":  8,
+    "updated":  "2026-12-07T14:39:23.566Z",
+    "why":  "set by the owner: risk 0.75%, daily loss 3%"
 }
