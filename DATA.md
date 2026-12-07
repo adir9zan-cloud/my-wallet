@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-07 09:50 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-07 10:01 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -113,7 +113,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (3 runs)
+## Today's reports (4 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -192,4 +192,28 @@ Market veto, except strong stocks: SHOP🔥🌐 +3.2% vs SPY (judge needs 8).
 🎯 Near misses: KLAC (screen score 4 (needs 5)), P (screen score 4 (needs 5)), CON🌐 (screen score 4 (needs 5)), PRVA🌐 (below trend by 0.29%), SHOP🔥🌐 (agents for it 1 (needs 2))
 
 Data: snapshot of 510 stocks OK + 63 market-wide movers · Yahoo requests this scan: 17 · newest price 09:50 NY
+```
+
+### 10:01 NY · scan (scan-10:00)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 10:01 NY 2026-12-07 (simulated, sp500)
+🔥 Hot movers: SHOP🌐 (volume x4.8, +4.42% from open, gap 5.17%), SM🌐 (volume x6.06, +7.05% from open, gap 2.36%), BHVN🌐 (volume x3.41, +3.03% from open, gap 2.01%)
+
+Screen: PRVA🌐 10, SHOP🔥🌐 10, TCOM🌐 8, SM🔥🌐 8, BHVN🔥🌐 8, BE 7, RBLX🌐 7, AMD 6, JCI 6, VERX🌐 6, CAT 5, KLAC 4, P 4, CRH 3, CON🌐 3
+
+PRVA🌐: below trend (price 27, EMA20 26.9, VWAP 27.13)
+
+SHOP🔥🌐: above trend (price 155.59, EMA20 148.48, VWAP 152.68)
+
+TCOM🌐: above trend (price 42.23, EMA20 41.08, VWAP 42.04)
+
+Market (view from 20 min ago): AGAINST_LONG. SPY and QQQ are both gapping down, trading below their 50-day averages, VWAP and EMA20 on light volume, and QQQ sits 6% under its 200-day, while breadth is mixed (only 40% of stocks up since the open, 14% down more than 2% against 7% up more than 2%) and does not offset the weak index trend.
+
+Market veto, except strong stocks: SHOP🔥🌐 +4.61% vs SPY (judge needs 8).
+
+🔥🌐 ⚡ SHOP: PASS (verdict from the last 30 min)
+1 of 6 agents for it
+
+Data: snapshot of 510 stocks OK + 64 market-wide movers · Yahoo requests this scan: 12 · newest price 10:01 NY
 ```
