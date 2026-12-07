@@ -508,6 +508,19 @@
         "target": 34,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-07",
+        "ts": 1796666452,
+        "symbol": "TCOM",
+        "src": "global",
+        "stage": "screen",
+        "check": "screen score 6 (needs 7)",
+        "entry": 42.15,
+        "stop": 41.21,
+        "target": 44.04,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {

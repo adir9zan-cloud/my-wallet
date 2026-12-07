@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-07 12:31 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-07 13:01 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -36,6 +36,7 @@ Lessons:
 - BE · screen score 4 (needs 5) · plan 194.86/179.12/226.35 (standard) · open
 - S 🔥 · screen score 6 (needs 7) · plan 32.7/31.35/35.4 (standard) · open
 - SM 🔥 · below trend by 0.19% · plan 32.17/31.26/34 (standard) · open
+- TCOM 🌐 · screen score 6 (needs 7) · plan 42.15/41.21/44.04 (standard) · open
 - all time, screen: 11 graded, 5 would have won, 6 lost, average -0.15R
 - all time, trend: 2 graded, 1 would have won, 1 lost, average -0.16R
 
@@ -160,7 +161,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (14 runs)
+## Today's reports (15 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -525,4 +526,27 @@ No stock above trend (EMA20 and VWAP). No agents were called.
 🎯 Near misses: S🔥🌐 (screen score 6 (needs 7)), SM🔥🌐 (below trend by 0.19%)
 
 Data: snapshot of 510 stocks OK + 73 market-wide movers · Yahoo requests this scan: 13 · newest price 12:31 NY
+```
+
+### 13:01 NY · scan (scan-13:00)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 13:01 NY 2026-12-07 (simulated, sp500)
+🔥 Hot movers: SM🌐 (volume x2.88, +5.35% from open, gap 2.36%), MOD🌐 (volume x6.55, -6.86% from open, gap 45.7%), MGNI🌐 (volume x2.65, +1.13% from open, gap 2.36%)
+
+Screen (midday: needs 7+): RBLX🌐 8, SM🔥🌐 8, MOD🔥🌐 8, MGNI🔥🌐 8, PRVA🌐 7, TCOM🌐 6, P 5, JCI 5, KLAC 4, AMD 4, CAT 4, BE 4, VERX🌐 4, CON🌐 3, CRH 2
+
+RBLX🌐: below trend (price 62.21, EMA20 62.48, VWAP 64.03)
+
+SM🔥🌐: below trend (price 31.92, EMA20 32.09, VWAP 32.21)
+
+MOD🔥🌐: below trend (price 193.5, EMA20 193.19, VWAP 196.47)
+
+MGNI🔥🌐: below trend (price 29.88, EMA20 29.93, VWAP 30.3)
+
+No stock above trend (EMA20 and VWAP). No agents were called.
+
+🎯 Near misses: TCOM🌐 (screen score 6 (needs 7))
+
+Data: snapshot of 510 stocks OK + 73 market-wide movers · Yahoo requests this scan: 11 · newest price 13:01 NY
 ```
