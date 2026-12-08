@@ -15,7 +15,8 @@
     "scan-11:40",
     "scan-12:00",
     "scan-12:30",
-    "scan-13:00"
+    "scan-13:00",
+    "scan-13:30"
   ],
   "aiCalls": 117,
   "aiLimitHits": 0,
@@ -645,7 +646,7 @@
   "dayStartEquity": 9990.9,
   "halted": false,
   "mark": {
-    "ts": 1796752870,
+    "ts": 1796754648,
     "equity": 9990.9,
     "dayPct": 0
   }

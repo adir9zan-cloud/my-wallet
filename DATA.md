@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-08 13:01 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-08 13:30 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -315,7 +315,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (15 runs)
+## Today's reports (16 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -707,4 +707,29 @@ Market veto, except strong stocks: MOD🔥🌐 +6.76% vs SPY, SAIL🌐 +4.63% vs
 0 of 6 agents for it
 
 Data: snapshot of 510 stocks OK + 62 market-wide movers · Yahoo requests this scan: 19 · newest price 13:01 NY
+```
+
+### 13:30 NY · scan (scan-13:30)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 13:30 NY 2026-12-08 (simulated, sp500)
+🔥 Hot movers: MOD🌐 (volume x2.25, +5.52% from open, gap 2.31%), T (volume x1.59, +4.69% from open, gap -4.83%), ATEN🌐 (volume x2.04, +7.76% from open, gap 0.52%)
+
+Screen (midday: needs 7+): SAIL🌐 9, MOD🔥🌐 9, T🔥 9, CHTR 7, CMCSA 6, GLXY🌐 6, ATEN🔥🌐 6, APP 4, AMD 4, P 4, BE 4, AVAH🌐 4, ANET 3, BX 3, ENTG🌐 3, ALL 2, APA 2, PGNY🌐 2
+
+SAIL🌐: above trend (price 26.51, EMA20 26.4, VWAP 25.97)
+
+MOD🔥🌐: above trend (price 204.09, EMA20 203.62, VWAP 198.42)
+
+Market (view from 30 min ago): AGAINST_LONG. SPY and QQQ sit below their 50-day SMAs, QQQ is more than 5% under its 200-day SMA and SPY is 1.5% under, both are stuck inside the opening range, and breadth is weak (only 37% of stocks up, median change -0.41%), with a Fed hike due Wednesday adding event risk.
+
+Market veto, except strong stocks: SAIL🌐 +4.48% vs SPY, MOD🔥🌐 +5.44% vs SPY (judge needs 8).
+
+🌐 ⚡ SAIL: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+🔥🌐 ⚡ MOD: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+Data: snapshot of 510 stocks OK + 66 market-wide movers · Yahoo requests this scan: 9 · newest price 13:30 NY
 ```
