@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-08 09:01 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-08 09:40 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1
 This week: -0.09% · SPY -2.56%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: 0/8 trades · 1 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 16 AI calls
 
 ## Open positions (0)
 none
@@ -37,11 +37,35 @@ Lessons:
 - Skipped ideas: 25, 12% rose more than 1% by the close (average -1.24%)
 
 ## Near misses (information only, they never change a threshold)
+- APP · screen score 4 (needs 5) · plan 397.97/378.05/437.81 (standard) · open
+- P · screen score 4 (needs 5) · plan 108.83/101.39/123.71 (standard) · open
+- GFI 🔥 · below trend by 0.1% · plan 38.53/37.23/41.13 (standard) · open
+- CHTR · agents for it 1 (needs 2) · plan 175.94/167.39/191.9 (agent) · open
 - all time, screen: 22 graded, 11 would have won, 11 lost, average -0.08R
 - all time, trend: 4 graded, 1 would have won, 3 lost, average -0.46R
 - all time, agents: 1 graded, 0 would have won, 1 lost, average -1R
 
-## Last 26 decisions (newest first)
+## Last 29 decisions (newest first)
+- 2026-12-08 CHTR ⚡ PASS · screen 8 · open
+  agents: momentum NONE 4, levels NONE 3, news NONE 3, strength LONG 8, breakout NONE 0, volume NONE 6
+  - momentum: המניה מעל ממוצעי 50 ו-200 עם נפח חזק, אבל זו קפיצה אחרי גאפ בשוק שמתנגד ללונג, רחוק מהשיא השנתי, ולכן אין ביטחון מספיק לכניסה.
+  - levels: המחיר כבר רחוק מעל הרמה שנפרצה (161.67), אין טווח צפוף ואין ריטסט, הסטופ הלוגי רחוק מדי והשוק נגד לונגים, ולכן אין עסקה.
+  - news: הקטליזטור כבר מתומחר אחרי קפיצה של יותר מ-5% בנפח גבוה, והשוק נגד לונגים, ולכן אין כניסה.
+  - strength: המניה חזקה בהרבה מ-SPY (+5.24%) עם נפח גבוה, מעל VWAP ו-SMA200 וקטליזטור ברור, ולכן LONG למרות שהשוק נגד, אך עם סטופ הדוק.
+  - breakout: אין טווח פתיחה שהושלם ואין פריצה מעל orHigh, וגם עברו רק 3 נרות, ולכן אין כניסה ל-LONG.
+  - volume: הנפח גבוה והמחיר נע איתו, אבל המניה כבר מתוחה אחרי גאפ וזינוק של יום קודם, השוק נגד לונגים ואין אישור טווח פתיחה, ולכן הביטחון נמוך מהסף של 8.
+  gate: CHTR: PASS
+- 2026-12-08 CMCSA ⚡ PASS · judge PASS 7 · screen 8 · open
+  agents: momentum NONE 4, levels NONE 3, news NONE 4, strength LONG 8, breakout NONE 0, volume LONG 7
+  - momentum: המגמה חיובית אבל המניה בדיוק חזרה מעל ממוצע 200, השוק נגד לונגים והתנועה עדיין מוקדמת, אז אין ביטחון 8 הנדרש.
+  - levels: המחיר כבר רחוק מעל הרמה שנפרצה (prevHigh 25.49) ללא טווח הדוק או ריטסט, והשוק נגד לונגים, ולכן אין כאן כניסה נקייה עם סטופ קרוב.
+  - news: הקטליזטורים (שדרוג של Wolfe ועדכון ההנהלה) כבר גרמו לעלייה חדה של כ-3% עד 4%, השוק נגד לונגים, ולכן אין כאן יתרון ברור לכניסה.
+  - strength: המניה מכה את SPY ב-3.26% עם נפח חריג, שדרוג אנליסט ומגמת עלייה ברורה מעל SMA200, ולכן LONG למרות שוק חלש, עם סטופ הדוק.
+  - breakout: אין עסקה: טווח הפתיחה עדיין לא הושלם, ו-orBreak ריק, ולכן אי אפשר לאשר פריצה.
+  - volume: הווליום גבוה והמחיר עולה איתו, אבל השוק נגד לונגים והסף הנדרש הוא ביטחון 8, לכן הביטחון 7 לא מספיק לעסקה חזקה.
+  judge: החוזק היחסי, הנפח החריג עם שדרוג Wolfe והמגמה מעל SMA200 הם רק שלוש ראיות נפרדות, כי שתי ההצבעות נשענות על אותן עובדות; עם 3 נרות בלבד מהפתיחה, ללא טווח פתיחה מאושר, שוק נגד לונגים והחלטת פד ביום רביעי, הכניסה היא מרדף אחרי גאפ ואינה מגיעה לסף הביטחון 8 הנדרש.
+  gate: CMCSA: PASS
+- 2026-12-08 GFI 🔥 BELOW_TREND · screen 9 · open
 - 2026-12-07 SM 🔥 ⚡ PASS · screen 8 · midday · price by close -1.49% · shadow (simulated): flat -0.53R
   agents: momentum NONE 3, levels NONE 3, news NONE 2, strength NONE 4, breakout NONE 0, volume NONE 4
   - momentum: המניה מתחת לממוצע 50 יום, עדיין בתוך טווח הפתיחה, והשוק נגד לונגים, ולכן אין המשך מגמה ברור.
@@ -180,7 +204,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (1 runs)
+## Today's reports (2 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -209,4 +233,34 @@ ENTG (Entegris, Inc.): premarket +4.75% · JPMorgan Initiates Entegris at Neutra
 GLXY (Galaxy Digital Inc.): premarket +4.44% · Galaxy Digital Insider Bought Shares Worth $2,003,840, According to a Recent SEC Filing
 AVAH (Aveanna Healthcare Holdings Inc): premarket +4.17% · Aveanna Healthcare Holdings (AVAH) Stock Still Looks Cheap Following Its 391% Three Year R
 PGNY (Progyny, Inc.): premarket +3.77% · Progyny, Inc. (PGNY) Hit a 52 Week High, Can the Run Continue?
+```
+
+### 09:40 NY · scan (scan-09:40)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 09:40 NY 2026-12-08 (simulated, sp500)
+🔥 Hot movers: GFI🌐 (volume x4.61, +4.7% from open, gap -2%), ZIM🌐 (volume x4.52, +3.36% from open, gap -1.65%), CRCL🌐 (volume x1.64, +3.31% from open, gap -2.06%)
+
+Screen: GFI🔥🌐 9, CMCSA 8, CHTR 8, ZIM🔥🌐 8, BE 7, ALL 7, GLXY🌐 7, CRCL🔥🌐 7, ANET 6, BX 6, SAIL🌐 6, AMD 5, APP 4, P 4, AVAH🌐 3, APA 2, ENTG🌐 2, PGNY🌐 2
+
+GFI🔥🌐: below trend (price 38.53, EMA20 37.66, VWAP 38.57)
+
+CMCSA: above trend (price 27.05, EMA20 25.58, VWAP 26.62)
+
+CHTR: above trend (price 176.06, EMA20 163.03, VWAP 171.87)
+
+Market: AGAINST_LONG. SPY and QQQ sit below their 50-day and 200-day averages (SPY -1.48% and QQQ -5.39% versus the 200-day), volume is very light (relVol about 0.35), breadth is weak (only 29% of stocks up since open, median change -0.12%), and a possibly larger-than-expected Fed hike is due Wednesday, so the small index gains are not backed by broad participation.
+Breadth: 41% of S&P stocks up today, 29% up since the open, median -0.12%
+
+Market veto, except strong stocks: CMCSA +3.26% vs SPY, CHTR +5.31% vs SPY (judge needs 8).
+
+⚡ CMCSA: PASS
+החוזק היחסי, הנפח החריג עם שדרוג Wolfe והמגמה מעל SMA200 הם רק שלוש ראיות נפרדות, כי שתי ההצבעות נשענות על אותן עובדות; עם 3 נרות בלבד מהפתיחה, ללא טווח פתיחה מאושר, שוק נגד לונגים והחלטת פד ביום רביעי, הכניסה היא מרדף אחרי גאפ ואינה מגיעה לסף הביטחון 8 הנדרש.
+
+⚡ CHTR: PASS
+1 of 6 agents for it
+
+🎯 Near misses: APP (screen score 4 (needs 5)), P (screen score 4 (needs 5)), GFI🔥🌐 (below trend by 0.1%), CHTR (agents for it 1 (needs 2))
+
+Data: snapshot of 510 stocks OK + 63 market-wide movers · Yahoo requests this scan: 43 · newest price 09:40 NY
 ```

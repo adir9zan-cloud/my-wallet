@@ -581,6 +581,58 @@
         "result": "flat",
         "r": 1.03,
         "at": 1796676636
+      },
+      {
+        "date": "2026-12-08",
+        "ts": 1796740841,
+        "symbol": "APP",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 397.97,
+        "stop": 378.05,
+        "target": 437.81,
+        "plan": "standard",
+        "status": "open"
+      },
+      {
+        "date": "2026-12-08",
+        "ts": 1796740838,
+        "symbol": "P",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 108.83,
+        "stop": 101.39,
+        "target": 123.71,
+        "plan": "standard",
+        "status": "open"
+      },
+      {
+        "date": "2026-12-08",
+        "ts": 1796740839,
+        "symbol": "GFI",
+        "src": "hot",
+        "stage": "trend",
+        "check": "below trend by 0.1%",
+        "entry": 38.53,
+        "stop": 37.23,
+        "target": 41.13,
+        "plan": "standard",
+        "status": "open"
+      },
+      {
+        "date": "2026-12-08",
+        "ts": 1796740840,
+        "symbol": "CHTR",
+        "src": "morning",
+        "stage": "agents",
+        "check": "agents for it 1 (needs 2)",
+        "entry": 175.94,
+        "stop": 167.39,
+        "target": 191.9,
+        "plan": "agent",
+        "status": "open"
       }
     ],
     "totals": {

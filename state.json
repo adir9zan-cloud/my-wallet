@@ -1,12 +1,211 @@
 {
   "date": "2026-12-08",
   "slotsDone": [
-    "premarket"
+    "premarket",
+    "scan-09:40"
   ],
-  "aiCalls": 1,
+  "aiCalls": 16,
   "aiLimitHits": 0,
-  "market": null,
-  "memory": {},
+  "market": {
+    "stance": "AGAINST_LONG",
+    "reason": "SPY and QQQ sit below their 50-day and 200-day averages (SPY -1.48% and QQQ -5.39% versus the 200-day), volume is very light (relVol about 0.35), breadth is weak (only 29% of stocks up since open, median change -0.12%), and a possibly larger-than-expected Fed hike is due Wednesday, so the small index gains are not backed by broad participation.",
+    "ts": 1796740841,
+    "breadth": {
+      "stocks": 503,
+      "upTodayPct": 41,
+      "upSinceOpenPct": 29,
+      "medianChangePct": -0.12,
+      "downMoreThan2Pct": 3,
+      "upMoreThan2Pct": 5
+    }
+  },
+  "memory": {
+    "CMCSA": {
+      "ts": 1796740841,
+      "price": 27.05,
+      "decision": {
+        "action": "PASS",
+        "confidence": 7,
+        "entry": 27.05,
+        "stop": 26.23,
+        "target": 28.45,
+        "independent": 3,
+        "reason": "החוזק היחסי, הנפח החריג עם שדרוג Wolfe והמגמה מעל SMA200 הם רק שלוש ראיות נפרדות, כי שתי ההצבעות נשענות על אותן עובדות; עם 3 נרות בלבד מהפתיחה, ללא טווח פתיחה מאושר, שוק נגד לונגים והחלטת פד ביום רביעי, הכניסה היא מרדף אחרי גאפ ואינה מגיעה לסף הביטחון 8 הנדרש.",
+        "agents": [
+          "strength",
+          "volume"
+        ],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 4,
+              "why": "המגמה חיובית אבל המניה בדיוק חזרה מעל ממוצע 200, השוק נגד לונגים והתנועה עדיין מוקדמת, אז אין ביטחון 8 הנדרש.",
+              "evidence": [
+                "Price 27.05 is above sma50 23.36 and sma200 25.43, but only 6.35% above the 200-day",
+                "Gap up 4.23% with relVol 3.27, but price is 3 bars into the session so the move has little follow-th",
+                "Price 27.05 is above vwap 26.62 and open 26.23, but the market is against longs and the stock has co"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "המחיר כבר רחוק מעל הרמה שנפרצה (prevHigh 25.49) ללא טווח הדוק או ריטסט, והשוק נגד לונגים, ולכן אין כאן כניסה נקייה עם סטופ קרוב.",
+              "evidence": [
+                "The price of 27.05 is 1.56 above prevHigh 25.49, about 2.2 ATR, so the breakout has already happened",
+                "There is no retest yet. The nearest levels are the open at 26.23 and VWAP at 26.62, both below price",
+                "The market is against new longs today, so a trade needs confidence 8, and the stock is also 3.13% ab"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 4,
+              "why": "הקטליזטורים (שדרוג של Wolfe ועדכון ההנהלה) כבר גרמו לעלייה חדה של כ-3% עד 4%, השוק נגד לונגים, ולכן אין כאן יתרון ברור לכניסה.",
+              "evidence": [
+                "The stock gapped up 4.23% and is up 3.13% since the open, so the upgrade and the 2027 reset news are",
+                "The market is against new longs; the stock beats SPY by 3.26%, but this setup needs confidence 8",
+                "Price 27.05 is already above VWAP 26.62 and well above the 50-day average 23.36, so the entry is ext"
+              ]
+            },
+            "strength": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 8,
+              "why": "המניה מכה את SPY ב-3.26% עם נפח חריג, שדרוג אנליסט ומגמת עלייה ברורה מעל SMA200, ולכן LONG למרות שוק חלש, עם סטופ הדוק.",
+              "evidence": [
+                "vsSpyPct +3.26: clearly beats SPY since the open",
+                "movePct +3.13 with a 4.23% gap up, holding above the open",
+                "Price 27.05 is 6.35% above SMA200 (25.43) and above SMA50 (23.36)"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 0,
+              "why": "אין עסקה: טווח הפתיחה עדיין לא הושלם, ו-orBreak ריק, ולכן אי אפשר לאשר פריצה.",
+              "evidence": [
+                "barsSinceOpen is 3, below the required 8",
+                "orHigh and orLow are null, so the opening range is not complete",
+                "orBreak is null"
+              ]
+            },
+            "volume": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 7,
+              "why": "הווליום גבוה והמחיר עולה איתו, אבל השוק נגד לונגים והסף הנדרש הוא ביטחון 8, לכן הביטחון 7 לא מספיק לעסקה חזקה.",
+              "evidence": [
+                "relVol 3.27 with price up 3.13% since open, volume confirms move",
+                "Gap up 4.23% and price 27.05 above VWAP 26.62 and open 26.23",
+                "Beats SPY by 3.26%, Wolfe upgrade to Outperform"
+              ]
+            }
+          },
+          "support": 2,
+          "needed": 2,
+          "bear": "**Bear case: the entry is a chase into overhead supply, with the market against it.**\n\nAt 27.05 the stock is up 7.5% from the prior close and 3.1% from the open, already 1.3 ATR above VWAP (26.62) and 3.5 ATR above the 20-day EMA. The upgrade and the UBS news are already priced into a gap on 3.3x volume. It sits just 6% above a flat SMA200 (25.43), and 52-week high is 32.86, so there's little room between here and the prior range.\n\nWith a 0.7 ATR, a fade back to VWAP, or to the gap fill near 25.5, costs more than the likely upside. SPY is weak, and the 30-day correlation is -0.09, so this is a",
+          "judge": {
+            "action": "PASS",
+            "confidence": 7,
+            "reason": "החוזק היחסי, הנפח החריג עם שדרוג Wolfe והמגמה מעל SMA200 הם רק שלוש ראיות נפרדות, כי שתי ההצבעות נשענות על אותן עובדות; עם 3 נרות בלבד מהפתיחה, ללא טווח פתיחה מאושר, שוק נגד לונגים והחלטת פד ביום רביעי, הכניסה היא מרדף אחרי גאפ ואינה מגיעה לסף הביטחון 8 הנדרש."
+          }
+        }
+      }
+    },
+    "CHTR": {
+      "ts": 1796740841,
+      "price": 176.06,
+      "decision": {
+        "action": "PASS",
+        "reason": "1 of 6 agents for it",
+        "agents": [
+          "strength"
+        ],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 4,
+              "why": "המניה מעל ממוצעי 50 ו-200 עם נפח חזק, אבל זו קפיצה אחרי גאפ בשוק שמתנגד ללונג, רחוק מהשיא השנתי, ולכן אין ביטחון מספיק לכניסה.",
+              "evidence": [
+                "Price 175.94 is above SMA50 122.28 and SMA200 155.22, but the stock is 31% below its 52-week high of",
+                "Up 5.11% since the open on relVol 3.47, but the move follows a 4.61% gap and price is 4.07 above the",
+                "Market is against new longs today and the strict threshold is confidence 8; corrSpy30 is -0.01 so SP"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "המחיר כבר רחוק מעל הרמה שנפרצה (161.67), אין טווח צפוף ואין ריטסט, הסטופ הלוגי רחוק מדי והשוק נגד לונגים, ולכן אין עסקה.",
+              "evidence": [
+                "The price of 175.94 is already well above prevHigh 161.67, so the breakout has happened and chasing ",
+                "There was no tight range before the move: the gap was 4.61%, the move 5.11% and relVol 3.47",
+                "The nearest level for a stop is prevHigh 161.67 or the open 167.39, which means a risk of 8 to 14 po"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "הקטליזטור כבר מתומחר אחרי קפיצה של יותר מ-5% בנפח גבוה, והשוק נגד לונגים, ולכן אין כניסה.",
+              "evidence": [
+                "The catalyst (cost cuts, Cox merger savings, Starlink comments) is already priced in: the stock gapp",
+                "Price is 175.94, above VWAP 171.87 and 8.01 above EMA20 163.03, so entry is extended against a 7.98 ",
+                "The market is against new longs today, which requires confidence 8, and the next earnings report is "
+              ]
+            },
+            "strength": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 8,
+              "why": "המניה חזקה בהרבה מ-SPY (+5.24%) עם נפח גבוה, מעל VWAP ו-SMA200 וקטליזטור ברור, ולכן LONG למרות שהשוק נגד, אך עם סטופ הדוק.",
+              "evidence": [
+                "vsSpyPct +5.24: clearly beats SPY since the open",
+                "movePct +5.11 with a 4.61% gap held, and relVol 3.47",
+                "Price 175.94 is above VWAP 171.87 and EMA20 163.03"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 0,
+              "why": "אין טווח פתיחה שהושלם ואין פריצה מעל orHigh, וגם עברו רק 3 נרות, ולכן אין כניסה ל-LONG.",
+              "evidence": [
+                "orBreak is null",
+                "orHigh and orLow are null, so the opening range is not complete",
+                "barsSinceOpen is 3, below the required 8"
+              ]
+            },
+            "volume": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 6,
+              "why": "הנפח גבוה והמחיר נע איתו, אבל המניה כבר מתוחה אחרי גאפ וזינוק של יום קודם, השוק נגד לונגים ואין אישור טווח פתיחה, ולכן הביטחון נמוך מהסף של 8.",
+              "evidence": [
+                "relVol 3.47 with a +5.11% move since the open and a +4.61% gap: volume confirms price",
+                "Price 175.94 is above VWAP 171.87, EMA20 163.03 and SMA200 155.22, and beats SPY by 5.24%",
+                "The market is against new longs today, so the bar is confidence 8"
+              ]
+            }
+          },
+          "support": 1,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
+    }
+  },
   "dayStartEquity": 9990.9,
-  "halted": false
+  "halted": false,
+  "mark": {
+    "ts": 1796740841,
+    "equity": 9990.9,
+    "dayPct": 0
+  }
 }
