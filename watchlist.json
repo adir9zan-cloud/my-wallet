@@ -1,83 +1,89 @@
 {
-  "date": "2026-12-07",
-  "source": "sp500 (503 loaded, 7 chosen by the agent)",
+  "date": "2026-12-08",
+  "source": "sp500 (503 loaded, 10 chosen by the agent)",
   "symbols": [
-    "CRH",
-    "KLAC",
-    "P",
+    "CMCSA",
+    "CHTR",
+    "APP",
     "AMD",
-    "CAT",
-    "JCI",
+    "ANET",
+    "P",
     "BE",
-    "RBLX",
-    "CON",
-    "PRVA",
-    "TCOM",
-    "VERX"
+    "BX",
+    "ALL",
+    "APA",
+    "SAIL",
+    "ENTG",
+    "GLXY",
+    "AVAH",
+    "PGNY"
   ],
   "reasons": {
-    "CRH": "הפער היחיד החיובי ברשימה (+3.2%) עם חדשות על רכישת Karreman באוסטרליה כזרז ברור",
-    "KLAC": "צפי לצמיחה ב-2027 מעל שוק ציוד השבבים ו-backlog גדל; ירידה של 3.2% יכולה להציע כניסה לריבאונד",
-    "P": "צמיחת הכנסות מהיפרסקיילרים וביקוש חזק לאחסון; מורגן סטנלי אופטימי; ירידה של 5.6% מאפשרת ריבאונד",
-    "AMD": "ירידה חדה של 5.8% בעקבות מכירת שבבים רחבה; קריימר רואה בה קנייה; פוטנציאל לריבאונד",
-    "CAT": "ג'יפריז מגדיר נקודת כניסה טובה, והמניה רחוקה מהשיא; ירידה של 3.2% בלי חדשות שליליות ספציפיות",
-    "JCI": "יעד צמיחה ל-2027 ו-backlog של 21 מיליארד דולר בזכות דאטה סנטרים; ירידה מתונה",
-    "BE": "ירידה של 6.8% במניית כוח ל-AI שהובילה בשבוע שעבר; פוטנציאל לריבאונד אך תנודתית מאוד",
-    "RBLX": "🌐 premarket +6.59% · Roblox On Verge Of ‘Major Supply-Side Boom,’ Says BofA – Analyst Raises RBLX Price Target ",
-    "CON": "🌐 premarket +5.43% · CON or MEDP: Which Is the Better Value Stock Right Now?",
-    "PRVA": "🌐 premarket +4.75% · Privia Health Announces $150 Million Share Repurchase Program",
-    "TCOM": "🌐 premarket +4.38% · Trip.com Group Named Among HR Asia \"Best Companies to Work for in Asia 2026\" for Third Con",
-    "VERX": "🌐 premarket +4.12% · What Is The Biggest Threat To Vertex Stock?"
+    "CMCSA": "גאפ חיובי של כ-2.9%, שדרוג ל-Outperform מ-Wolfe ותוכנית איפוס ל-2027 שהוצגה בכנס UBS",
+    "CHTR": "מומנטום אחרי קפיצה של 6% בסגירה, יעד חיסכון של 2 מיליארד דולר וסינרגיות ממיזוג Cox",
+    "APP": "גאפ חיובי, מומנטום חזק בחודש האחרון והמלצת קנייה מ-Stifel",
+    "AMD": "גאפ חיובי של 1.4%, חוזק במגזר השבבים ועסקת Physical AI חדשה",
+    "ANET": "גאפ חיובי של 1.8% ותחזית לכפל הכנסות ה-AI ל-7 מיליארד דולר ב-2027 (שימו לב למכירת מנהל בכיר)",
+    "P": "גאפ חיובי של 2.5%, צמיחה בהכנסות מ-Hyperscalers וביקוש חזק לאחסון ארגוני",
+    "BE": "גאפ חיובי, תנודתיות גבוהה ותשומת לב סביב מרכזי נתונים ל-AI; סיכון גבוה",
+    "BX": "גאפ חיובי של 1.1% והעלאת יעד המחיר ל-146 דולר מ-BofA",
+    "ALL": "גאפ חיובי של 1.8% ומניה פיננסית דפנסיבית לגיוון המגזרים",
+    "APA": "גאפ חיובי קל, מגזר האנרגיה מוסיף גיוון, ורשימות Strong Buy של Zacks",
+    "SAIL": "🌐 premarket +4.84% · earnings just reported · Stock market today: Dow, S&P 500, Nasdaq futures creep higher as chip stocks recover, Fed ",
+    "ENTG": "🌐 premarket +4.75% · JPMorgan Initiates Entegris at Neutral With $155 Price Target",
+    "GLXY": "🌐 premarket +4.44% · Galaxy Digital Insider Bought Shares Worth $2,003,840, According to a Recent SEC Filing",
+    "AVAH": "🌐 premarket +4.17% · Aveanna Healthcare Holdings (AVAH) Stock Still Looks Cheap Following Its 391% Three Year R",
+    "PGNY": "🌐 premarket +3.77% · Progyny, Inc. (PGNY) Hit a 52 Week High, Can the Run Continue?"
   },
   "global": [
     {
-      "symbol": "RBLX",
-      "gap": 6.59,
-      "kept": false,
-      "sector": "Communication Services",
-      "name": "Roblox Corporation",
-      "reason": "premarket +6.59% · Roblox On Verge Of ‘Major Supply-Side Boom,’ Says BofA – Analyst Raises RBLX Price Target "
-    },
-    {
-      "symbol": "CON",
-      "gap": 5.43,
-      "kept": false,
-      "sector": "Health Care",
-      "name": "Concentra Group Holdings Parent",
-      "reason": "premarket +5.43% · CON or MEDP: Which Is the Better Value Stock Right Now?"
-    },
-    {
-      "symbol": "PRVA",
-      "gap": 4.75,
-      "kept": false,
-      "sector": "Health Care",
-      "name": "Privia Health Group, Inc.",
-      "reason": "premarket +4.75% · Privia Health Announces $150 Million Share Repurchase Program"
-    },
-    {
-      "symbol": "TCOM",
-      "gap": 4.38,
-      "kept": false,
-      "sector": "Consumer Discretionary",
-      "name": "Trip.com Group Limited",
-      "reason": "premarket +4.38% · Trip.com Group Named Among HR Asia \"Best Companies to Work for in Asia 2026\" for Third Con"
-    },
-    {
-      "symbol": "VERX",
-      "gap": 4.12,
+      "symbol": "SAIL",
+      "gap": 4.84,
       "kept": false,
       "sector": "Information Technology",
-      "name": "Vertex, Inc.",
-      "reason": "premarket +4.12% · What Is The Biggest Threat To Vertex Stock?"
+      "name": "SailPoint, Inc.",
+      "reason": "premarket +4.84% · earnings just reported · Stock market today: Dow, S&P 500, Nasdaq futures creep higher as chip stocks recover, Fed "
+    },
+    {
+      "symbol": "ENTG",
+      "gap": 4.75,
+      "kept": false,
+      "sector": "Information Technology",
+      "name": "Entegris, Inc.",
+      "reason": "premarket +4.75% · JPMorgan Initiates Entegris at Neutral With $155 Price Target"
+    },
+    {
+      "symbol": "GLXY",
+      "gap": 4.44,
+      "kept": false,
+      "sector": "Financials",
+      "name": "Galaxy Digital Inc.",
+      "reason": "premarket +4.44% · Galaxy Digital Insider Bought Shares Worth $2,003,840, According to a Recent SEC Filing"
+    },
+    {
+      "symbol": "AVAH",
+      "gap": 4.17,
+      "kept": false,
+      "sector": "Health Care",
+      "name": "Aveanna Healthcare Holdings Inc",
+      "reason": "premarket +4.17% · Aveanna Healthcare Holdings (AVAH) Stock Still Looks Cheap Following Its 391% Three Year R"
+    },
+    {
+      "symbol": "PGNY",
+      "gap": 3.77,
+      "kept": false,
+      "sector": "Health Care",
+      "name": "Progyny, Inc.",
+      "reason": "premarket +3.77% · Progyny, Inc. (PGNY) Hit a 52 Week High, Can the Run Continue?"
     }
   ],
   "requested": [],
   "takenRequests": [],
   "sectors": {
-    "RBLX": "Communication Services",
-    "CON": "Health Care",
-    "PRVA": "Health Care",
-    "TCOM": "Consumer Discretionary",
-    "VERX": "Information Technology"
+    "SAIL": "Information Technology",
+    "ENTG": "Information Technology",
+    "GLXY": "Financials",
+    "AVAH": "Health Care",
+    "PGNY": "Health Care"
   }
 }
