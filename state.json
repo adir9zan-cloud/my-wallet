@@ -5,9 +5,10 @@
     "scan-09:40",
     "scan-09:50",
     "scan-10:00",
-    "scan-10:10"
+    "scan-10:10",
+    "scan-10:20"
   ],
-  "aiCalls": 35,
+  "aiCalls": 41,
   "aiLimitHits": 0,
   "market": {
     "stance": "AGAINST_LONG",
@@ -119,84 +120,82 @@
       }
     },
     "CHTR": {
-      "ts": 1796740841,
-      "price": 176.06,
+      "ts": 1796743245,
+      "price": 176.31,
       "decision": {
         "action": "PASS",
-        "reason": "1 of 6 agents for it",
-        "agents": [
-          "strength"
-        ],
+        "reason": "0 of 6 agents for it",
+        "agents": [],
         "votes": {
           "agents": {
             "momentum": {
               "action": "NONE",
               "vote": false,
               "confidence": 4,
-              "why": "המניה מעל ממוצעי 50 ו-200 עם נפח חזק, אבל זו קפיצה אחרי גאפ בשוק שמתנגד ללונג, רחוק מהשיא השנתי, ולכן אין ביטחון מספיק לכניסה.",
+              "why": "המניה מעל הממוצעים אבל עדיין בתוך טווח הפתיחה, השוק נגד לונגים ואין פריצה מאושרת, ולכן אין מספיק ביטחון לכניסה.",
               "evidence": [
-                "Price 175.94 is above SMA50 122.28 and SMA200 155.22, but the stock is 31% below its 52-week high of",
-                "Up 5.11% since the open on relVol 3.47, but the move follows a 4.61% gap and price is 4.07 above the",
-                "Market is against new longs today and the strict threshold is confidence 8; corrSpy30 is -0.01 so SP"
+                "Price 176.3 is above SMA50 122.28 and SMA200 155.22, but 52-week high is 254.11, so it is still far ",
+                "Gap +4.61% and move +5.33% with relVol 3.47, but price is still inside the opening range (orHigh 177",
+                "Market is against new longs today (corrSpy30 -0.01, vsSpy +5.25%); a confidence of 8 is required"
               ]
             },
             "levels": {
               "action": "NONE",
               "vote": false,
-              "confidence": 3,
-              "why": "המחיר כבר רחוק מעל הרמה שנפרצה (161.67), אין טווח צפוף ואין ריטסט, הסטופ הלוגי רחוק מדי והשוק נגד לונגים, ולכן אין עסקה.",
+              "confidence": 4,
+              "why": "אין יציאה נקייה מטווח צר או ריטסט שהחזיק, המחיר כבר רחוק מעל הרמה ועדיין בתוך טווח הפתיחה, והשוק נגד לונגים, ולכן עדיף לא להיכנס.",
               "evidence": [
-                "The price of 175.94 is already well above prevHigh 161.67, so the breakout has happened and chasing ",
-                "There was no tight range before the move: the gap was 4.61%, the move 5.11% and relVol 3.47",
-                "The nearest level for a stop is prevHigh 161.67 or the open 167.39, which means a risk of 8 to 14 po"
+                "Price 176.3 is already above prevHigh 161.67 after a 4.61% gap, so the breakout is extended and ther",
+                "Price is inside the opening range (orHigh 177.37, orLow 166.67), with no breakout confirmed",
+                "Market is against new longs, which requires judge confidence 8"
               ]
             },
             "news": {
               "action": "NONE",
               "vote": false,
               "confidence": 3,
-              "why": "הקטליזטור כבר מתומחר אחרי קפיצה של יותר מ-5% בנפח גבוה, והשוק נגד לונגים, ולכן אין כניסה.",
+              "why": "הקטליזטור כבר מגולם במחיר אחרי זינוק של יותר מ-5% עם נפח גבוה, השוק נגד לונגים, ואין אישור מספיק לכניסה.",
               "evidence": [
-                "The catalyst (cost cuts, Cox merger savings, Starlink comments) is already priced in: the stock gapp",
-                "Price is 175.94, above VWAP 171.87 and 8.01 above EMA20 163.03, so entry is extended against a 7.98 ",
-                "The market is against new longs today, which requires confidence 8, and the next earnings report is "
+                "The stock is already up 5.33% on the day, with a 4.61% gap and relative volume of 3.47, so the catal",
+                "The headlines are the $2B cost cuts and the Cox merger savings, which were already reflected in the ",
+                "The market is against new longs, and the price is inside the opening range at 176.3, near VWAP 174.7"
               ]
             },
             "strength": {
-              "action": "LONG",
-              "vote": true,
-              "confidence": 8,
-              "why": "המניה חזקה בהרבה מ-SPY (+5.24%) עם נפח גבוה, מעל VWAP ו-SMA200 וקטליזטור ברור, ולכן LONG למרות שהשוק נגד, אך עם סטופ הדוק.",
+              "action": "NONE",
+              "vote": false,
+              "confidence": 6,
+              "why": "המניה חזקה בבירור מול SPY ובמגמת עלייה, אך היא עדיין בתוך טווח הפתיחה, כבר ממתחת ל-5% עלייה, והשוק נגד לונגים, ולכן אין ביטחון של 8 לכניסה.",
               "evidence": [
-                "vsSpyPct +5.24: clearly beats SPY since the open",
-                "movePct +5.11 with a 4.61% gap held, and relVol 3.47",
-                "Price 175.94 is above VWAP 171.87 and EMA20 163.03"
+                "vsSpyPct +5.25 and relVol 3.47 show a clear catalyst-driven lead over SPY",
+                "Price is 13.58% above SMA200 and above VWAP (174.72) and EMA20 (170.22)",
+                "Price is still inside the opening range (high 177.37), with no breakout"
               ]
             },
             "breakout": {
               "action": "NONE",
               "vote": false,
               "confidence": 0,
-              "why": "אין טווח פתיחה שהושלם ואין פריצה מעל orHigh, וגם עברו רק 3 נרות, ולכן אין כניסה ל-LONG.",
+              "why": "המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל orHigh, ולכן אין כניסה ללונג.",
               "evidence": [
-                "orBreak is null",
-                "orHigh and orLow are null, so the opening range is not complete",
-                "barsSinceOpen is 3, below the required 8"
+                "orBreak is inside, not above",
+                "price 176.3 is below orHigh 177.37",
+                "market is against longs today"
               ]
             },
             "volume": {
               "action": "NONE",
               "vote": false,
-              "confidence": 6,
-              "why": "הנפח גבוה והמחיר נע איתו, אבל המניה כבר מתוחה אחרי גאפ וזינוק של יום קודם, השוק נגד לונגים ואין אישור טווח פתיחה, ולכן הביטחון נמוך מהסף של 8.",
+              "confidence": 5,
+              "why": "הנפח גבוה והמחיר עולה איתו, אבל השוק נגד לונגים, המחיר עדיין בתוך טווח הפתיחה ואין ביטחון 8, ולכן אין כניסה.",
               "evidence": [
-                "relVol 3.47 with a +5.11% move since the open and a +4.61% gap: volume confirms price",
-                "Price 175.94 is above VWAP 171.87, EMA20 163.03 and SMA200 155.22, and beats SPY by 5.24%",
-                "The market is against new longs today, so the bar is confidence 8"
+                "relVol 3.47 with price up 5.33% since open supports the move",
+                "Gap +4.61% and the price is above VWAP 174.72, but still inside the opening range (high 177.37)",
+                "Market is against new longs; the stock is up 5.25% vs SPY, but a trade needs confidence 8"
               ]
             }
           },
-          "support": 1,
+          "support": 0,
           "needed": 2,
           "bear": null,
           "judge": null
@@ -458,7 +457,7 @@
   "dayStartEquity": 9990.9,
   "halted": false,
   "mark": {
-    "ts": 1796742647,
+    "ts": 1796743246,
     "equity": 9990.9,
     "dayPct": 0
   }

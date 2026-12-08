@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-08 10:10 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-08 10:20 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1
 This week: -0.09% · SPY -2.56%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 35 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 41 AI calls
 
 ## Open positions (0)
 none
@@ -48,7 +48,16 @@ Lessons:
 - all time, trend: 4 graded, 1 would have won, 3 lost, average -0.46R
 - all time, agents: 1 graded, 0 would have won, 1 lost, average -1R
 
-## Last 33 decisions (newest first)
+## Last 34 decisions (newest first)
+- 2026-12-08 CHTR ⚡ PASS · screen 8 · open
+  agents: momentum NONE 4, levels NONE 4, news NONE 3, strength NONE 6, breakout NONE 0, volume NONE 5
+  - momentum: המניה מעל הממוצעים אבל עדיין בתוך טווח הפתיחה, השוק נגד לונגים ואין פריצה מאושרת, ולכן אין מספיק ביטחון לכניסה.
+  - levels: אין יציאה נקייה מטווח צר או ריטסט שהחזיק, המחיר כבר רחוק מעל הרמה ועדיין בתוך טווח הפתיחה, והשוק נגד לונגים, ולכן עדיף לא להיכנס.
+  - news: הקטליזטור כבר מגולם במחיר אחרי זינוק של יותר מ-5% עם נפח גבוה, השוק נגד לונגים, ואין אישור מספיק לכניסה.
+  - strength: המניה חזקה בבירור מול SPY ובמגמת עלייה, אך היא עדיין בתוך טווח הפתיחה, כבר ממתחת ל-5% עלייה, והשוק נגד לונגים, ולכן אין ביטחון של 8 לכניסה.
+  - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל orHigh, ולכן אין כניסה ללונג.
+  - volume: הנפח גבוה והמחיר עולה איתו, אבל השוק נגד לונגים, המחיר עדיין בתוך טווח הפתיחה ואין ביטחון 8, ולכן אין כניסה.
+  gate: CHTR: PASS
 - 2026-12-08 SNOW 🔥 ⚡ PASS · screen 9 · open
   agents: momentum NONE 4, levels NONE 4, news NONE 3, strength NONE 5, breakout NONE 0, volume NONE 2
   - momentum: המחיר עדיין מתחת לממוצע 50 יום, אין פריצה של טווח הפתיחה ואין נפח חריג, והשוק נגד לונגים, ולכן אין כאן המשך מגמה נקי.
@@ -236,7 +245,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (5 runs)
+## Today's reports (6 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -369,4 +378,26 @@ Market veto, except strong stocks: SNOW🔥🌐 +4.57% vs SPY (judge needs 8).
 0 of 6 agents for it
 
 Data: snapshot of 510 stocks OK + 63 market-wide movers · Yahoo requests this scan: 16 · newest price 10:10 NY
+```
+
+### 10:20 NY · scan (scan-10:20)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 10:20 NY 2026-12-08 (simulated, sp500)
+🔥 Hot movers: BAH🌐 (volume x2.3, +3.23% from open, gap 2.02%), GFI🌐 (volume x3.8, +1.1% from open, gap 1.54%), ATEN🌐 (volume x2.85, +5.67% from open, gap 0.52%)
+
+Screen: CMCSA 8, CHTR 8, BAH🔥🌐 8, ATEN🔥🌐 7, AMD 6, SAIL🌐 6, GLXY🌐 6, GFI🔥🌐 6, BE 5, APP 4, P 4, AVAH🌐 4, ANET 3, BX 3, ALL 2, APA 2, ENTG🌐 2, PGNY🌐 2
+
+CMCSA: above trend (price 27.02, EMA20 26.37, VWAP 26.85)
+
+CHTR: above trend (price 176.31, EMA20 170.22, VWAP 174.72)
+
+Market (view from 10 min ago): AGAINST_LONG. SPY and QQQ sit below their 50-day SMAs and inside the opening range, with price under VWAP and low relative volume; breadth is weak (36% of stocks up, median -0.3%), and a Fed hike is due Wednesday, so the market does not support new longs.
+
+Market veto, except strong stocks: CHTR +5.25% vs SPY (judge needs 8).
+
+⚡ CHTR: PASS
+0 of 6 agents for it
+
+Data: snapshot of 510 stocks OK + 63 market-wide movers · Yahoo requests this scan: 15 · newest price 10:20 NY
 ```
