@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-08 13:30 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-08 14:00 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1
 This week: -0.09% · SPY -2.56%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 117 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 132 AI calls
 
 ## Open positions (0)
 none
@@ -49,11 +49,31 @@ Lessons:
 - BAH 🔥 · below trend by 0.14% · plan 110.71/108.01/116.11 (standard) · open
 - GLXY 🌐 · screen score 6 (needs 7) · plan 9.7/8.66/11.77 (standard) · open
 - ATEN 🔥 · screen score 6 (needs 7) · plan 40.82/39.3/43.87 (standard) · open
+- MOD 🔥 · agents for it 1 (needs 2) · plan 206.28/198.86/220.45 (agent) · open
 - all time, screen: 22 graded, 11 would have won, 11 lost, average -0.08R
 - all time, trend: 4 graded, 1 would have won, 3 lost, average -0.46R
 - all time, agents: 1 graded, 0 would have won, 1 lost, average -1R
 
 ## Last 40 decisions (newest first)
+- 2026-12-08 T 🔥 PASS · judge PASS 4 · screen 9 · midday
+  agents: momentum NONE 7, levels NONE 3, news NONE 2, strength NONE 7, breakout LONG 6, volume LONG 6
+  - momentum: המניה מתחת לממוצע 200 יום והעלייה היא רק ריבאונד אחרי גאפ למטה, ולכן זו לא המשכיות מגמה ואין כניסה.
+  - levels: המחיר התאושש חזק מהגאפ אבל נתקע מתחת להתנגדות 22.95-22.98 ובדיוק על ה-sma50, אין פריצה אחרי טווח צר ואין ריטסט נקי, ולכן אין כניסה.
+  - news: אין חדשה חשובה שהמחיר עוד לא הגיב אליה: הכותרת על התקשורת כבר גרמה לתנועה של כ-4%, והדוחות הבאים רחוקים.
+  - strength: המניה חזקה בהרבה מ-SPY היום, אבל היא נמצאת 7.2% מתחת ל-SMA200 ולכן אין מגמת עלייה, ולכן לא נכנסים ל-LONG.
+  - breakout: המחיר פרץ מעל גבוה טווח הפתיחה אחרי 55 נרות, עם נפח חריג וחוזק מעל VWAP, והסטופ בגבוה הטווח קטן מרוחב הטווח.
+  - volume: נפח חריג פי 3.34 יחד עם עלייה של 4% מהפתיחה ומעל VWAP ופריצת טווח הפתיחה תומכים בעסקת לונג, אך המחיר עדיין מתחת ל-SMA200 ולסגירה הקודמת ולכן הביטחון בינוני.
+  judge: שני הקולות נשענים על אותן עובדות (פריצת טווח הפתיחה, VWAP ונפח חריג), ולכן יש בפועל רק שתי ראיות עצמאיות, כלומר המבנה הטכני והנפח יחד עם החוזק היחסי, בעוד שהמחיר כבר עלה כ-1.6 ATR מהפתיחה, הסגירה הקודמת ב-22.98 חוסמת ממש מעל הכניסה, הזרז הוא ראלי סימפתיה של מתחרים על רקע אמירה שלילית של המנכ"ל, והשוק ניטרלי מתחת לממוצעים ארוכים, ולכן יחס הסיכוי לסיכון אינו מצדיק רדיפה אחרי המהלך.
+  gate: T: PASS
+- 2026-12-08 MOD 🔥 PASS · screen 10 · midday
+  agents: momentum NONE 3, levels NONE 7, news NONE 7, strength NONE 7, breakout NONE 3, volume LONG 6
+  - momentum: המחיר עדיין מתחת לממוצע 200 והרחק מהשיא השנתי, ולכן זו קפיצה מונעת חדשות ולא המשך מגמה עולה נקי.
+  - levels: המחיר עדיין מתחת לרמת ההתנגדות 209.51 ול-sma200, אחרי עלייה חדה בלי טווח צר או ריטסט, ולכן אין כניסה נקייה.
+  - news: הידיעה המרכזית (עסקת סמסונג) כבר גרמה לזינוק חד במחיר, והמחיר נמצא מתחת להתנגדות של SMA200, ולכן אין יתרון נקי להיכנס עכשיו.
+  - strength: המניה מנצחת בבירור את SPY היום, אבל היא נמצאת מתחת לממוצע 200 ולכן אין מגמת עלייה ברורה, ולכן לא נכנסים לונג.
+  - breakout: הפריצה אמנם תקפה, אבל המחיר מתוח רחוק מעל ה-orHigh והתנגדות קרובה (SMA200 ו-prevHigh) יוצרת יחס סיכון-סיכוי גרוע, ולכן אין כניסה.
+  - volume: יש נפח חריג (2.36x) יחד עם תנועה חזקה באותו כיוון מעל VWAP ומעל טווח הפתיחה, ולכן זה תומך בלונג, אבל ההתנגדות ב-SMA200 וב-209.5 קרובה ולכן הביטחון בינוני.
+  gate: MOD: PASS
 - 2026-12-08 SAIL 🌐 ⚡ PASS · screen 9 · midday
   agents: momentum NONE 5, levels NONE 4, news NONE 4, strength NONE 4, breakout NONE 0, volume NONE 6
   - momentum: המגמה חזקה אבל המחיר עדיין בתוך טווח הפתיחה, קרוב להתנגדות, והשוק נגד לונגים, ולכן אין כניסה ברורה כרגע.
@@ -308,14 +328,12 @@ Lessons:
   - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל orHigh, וגם השוק נגד פוזיציות לונג, ולכן אין עסקה.
   - volume: הנפח גבוה והמחיר עולה, אבל זה בעיקר סגירת גאפ למטה, המחיר עדיין בתוך טווח הפתיחה והשוק נגד לונגים, ולכן אין ביטחון מספיק לעסקה.
   gate: VEEV: PASS
-- 2026-12-04 CGON 🌐 BELOW_TREND · screen 6 · late · price by close -0.18%
-- 2026-12-04 SNDK 🔥 BELOW_TREND · screen 8 · late · price by close -1.58%
 
 ## Last trades
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (16 runs)
+## Today's reports (17 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -732,4 +750,30 @@ Market veto, except strong stocks: SAIL🌐 +4.48% vs SPY, MOD🔥🌐 +5.44% vs
 0 of 6 agents for it
 
 Data: snapshot of 510 stocks OK + 66 market-wide movers · Yahoo requests this scan: 9 · newest price 13:30 NY
+```
+
+### 14:00 NY · scan (scan-14:00)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 14:00 NY 2026-12-08 (simulated, sp500)
+🔥 Hot movers: MOD🌐 (volume x2.13, +6.65% from open, gap 2.31%), T (volume x1.53, +4.05% from open, gap -4.83%), BAH🌐 (volume x2.04, +1.65% from open, gap 2.02%)
+
+Screen (midday: needs 7+): MOD🔥🌐 10, T🔥 9, APP 8, BAH🔥🌐 8, CHTR 7, SAIL🌐 7, CMCSA 6, GLXY🌐 5, AMD 4, P 4, BE 4, ANET 3, BX 3, ENTG🌐 3, AVAH🌐 3, PGNY🌐 3, ALL 2, APA 2
+
+MOD🔥🌐: above trend (price 206.28, EMA20 204.58, VWAP 198.86)
+
+T🔥: above trend (price 22.76, EMA20 22.73, VWAP 22.43)
+
+Market: NEUTRAL. SPY and QQQ are slightly up, above VWAP and EMA20 and inside the opening range, but both sit below their 50-day averages (SPY is also below its 200-day), and breadth is mixed-to-weak (43% of stocks up, median change -0.23%), so the data neither supports nor rules out new longs.
+Breadth: 43% of S&P stocks up today, 42% up since the open, median -0.23%
+
+🔥🌐 MOD: PASS
+1 of 6 agents for it
+
+🔥 T: PASS
+שני הקולות נשענים על אותן עובדות (פריצת טווח הפתיחה, VWAP ונפח חריג), ולכן יש בפועל רק שתי ראיות עצמאיות, כלומר המבנה הטכני והנפח יחד עם החוזק היחסי, בעוד שהמחיר כבר עלה כ-1.6 ATR מהפתיחה, הסגירה הקודמת ב-22.98 חוסמת ממש מעל הכניסה, הזרז הוא ראלי סימפתיה של מתחרים על רקע אמירה שלילית של המנכ"ל, והשוק ניטרלי מתחת לממוצעים ארוכים, ולכן יחס הסיכוי לסיכון אינו מצדיק רדיפה אחרי המהלך.
+
+🎯 Near misses: MOD🔥🌐 (agents for it 1 (needs 2))
+
+Data: snapshot of 510 stocks OK + 64 market-wide movers · Yahoo requests this scan: 19 · newest price 14:00 NY
 ```

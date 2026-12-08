@@ -737,6 +737,19 @@
         "target": 43.87,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-08",
+        "ts": 1796756441,
+        "symbol": "MOD",
+        "src": "hot",
+        "stage": "agents",
+        "check": "agents for it 1 (needs 2)",
+        "entry": 206.28,
+        "stop": 198.86,
+        "target": 220.45,
+        "plan": "agent",
+        "status": "open"
       }
     ],
     "totals": {
