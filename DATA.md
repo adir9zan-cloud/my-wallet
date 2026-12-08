@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-08 11:01 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-08 11:20 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1
 This week: -0.09% · SPY -2.56%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 70 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 77 AI calls
 
 ## Open positions (0)
 none
@@ -45,11 +45,21 @@ Lessons:
 - SAIL 🌐 · agents for it 1 (needs 2) · plan 26.42/25.56/27.86 (agent) · open
 - ANET · screen score 4 (needs 5) · plan 194.12/184.54/213.28 (standard) · open
 - CMCSA · below trend by 0.07% · plan 26.84/26.32/27.89 (standard) · open
+- BE · screen score 4 (needs 5) · plan 182.64/166.48/214.96 (standard) · open
 - all time, screen: 22 graded, 11 would have won, 11 lost, average -0.08R
 - all time, trend: 4 graded, 1 would have won, 3 lost, average -0.46R
 - all time, agents: 1 graded, 0 would have won, 1 lost, average -1R
 
-## Last 39 decisions (newest first)
+## Last 40 decisions (newest first)
+- 2026-12-08 CMCSA ⚡ PASS · screen 8 · late-morning
+  agents: momentum NONE 4, levels NONE 4, news NONE 3, strength NONE 5, breakout NONE 0, volume NONE 5
+  - momentum: המסחר נגד השוק, המחיר עדיין בתוך טווח הפתיחה ללא פריצה, והמניה רחוקה מהשיא השנתי, ולכן אין המשך מגמה ברור ברמת ביטחון 8.
+  - levels: אין כאן פריצה נקייה או ריטסט של רמה, המחיר כבר רחוק מעל הרמות והשוק נגד לונגים, ולכן עדיף לא להיכנס.
+  - news: הקטליזטור (שדרוג של Wolfe) כבר תומחר בגאפ ובעלייה של כ-3%, המחיר בתוך טווח הפתיחה והשוק נגד לונגים, ולכן אין יתרון מספיק.
+  - strength: המניה חזקה מול SPY, אבל המגמה לא נקייה (SMA50 מתחת ל-SMA200), אין פריצה מעל טווח הפתיחה והשוק נגד לונגים, ולכן אין ביטחון מספיק.
+  - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל 27.18, והשוק נגד לונגים, ולכן אין עסקה.
+  - volume: הנפח והמחיר תומכים זה בזה, אבל המניה עדיין בתוך טווח הפתיחה, כבר מתוחה אחרי גאפ ותנועה, והשוק נגד לונגים, ולכן אין ביטחון מספיק לעסקה.
+  gate: CMCSA: PASS
 - 2026-12-08 CHTR ⚡ PASS · screen 8 · late-morning
   agents: momentum NONE 4, levels NONE 4, news NONE 3, strength NONE 6, breakout NONE 0, volume NONE 4
   - momentum: המניה מעל הממוצעים אך עדיין בתוך טווח הפתיחה, רחוקה מאוד מ-SMA50, השוק נגד לונגים והביטחון נמוך מ-8, ולכן אין כניסה.
@@ -285,7 +295,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (10 runs)
+## Today's reports (11 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -539,4 +549,32 @@ Market veto, except strong stocks: CHTR +5.8% vs SPY (judge needs 8).
 0 of 6 agents for it
 
 Data: snapshot of 510 stocks OK + 60 market-wide movers · Yahoo requests this scan: 13 · newest price 11:01 NY
+```
+
+### 11:20 NY · scan (scan-11:20)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 11:20 NY 2026-12-08 (simulated, sp500)
+🔥 Hot movers: BAH🌐 (volume x2.42, +3.09% from open, gap 2.02%), ATEN🌐 (volume x2.48, +6.73% from open, gap 0.52%), CNM🌐 (volume x2.3, +3.76% from open, gap -0.21%)
+
+Screen: SAIL🌐 9, CMCSA 8, CHTR 8, BAH🔥🌐 8, APP 7, ATEN🔥🌐 7, GLXY🌐 6, CNM🔥🌐 6, AMD 5, P 4, BE 4, AVAH🌐 4, ANET 3, BX 3, ENTG🌐 3, ALL 2, APA 2, PGNY🌐 2
+
+SAIL🌐: above trend (price 26.29, EMA20 25.94, VWAP 25.82)
+
+CMCSA: above trend (price 27.05, EMA20 26.77, VWAP 26.87)
+
+Market: AGAINST_LONG. SPY and QQQ are both below their 50- and 200-day SMAs, trading below VWAP and the opening range, and breadth is weak (34% of stocks up, median -0.43%, more big decliners than big gainers), with a possibly larger-than-expected Fed hike due tomorrow.
+Breadth: 34% of S&P stocks up today, 39% up since the open, median -0.43%
+
+Market veto, except strong stocks: SAIL🌐 +4.05% vs SPY, CMCSA +3.49% vs SPY (judge needs 8).
+
+🌐 ⚡ SAIL: PASS (verdict from the last 30 min)
+הדוח החזק, הנפח החריג והחוזק היחסי אמיתיים, אבל הפריצה מעל טווח הפתיחה שולית (0.06$). ההתנגדות ב-27.35 וב-27.86 קרובה ונותנת יחס סיכוי-סיכון חלש (כ-0.7$ רווח מול כ-1$ סיכון עד VWAP), והשוק נגד לונגים עם סיכון אירוע של הפד, כך שאין כאן ביטחון 8.
+
+⚡ CMCSA: PASS
+0 of 6 agents for it
+
+🎯 Near misses: BE (screen score 4 (needs 5))
+
+Data: snapshot of 510 stocks OK + 63 market-wide movers · Yahoo requests this scan: 17 · newest price 11:20 NY
 ```

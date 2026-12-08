@@ -10,116 +10,105 @@
     "scan-10:30",
     "scan-10:40",
     "scan-10:50",
-    "scan-11:00"
+    "scan-11:00",
+    "scan-11:20"
   ],
-  "aiCalls": 70,
+  "aiCalls": 77,
   "aiLimitHits": 0,
   "market": {
     "stance": "AGAINST_LONG",
-    "reason": "SPY and QQQ trade below their 50-day and 200-day SMAs and below VWAP, SPY has broken below its opening range, breadth is weak (only 36% of stocks up, median -0.37%), and a possible larger Fed hike on Wednesday adds event risk.",
-    "ts": 1796744452,
+    "reason": "SPY and QQQ are both below their 50- and 200-day SMAs, trading below VWAP and the opening range, and breadth is weak (34% of stocks up, median -0.43%, more big decliners than big gainers), with a possibly larger-than-expected Fed hike due tomorrow.",
+    "ts": 1796746846,
     "breadth": {
       "stocks": 503,
-      "upTodayPct": 36,
-      "upSinceOpenPct": 41,
-      "medianChangePct": -0.37,
-      "downMoreThan2Pct": 8,
-      "upMoreThan2Pct": 7
+      "upTodayPct": 34,
+      "upSinceOpenPct": 39,
+      "medianChangePct": -0.43,
+      "downMoreThan2Pct": 12,
+      "upMoreThan2Pct": 6
     }
   },
   "memory": {
     "CMCSA": {
-      "ts": 1796740841,
+      "ts": 1796746846,
       "price": 27.05,
       "decision": {
         "action": "PASS",
-        "confidence": 7,
-        "entry": 27.05,
-        "stop": 26.23,
-        "target": 28.45,
-        "independent": 3,
-        "reason": "החוזק היחסי, הנפח החריג עם שדרוג Wolfe והמגמה מעל SMA200 הם רק שלוש ראיות נפרדות, כי שתי ההצבעות נשענות על אותן עובדות; עם 3 נרות בלבד מהפתיחה, ללא טווח פתיחה מאושר, שוק נגד לונגים והחלטת פד ביום רביעי, הכניסה היא מרדף אחרי גאפ ואינה מגיעה לסף הביטחון 8 הנדרש.",
-        "agents": [
-          "strength",
-          "volume"
-        ],
+        "reason": "0 of 6 agents for it",
+        "agents": [],
         "votes": {
           "agents": {
             "momentum": {
               "action": "NONE",
               "vote": false,
               "confidence": 4,
-              "why": "המגמה חיובית אבל המניה בדיוק חזרה מעל ממוצע 200, השוק נגד לונגים והתנועה עדיין מוקדמת, אז אין ביטחון 8 הנדרש.",
+              "why": "המסחר נגד השוק, המחיר עדיין בתוך טווח הפתיחה ללא פריצה, והמניה רחוקה מהשיא השנתי, ולכן אין המשך מגמה ברור ברמת ביטחון 8.",
               "evidence": [
-                "Price 27.05 is above sma50 23.36 and sma200 25.43, but only 6.35% above the 200-day",
-                "Gap up 4.23% with relVol 3.27, but price is 3 bars into the session so the move has little follow-th",
-                "Price 27.05 is above vwap 26.62 and open 26.23, but the market is against longs and the stock has co"
+                "Price 27.05 is above SMA50 (23.36) and SMA200 (25.43), but only 6.35% above the 200-day, and the 200",
+                "Gap up 4.23% with relVol 2.59, but price is still inside the opening range (27.18 high / 26.12 low),",
+                "Market is against new longs today; stock is far below its 52-week high of 32.86, so this is not a cl"
               ]
             },
             "levels": {
               "action": "NONE",
               "vote": false,
-              "confidence": 3,
-              "why": "המחיר כבר רחוק מעל הרמה שנפרצה (prevHigh 25.49) ללא טווח הדוק או ריטסט, והשוק נגד לונגים, ולכן אין כאן כניסה נקייה עם סטופ קרוב.",
+              "confidence": 4,
+              "why": "אין כאן פריצה נקייה או ריטסט של רמה, המחיר כבר רחוק מעל הרמות והשוק נגד לונגים, ולכן עדיף לא להיכנס.",
               "evidence": [
-                "The price of 27.05 is 1.56 above prevHigh 25.49, about 2.2 ATR, so the breakout has already happened",
-                "There is no retest yet. The nearest levels are the open at 26.23 and VWAP at 26.62, both below price",
-                "The market is against new longs today, so a trade needs confidence 8, and the stock is also 3.13% ab"
+                "Price 27.05 is already 1.56 above prevHigh 25.49 after a 4.23% gap, so the breakout is extended and ",
+                "Price is inside the opening range (orHigh 27.18, orLow 26.12), with no clean break",
+                "The market is against new longs and this setup needs confidence 8"
               ]
             },
             "news": {
               "action": "NONE",
               "vote": false,
-              "confidence": 4,
-              "why": "הקטליזטורים (שדרוג של Wolfe ועדכון ההנהלה) כבר גרמו לעלייה חדה של כ-3% עד 4%, השוק נגד לונגים, ולכן אין כאן יתרון ברור לכניסה.",
+              "confidence": 3,
+              "why": "הקטליזטור (שדרוג של Wolfe) כבר תומחר בגאפ ובעלייה של כ-3%, המחיר בתוך טווח הפתיחה והשוק נגד לונגים, ולכן אין יתרון מספיק.",
               "evidence": [
-                "The stock gapped up 4.23% and is up 3.13% since the open, so the upgrade and the 2027 reset news are",
-                "The market is against new longs; the stock beats SPY by 3.26%, but this setup needs confidence 8",
-                "Price 27.05 is already above VWAP 26.62 and well above the 50-day average 23.36, so the entry is ext"
+                "Wolfe upgrade to Outperform is a real catalyst, but the stock already gapped +4.23% and moved +3.13%",
+                "Price 27.05 is inside the opening range (orHigh 27.18), with no breakout",
+                "Market is against new longs, which requires confidence 8; the M&A speculation headline is only specu"
               ]
             },
             "strength": {
-              "action": "LONG",
-              "vote": true,
-              "confidence": 8,
-              "why": "המניה מכה את SPY ב-3.26% עם נפח חריג, שדרוג אנליסט ומגמת עלייה ברורה מעל SMA200, ולכן LONG למרות שוק חלש, עם סטופ הדוק.",
+              "action": "NONE",
+              "vote": false,
+              "confidence": 5,
+              "why": "המניה חזקה מול SPY, אבל המגמה לא נקייה (SMA50 מתחת ל-SMA200), אין פריצה מעל טווח הפתיחה והשוק נגד לונגים, ולכן אין ביטחון מספיק.",
               "evidence": [
-                "vsSpyPct +3.26: clearly beats SPY since the open",
-                "movePct +3.13 with a 4.23% gap up, holding above the open",
-                "Price 27.05 is 6.35% above SMA200 (25.43) and above SMA50 (23.36)"
+                "vsSpyPct +3.49 clearly beats SPY, with relVol 2.59 and an analyst upgrade",
+                "Price 27.05 is 6.35% above SMA200 but sma50 23.36 is still below sma200 25.43, so the uptrend is not",
+                "Price is inside the opening range (orHigh 27.18) with no breakout, and the market is against new lon"
               ]
             },
             "breakout": {
               "action": "NONE",
               "vote": false,
               "confidence": 0,
-              "why": "אין עסקה: טווח הפתיחה עדיין לא הושלם, ו-orBreak ריק, ולכן אי אפשר לאשר פריצה.",
+              "why": "המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל 27.18, והשוק נגד לונגים, ולכן אין עסקה.",
               "evidence": [
-                "barsSinceOpen is 3, below the required 8",
-                "orHigh and orLow are null, so the opening range is not complete",
-                "orBreak is null"
+                "orBreak is inside: price 27.05 is below orHigh 27.18",
+                "barsSinceOpen 23 satisfies the minimum of 8, but there is no breakout",
+                "Market is against new longs, so a judge confidence of 8 is required"
               ]
             },
             "volume": {
-              "action": "LONG",
-              "vote": true,
-              "confidence": 7,
-              "why": "הווליום גבוה והמחיר עולה איתו, אבל השוק נגד לונגים והסף הנדרש הוא ביטחון 8, לכן הביטחון 7 לא מספיק לעסקה חזקה.",
+              "action": "NONE",
+              "vote": false,
+              "confidence": 5,
+              "why": "הנפח והמחיר תומכים זה בזה, אבל המניה עדיין בתוך טווח הפתיחה, כבר מתוחה אחרי גאפ ותנועה, והשוק נגד לונגים, ולכן אין ביטחון מספיק לעסקה.",
               "evidence": [
-                "relVol 3.27 with price up 3.13% since open, volume confirms move",
-                "Gap up 4.23% and price 27.05 above VWAP 26.62 and open 26.23",
-                "Beats SPY by 3.26%, Wolfe upgrade to Outperform"
+                "relVol 2.59 with a gap of +4.23% and a move since the open of +3.13%, all in the same direction",
+                "Price 27.05 is above VWAP 26.87 and EMA20 26.77, but still inside the opening range (high 27.18)",
+                "The market is against longs today, which requires confidence 8, and the stock is already extended: a"
               ]
             }
           },
-          "support": 2,
+          "support": 0,
           "needed": 2,
-          "bear": "**Bear case: the entry is a chase into overhead supply, with the market against it.**\n\nAt 27.05 the stock is up 7.5% from the prior close and 3.1% from the open, already 1.3 ATR above VWAP (26.62) and 3.5 ATR above the 20-day EMA. The upgrade and the UBS news are already priced into a gap on 3.3x volume. It sits just 6% above a flat SMA200 (25.43), and 52-week high is 32.86, so there's little room between here and the prior range.\n\nWith a 0.7 ATR, a fade back to VWAP, or to the gap fill near 25.5, costs more than the likely upside. SPY is weak, and the 30-day correlation is -0.09, so this is a",
-          "judge": {
-            "action": "PASS",
-            "confidence": 7,
-            "reason": "החוזק היחסי, הנפח החריג עם שדרוג Wolfe והמגמה מעל SMA200 הם רק שלוש ראיות נפרדות, כי שתי ההצבעות נשענות על אותן עובדות; עם 3 נרות בלבד מהפתיחה, ללא טווח פתיחה מאושר, שוק נגד לונגים והחלטת פד ביום רביעי, הכניסה היא מרדף אחרי גאפ ואינה מגיעה לסף הביטחון 8 הנדרש."
-          }
+          "bear": null,
+          "judge": null
         }
       }
     },
@@ -569,7 +558,7 @@
   "dayStartEquity": 9990.9,
   "halted": false,
   "mark": {
-    "ts": 1796745666,
+    "ts": 1796746846,
     "equity": 9990.9,
     "dayPct": 0
   }
