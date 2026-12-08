@@ -12,98 +12,103 @@
   "combos": [],
   "votes": {
     "momentum": {
-      "n": 1,
+      "n": 2,
       "hit": 0,
-      "avgRet": -1.53
+      "avgRet": -1.85
     },
     "strength": {
-      "n": 1,
+      "n": 8,
+      "hit": 38,
+      "avgRet": -0.22
+    },
+    "breakout": {
+      "n": 4,
       "hit": 0,
-      "avgRet": -1.53
+      "avgRet": -1.09
     },
     "volume": {
-      "n": 1,
-      "hit": 0,
-      "avgRet": -3.73
+      "n": 9,
+      "hit": 11,
+      "avgRet": -0.86
     }
   },
   "calls": {
     "momentum": {
-      "longN": 2,
+      "longN": 3,
       "longRight": 0,
-      "noneN": 11,
-      "noneMissed": 2,
+      "noneN": 32,
+      "noneMissed": 14,
       "longPct": 0,
-      "noneMissedPct": 18,
-      "acc": 41
+      "noneMissedPct": 44,
+      "acc": 28
     },
     "levels": {
       "longN": 0,
       "longRight": 0,
-      "noneN": 13,
-      "noneMissed": 2,
+      "noneN": 35,
+      "noneMissed": 14,
       "longPct": null,
-      "noneMissedPct": 15,
+      "noneMissedPct": 40,
       "acc": null
     },
     "news": {
       "longN": 0,
       "longRight": 0,
-      "noneN": 13,
-      "noneMissed": 2,
+      "noneN": 35,
+      "noneMissed": 14,
       "longPct": null,
-      "noneMissedPct": 15,
+      "noneMissedPct": 40,
       "acc": null
     },
     "strength": {
-      "longN": 2,
-      "longRight": 0,
-      "noneN": 11,
-      "noneMissed": 2,
-      "longPct": 0,
-      "noneMissedPct": 18,
-      "acc": 41
+      "longN": 9,
+      "longRight": 3,
+      "noneN": 26,
+      "noneMissed": 11,
+      "longPct": 33,
+      "noneMissedPct": 42,
+      "acc": 46
     },
     "breakout": {
-      "longN": 1,
-      "longRight": 0,
-      "noneN": 12,
-      "noneMissed": 2,
-      "longPct": 0,
-      "noneMissedPct": 17,
-      "acc": 42
+      "longN": 5,
+      "longRight": 1,
+      "noneN": 30,
+      "noneMissed": 13,
+      "longPct": 20,
+      "noneMissedPct": 43,
+      "acc": 38
     },
     "volume": {
-      "longN": 2,
-      "longRight": 0,
-      "noneN": 11,
-      "noneMissed": 2,
-      "longPct": 0,
-      "noneMissedPct": 18,
-      "acc": 41
+      "longN": 10,
+      "longRight": 3,
+      "noneN": 25,
+      "noneMissed": 11,
+      "longPct": 30,
+      "noneMissedPct": 44,
+      "acc": 43
     }
   },
   "records": {},
   "lessons": [
     "All trades: 1 trade, 0% wins, average -0.08R",
-    "Skipped ideas: 25, 12% rose more than 1% by the close (average -1.24%)"
+    "Skipped ideas: 52, 19% rose more than 1% by the close (average -0.5%)"
   ],
   "trial": null,
   "history": [],
   "lastChange": null,
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "trades": 1,
-  "graded": 2,
-  "shadows": 8,
+  "graded": 13,
+  "shadows": 18,
   "exits": {
-    "n": 9,
-    "plan": -0.46,
-    "be1R": -0.46
+    "n": 19,
+    "plan": -0.23,
+    "be1R": -0.23
   },
   "startedAt": null,
   "suggested": null,
   "whatIf": {
-    "date": "2026-12-07",
+    "date": "2026-12-08",
     "days": 30,
     "rows": [
       {
