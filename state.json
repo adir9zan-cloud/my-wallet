@@ -20,7 +20,8 @@
     "scan-14:00",
     "scan-14:30",
     "scan-14:45",
-    "scan-15:00"
+    "scan-15:00",
+    "manage"
   ],
   "aiCalls": 151,
   "aiLimitHits": 0,
