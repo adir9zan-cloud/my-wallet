@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-08 14:45 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-08 15:00 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -50,6 +50,7 @@ Lessons:
 - GLXY 🌐 · screen score 6 (needs 7) · plan 9.7/8.66/11.77 (standard) · open
 - ATEN 🔥 · screen score 6 (needs 7) · plan 40.82/39.3/43.87 (standard) · open
 - MOD 🔥 · agents for it 1 (needs 2) · plan 206.28/198.86/220.45 (agent) · open
+- GDDY 🔥 · screen score 4 (needs 5) · plan 101.68/98.04/108.96 (standard) · open
 - all time, screen: 22 graded, 11 would have won, 11 lost, average -0.08R
 - all time, trend: 4 graded, 1 would have won, 3 lost, average -0.46R
 - all time, agents: 1 graded, 0 would have won, 1 lost, average -1R
@@ -339,7 +340,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (19 runs)
+## Today's reports (20 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -833,4 +834,31 @@ Market veto, except strong stocks: MOD🔥🌐 +5.97% vs SPY, T🔥 +4.12% vs SP
 0 of 6 agents for it
 
 Data: snapshot of 510 stocks OK + 67 market-wide movers · Yahoo requests this scan: 19 · newest price 14:45 NY
+```
+
+### 15:00 NY · scan (scan-15:00)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 15:00 NY 2026-12-08 (simulated, sp500)
+🔥 Hot movers: MOD🌐 (volume x1.91, +6.71% from open, gap 2.31%), T (volume x1.44, +4.21% from open, gap -4.83%), GDDY (volume x12.5, +1% from open, gap 0.2%)
+
+Screen: MOD🔥🌐 9, T🔥 8, APP 7, CMCSA 6, CHTR 6, SAIL🌐 6, AMD 5, GLXY🌐 5, P 4, BE 4, GDDY🔥 4, ANET 3, BX 3, ENTG🌐 3, AVAH🌐 3, APA 2, PGNY🌐 2, ALL 1
+
+MOD🔥🌐: above trend (price 206.4, EMA20 205.54, VWAP 202.74)
+
+T🔥: above trend (price 22.79, EMA20 22.77, VWAP 22.62)
+
+Market (view from 15 min ago): AGAINST_LONG. SPY and QQQ both trade below their 50-day SMAs (SPY 724 vs 752.89; QQQ 648.82 vs 696.29) and below their 200-day SMAs, price is stuck inside the opening range near VWAP, and breadth is weak (only 42% of S&P 500 stocks up, median change -0.22%), so the modest index gains are not supported by most stocks.
+
+Market veto, except strong stocks: MOD🔥🌐 +6.44% vs SPY, T🔥 +3.94% vs SPY (judge needs 8).
+
+🔥🌐 ⚡ MOD: PASS (verdict from the last 30 min)
+1 of 6 agents for it
+
+🔥 ⚡ T: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+🎯 Near misses: GDDY🔥 (screen score 4 (needs 5))
+
+Data: snapshot of 510 stocks OK + 67 market-wide movers · Yahoo requests this scan: 10 · newest price 15:00 NY
 ```

@@ -750,6 +750,19 @@
         "target": 220.45,
         "plan": "agent",
         "status": "open"
+      },
+      {
+        "date": "2026-12-08",
+        "ts": 1796760056,
+        "symbol": "GDDY",
+        "src": "hot",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 101.68,
+        "stop": 98.04,
+        "target": 108.96,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {
