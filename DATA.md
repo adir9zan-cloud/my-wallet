@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-08 14:30 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-08 14:45 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1
 This week: -0.09% · SPY -2.56%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 138 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 151 AI calls
 
 ## Open positions (0)
 none
@@ -55,6 +55,24 @@ Lessons:
 - all time, agents: 1 graded, 0 would have won, 1 lost, average -1R
 
 ## Last 40 decisions (newest first)
+- 2026-12-08 T 🔥 ⚡ PASS · screen 8 · late
+  agents: momentum NONE 2, levels NONE 3, news NONE 2, strength NONE 3, breakout NONE 4, volume NONE 5
+  - momentum: המניה מתחת לממוצע 200 יום, זה רק ריבאונד אחרי פער למטה והשוק נגד לונגים, אז זו לא המשכיות מגמה נקייה.
+  - levels: המחיר עדיין מתחת לרמת prevLow ב-22.95 אחרי מהלך מורחב, אין טווח הדוק או ריטסט נקי, והשוק נגד לונגים, לכן אין כניסה.
+  - news: אין קטליזטור חדש ספציפי ל-T, המהלך כבר קרה (פער של -4.83% ועלייה של 4.28%), והשוק נגד פוזיציות לונג, ולכן עדיף לא לסחור.
+  - strength: המניה חזקה מאוד מול SPY היום, אך היא מתחת ל-SMA200 (לא במגמת עלייה) והשוק נגד לונגים, ולכן אין כניסה.
+  - breakout: הפריצה אמיתית, אבל המחיר כבר רחוק מעל orHigh, ההתנגדות של אתמול קרובה מאוד, והשוק נגד לונגים, ולכן יחס הסיכון לתשואה גרוע ואין כניסה.
+  - volume: הנפח גבוה והמחיר עולה, אבל השוק נגד לונגים, הגאפ כמעט נסגר והיחס סיכוי/סיכון חלש (כ-1.4), אז אין ביטחון 8 הנדרש.
+  gate: T: PASS
+- 2026-12-08 MOD 🔥 ⚡ PASS · screen 9 · late
+  agents: momentum NONE 3, levels NONE 4, news NONE 3, strength NONE 4, breakout NONE 3, volume LONG 6
+  - momentum: המחיר עדיין מתחת לממוצע 200 יום, השוק נגד לונגים והעלייה מונעת מחדשות, ולכן אין המשך מגמה ברור.
+  - levels: המחיר עדיין מתחת לרמת ההתנגדות 209.51 ול-SMA200, השוק נגד לונגים, ואין פריצה או ריטסט ברור, ולכן עדיף לא להיכנס.
+  - news: הקטליזטור (עסקת סמסונג) כבר תומחר בזינוק חד, המניה קרובה להתנגדות ב-SMA200 והשוק נגד לונגים, ולכן אין כאן יתרון ברור.
+  - strength: המניה חזקה מאוד מול SPY, אבל היא עדיין מתחת ל-SMA200 (אין מגמת עלייה מאושרת) והשוק נגד לונגים, ולכן אין כניסה.
+  - breakout: הפריצה אמיתית אבל המחיר כבר רחוק מדי מעל הטווח, הסטop הנדרש רחב מהטווח, והשוק נגד לונגים, ולכן אין כניסה.
+  - volume: נפח חריג עם תנועה באותו כיוון תומך בעסקה, אבל השוק נגד לונגים והמניה מתחת להתנגדות ב-209, ולכן הביטחון נמוך מ-8 ואין כניסה מחמירה.
+  gate: MOD: PASS
 - 2026-12-08 APP PASS · screen 8 · midday
   agents: momentum NONE 3, levels NONE 3, news NONE 7, strength LONG 6, breakout LONG 5, volume NONE 4
   - momentum: המניה רק חזרה מעל ממוצע 200 והממוצע 50 עדיין מתחתיו, ולכן זו התאוששות ולא המשך מגמה עולה בריאה.
@@ -316,24 +334,12 @@ Lessons:
   gate: SHOP: PASS
 - 2026-12-07 TCOM 🌐 MARKET_VETO · screen 8 · open · price by close +0.21% · shadow (simulated): flat +0.1R
   gate: market against longs, +1.69% vs SPY (needs +3%)
-- 2026-12-07 MGNI 🔥 ⚡ PASS · judge PASS 6 · screen 9 · open · price by close -1.53% · shadow (simulated): stop -1R
-  agents: momentum LONG 8, levels NONE 4, news NONE 2, strength LONG 8, breakout NONE 0, volume NONE 4
-  - momentum: פריצה לשיא חדש של 52 שבועות עם נפח פי 4, מעל כל הממוצעים ו-VWAP וחזקה מ-SPY, ולכן המשך מגמה בלונג, אם כי השוק חלש והמניה מתוחה.
-  - levels: הפריצה מעל הרמה כבר קרתה בפער ובלי טווח צפוף או ריטסט, והשוק נגד לונגים, ולכן אין מספיק ביטחון לעסקה.
-  - news: אין קטליזטור חדש וחשוב בכותרות, המחיר כבר זינק ופרץ שיא, והשוק נגד לונגים, ולכן אין עסקה.
-  - strength: המניה חזקה בבירור מול SPY, פורצת שיא של 52 שבועות בנפח גבוה ובמגמת עלייה, ולכן למרות שוק חלש יש כאן לונג זהיר עם סטופ צמוד.
-  - breakout: אין עסקה: טווח הפתיחה עדיין לא הושלם, אין פריצה מאושרת ועברו רק 3 נרות, והשוק נגד פוזיציות לונג.
-  - volume: הנפח גבוה והמחיר מעל השיא השנתי, אבל התנועה מאז הפתיחה קטנה, אין אישור פריצה והשוק נגד לונגים, ולכן אין מספיק ביטחון לעסקה.
-  judge: למרות פריצת שיא 52 שבועות בנפח פי 4 וחוזק מול SPY, שני הקולות נשענים על אותן עובדות, המניה מתוחה אחרי ריצה של 241% וגאפ של 3.9%, רק 3 נרות מהפתיחה בלי טווח פתיחה מבוסס ובמרחק קטן מ-VWAP, והשוק נגד לונגים, ולכן הביטחון לא מגיע לרף 8 הנדרש.
-  gate: MGNI: PASS
-- 2026-12-07 JD 🔥 MARKET_VETO · screen 9 · open · price by close -1.37% · shadow (simulated): flat -0.55R
-  gate: market against longs, +2.98% vs SPY (needs +3%)
 
 ## Last trades
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (18 runs)
+## Today's reports (19 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -801,4 +807,30 @@ APP: PASS
 שני הקולות נשענים על אותן עובדות (פריצת טווח הפתיחה, VWAP ונפח חריג), ולכן יש בפועל רק שתי ראיות עצמאיות, כלומר המבנה הטכני והנפח יחד עם החוזק היחסי, בעוד שהמחיר כבר עלה כ-1.6 ATR מהפתיחה, הסגירה הקודמת ב-22.98 חוסמת ממש מעל הכניסה, הזרז הוא ראלי סימפתיה של מתחרים על רקע אמירה שלילית של המנכ"ל, והשוק ניטרלי מתחת לממוצעים ארוכים, ולכן יחס הסיכוי לסיכון אינו מצדיק רדיפה אחרי המהלך.
 
 Data: snapshot of 510 stocks OK + 68 market-wide movers · Yahoo requests this scan: 12 · newest price 14:30 NY
+```
+
+### 14:45 NY · scan (scan-14:45)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 14:45 NY 2026-12-08 (simulated, sp500)
+🔥 Hot movers: MOD🌐 (volume x1.97, +6.13% from open, gap 2.31%), T (volume x1.45, +4.28% from open, gap -4.83%), ATEN🌐 (volume x1.73, +6.38% from open, gap 0.52%)
+
+Screen: MOD🔥🌐 9, T🔥 8, APP 7, SAIL🌐 7, CMCSA 6, CHTR 6, ATEN🔥🌐 6, AMD 5, GLXY🌐 5, P 4, BE 4, ANET 3, ENTG🌐 3, AVAH🌐 3, BX 2, ALL 2, APA 2, PGNY🌐 2
+
+MOD🔥🌐: above trend (price 205.28, EMA20 205.16, VWAP 202.71)
+
+T🔥: above trend (price 22.81, EMA20 22.76, VWAP 22.45)
+
+Market: AGAINST_LONG. SPY and QQQ both trade below their 50-day SMAs (SPY 724 vs 752.89; QQQ 648.82 vs 696.29) and below their 200-day SMAs, price is stuck inside the opening range near VWAP, and breadth is weak (only 42% of S&P 500 stocks up, median change -0.22%), so the modest index gains are not supported by most stocks.
+Breadth: 42% of S&P stocks up today, 44% up since the open, median -0.22%
+
+Market veto, except strong stocks: MOD🔥🌐 +5.97% vs SPY, T🔥 +4.12% vs SPY (judge needs 8).
+
+🔥🌐 ⚡ MOD: PASS
+1 of 6 agents for it
+
+🔥 ⚡ T: PASS
+0 of 6 agents for it
+
+Data: snapshot of 510 stocks OK + 67 market-wide movers · Yahoo requests this scan: 19 · newest price 14:45 NY
 ```
