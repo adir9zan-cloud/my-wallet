@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-08 12:00 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-08 12:30 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1
 This week: -0.09% · SPY -2.56%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 92 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 104 AI calls
 
 ## Open positions (0)
 none
@@ -47,11 +47,31 @@ Lessons:
 - CMCSA · below trend by 0.07% · plan 26.84/26.32/27.89 (standard) · open
 - BE · screen score 4 (needs 5) · plan 182.64/166.48/214.96 (standard) · open
 - BAH 🔥 · below trend by 0.14% · plan 110.71/108.01/116.11 (standard) · open
+- GLXY 🌐 · screen score 6 (needs 7) · plan 9.7/8.66/11.77 (standard) · open
+- ATEN 🔥 · screen score 6 (needs 7) · plan 40.82/39.3/43.87 (standard) · open
 - all time, screen: 22 graded, 11 would have won, 11 lost, average -0.08R
 - all time, trend: 4 graded, 1 would have won, 3 lost, average -0.46R
 - all time, agents: 1 graded, 0 would have won, 1 lost, average -1R
 
 ## Last 40 decisions (newest first)
+- 2026-12-08 MOD 🔥 ⚡ PASS · screen 9 · midday
+  agents: momentum NONE 3, levels NONE 4, news NONE 3, strength NONE 4, breakout NONE 5, volume NONE 5
+  - momentum: המניה עדיין מתחת לממוצע 200 הימים, הרחק מהשיא השנתי והשוק נגד לונגים, ולכן אין המשך מגמה ברור ברמת ביטחון 8.
+  - levels: אין כאן פריצה נקייה או ריטסט מוכח, המחיר נתקע מתחת להתנגדות 209.51 והשוק נגד לונגים, ולכן עדיף לא להיכנס.
+  - news: הקטליסט (עסקת סמסונג) כבר תומחר בקפיצה חדה, השוק נגד לונגים, והמניה עדיין מתחת ל-SMA200, ולכן אין כאן יתרון מספיק.
+  - strength: המניה חזקה בהרבה מ-SPY, אבל היא מתחת ל-SMA200 (אין מגמת עלייה), השוק נגד לונגים והסיכון גבוה, ולכן אין עסקה.
+  - breakout: הפריצה תקפה אבל השוק נגד לונגים, המחיר מרוחק מהסטופ והתנגדות ב-SMA200 קרובה, ולכן יחס הסיכון/סיכוי לא מספיק לביטחון 8.
+  - volume: הנפח גבוה והמחיר תומך, אבל השוק נגד לונגים, המניה מתחת ל-SMA200 והתנגדות קרובה ב-209.5, ולכן אין ביטחון של 8 הנדרש לעסקה.
+  gate: MOD: PASS
+- 2026-12-08 SAIL 🌐 ⚡ PASS · screen 9 · midday
+  agents: momentum NONE 4, levels NONE 4, news NONE 3, strength LONG 6, breakout NONE 2, volume NONE 5
+  - momentum: המגמה חזקה אבל המחיר עדיין בתוך טווח הפתיחה, השוק נגד לונגים והסיכוי/סיכון עד השיא קטן, ולכן אין כניסה.
+  - levels: המחיר עדיין בתוך טווח הפתיחה, קרוב להתנגדות של prevHigh 27.35, והשוק נגד לונגים, ולכן אין כאן סטאפ ברור ואין ביטחון מספיק.
+  - news: הדוח כבר תומחר בגאפ ובעלייה חדה, המחיר בתוך טווח הפתיחה והשוק נגד לונגים, לכן אין יתרון ברור.
+  - strength: המניה חזקה בהרבה מ-SPY ובמגמת עלייה אחרי דוחות, אבל השוק נגד לונגים והמחיר עדיין בתוך טווח הפתיחה, ולכן הביטחון לא מגיע ל-8 הנדרש.
+  - breakout: המחיר עדיין בתוך טווח הפתיחה (מתחת ל-26.59), אין פריצה מאושרת והשוק נגד לונגים, ולכן אין עסקה.
+  - volume: הנפח והמחיר תומכים זה בזה אחרי דוחות, אבל המניה עדיין בתוך טווח הפתיחה, קרובה להתנגדות 27.35, והשוק נגד לונגים, ולכן אין ביטחון מספיק לעסקה.
+  gate: SAIL: PASS
 - 2026-12-08 BAH 🔥 BELOW_TREND · screen 8 · late-morning
 - 2026-12-08 CHTR ⚡ PASS · judge PASS 6 · screen 8 · late-morning
   agents: momentum NONE 7, levels NONE 4, news NONE 3, strength LONG 8, breakout LONG 8, volume LONG 8
@@ -290,30 +310,12 @@ Lessons:
   - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל orHigh, והשוק נגד פוזיציות לונג, ולכן אין עסקה.
   - volume: אין כאן סיגנל נקי: המחיר רק סגר את הגאפ אחרי הדוחות, נשאר בתוך טווח הפתיחה, והשוק נגד לונגים, ולכן עדיף לא להיכנס.
   gate: VEEV: PASS
-- 2026-12-04 SNDK 🔥 ⚡ PASS · screen 8 · midday · price by close -1.02%
-  agents: momentum NONE 2, levels NONE 3, news NONE 2, strength NONE 2, breakout NONE 5, volume NONE 4
-  - momentum: המניה מתחת לממוצעים של 50 ו-200 יום בתוך מגמת ירידה, והעלייה היום היא רק קפיצה נגד השוק ולא המשך מגמה, לכן אין עסקה.
-  - levels: אין טווח הדוק לפני הפריצה, השוק נגד לונגים, המניה מתחת ל-sma50 ול-sma200, והסטופ הצמוד קטן מדי ביחס ל-ATR, ולכן אין כאן עסקה איכותית.
-  - news: אין קטליזטור ברור וחשוב ל-SNDK בכותרות, המחיר כבר זז חזק (7%), והשוק נגד פוזיציות לונג, ולכן אין עסקה.
-  - strength: הנייר חזק מאוד מול SPY היום, אבל הוא במגמת ירידה ברורה (הרבה מתחת ל-SMA200) והשוק נגד לונגים, ולכן אין כניסה.
-  - breakout: הפריצה מעל טווח הפתיחה תקינה טכנית, אבל השוק נגד לונגים, המניה בטרנד ירידה ארוך וכבר עלתה 7% מהפתיחה, ולכן אין ביטחון של 8 הנדרש.
-  - volume: נפח חריג עם תנועה חיובית, אבל זה רק התאוששות מהגאפ במגמת ירידה ובשוק חלש, ולכן אין ביטחון מספיק (נדרש 8) ללונג.
-  gate: SNDK: PASS
-- 2026-12-04 S 🌐 ⚡ TRADE · judge BUY 8 · screen 8 · midday · RESULT -0.08R (close, $-9.10)
-  agents: momentum LONG 8, levels NONE 5, news NONE 3, strength LONG 8, breakout LONG 8, volume LONG 8
-  - momentum: המניה פרצה לשיא חדש בגאפ של דוחות עם נפח חריג, מעל כל הממוצעים וה-VWAP, והיא חזקה בהרבה מהשוק, ולכן זו המשכיות מגמה, אם כי מורחקת והשוק נגדה ולכן הביטחון רק 8.
-  - levels: המניה כבר מתוחה אחרי גאפ, הפריצה מעל טווח הפתיחה רחב אינה מהטווח הצר, השוק נגד לונגים, ואין ריטסט נקי, לכן עדיף לא להיכנס.
-  - news: הבשורה מהדוחות כבר תומחרה בקפיצה של כ-10% והשוק נגד לונגים, ולכן אין יתרון מספיק לכניסה.
-  - strength: המניה חזקה בהרבה מ-SPY (+10.66%) אחרי דוחות ועלייה בתחזית, במגמת עלייה ברורה ופריצה מעל טווח הפתיחה, למרות שוק חלש, ולכן LONG עם סיכון מוגדר מתחת ל-VWAP.
-  - breakout: הפריצה מעל טווח הפתיחה מאושרת עם נפח חריג, מחיר מעל VWAP ו-EMA20 וחוזק יחסי חזק מול השוק, והסטופ הצמוד ב-31.9 שומר על סיכון קטן.
-  - volume: נפח חריג של פי 7.6 יחד עם תנועה חזקה באותו כיוון, פריצה מעל טווח הפתיחה ו-VWAP והחזקה חזקה מול שוק חלש, אחרי דוחות מצוינים, תומכים בלונג.
-  judge: פריצת המשך אחרי דוחות עם תחזית מועלית, נפח פי 7.6, שיא חדש מעל השיא השנתי, פריצה של טווח הפתיחה מאוחר ביום מעל VWAP וחוזק יחסי חריג מול שוק יורד עם רוטציה לתוכנות אבטחה; ההתמתחות סבירה (כ-0.8 ATR מעל VWAP) והסטופ מתחת ל-VWAP נותן יחס סיכוי-סיכון של כ-2:1, ולכן זה עובר את הרף המחמיר, אם כי בקושי.
 
 ## Last trades
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (13 runs)
+## Today's reports (14 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -652,4 +654,31 @@ Market veto, except strong stocks: CHTR +8.09% vs SPY, SAIL🌐 +3.4% vs SPY (ju
 🎯 Near misses: BAH🔥🌐 (below trend by 0.14%)
 
 Data: snapshot of 510 stocks OK + 67 market-wide movers · Yahoo requests this scan: 17 · newest price 12:00 NY
+```
+
+### 12:30 NY · scan (scan-12:30)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 12:30 NY 2026-12-08 (simulated, sp500)
+🔥 Hot movers: MOD🌐 (volume x2.28, +4.11% from open, gap 2.31%), ATEN🌐 (volume x2.31, +10.76% from open, gap 0.52%), T (volume x1.6, +2.74% from open, gap -4.83%)
+
+Screen (midday: needs 7+): SAIL🌐 9, MOD🔥🌐 9, T🔥 8, CMCSA 7, CHTR 7, GLXY🌐 6, ATEN🔥🌐 6, AMD 5, BE 5, APP 4, P 4, ANET 3, BX 3, ENTG🌐 3, AVAH🌐 3, PGNY🌐 3, ALL 2, APA 2
+
+SAIL🌐: above trend (price 26.45, EMA20 26.19, VWAP 25.91)
+
+MOD🔥🌐: above trend (price 201.37, EMA20 199.12, VWAP 196.23)
+
+Market (view from 30 min ago): AGAINST_LONG. SPY and QQQ both trade below their 50-day SMAs and 200-day SMAs (SPY -1.68%, QQQ -5.59% under the 200-day), sit inside the opening range on light SPY volume, and breadth is weak (only 38% of stocks up, median change -0.38%, more stocks down >2% than up), so there is no confirmation for new longs.
+
+Market veto, except strong stocks: SAIL🌐 +4.49% vs SPY, MOD🔥🌐 +4.26% vs SPY (judge needs 8).
+
+🌐 ⚡ SAIL: PASS
+1 of 6 agents for it
+
+🔥🌐 ⚡ MOD: PASS
+0 of 6 agents for it
+
+🎯 Near misses: GLXY🌐 (screen score 6 (needs 7)), ATEN🔥🌐 (screen score 6 (needs 7))
+
+Data: snapshot of 510 stocks OK + 68 market-wide movers · Yahoo requests this scan: 13 · newest price 12:30 NY
 ```

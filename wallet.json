@@ -711,6 +711,32 @@
         "target": 116.11,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-08",
+        "ts": 1796751051,
+        "symbol": "GLXY",
+        "src": "global",
+        "stage": "screen",
+        "check": "screen score 6 (needs 7)",
+        "entry": 9.7,
+        "stop": 8.66,
+        "target": 11.77,
+        "plan": "standard",
+        "status": "open"
+      },
+      {
+        "date": "2026-12-08",
+        "ts": 1796751053,
+        "symbol": "ATEN",
+        "src": "hot",
+        "stage": "screen",
+        "check": "screen score 6 (needs 7)",
+        "entry": 40.82,
+        "stop": 39.3,
+        "target": 43.87,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {
