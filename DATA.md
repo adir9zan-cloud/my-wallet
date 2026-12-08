@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-08 11:20 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-08 11:40 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1
 This week: -0.09% · SPY -2.56%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 77 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 91 AI calls
 
 ## Open positions (0)
 none
@@ -51,6 +51,25 @@ Lessons:
 - all time, agents: 1 graded, 0 would have won, 1 lost, average -1R
 
 ## Last 40 decisions (newest first)
+- 2026-12-08 CHTR ⚡ PASS · judge PASS 6 · screen 8 · late-morning
+  agents: momentum NONE 7, levels NONE 4, news NONE 3, strength LONG 8, breakout LONG 8, volume LONG 8
+  - momentum: המומנטום חזק, אבל המניה מתוחה אחרי גאפ וקפיצה, רק חזרה מעל ממוצע 200 והשוק נגד לונגים, ולכן הביטחון 7 ולא מספיק ל-8 הנדרש.
+  - levels: המחיר כבר רחוק מעל הרמות אחרי פער ותנועה של 7.7%, אין פריצה טרייה או ריטסט נקי, והשוק נגד לונגים, לכן עדיף לא להיכנס.
+  - news: הקטליזטור כבר מגולם במחיר אחרי עלייה של 7.74% ופער של 4.61%, והשוק נגד לונגים, ולכן אין כאן כניסה אטרקטיבית.
+  - strength: המניה מכה את SPY ב-8% עם נפח חריג, פריצת טווח פתיחה ומעל VWAP ו-SMA200, ולכן יש יתרון ברור גם מול שוק חלש.
+  - breakout: פריצה מעל טווח הפתיחה שמחזיקה 27 נרות, עם נפח חריג וחוזק יחסי חזק מול השוק, והסיכון קטן ומוגדר מתחת ל-orHigh.
+  - volume: מחזור חריג פי 2.88 עם תנועה חזקה באותו כיוון, פריצת טווח הפתיחה ומעל VWAP, וחוזק יחסי מובהק מול השוק בזכות חדשות ספציפיות לחברה.
+  judge: שלושת הקולות נשענים בעיקר על אותן עובדות (חוזק יחסי מבוסס חדשות, פריצת טווח הפתיחה מעל VWAP ונפח חריג). המחיר כבר מתוח כ-0.8 ATR מעל טווח הפתיחה וכ-2.4% מעל VWAP, והשוק נגד לונגים עם סיכון החלטת הפד מחר, ולכן אין ביטחון 8 הנדרש.
+  gate: CHTR: PASS
+- 2026-12-08 SAIL 🌐 ⚡ PASS · screen 9 · late-morning
+  agents: momentum NONE 5, levels NONE 4, news NONE 3, strength NONE 5, breakout NONE 0, volume NONE 5
+  - momentum: המגמה חזקה, אבל המחיר עדיין בתוך טווח הפתיחה, השוק נגד לונגים והתנגדות קרובה, ולכן אין מספיק ביטחון לכניסה.
+  - levels: המניה עדיין בתוך טווח הפתיחה מתחת לרמת ההתנגדות 27.35, השוק נגד לונגים, ואין פריצה או רטסט מאושרים ברמה, ולכן אין עסקה.
+  - news: הדיווח כבר גרם לגאפ ולעלייה חדה, המחיר קרוב לשיא והשוק נגד לונגים, ולכן אין יתרון נקי לכניסה.
+  - strength: המניה חזקה בבירור מול SPY ובמגמת עלייה, אבל השוק נגד לונגים, אין פריצה מעל טווח הפתיחה וההתנגדות קרובה, ולכן אין ביטחון מספיק (8) לעסקה.
+  - breakout: המחיר 26.47 עדיין בתוך טווח הפתיחה ומתחת ל-orHigh 26.59, אין פריצה, ולכן אין עסקת לונג.
+  - volume: הווליום והמחיר תומכים זה בזה, אבל המניה עדיין בתוך טווח הפתיחה, יחס הסיכוי-סיכון חלש מול השיא הקודם, והשוק נגד לונגים, ולכן אין כניסה.
+  gate: SAIL: PASS
 - 2026-12-08 CMCSA ⚡ PASS · screen 8 · late-morning
   agents: momentum NONE 4, levels NONE 4, news NONE 3, strength NONE 5, breakout NONE 0, volume NONE 5
   - momentum: המסחר נגד השוק, המחיר עדיין בתוך טווח הפתיחה ללא פריצה, והמניה רחוקה מהשיא השנתי, ולכן אין המשך מגמה ברור ברמת ביטחון 8.
@@ -288,14 +307,12 @@ Lessons:
   - volume: נפח חריג של פי 7.6 יחד עם תנועה חזקה באותו כיוון, פריצה מעל טווח הפתיחה ו-VWAP והחזקה חזקה מול שוק חלש, אחרי דוחות מצוינים, תומכים בלונג.
   judge: פריצת המשך אחרי דוחות עם תחזית מועלית, נפח פי 7.6, שיא חדש מעל השיא השנתי, פריצה של טווח הפתיחה מאוחר ביום מעל VWAP וחוזק יחסי חריג מול שוק יורד עם רוטציה לתוכנות אבטחה; ההתמתחות סבירה (כ-0.8 ATR מעל VWAP) והסטופ מתחת ל-VWAP נותן יחס סיכוי-סיכון של כ-2:1, ולכן זה עובר את הרף המחמיר, אם כי בקושי.
 - 2026-12-04 DOCU 🌐 BELOW_TREND · screen 8 · late-morning · price by close -2.53%
-- 2026-12-04 VEEV 🔥 BELOW_TREND · screen 9 · late-morning · price by close +2.19%
-- 2026-12-04 BE BELOW_TREND · screen 8 · open · price by close +0.78%
 
 ## Last trades
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (11 runs)
+## Today's reports (12 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -577,4 +594,29 @@ Market veto, except strong stocks: SAIL🌐 +4.05% vs SPY, CMCSA +3.49% vs SPY (
 🎯 Near misses: BE (screen score 4 (needs 5))
 
 Data: snapshot of 510 stocks OK + 63 market-wide movers · Yahoo requests this scan: 17 · newest price 11:20 NY
+```
+
+### 11:40 NY · scan (scan-11:40)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 11:40 NY 2026-12-08 (simulated, sp500)
+🔥 Hot movers: MOD🌐 (volume x2.3, +3.79% from open, gap 2.31%), ATEN🌐 (volume x2.44, +8.82% from open, gap 0.52%), BAH🌐 (volume x2.2, +2.63% from open, gap 2.02%)
+
+Screen: SAIL🌐 9, CHTR 8, MOD🔥🌐 8, BAH🔥🌐 8, CMCSA 7, GLXY🌐 6, ATEN🔥🌐 6, AMD 5, BE 5, APP 4, P 4, AVAH🌐 4, ANET 3, BX 3, APA 2, ENTG🌐 2, PGNY🌐 2, ALL 1
+
+SAIL🌐: above trend (price 26.47, EMA20 26.05, VWAP 25.85)
+
+CHTR: above trend (price 180.35, EMA20 176.98, VWAP 176.12)
+
+Market (view from 20 min ago): AGAINST_LONG. SPY and QQQ are both below their 50- and 200-day SMAs, trading below VWAP and the opening range, and breadth is weak (34% of stocks up, median -0.43%, more big decliners than big gainers), with a possibly larger-than-expected Fed hike due tomorrow.
+
+Market veto, except strong stocks: SAIL🌐 +4.74% vs SPY, CHTR +8.06% vs SPY (judge needs 8).
+
+🌐 ⚡ SAIL: PASS
+0 of 6 agents for it
+
+⚡ CHTR: PASS
+שלושת הקולות נשענים בעיקר על אותן עובדות (חוזק יחסי מבוסס חדשות, פריצת טווח הפתיחה מעל VWAP ונפח חריג). המחיר כבר מתוח כ-0.8 ATR מעל טווח הפתיחה וכ-2.4% מעל VWAP, והשוק נגד לונגים עם סיכון החלטת הפד מחר, ולכן אין ביטחון 8 הנדרש.
+
+Data: snapshot of 510 stocks OK + 67 market-wide movers · Yahoo requests this scan: 15 · newest price 11:40 NY
 ```
