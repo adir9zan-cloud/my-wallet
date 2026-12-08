@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-08 14:00 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-08 14:30 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1
 This week: -0.09% · SPY -2.56%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 132 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 138 AI calls
 
 ## Open positions (0)
 none
@@ -55,6 +55,16 @@ Lessons:
 - all time, agents: 1 graded, 0 would have won, 1 lost, average -1R
 
 ## Last 40 decisions (newest first)
+- 2026-12-08 APP PASS · screen 8 · midday
+  agents: momentum NONE 3, levels NONE 3, news NONE 7, strength LONG 6, breakout LONG 5, volume NONE 4
+  - momentum: המניה רק חזרה מעל ממוצע 200 והממוצע 50 עדיין מתחתיו, ולכן זו התאוששות ולא המשך מגמה עולה בריאה.
+  - levels: הפריצה מעל 412.7 כבר קרתה והמחיר מורחב ללא טווח הדוק, והסטופ הצמוד קטן מדי מול ה-ATR, לכן עדיף לחכות לרטסט של הרמה.
+  - news: אין קטליזטור חיובי חדש: הדוח השורטיסטי שלילי, המחיר כבר זז חזק ביום, והשאר רעש כללי.
+  - strength: המניה מנצחת את SPY בכ-4.9% ונמצאת מעל SMA200, VWAP ופריצת טווח הפתיחה, אבל דוח השורט מוסיף סיכון ולכן הביטחון בינוני.
+  - breakout: המחיר פרץ מעל גבוה טווח הפתיחה אחרי 61 נרות, מעל VWAP עם נפח גבוה, אז יש סיכוי להמשך, אבל דוח השורט מוריד את הביטחון.
+  - volume: הנפח היחסי 1.8 לא חריג מספיק, וסיכון הכותרת מדוח השורט של Culper מגביר את אי הוודאות, ולכן אין כאן יתרון ברור לעסקה.
+  gate: APP: PASS
+- 2026-12-08 MOD 🔥 BELOW_TREND · screen 9 · midday
 - 2026-12-08 T 🔥 PASS · judge PASS 4 · screen 9 · midday
   agents: momentum NONE 7, levels NONE 3, news NONE 2, strength NONE 7, breakout LONG 6, volume LONG 6
   - momentum: המניה מתחת לממוצע 200 יום והעלייה היא רק ריבאונד אחרי גאפ למטה, ולכן זו לא המשכיות מגמה ואין כניסה.
@@ -318,22 +328,12 @@ Lessons:
   gate: MGNI: PASS
 - 2026-12-07 JD 🔥 MARKET_VETO · screen 9 · open · price by close -1.37% · shadow (simulated): flat -0.55R
   gate: market against longs, +2.98% vs SPY (needs +3%)
-- 2026-12-07 PRVA 🌐 BELOW_TREND · screen 10 · open · price by close -2.45% · shadow (simulated): stop -1R
-- 2026-12-04 VEEV 🔥 ⚡ PASS · screen 8 · late · price by close +0.81%
-  agents: momentum NONE 4, levels NONE 3, news NONE 2, strength NONE 6, breakout NONE 0, volume NONE 3
-  - momentum: המניה מתחת לממוצע 50 יום, והעלייה היא התאוששות אחרי פער שלילי בדוחות ולא המשך מגמה, ולכן אין כניסה ללונג כשהשוק נגד.
-  - levels: אין כאן פריצה נקייה או ריטסט מוכח: המחיר כבר רחוק מהרמה, מתחת ל-SMA50, והשוק נגד לונגים, ולכן עדיף לא לסחור.
-  - news: הקטליזטור היחיד (דוחות) כבר תומחר בתנועה חדה של כ-12%, והכותרות חסרות חשיבות והשוק נגד לונגים, ולכן אין עסקה.
-  - strength: המניה מכה את SPY בבירור והפכה את הגאפ, אבל היא עדיין בתוך טווח הפתיחה, מתחת ל-SMA50 והשוק נגד לונגים, אז אין מספיק ביטחון לכניסה אחרי שהמהלך כבר רץ.
-  - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל orHigh, וגם השוק נגד פוזיציות לונג, ולכן אין עסקה.
-  - volume: הנפח גבוה והמחיר עולה, אבל זה בעיקר סגירת גאפ למטה, המחיר עדיין בתוך טווח הפתיחה והשוק נגד לונגים, ולכן אין ביטחון מספיק לעסקה.
-  gate: VEEV: PASS
 
 ## Last trades
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (17 runs)
+## Today's reports (18 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -776,4 +776,29 @@ Breadth: 43% of S&P stocks up today, 42% up since the open, median -0.23%
 🎯 Near misses: MOD🔥🌐 (agents for it 1 (needs 2))
 
 Data: snapshot of 510 stocks OK + 64 market-wide movers · Yahoo requests this scan: 19 · newest price 14:00 NY
+```
+
+### 14:30 NY · scan (scan-14:30)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 14:30 NY 2026-12-08 (simulated, sp500)
+🔥 Hot movers: MOD🌐 (volume x2, +6.02% from open, gap 2.31%), T (volume x1.47, +4.09% from open, gap -4.83%), ATEN🌐 (volume x1.78, +6.32% from open, gap 0.52%)
+
+Screen (midday: needs 7+): MOD🔥🌐 9, APP 8, T🔥 8, SAIL🌐 7, CMCSA 6, CHTR 6, ATEN🔥🌐 6, GLXY🌐 5, AMD 4, P 4, BE 4, ANET 3, BX 3, ENTG🌐 3, AVAH🌐 3, APA 2, PGNY🌐 2, ALL 1
+
+MOD🔥🌐: below trend (price 205.07, EMA20 205.07, VWAP 202.67)
+
+APP: above trend (price 419.2, EMA20 411.51, VWAP 403.86)
+
+T🔥: above trend (price 22.77, EMA20 22.74, VWAP 22.44)
+
+Market (view from 30 min ago): NEUTRAL. SPY and QQQ are slightly up, above VWAP and EMA20 and inside the opening range, but both sit below their 50-day averages (SPY is also below its 200-day), and breadth is mixed-to-weak (43% of stocks up, median change -0.23%), so the data neither supports nor rules out new longs.
+
+APP: PASS
+1 of 6 agents for it
+
+🔥 T: PASS (verdict from the last 30 min)
+שני הקולות נשענים על אותן עובדות (פריצת טווח הפתיחה, VWAP ונפח חריג), ולכן יש בפועל רק שתי ראיות עצמאיות, כלומר המבנה הטכני והנפח יחד עם החוזק היחסי, בעוד שהמחיר כבר עלה כ-1.6 ATR מהפתיחה, הסגירה הקודמת ב-22.98 חוסמת ממש מעל הכניסה, הזרז הוא ראלי סימפתיה של מתחרים על רקע אמירה שלילית של המנכ"ל, והשוק ניטרלי מתחת לממוצעים ארוכים, ולכן יחס הסיכוי לסיכון אינו מצדיק רדיפה אחרי המהלך.
+
+Data: snapshot of 510 stocks OK + 68 market-wide movers · Yahoo requests this scan: 12 · newest price 14:30 NY
 ```
