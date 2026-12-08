@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-08 10:00 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-08 10:10 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1
 This week: -0.09% · SPY -2.56%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 34 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 35 AI calls
 
 ## Open positions (0)
 none
@@ -236,7 +236,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (4 runs)
+## Today's reports (5 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -346,4 +346,27 @@ Market veto, except strong stocks: SNOW🔥🌐 +6.05% vs SPY (judge needs 8).
 🎯 Near misses: ANET (screen score 4 (needs 5))
 
 Data: snapshot of 510 stocks OK + 61 market-wide movers · Yahoo requests this scan: 12 · newest price 10:00 NY
+```
+
+### 10:10 NY · scan (scan-10:10)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 10:10 NY 2026-12-08 (simulated, sp500)
+🔥 Hot movers: SNOW🌐 (volume x2.29, +4.56% from open, gap 1.91%), GFI🌐 (volume x4.35, +1.74% from open, gap 1.54%), SCHW (volume x3.4, +2.51% from open, gap -0.13%)
+
+Screen: SNOW🔥🌐 9, CMCSA 8, CHTR 8, SCHW🔥 7, AMD 6, BE 6, SAIL🌐 6, GLXY🌐 6, GFI🔥🌐 6, APP 4, P 4, AVAH🌐 4, ANET 3, BX 3, ALL 2, APA 2, ENTG🌐 2, PGNY🌐 2
+
+SNOW🔥🌐: above trend (price 301.08, EMA20 293.25, VWAP 299.02)
+
+CMCSA: above trend (price 26.93, EMA20 26.22, VWAP 26.84)
+
+Market: AGAINST_LONG. SPY and QQQ sit below their 50-day SMAs and inside the opening range, with price under VWAP and low relative volume; breadth is weak (36% of stocks up, median -0.3%), and a Fed hike is due Wednesday, so the market does not support new longs.
+Breadth: 36% of S&P stocks up today, 40% up since the open, median -0.3%
+
+Market veto, except strong stocks: SNOW🔥🌐 +4.57% vs SPY (judge needs 8).
+
+🔥🌐 ⚡ SNOW: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+Data: snapshot of 510 stocks OK + 63 market-wide movers · Yahoo requests this scan: 16 · newest price 10:10 NY
 ```

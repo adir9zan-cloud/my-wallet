@@ -4,21 +4,22 @@
     "premarket",
     "scan-09:40",
     "scan-09:50",
-    "scan-10:00"
+    "scan-10:00",
+    "scan-10:10"
   ],
-  "aiCalls": 34,
+  "aiCalls": 35,
   "aiLimitHits": 0,
   "market": {
     "stance": "AGAINST_LONG",
-    "reason": "SPY and QQQ sit below their 50-day and 200-day averages (SPY -1.48% and QQQ -5.39% versus the 200-day), volume is very light (relVol about 0.35), breadth is weak (only 29% of stocks up since open, median change -0.12%), and a possibly larger-than-expected Fed hike is due Wednesday, so the small index gains are not backed by broad participation.",
-    "ts": 1796740841,
+    "reason": "SPY and QQQ sit below their 50-day SMAs and inside the opening range, with price under VWAP and low relative volume; breadth is weak (36% of stocks up, median -0.3%), and a Fed hike is due Wednesday, so the market does not support new longs.",
+    "ts": 1796742647,
     "breadth": {
       "stocks": 503,
-      "upTodayPct": 41,
-      "upSinceOpenPct": 29,
-      "medianChangePct": -0.12,
-      "downMoreThan2Pct": 3,
-      "upMoreThan2Pct": 5
+      "upTodayPct": 36,
+      "upSinceOpenPct": 40,
+      "medianChangePct": -0.3,
+      "downMoreThan2Pct": 6,
+      "upMoreThan2Pct": 7
     }
   },
   "memory": {
@@ -457,7 +458,7 @@
   "dayStartEquity": 9990.9,
   "halted": false,
   "mark": {
-    "ts": 1796742052,
+    "ts": 1796742647,
     "equity": 9990.9,
     "dayPct": 0
   }
