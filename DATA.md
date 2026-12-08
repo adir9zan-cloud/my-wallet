@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-08 10:30 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-08 10:40 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1
 This week: -0.09% · SPY -2.56%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 49 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 50 AI calls
 
 ## Open positions (0)
 none
@@ -257,7 +257,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (7 runs)
+## Today's reports (8 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -441,4 +441,27 @@ Market veto, except strong stocks: CHTR +5.21% vs SPY, BAH🔥🌐 +3.99% vs SPY
 🎯 Near misses: CMCSA (below trend by 0.07%)
 
 Data: snapshot of 510 stocks OK + 63 market-wide movers · Yahoo requests this scan: 12 · newest price 10:30 NY
+```
+
+### 10:40 NY · scan (scan-10:40)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 10:40 NY 2026-12-08 (simulated, sp500)
+🔥 Hot movers: ATEN🌐 (volume x2.98, +4.91% from open, gap 0.52%), BAH🌐 (volume x2.54, +2.85% from open, gap 2.02%), DDOG (volume x2.3, +9.18% from open, gap 0.54%)
+
+Screen: CMCSA 8, CHTR 8, SAIL🌐 8, ATEN🔥🌐 8, BAH🔥🌐 8, GLXY🌐 7, DDOG🔥 7, APP 6, BE 6, AMD 5, P 4, AVAH🌐 4, ANET 3, BX 3, ALL 2, APA 2, ENTG🌐 2, PGNY🌐 2
+
+CMCSA: above trend (price 26.91, EMA20 26.54, VWAP 26.86)
+
+CHTR: above trend (price 176.67, EMA20 172.36, VWAP 174.99)
+
+Market: AGAINST_LONG. SPY and QQQ trade below their 50-day and 200-day SMAs and below VWAP, SPY has broken below its opening range, breadth is weak (only 36% of stocks up, median -0.37%), and a possible larger Fed hike on Wednesday adds event risk.
+Breadth: 36% of S&P stocks up today, 41% up since the open, median -0.37%
+
+Market veto, except strong stocks: CHTR +5.77% vs SPY (judge needs 8).
+
+⚡ CHTR: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+Data: snapshot of 510 stocks OK + 62 market-wide movers · Yahoo requests this scan: 16 · newest price 10:40 NY
 ```
