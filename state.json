@@ -6,9 +6,10 @@
     "scan-09:50",
     "scan-10:00",
     "scan-10:10",
-    "scan-10:20"
+    "scan-10:20",
+    "scan-10:30"
   ],
-  "aiCalls": 41,
+  "aiCalls": 49,
   "aiLimitHits": 0,
   "market": {
     "stance": "AGAINST_LONG",
@@ -452,12 +453,109 @@
           "judge": null
         }
       }
+    },
+    "BAH": {
+      "ts": 1796743856,
+      "price": 112.15,
+      "decision": {
+        "action": "PASS",
+        "confidence": 7,
+        "entry": 112.14,
+        "stop": 110.74,
+        "target": 115.74,
+        "independent": 5,
+        "reason": "יש פריצה אמיתית לשיא 52 שבועות עם נפח חריג וחוזק יחסי, אבל ארבעת הקולות נשענים על אותן חמש עובדות. המניה כבר עברה כ-1.4 ATR היום ונמצאת 46% מעל הממוצע ל-200 יום, השוק נגד והעלאת ריבית צפויה ביום רביעי, ולכן הביטחון לא מגיע לרף 8 הנדרש.",
+        "agents": [
+          "momentum",
+          "strength",
+          "breakout",
+          "volume"
+        ],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 8,
+              "why": "המניה פורצת לשיא של 52 שבועות מעל כל הממוצעים בנפח גבוה וחזקה משמעותית מהשוק, ולכן המשך מגמה הגיוני, אם כי היא מתוחה והשוק נגדה.",
+              "evidence": [
+                "Price 112.14 is above the 50-day (81.48) and 200-day (76.6) averages, with the 50-day well above the",
+                "New 52-week high: price is above the prior high of 109.1",
+                "Broke above the opening range high of 110.74 and holds above VWAP 110.53 and EMA20 109.51"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 6,
+              "why": "פריצה חזקה מעל שיא 52 שבועות, אבל המחיר כבר מתוח, אין טווח הדוק או ריטסט, והשוק נגד לונגים, ולכן אין ביטחון מספיק (נדרש 8).",
+              "evidence": [
+                "Price 112.14 is above prevHigh 107.32, the 52-week high 109.1 and orHigh 110.74, on relVol 2.48",
+                "The breakout has already happened and price is extended, with no tight range or retest. It sits 1.61",
+                "againstMarket is true and corrSpy30 is only 0.05, so a trade needs confidence 8, and the nearest lev"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "אין קטליזטור ממשי בכותרות, המחיר כבר זינק ונמצא מעל שיא 52 שבועות, והשוק נגד לונגים, ולכן עדיף לא לסחור.",
+              "evidence": [
+                "Headlines are generic: a 4.5% surge piece, a valuation piece, and an AI consulting piece, with no ha",
+                "Price is already up 3.98% from the open and 2.02% gap, and above the 52-week high of 109.1",
+                "Next earnings 2027-01-22 is far away, so it is not a catalyst"
+              ]
+            },
+            "strength": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 8,
+              "why": "המניה מכה את SPY בכ-4% עם נפח חריג, פריצה מעל טווח הפתיחה ומגמת עלייה ברורה, אך השוק נגד ולכן הביטחון מוגבל.",
+              "evidence": [
+                "vsSpyPct +3.99: clearly beats SPY since the open",
+                "Price 112.14 is 46.4% above SMA200 (76.6) and above SMA50 (81.48): strong uptrend",
+                "Broke above the opening range high (110.74) and holds above VWAP (110.53) and EMA20 (109.51)"
+              ]
+            },
+            "breakout": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 8,
+              "why": "פריצה ברורה מעל טווח הפתיחה עם נפח גבוה וחוזק יחסי חזק מול השוק, והסטופ הצמוד מצדיק עסקה למרות שהשוק נגד.",
+              "evidence": [
+                "orBreak above, barsSinceOpen 13 (at least 8)",
+                "Price 112.14 is above orHigh 110.74, VWAP 110.53 and EMA20 109.51",
+                "relVol 2.48, beats SPY by 3.99%, new 52-week high (above 109.1)"
+              ]
+            },
+            "volume": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 8,
+              "why": "יש נפח חריג (2.48x) עם תנועת מחיר באותו כיוון, פריצה מעל שיא 52 שבועות וטווח הפתיחה, וחוזק יחסי חריג מול שוק חלש, אך המניה מתוחה ולכן הביטחון רק 8.",
+              "evidence": [
+                "relVol 2.48 with price up 3.98% since the open and a 2.02% gap: volume and price move the same way",
+                "Price 112.14 is above the 52-week high of 109.1, the opening-range high of 110.74 and VWAP 110.53",
+                "Beats SPY by 3.99% and corrSpy30 is only 0.05, so it trades on its own news despite the weak market"
+              ]
+            }
+          },
+          "support": 4,
+          "needed": 2,
+          "bear": "**Bear case: the entry is extended and the market is against it.**\n\nBAH at 112.14 is already 4% above the open and well above the 52-week high of 109.10, and 46% above its 200-day SMA. It's stretched, and the ATR is 3.6, so a pullback to VWAP (110.53) or the opening range high (110.74) would cost 1.4% or more. That's about half an ATR of risk with no cushion. The gap and 2.48x relative volume look like a late-chase spike, and the \"surges 4.5%\" headline suggests retail attention is already priced in. With SPY correlation at 0.05, the relative strength may be idiosyncratic noise, and the market ",
+          "judge": {
+            "action": "PASS",
+            "confidence": 7,
+            "reason": "יש פריצה אמיתית לשיא 52 שבועות עם נפח חריג וחוזק יחסי, אבל ארבעת הקולות נשענים על אותן חמש עובדות. המניה כבר עברה כ-1.4 ATR היום ונמצאת 46% מעל הממוצע ל-200 יום, השוק נגד והעלאת ריבית צפויה ביום רביעי, ולכן הביטחון לא מגיע לרף 8 הנדרש."
+          }
+        }
+      }
     }
   },
   "dayStartEquity": 9990.9,
   "halted": false,
   "mark": {
-    "ts": 1796743246,
+    "ts": 1796743856,
     "equity": 9990.9,
     "dayPct": 0
   }

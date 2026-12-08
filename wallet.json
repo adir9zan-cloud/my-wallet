@@ -672,6 +672,19 @@
         "target": 213.28,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-08",
+        "ts": 1796743851,
+        "symbol": "CMCSA",
+        "src": "morning",
+        "stage": "trend",
+        "check": "below trend by 0.07%",
+        "entry": 26.84,
+        "stop": 26.32,
+        "target": 27.89,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {

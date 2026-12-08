@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-08 10:20 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-08 10:30 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1
 This week: -0.09% · SPY -2.56%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 41 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 49 AI calls
 
 ## Open positions (0)
 none
@@ -44,11 +44,23 @@ Lessons:
 - AVAH 🌐 · screen score 4 (needs 5) · plan 12.26/11.89/13.01 (standard) · open
 - SAIL 🌐 · agents for it 1 (needs 2) · plan 26.42/25.56/27.86 (agent) · open
 - ANET · screen score 4 (needs 5) · plan 194.12/184.54/213.28 (standard) · open
+- CMCSA · below trend by 0.07% · plan 26.84/26.32/27.89 (standard) · open
 - all time, screen: 22 graded, 11 would have won, 11 lost, average -0.08R
 - all time, trend: 4 graded, 1 would have won, 3 lost, average -0.46R
 - all time, agents: 1 graded, 0 would have won, 1 lost, average -1R
 
-## Last 34 decisions (newest first)
+## Last 36 decisions (newest first)
+- 2026-12-08 BAH 🔥 ⚡ PASS · judge PASS 7 · screen 8 · open
+  agents: momentum LONG 8, levels NONE 6, news NONE 3, strength LONG 8, breakout LONG 8, volume LONG 8
+  - momentum: המניה פורצת לשיא של 52 שבועות מעל כל הממוצעים בנפח גבוה וחזקה משמעותית מהשוק, ולכן המשך מגמה הגיוני, אם כי היא מתוחה והשוק נגדה.
+  - levels: פריצה חזקה מעל שיא 52 שבועות, אבל המחיר כבר מתוח, אין טווח הדוק או ריטסט, והשוק נגד לונגים, ולכן אין ביטחון מספיק (נדרש 8).
+  - news: אין קטליזטור ממשי בכותרות, המחיר כבר זינק ונמצא מעל שיא 52 שבועות, והשוק נגד לונגים, ולכן עדיף לא לסחור.
+  - strength: המניה מכה את SPY בכ-4% עם נפח חריג, פריצה מעל טווח הפתיחה ומגמת עלייה ברורה, אך השוק נגד ולכן הביטחון מוגבל.
+  - breakout: פריצה ברורה מעל טווח הפתיחה עם נפח גבוה וחוזק יחסי חזק מול השוק, והסטופ הצמוד מצדיק עסקה למרות שהשוק נגד.
+  - volume: יש נפח חריג (2.48x) עם תנועת מחיר באותו כיוון, פריצה מעל שיא 52 שבועות וטווח הפתיחה, וחוזק יחסי חריג מול שוק חלש, אך המניה מתוחה ולכן הביטחון רק 8.
+  judge: יש פריצה אמיתית לשיא 52 שבועות עם נפח חריג וחוזק יחסי, אבל ארבעת הקולות נשענים על אותן חמש עובדות. המניה כבר עברה כ-1.4 ATR היום ונמצאת 46% מעל הממוצע ל-200 יום, השוק נגד והעלאת ריבית צפויה ביום רביעי, ולכן הביטחון לא מגיע לרף 8 הנדרש.
+  gate: BAH: PASS
+- 2026-12-08 CMCSA BELOW_TREND · screen 8 · open
 - 2026-12-08 CHTR ⚡ PASS · screen 8 · open
   agents: momentum NONE 4, levels NONE 4, news NONE 3, strength NONE 6, breakout NONE 0, volume NONE 5
   - momentum: המניה מעל הממוצעים אבל עדיין בתוך טווח הפתיחה, השוק נגד לונגים ואין פריצה מאושרת, ולכן אין מספיק ביטחון לכניסה.
@@ -245,7 +257,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (6 runs)
+## Today's reports (7 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -400,4 +412,33 @@ Market veto, except strong stocks: CHTR +5.25% vs SPY (judge needs 8).
 0 of 6 agents for it
 
 Data: snapshot of 510 stocks OK + 63 market-wide movers · Yahoo requests this scan: 15 · newest price 10:20 NY
+```
+
+### 10:30 NY · scan (scan-10:30)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 10:30 NY 2026-12-08 (simulated, sp500)
+🔥 Hot movers: BAH🌐 (volume x2.68, +3.98% from open, gap 2.02%), GFI🌐 (volume x3.27, +1.34% from open, gap 1.54%), ATEN🌐 (volume x2.95, +4.8% from open, gap 0.52%)
+
+Screen: CMCSA 8, CHTR 8, BAH🔥🌐 8, ATEN🔥🌐 8, SAIL🌐 7, BE 6, GLXY🌐 6, AMD 5, GFI🔥🌐 5, APP 4, P 4, ANET 3, BX 3, AVAH🌐 3, ALL 2, APA 2, ENTG🌐 2, PGNY🌐 2
+
+CMCSA: below trend (price 26.84, EMA20 26.45, VWAP 26.86)
+
+CHTR: above trend (price 176.1, EMA20 171.3, VWAP 174.85)
+
+BAH🔥🌐: above trend (price 112.15, EMA20 109.51, VWAP 110.53)
+
+Market (view from 20 min ago): AGAINST_LONG. SPY and QQQ sit below their 50-day SMAs and inside the opening range, with price under VWAP and low relative volume; breadth is weak (36% of stocks up, median -0.3%), and a Fed hike is due Wednesday, so the market does not support new longs.
+
+Market veto, except strong stocks: CHTR +5.21% vs SPY, BAH🔥🌐 +3.99% vs SPY (judge needs 8).
+
+⚡ CHTR: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+🔥🌐 ⚡ BAH: PASS
+יש פריצה אמיתית לשיא 52 שבועות עם נפח חריג וחוזק יחסי, אבל ארבעת הקולות נשענים על אותן חמש עובדות. המניה כבר עברה כ-1.4 ATR היום ונמצאת 46% מעל הממוצע ל-200 יום, השוק נגד והעלאת ריבית צפויה ביום רביעי, ולכן הביטחון לא מגיע לרף 8 הנדרש.
+
+🎯 Near misses: CMCSA (below trend by 0.07%)
+
+Data: snapshot of 510 stocks OK + 63 market-wide movers · Yahoo requests this scan: 12 · newest price 10:30 NY
 ```
