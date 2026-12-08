@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-08 09:50 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-08 10:00 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1
 This week: -0.09% · SPY -2.56%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 28 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 34 AI calls
 
 ## Open positions (0)
 none
@@ -43,11 +43,23 @@ Lessons:
 - CHTR · agents for it 1 (needs 2) · plan 175.94/167.39/191.9 (agent) · open
 - AVAH 🌐 · screen score 4 (needs 5) · plan 12.26/11.89/13.01 (standard) · open
 - SAIL 🌐 · agents for it 1 (needs 2) · plan 26.42/25.56/27.86 (agent) · open
+- ANET · screen score 4 (needs 5) · plan 194.12/184.54/213.28 (standard) · open
 - all time, screen: 22 graded, 11 would have won, 11 lost, average -0.08R
 - all time, trend: 4 graded, 1 would have won, 3 lost, average -0.46R
 - all time, agents: 1 graded, 0 would have won, 1 lost, average -1R
 
-## Last 31 decisions (newest first)
+## Last 33 decisions (newest first)
+- 2026-12-08 SNOW 🔥 ⚡ PASS · screen 9 · open
+  agents: momentum NONE 4, levels NONE 4, news NONE 3, strength NONE 5, breakout NONE 0, volume NONE 2
+  - momentum: המחיר עדיין מתחת לממוצע 50 יום, אין פריצה של טווח הפתיחה ואין נפח חריג, והשוק נגד לונגים, ולכן אין כאן המשך מגמה נקי.
+  - levels: המניה עדיין מתחת ל-SMA50 ובתוך טווח הפתיחה, כבר רצה כמעט 6% בלי נפח חריג והשוק נגד לונגים, ולכן אין כניסה נקייה.
+  - news: אין קטליזטור חדש ומשמעותי, המחיר כבר זז חזק בעקבות החדשות, והשוק נגד פוזיציות לונג, ולכן אין עסקה.
+  - strength: הנחשונות היחסית מול SPY חזקה, אבל המניה עדיין מתחת ל-SMA50 ובתוך טווח הפתיחה, השוק נגד לונגים, ולכן אין מספיק ביטחון (8) לעסקה.
+  - breakout: אין עסקה: המחיר עדיין בתוך טווח הפתיחה, עברו רק 7 נרות והשוק נגד לונגים.
+  - volume: אין חריגה בנפח (relVol 1.04) והמחיר עדיין בתוך טווח הפתיחה כשהשוק נגד לונגים, ולכן אין סיבה להיכנס.
+  gate: SNOW: PASS
+- 2026-12-08 CMCSA MARKET_VETO · screen 8 · open
+  gate: market against longs, +2.89% vs SPY (needs +3%)
 - 2026-12-08 SAIL 🌐 ⚡ PASS · screen 9 · open
   agents: momentum NONE 5, levels NONE 4, news NONE 3, strength NONE 6, breakout NONE 0, volume LONG 8
   - momentum: המגמה חזקה, אבל השוק נגד לונגים, יש התנגדות קרובה (27.35–27.86) אחרי נר היפוך אתמול ואין עדיין אישור המשך, ולכן אין ביטחון מספיק (8) לכניסה.
@@ -224,7 +236,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (3 runs)
+## Today's reports (4 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -310,4 +322,28 @@ Market veto, except strong stocks: BB🔥🌐 +3.58% vs SPY, SAIL🌐 +3.83% vs 
 🎯 Near misses: AVAH🌐 (screen score 4 (needs 5)), SAIL🌐 (agents for it 1 (needs 2))
 
 Data: snapshot of 510 stocks OK + 61 market-wide movers · Yahoo requests this scan: 19 · newest price 09:50 NY
+```
+
+### 10:00 NY · scan (scan-10:00)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 10:00 NY 2026-12-08 (simulated, sp500)
+🔥 Hot movers: T (volume x3.59, +1.65% from open, gap -4.83%), SNOW🌐 (volume x2.59, +6.11% from open, gap 1.91%), GFI🌐 (volume x5.1, +1.01% from open, gap 1.54%)
+
+Screen: SNOW🔥🌐 9, CMCSA 8, CHTR 8, T🔥 8, AMD 7, GLXY🌐 7, BE 6, SAIL🌐 6, GFI🔥🌐 6, APP 5, ANET 4, P 4, AVAH🌐 4, BX 3, ALL 2, APA 2, ENTG🌐 2, PGNY🌐 2
+
+SNOW🔥🌐: above trend (price 305.54, EMA20 292.02, VWAP 298.55)
+
+CMCSA: above trend (price 27, EMA20 26.06, VWAP 26.81)
+
+Market (view from 20 min ago): AGAINST_LONG. SPY and QQQ sit below their 50-day and 200-day averages (SPY -1.48% and QQQ -5.39% versus the 200-day), volume is very light (relVol about 0.35), breadth is weak (only 29% of stocks up since open, median change -0.12%), and a possibly larger-than-expected Fed hike is due Wednesday, so the small index gains are not backed by broad participation.
+
+Market veto, except strong stocks: SNOW🔥🌐 +6.05% vs SPY (judge needs 8).
+
+🔥🌐 ⚡ SNOW: PASS
+0 of 6 agents for it
+
+🎯 Near misses: ANET (screen score 4 (needs 5))
+
+Data: snapshot of 510 stocks OK + 61 market-wide movers · Yahoo requests this scan: 12 · newest price 10:00 NY
 ```

@@ -3,9 +3,10 @@
   "slotsDone": [
     "premarket",
     "scan-09:40",
-    "scan-09:50"
+    "scan-09:50",
+    "scan-10:00"
   ],
-  "aiCalls": 28,
+  "aiCalls": 34,
   "aiLimitHits": 0,
   "market": {
     "stance": "AGAINST_LONG",
@@ -368,12 +369,95 @@
           "judge": null
         }
       }
+    },
+    "SNOW": {
+      "ts": 1796742052,
+      "price": 305.54,
+      "decision": {
+        "action": "PASS",
+        "reason": "0 of 6 agents for it",
+        "agents": [],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 4,
+              "why": "המחיר עדיין מתחת לממוצע 50 יום, אין פריצה של טווח הפתיחה ואין נפח חריג, והשוק נגד לונגים, ולכן אין כאן המשך מגמה נקי.",
+              "evidence": [
+                "Price 305.54 is below the 50-day SMA of 308.67, so the trend is not clean",
+                "Above the 200-day SMA of 250.92 (+21.77%), but 52-week high is 384.56, far above price",
+                "Opening range break is 'inside' (orHigh 307.33), so there is no breakout"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 4,
+              "why": "המניה עדיין מתחת ל-SMA50 ובתוך טווח הפתיחה, כבר רצה כמעט 6% בלי נפח חריג והשוק נגד לונגים, ולכן אין כניסה נקייה.",
+              "evidence": [
+                "Price 305.54 is above prevHigh 301.46 but still below sma50 308.67 and OR high 307.33 (orBreak insid",
+                "Move of 5.98% from the open is extended, with no tight range before the breakout; relVol only 1.04",
+                "Market is against new longs; a trade needs confidence 8 and the setup does not reach it"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "אין קטליזטור חדש ומשמעותי, המחיר כבר זז חזק בעקבות החדשות, והשוק נגד פוזיציות לונג, ולכן אין עסקה.",
+              "evidence": [
+                "Price already up 5.98% since open and 2.05% gap, so the Canaccord target news is largely priced in",
+                "Headlines are analyst commentary and opinion pieces, with no new hard catalyst",
+                "Next earnings is 2027-02-24, far away, so no near-term catalyst"
+              ]
+            },
+            "strength": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 5,
+              "why": "הנחשונות היחסית מול SPY חזקה, אבל המניה עדיין מתחת ל-SMA50 ובתוך טווח הפתיחה, השוק נגד לונגים, ולכן אין מספיק ביטחון (8) לעסקה.",
+              "evidence": [
+                "vsSpyPct 5.92 and movePct 5.98: clear relative strength against SPY",
+                "Price is 21.77% above SMA200 (long-term uptrend), but still below SMA50 (305.54 vs 308.67)",
+                "orBreak is inside: price is below the opening-range high of 307.33, so there is no breakout yet"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 0,
+              "why": "אין עסקה: המחיר עדיין בתוך טווח הפתיחה, עברו רק 7 נרות והשוק נגד לונגים.",
+              "evidence": [
+                "orBreak is \"inside\", price 305.54 is below orHigh 307.33",
+                "barsSinceOpen is 7, under the required 8",
+                "Market is against new longs, which requires judge confidence 8"
+              ]
+            },
+            "volume": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "אין חריגה בנפח (relVol 1.04) והמחיר עדיין בתוך טווח הפתיחה כשהשוק נגד לונגים, ולכן אין סיבה להיכנס.",
+              "evidence": [
+                "relVol 1.04 is normal volume, no unusual volume signal",
+                "Price up 5.98% since the open with no volume support",
+                "Price is still inside the opening range (orBreak inside) and below VWAP 298.55 only slightly above, "
+              ]
+            }
+          },
+          "support": 0,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
     }
   },
   "dayStartEquity": 9990.9,
   "halted": false,
   "mark": {
-    "ts": 1796741450,
+    "ts": 1796742052,
     "equity": 9990.9,
     "dayPct": 0
   }

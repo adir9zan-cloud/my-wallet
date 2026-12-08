@@ -659,6 +659,19 @@
         "target": 27.86,
         "plan": "agent",
         "status": "open"
+      },
+      {
+        "date": "2026-12-08",
+        "ts": 1796742051,
+        "symbol": "ANET",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 194.12,
+        "stop": 184.54,
+        "target": 213.28,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {
