@@ -698,6 +698,19 @@
         "target": 214.96,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-08",
+        "ts": 1796749254,
+        "symbol": "BAH",
+        "src": "hot",
+        "stage": "trend",
+        "check": "below trend by 0.14%",
+        "entry": 110.71,
+        "stop": 108.01,
+        "target": 116.11,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {

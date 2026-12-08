@@ -12,21 +12,22 @@
     "scan-10:50",
     "scan-11:00",
     "scan-11:20",
-    "scan-11:40"
+    "scan-11:40",
+    "scan-12:00"
   ],
-  "aiCalls": 91,
+  "aiCalls": 92,
   "aiLimitHits": 0,
   "market": {
     "stance": "AGAINST_LONG",
-    "reason": "SPY and QQQ are both below their 50- and 200-day SMAs, trading below VWAP and the opening range, and breadth is weak (34% of stocks up, median -0.43%, more big decliners than big gainers), with a possibly larger-than-expected Fed hike due tomorrow.",
-    "ts": 1796746846,
+    "reason": "SPY and QQQ both trade below their 50-day SMAs and 200-day SMAs (SPY -1.68%, QQQ -5.59% under the 200-day), sit inside the opening range on light SPY volume, and breadth is weak (only 38% of stocks up, median change -0.38%, more stocks down >2% than up), so there is no confirmation for new longs.",
+    "ts": 1796749256,
     "breadth": {
       "stocks": 503,
-      "upTodayPct": 34,
+      "upTodayPct": 38,
       "upSinceOpenPct": 39,
-      "medianChangePct": -0.43,
-      "downMoreThan2Pct": 12,
-      "upMoreThan2Pct": 6
+      "medianChangePct": -0.38,
+      "downMoreThan2Pct": 9,
+      "upMoreThan2Pct": 7
     }
   },
   "memory": {
@@ -559,7 +560,7 @@
   "dayStartEquity": 9990.9,
   "halted": false,
   "mark": {
-    "ts": 1796748045,
+    "ts": 1796749256,
     "equity": 9990.9,
     "dayPct": 0
   }

@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-08 11:40 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-08 12:00 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1
 This week: -0.09% · SPY -2.56%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 91 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 92 AI calls
 
 ## Open positions (0)
 none
@@ -46,11 +46,13 @@ Lessons:
 - ANET · screen score 4 (needs 5) · plan 194.12/184.54/213.28 (standard) · open
 - CMCSA · below trend by 0.07% · plan 26.84/26.32/27.89 (standard) · open
 - BE · screen score 4 (needs 5) · plan 182.64/166.48/214.96 (standard) · open
+- BAH 🔥 · below trend by 0.14% · plan 110.71/108.01/116.11 (standard) · open
 - all time, screen: 22 graded, 11 would have won, 11 lost, average -0.08R
 - all time, trend: 4 graded, 1 would have won, 3 lost, average -0.46R
 - all time, agents: 1 graded, 0 would have won, 1 lost, average -1R
 
 ## Last 40 decisions (newest first)
+- 2026-12-08 BAH 🔥 BELOW_TREND · screen 8 · late-morning
 - 2026-12-08 CHTR ⚡ PASS · judge PASS 6 · screen 8 · late-morning
   agents: momentum NONE 7, levels NONE 4, news NONE 3, strength LONG 8, breakout LONG 8, volume LONG 8
   - momentum: המומנטום חזק, אבל המניה מתוחה אחרי גאפ וקפיצה, רק חזרה מעל ממוצע 200 והשוק נגד לונגים, ולכן הביטחון 7 ולא מספיק ל-8 הנדרש.
@@ -306,13 +308,12 @@ Lessons:
   - breakout: הפריצה מעל טווח הפתיחה מאושרת עם נפח חריג, מחיר מעל VWAP ו-EMA20 וחוזק יחסי חזק מול השוק, והסטופ הצמוד ב-31.9 שומר על סיכון קטן.
   - volume: נפח חריג של פי 7.6 יחד עם תנועה חזקה באותו כיוון, פריצה מעל טווח הפתיחה ו-VWAP והחזקה חזקה מול שוק חלש, אחרי דוחות מצוינים, תומכים בלונג.
   judge: פריצת המשך אחרי דוחות עם תחזית מועלית, נפח פי 7.6, שיא חדש מעל השיא השנתי, פריצה של טווח הפתיחה מאוחר ביום מעל VWAP וחוזק יחסי חריג מול שוק יורד עם רוטציה לתוכנות אבטחה; ההתמתחות סבירה (כ-0.8 ATR מעל VWAP) והסטופ מתחת ל-VWAP נותן יחס סיכוי-סיכון של כ-2:1, ולכן זה עובר את הרף המחמיר, אם כי בקושי.
-- 2026-12-04 DOCU 🌐 BELOW_TREND · screen 8 · late-morning · price by close -2.53%
 
 ## Last trades
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (12 runs)
+## Today's reports (13 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -619,4 +620,36 @@ Market veto, except strong stocks: SAIL🌐 +4.74% vs SPY, CHTR +8.06% vs SPY (j
 שלושת הקולות נשענים בעיקר על אותן עובדות (חוזק יחסי מבוסס חדשות, פריצת טווח הפתיחה מעל VWAP ונפח חריג). המחיר כבר מתוח כ-0.8 ATR מעל טווח הפתיחה וכ-2.4% מעל VWAP, והשוק נגד לונגים עם סיכון החלטת הפד מחר, ולכן אין ביטחון 8 הנדרש.
 
 Data: snapshot of 510 stocks OK + 67 market-wide movers · Yahoo requests this scan: 15 · newest price 11:40 NY
+```
+
+### 12:00 NY · scan (scan-12:00)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 12:00 NY 2026-12-08 (simulated, sp500)
+🔥 Hot movers: MOD🌐 (volume x2.36, +3.29% from open, gap 2.31%), ATEN🌐 (volume x2.45, +9.96% from open, gap 0.52%), BAH🌐 (volume x2.11, +2.65% from open, gap 2.02%)
+
+Screen: BAH🔥🌐 8, CMCSA 7, CHTR 7, SAIL🌐 7, MOD🔥🌐 7, GLXY🌐 6, ATEN🔥🌐 6, AMD 5, BE 5, APP 4, P 4, ANET 3, AVAH🌐 3, BX 2, ALL 2, APA 2, ENTG🌐 2, PGNY🌐 2
+
+BAH🔥🌐: below trend (price 110.71, EMA20 110.82, VWAP 110.87)
+
+CMCSA: below trend (price 26.86, EMA20 26.82, VWAP 26.88)
+
+CHTR: above trend (price 180.85, EMA20 177.89, VWAP 176.34)
+
+SAIL🌐: above trend (price 26.2, EMA20 26.07, VWAP 25.87)
+
+Market: AGAINST_LONG. SPY and QQQ both trade below their 50-day SMAs and 200-day SMAs (SPY -1.68%, QQQ -5.59% under the 200-day), sit inside the opening range on light SPY volume, and breadth is weak (only 38% of stocks up, median change -0.38%, more stocks down >2% than up), so there is no confirmation for new longs.
+Breadth: 38% of S&P stocks up today, 39% up since the open, median -0.38%
+
+Market veto, except strong stocks: CHTR +8.09% vs SPY, SAIL🌐 +3.4% vs SPY (judge needs 8).
+
+⚡ CHTR: PASS (verdict from the last 30 min)
+שלושת הקולות נשענים בעיקר על אותן עובדות (חוזק יחסי מבוסס חדשות, פריצת טווח הפתיחה מעל VWAP ונפח חריג). המחיר כבר מתוח כ-0.8 ATR מעל טווח הפתיחה וכ-2.4% מעל VWAP, והשוק נגד לונגים עם סיכון החלטת הפד מחר, ולכן אין ביטחון 8 הנדרש.
+
+🌐 ⚡ SAIL: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+🎯 Near misses: BAH🔥🌐 (below trend by 0.14%)
+
+Data: snapshot of 510 stocks OK + 67 market-wide movers · Yahoo requests this scan: 17 · newest price 12:00 NY
 ```
