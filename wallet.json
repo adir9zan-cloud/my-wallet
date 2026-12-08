@@ -633,6 +633,32 @@
         "target": 191.9,
         "plan": "agent",
         "status": "open"
+      },
+      {
+        "date": "2026-12-08",
+        "ts": 1796741445,
+        "symbol": "AVAH",
+        "src": "global",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 12.26,
+        "stop": 11.89,
+        "target": 13.01,
+        "plan": "standard",
+        "status": "open"
+      },
+      {
+        "date": "2026-12-08",
+        "ts": 1796741448,
+        "symbol": "SAIL",
+        "src": "global",
+        "stage": "agents",
+        "check": "agents for it 1 (needs 2)",
+        "entry": 26.42,
+        "stop": 25.56,
+        "target": 27.86,
+        "plan": "agent",
+        "status": "open"
       }
     ],
     "totals": {

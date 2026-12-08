@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-08 09:40 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-08 09:50 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1
 This week: -0.09% · SPY -2.56%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 16 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 28 AI calls
 
 ## Open positions (0)
 none
@@ -41,11 +41,31 @@ Lessons:
 - P · screen score 4 (needs 5) · plan 108.83/101.39/123.71 (standard) · open
 - GFI 🔥 · below trend by 0.1% · plan 38.53/37.23/41.13 (standard) · open
 - CHTR · agents for it 1 (needs 2) · plan 175.94/167.39/191.9 (agent) · open
+- AVAH 🌐 · screen score 4 (needs 5) · plan 12.26/11.89/13.01 (standard) · open
+- SAIL 🌐 · agents for it 1 (needs 2) · plan 26.42/25.56/27.86 (agent) · open
 - all time, screen: 22 graded, 11 would have won, 11 lost, average -0.08R
 - all time, trend: 4 graded, 1 would have won, 3 lost, average -0.46R
 - all time, agents: 1 graded, 0 would have won, 1 lost, average -1R
 
-## Last 29 decisions (newest first)
+## Last 31 decisions (newest first)
+- 2026-12-08 SAIL 🌐 ⚡ PASS · screen 9 · open
+  agents: momentum NONE 5, levels NONE 4, news NONE 3, strength NONE 6, breakout NONE 0, volume LONG 8
+  - momentum: המגמה חזקה, אבל השוק נגד לונגים, יש התנגדות קרובה (27.35–27.86) אחרי נר היפוך אתמול ואין עדיין אישור המשך, ולכן אין ביטחון מספיק (8) לכניסה.
+  - levels: אין פריצה מעל הרמה 27.35 ואין טווח הדוק או ריטסט מאושר, והשוק נגד לונגים, לכן עדיף לא לסחור.
+  - news: הדוח הטוב כבר מתומחר: המניה קפצה בפער של 7.55% ועלתה עוד 4.22%, השוק נגד לונגים, ולכן אין יתרון ברור לכניסה.
+  - strength: המניה חזקה בבירור מול SPY אחרי דוחות, אבל השוק נגד לונגים, המחיר מתוח וקרוב להתנגדות 27.35, ולכן הביטחון נמוך מ-8 ולא נכנסים.
+  - breakout: אין עסקה: טווח הפתיחה עדיין לא הושלם (orBreak ריק ו-5 נרות בלבד), והשוק נגד פוזיציות לונג.
+  - volume: נפח חריג של פי 7.5 עם תנועה באותו כיוון אחרי דוח חזק, המחיר מעל VWAP וחזק משמעותית מהשוק, ולכן יש יתרון ללונג, אם כי היעד קרוב יחסית להתנגדות.
+  gate: SAIL: PASS
+- 2026-12-08 BB 🔥 ⚡ PASS · screen 10 · open
+  agents: momentum NONE 4, levels NONE 3, news NONE 2, strength NONE 5, breakout NONE 0, volume NONE 2
+  - momentum: המגמה חזקה, אבל הנפח נמוך, השוק נגד לונגים, והדוחות קרובים, ולכן אין מספיק ביטחון לכניסה.
+  - levels: המחיר עדיין מתחת לשיא הקודם 10.93 בלי פריצה מאושרת, הנפח חלש והשוק נגד לונגים, ולכן אין עסקה.
+  - news: אין חדשה מהותית על BB, הדוח רחוק יחסית, המחיר כבר זז כ-4% והשוק נגד לונגים, ולכן אין עסקה.
+  - strength: המניה חזקה מ-SPY ובמגמת עלייה, אבל השוק נגד לונגים, הנפח נמוך (0.68) והמחיר מתוח לפני דוחות, ולכן אין ביטחון מספיק לעסקה.
+  - breakout: אין עסקה כי טווח הפתיחה עדיין לא הושלם, אין פריצה מאושרת, ועברו רק 5 נרות במקום 8 לפחות.
+  - volume: אין כאן נפח חריג (relVol 0.68), השוק נגד לונגים, ולכן העלייה אינה מספיק מבוססת לכניסה.
+  gate: BB: PASS
 - 2026-12-08 CHTR ⚡ PASS · screen 8 · open
   agents: momentum NONE 4, levels NONE 3, news NONE 3, strength LONG 8, breakout NONE 0, volume NONE 6
   - momentum: המניה מעל ממוצעי 50 ו-200 עם נפח חזק, אבל זו קפיצה אחרי גאפ בשוק שמתנגד ללונג, רחוק מהשיא השנתי, ולכן אין ביטחון מספיק לכניסה.
@@ -204,7 +224,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (2 runs)
+## Today's reports (3 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -263,4 +283,31 @@ Market veto, except strong stocks: CMCSA +3.26% vs SPY, CHTR +5.31% vs SPY (judg
 🎯 Near misses: APP (screen score 4 (needs 5)), P (screen score 4 (needs 5)), GFI🔥🌐 (below trend by 0.1%), CHTR (agents for it 1 (needs 2))
 
 Data: snapshot of 510 stocks OK + 63 market-wide movers · Yahoo requests this scan: 43 · newest price 09:40 NY
+```
+
+### 09:50 NY · scan (scan-09:50)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 09:50 NY 2026-12-08 (simulated, sp500)
+🔥 Hot movers: TENB🌐 (volume x3.54, +4.51% from open, gap 0.98%), BB🌐 (volume x2.19, +3.97% from open, gap 2.15%), SNOW🌐 (volume x2.18, +5.78% from open, gap 1.91%)
+
+Screen: BB🔥🌐 10, SAIL🌐 9, SNOW🔥🌐 9, CMCSA 8, CHTR 8, GLXY🌐 8, TENB🔥🌐 8, AMD 6, ANET 6, BE 6, APP 5, P 4, AVAH🌐 4, BX 3, ALL 2, APA 2, ENTG🌐 2, PGNY🌐 2
+
+BB🔥🌐: above trend (price 10.88, EMA20 10.45, VWAP 10.59)
+
+SAIL🌐: above trend (price 26.42, EMA20 24.66, VWAP 25.56)
+
+Market (view from 10 min ago): AGAINST_LONG. SPY and QQQ sit below their 50-day and 200-day averages (SPY -1.48% and QQQ -5.39% versus the 200-day), volume is very light (relVol about 0.35), breadth is weak (only 29% of stocks up since open, median change -0.12%), and a possibly larger-than-expected Fed hike is due Wednesday, so the small index gains are not backed by broad participation.
+
+Market veto, except strong stocks: BB🔥🌐 +3.58% vs SPY, SAIL🌐 +3.83% vs SPY (judge needs 8).
+
+🔥🌐 ⚡ BB: PASS
+0 of 6 agents for it
+
+🌐 ⚡ SAIL: PASS
+1 of 6 agents for it
+
+🎯 Near misses: AVAH🌐 (screen score 4 (needs 5)), SAIL🌐 (agents for it 1 (needs 2))
+
+Data: snapshot of 510 stocks OK + 61 market-wide movers · Yahoo requests this scan: 19 · newest price 09:50 NY
 ```

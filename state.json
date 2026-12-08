@@ -2,9 +2,10 @@
   "date": "2026-12-08",
   "slotsDone": [
     "premarket",
-    "scan-09:40"
+    "scan-09:40",
+    "scan-09:50"
   ],
-  "aiCalls": 16,
+  "aiCalls": 28,
   "aiLimitHits": 0,
   "market": {
     "stance": "AGAINST_LONG",
@@ -199,12 +200,180 @@
           "judge": null
         }
       }
+    },
+    "BB": {
+      "ts": 1796741451,
+      "price": 10.88,
+      "decision": {
+        "action": "PASS",
+        "reason": "0 of 6 agents for it",
+        "agents": [],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 4,
+              "why": "המגמה חזקה, אבל הנפח נמוך, השוק נגד לונגים, והדוחות קרובים, ולכן אין מספיק ביטחון לכניסה.",
+              "evidence": [
+                "Price 10.88 is above SMA50 8.95 and SMA200 7.54, a clear uptrend",
+                "Up 3.97% since the open and 3.58% ahead of SPY, but relative volume is only 0.68",
+                "Price is 0.05 below prevHigh 10.93, with no breakout yet"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "המחיר עדיין מתחת לשיא הקודם 10.93 בלי פריצה מאושרת, הנפח חלש והשוק נגד לונגים, ולכן אין עסקה.",
+              "evidence": [
+                "Price 10.88 is just under prevHigh 10.93, so there is no confirmed breakout yet",
+                "relVol 0.68, so a breakout would lack volume confirmation",
+                "Market is against new longs, which requires judge confidence 8"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "אין חדשה מהותית על BB, הדוח רחוק יחסית, המחיר כבר זז כ-4% והשוק נגד לונגים, ולכן אין עסקה.",
+              "evidence": [
+                "The BB headlines are generic ('Exceeds Market Returns', cybersecurity AI exposure) with no concrete ",
+                "Earnings on 2026-12-17 are 9 days away, too far out to trade as a catalyst",
+                "Price already up 3.97% on the day with a 2.15% gap, and relVol is only 0.68"
+              ]
+            },
+            "strength": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 5,
+              "why": "המניה חזקה מ-SPY ובמגמת עלייה, אבל השוק נגד לונגים, הנפח נמוך (0.68) והמחיר מתוח לפני דוחות, ולכן אין ביטחון מספיק לעסקה.",
+              "evidence": [
+                "vsSpyPct +3.58 and movePct +3.97 show clear relative strength",
+                "Price is 44.23% above the SMA200, and the SMA50 (8.95) is above the SMA200 (7.54)",
+                "relVol is only 0.68, so the move has weak volume support"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 0,
+              "why": "אין עסקה כי טווח הפתיחה עדיין לא הושלם, אין פריצה מאושרת, ועברו רק 5 נרות במקום 8 לפחות.",
+              "evidence": [
+                "orBreak is null and orHigh/orLow are null, so the opening range is not complete",
+                "barsSinceOpen is 5, below the required 8",
+                "The market is against new longs, so the bar for entry is higher"
+              ]
+            },
+            "volume": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "אין כאן נפח חריג (relVol 0.68), השוק נגד לונגים, ולכן העלייה אינה מספיק מבוססת לכניסה.",
+              "evidence": [
+                "relVol 0.68 is below normal, so there is no unusual volume",
+                "Gap +2.15% and move +3.97% are not backed by volume",
+                "The market is against new longs and this setup needs confidence 8"
+              ]
+            }
+          },
+          "support": 0,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
+    },
+    "SAIL": {
+      "ts": 1796741451,
+      "price": 26.42,
+      "decision": {
+        "action": "PASS",
+        "reason": "1 of 6 agents for it",
+        "agents": [
+          "volume"
+        ],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 5,
+              "why": "המגמה חזקה, אבל השוק נגד לונגים, יש התנגדות קרובה (27.35–27.86) אחרי נר היפוך אתמול ואין עדיין אישור המשך, ולכן אין ביטחון מספיק (8) לכניסה.",
+              "evidence": [
+                "Strong uptrend: price 26.42 is above SMA50 21.05 and SMA200 16.76, 57.6% above the 200-day",
+                "Earnings gap of 7.55% on relVol 7.57; price is above VWAP 25.56 and 4.22% above the open",
+                "Market is against longs; the stock beats SPY by 3.83%, but the bar requires confidence 8"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 4,
+              "why": "אין פריצה מעל הרמה 27.35 ואין טווח הדוק או ריטסט מאושר, והשוק נגד לונגים, לכן עדיף לא לסחור.",
+              "evidence": [
+                "Price 26.42 is below prevHigh 27.35, so no breakout above the level yet",
+                "Price is above vwap 25.56, ema20 24.66 and sma50 21.05, but the market is against longs and the bar ",
+                "No opening range data (orHigh/orLow null), so there is no tight range and no held-level retest to co"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "הדוח הטוב כבר מתומחר: המניה קפצה בפער של 7.55% ועלתה עוד 4.22%, השוק נגד לונגים, ולכן אין יתרון ברור לכניסה.",
+              "evidence": [
+                "Earnings beat reported before the open today; the price already gapped +7.55% and is up 4.22% since ",
+                "relVol 7.57 and the price is near the 52-week high (26.42 vs 27.86), so the move is largely priced i",
+                "The market is against new longs, so a judge confidence of 8 is required, and this setup does not rea"
+              ]
+            },
+            "strength": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 6,
+              "why": "המניה חזקה בבירור מול SPY אחרי דוחות, אבל השוק נגד לונגים, המחיר מתוח וקרוב להתנגדות 27.35, ולכן הביטחון נמוך מ-8 ולא נכנסים.",
+              "evidence": [
+                "vsSpyPct +3.83 and aboveSma200Pct 57.64 show strong relative strength in an uptrend",
+                "Earnings beat on 2026-12-08, relVol 7.57, price 26.42 above VWAP 25.56 and EMA20 24.66",
+                "The market is against new longs, so judge confidence 8 is required"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 0,
+              "why": "אין עסקה: טווח הפתיחה עדיין לא הושלם (orBreak ריק ו-5 נרות בלבד), והשוק נגד פוזיציות לונג.",
+              "evidence": [
+                "orBreak is null and orHigh/orLow are null",
+                "barsSinceOpen is 5, below the required 8, so the opening range is not complete",
+                "Market is against new longs, which requires judge confidence 8"
+              ]
+            },
+            "volume": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 8,
+              "why": "נפח חריג של פי 7.5 עם תנועה באותו כיוון אחרי דוח חזק, המחיר מעל VWAP וחזק משמעותית מהשוק, ולכן יש יתרון ללונג, אם כי היעד קרוב יחסית להתנגדות.",
+              "evidence": [
+                "relVol 7.57 with price up 4.22% since the open, so volume and price move together",
+                "Gap of +7.55% on an earnings beat (ARR +25%), and the gap is extending rather than fading",
+                "Price 26.42 is above VWAP 25.56, EMA20 24.66, SMA50 21.05 and SMA200 16.76"
+              ]
+            }
+          },
+          "support": 1,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
     }
   },
   "dayStartEquity": 9990.9,
   "halted": false,
   "mark": {
-    "ts": 1796740841,
+    "ts": 1796741450,
     "equity": 9990.9,
     "dayPct": 0
   }
