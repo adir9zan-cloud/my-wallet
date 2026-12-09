@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-09 13:01 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-09 13:30 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -46,11 +46,14 @@ Lessons:
 - CRWD · screen score 4 (needs 5) · plan 252.32/238.35/280.27 (standard) · open
 - CMG · screen score 6 (needs 7) · plan 40.41/39.59/42.04 (standard) · open
 - GLXY 🌐 · screen score 6 (needs 7) · plan 10.53/9.52/12.56 (standard) · open
+- COIN · screen score 6 (needs 7) · plan 107.98/102.27/119.4 (standard) · open
 - all time, screen: 30 graded, 16 would have won, 13 lost, average +0R
 - all time, trend: 7 graded, 2 would have won, 5 lost, average -0.2R
 - all time, agents: 4 graded, 1 would have won, 3 lost, average -0.46R
 
 ## Last 40 decisions (newest first)
+- 2026-12-09 PL 🔥 BELOW_TREND · screen 7 · midday
+- 2026-12-09 CHWY 🔥 BELOW_TREND · screen 8 · midday
 - 2026-12-09 NU 🔥 PASS · judge PASS 6 · screen 9 · midday
   agents: momentum NONE 7, levels NONE 3, news NONE 6, strength NONE 7, breakout LONG 6, volume LONG 6
   - momentum: המניה מתחת לממוצעים של 50 ו-200 יום, ולכן אין מגמת עלייה ברורה, והעלייה היום היא גאפ על חדשות ולא המשך מגמה.
@@ -344,30 +347,12 @@ Lessons:
   judge: יש פריצה אמיתית לשיא 52 שבועות עם נפח חריג וחוזק יחסי, אבל ארבעת הקולות נשענים על אותן חמש עובדות. המניה כבר עברה כ-1.4 ATR היום ונמצאת 46% מעל הממוצע ל-200 יום, השוק נגד והעלאת ריבית צפויה ביום רביעי, ולכן הביטחון לא מגיע לרף 8 הנדרש.
   gate: BAH: PASS
 - 2026-12-08 CMCSA BELOW_TREND · screen 8 · open · price by close +1.73% · shadow (simulated): flat +0.89R
-- 2026-12-08 CHTR ⚡ PASS · screen 8 · open · price by close +0.92% · shadow (simulated): flat +0.27R
-  agents: momentum NONE 4, levels NONE 4, news NONE 3, strength NONE 6, breakout NONE 0, volume NONE 5
-  - momentum: המניה מעל הממוצעים אבל עדיין בתוך טווח הפתיחה, השוק נגד לונגים ואין פריצה מאושרת, ולכן אין מספיק ביטחון לכניסה.
-  - levels: אין יציאה נקייה מטווח צר או ריטסט שהחזיק, המחיר כבר רחוק מעל הרמה ועדיין בתוך טווח הפתיחה, והשוק נגד לונגים, ולכן עדיף לא להיכנס.
-  - news: הקטליזטור כבר מגולם במחיר אחרי זינוק של יותר מ-5% עם נפח גבוה, השוק נגד לונגים, ואין אישור מספיק לכניסה.
-  - strength: המניה חזקה בבירור מול SPY ובמגמת עלייה, אך היא עדיין בתוך טווח הפתיחה, כבר ממתחת ל-5% עלייה, והשוק נגד לונגים, ולכן אין ביטחון של 8 לכניסה.
-  - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל orHigh, ולכן אין כניסה ללונג.
-  - volume: הנפח גבוה והמחיר עולה איתו, אבל השוק נגד לונגים, המחיר עדיין בתוך טווח הפתיחה ואין ביטחון 8, ולכן אין כניסה.
-  gate: CHTR: PASS
-- 2026-12-08 SNOW 🔥 ⚡ PASS · screen 9 · open · price by close -2.28% · shadow (simulated): flat -0.52R
-  agents: momentum NONE 4, levels NONE 4, news NONE 3, strength NONE 5, breakout NONE 0, volume NONE 2
-  - momentum: המחיר עדיין מתחת לממוצע 50 יום, אין פריצה של טווח הפתיחה ואין נפח חריג, והשוק נגד לונגים, ולכן אין כאן המשך מגמה נקי.
-  - levels: המניה עדיין מתחת ל-SMA50 ובתוך טווח הפתיחה, כבר רצה כמעט 6% בלי נפח חריג והשוק נגד לונגים, ולכן אין כניסה נקייה.
-  - news: אין קטליזטור חדש ומשמעותי, המחיר כבר זז חזק בעקבות החדשות, והשוק נגד פוזיציות לונג, ולכן אין עסקה.
-  - strength: הנחשונות היחסית מול SPY חזקה, אבל המניה עדיין מתחת ל-SMA50 ובתוך טווח הפתיחה, השוק נגד לונגים, ולכן אין מספיק ביטחון (8) לעסקה.
-  - breakout: אין עסקה: המחיר עדיין בתוך טווח הפתיחה, עברו רק 7 נרות והשוק נגד לונגים.
-  - volume: אין חריגה בנפח (relVol 1.04) והמחיר עדיין בתוך טווח הפתיחה כשהשוק נגד לונגים, ולכן אין סיבה להיכנס.
-  gate: SNOW: PASS
 
 ## Last trades
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (15 runs)
+## Today's reports (16 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -773,4 +758,32 @@ Breadth: 45% of S&P stocks up today, 48% up since the open, median -0.12%
 שתי ההצבעות נשענות על אותו קטליסט של הבאיבק ועל אותה פריצת טווח פתיחה עם נפח, כך שזו בעצם ראיה אחת או שתיים בלבד, והכניסה היא רדיפה אחרי מהלך: התנגדות SMA50 נמצאת במרחק 0.12 בלבד מול סטופ הגיוני של כ-0.5, בתוך מגמת ירידה מתחת ל-SMA200, בשוק ניטרלי ולפני העלאת ריבית צפויה של הפד.
 
 Data: snapshot of 510 stocks OK + 80 market-wide movers · Yahoo requests this scan: 19 · newest price 13:01 NY
+```
+
+### 13:30 NY · scan (scan-13:30)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 13:30 NY 2026-12-09 (simulated, sp500)
+📅 Earnings soon, skipped: CIEN (reports 12-10 before the open)
+
+🔥 Hot movers: CHWY🌐 (volume x5.88, +7.11% from open, gap 20.08%), LULU (volume x3.85, +4.61% from open, gap -3.08%), PL🌐 (volume x2.29, +3.65% from open, gap 1.57%)
+
+Screen (midday: needs 7+): LULU🔥 10, NAVN🌐 8, CHWY🔥🌐 8, PL🔥🌐 7, COIN 6, APO 6, GLXY🌐 6, CMG 5, CRWD 5, SNDK 5, MSTR🌐 5, HOOD 4, AAON🌐 4, CRCL🌐 4, DHI 3, CSGP 3, ALB 2
+
+LULU🔥: above trend (price 97.45, EMA20 97.25, VWAP 94.87)
+
+NAVN🌐: below trend (price 34.14, EMA20 34.14, VWAP 34.13)
+
+CHWY🔥🌐: below trend (price 26.46, EMA20 26.64, VWAP 26.44)
+
+PL🔥🌐: below trend (price 11.37, EMA20 11.35, VWAP 11.56)
+
+Market (view from 30 min ago): NEUTRAL. Both indices sit below their 50-day averages and VWAP, SPY is below its 200-day, and breadth is mixed (45% of stocks up, median -0.12%), but price is inside a flat opening range, so it isn't clearly bearish, and an expected Fed rate hike later today adds event risk that argues for waiting.
+
+🔥 LULU: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+🎯 Near misses: COIN (screen score 6 (needs 7))
+
+Data: snapshot of 510 stocks OK + 80 market-wide movers · Yahoo requests this scan: 11 · newest price 13:30 NY
 ```

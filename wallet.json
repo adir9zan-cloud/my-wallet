@@ -914,6 +914,19 @@
         "target": 12.56,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-09",
+        "ts": 1796841045,
+        "symbol": "COIN",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 6 (needs 7)",
+        "entry": 107.98,
+        "stop": 102.27,
+        "target": 119.4,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {
