@@ -1,89 +1,89 @@
 {
-  "date": "2026-12-08",
+  "date": "2026-12-09",
   "source": "sp500 (503 loaded, 10 chosen by the agent)",
   "symbols": [
-    "CMCSA",
-    "CHTR",
-    "APP",
-    "AMD",
-    "ANET",
-    "P",
-    "BE",
-    "BX",
-    "ALL",
-    "APA",
-    "SAIL",
-    "ENTG",
+    "COIN",
+    "HOOD",
+    "APO",
+    "CMG",
+    "DHI",
+    "ALB",
+    "CSGP",
+    "CIEN",
+    "CRWD",
+    "SNDK",
     "GLXY",
-    "AVAH",
-    "PGNY"
+    "NAVN",
+    "MSTR",
+    "AAON",
+    "CRCL"
   ],
   "reasons": {
-    "CMCSA": "גאפ חיובי של כ-2.9%, שדרוג ל-Outperform מ-Wolfe ותוכנית איפוס ל-2027 שהוצגה בכנס UBS",
-    "CHTR": "מומנטום אחרי קפיצה של 6% בסגירה, יעד חיסכון של 2 מיליארד דולר וסינרגיות ממיזוג Cox",
-    "APP": "גאפ חיובי, מומנטום חזק בחודש האחרון והמלצת קנייה מ-Stifel",
-    "AMD": "גאפ חיובי של 1.4%, חוזק במגזר השבבים ועסקת Physical AI חדשה",
-    "ANET": "גאפ חיובי של 1.8% ותחזית לכפל הכנסות ה-AI ל-7 מיליארד דולר ב-2027 (שימו לב למכירת מנהל בכיר)",
-    "P": "גאפ חיובי של 2.5%, צמיחה בהכנסות מ-Hyperscalers וביקוש חזק לאחסון ארגוני",
-    "BE": "גאפ חיובי, תנודתיות גבוהה ותשומת לב סביב מרכזי נתונים ל-AI; סיכון גבוה",
-    "BX": "גאפ חיובי של 1.1% והעלאת יעד המחיר ל-146 דולר מ-BofA",
-    "ALL": "גאפ חיובי של 1.8% ומניה פיננסית דפנסיבית לגיוון המגזרים",
-    "APA": "גאפ חיובי קל, מגזר האנרגיה מוסיף גיוון, ורשימות Strong Buy של Zacks",
-    "SAIL": "🌐 premarket +4.84% · earnings just reported · Stock market today: Dow, S&P 500, Nasdaq futures creep higher as chip stocks recover, Fed ",
-    "ENTG": "🌐 premarket +4.75% · JPMorgan Initiates Entegris at Neutral With $155 Price Target",
-    "GLXY": "🌐 premarket +4.44% · Galaxy Digital Insider Bought Shares Worth $2,003,840, According to a Recent SEC Filing",
-    "AVAH": "🌐 premarket +4.17% · Aveanna Healthcare Holdings (AVAH) Stock Still Looks Cheap Following Its 391% Three Year R",
-    "PGNY": "🌐 premarket +3.77% · Progyny, Inc. (PGNY) Hit a 52 Week High, Can the Run Continue?"
+    "COIN": "גאפ חיובי של 4.6%, ארק ממשיכה לקנות מניות קריפטו, זרימת חדשות חזקה סביב הסקטור",
+    "HOOD": "גאפ חיובי של 2.8%, מסחר שבעה ימים בשבוע מתחיל ב-11 בדצמבר, ארק מוסיפה לפוזיציה",
+    "APO": "גאפ של 1.75%, חידוש הנהגה וביטחון בניהול, פתיחת 401(k) לנכסים אלטרנטיביים",
+    "CMG": "גאפ של 1.7% ועליית יעד מחיר מ-JPMorgan ל-42 דולר",
+    "DHI": "גאפ של 1.4% והעלאות יעד מחיר מסיטי ומוולס פארגו ל-160 דולר",
+    "ALB": "גאפ של 1.5% לאחר ירידה חדה, הפסקת הפעילות בקמרטון מצמצמת היצע ועשויה לתת ריבאונד",
+    "CSGP": "גאפ של 1.9%, שורת חדשות עסקיות חיוביות ואימוץ הפלטפורמה",
+    "CIEN": "שדרוג ל-Buy, מומנטום בתשתיות מרכזי נתונים ו-AI, ירידה קלה בפתיחה כנקודת כניסה",
+    "CRWD": "אנליסטים חיוביים על סייבר ב-2027, ירידה של 2.9% בפתיחה כהזדמנות לריבאונד",
+    "SNDK": "היצע NAND מצומצם ומנכ\"ל אופטימי, ירידה קלה בפתיחה כנקודת כניסה",
+    "GLXY": "🌐 premarket +3.23% · Galaxy Digital Insider Bought Shares Worth $4,017,013, According to a Recent SEC Filing",
+    "NAVN": "🌐 premarket +14.82% · earnings just reported · Morgan Stanley Adjusts Price Target on Navan to $42 From $38, Maintains Overweight Rating",
+    "MSTR": "🌐 premarket +5.28% · Saylor walks back lost-coins post, calls quantum selloff a ‘Quantum Panic’",
+    "AAON": "🌐 premarket +5.04% · Can Modexus' $400M Hyperscaler Deal Drive Further Growth?",
+    "CRCL": "🌐 premarket +4.57% · YieldMax® ETFs Announces Weekly Distributions for Group 2 ETFs"
   },
   "global": [
     {
-      "symbol": "SAIL",
-      "gap": 4.84,
-      "kept": false,
-      "sector": "Information Technology",
-      "name": "SailPoint, Inc.",
-      "reason": "premarket +4.84% · earnings just reported · Stock market today: Dow, S&P 500, Nasdaq futures creep higher as chip stocks recover, Fed "
-    },
-    {
-      "symbol": "ENTG",
-      "gap": 4.75,
-      "kept": false,
-      "sector": "Information Technology",
-      "name": "Entegris, Inc.",
-      "reason": "premarket +4.75% · JPMorgan Initiates Entegris at Neutral With $155 Price Target"
-    },
-    {
       "symbol": "GLXY",
-      "gap": 4.44,
-      "kept": false,
+      "gap": 3.23,
+      "kept": true,
       "sector": "Financials",
       "name": "Galaxy Digital Inc.",
-      "reason": "premarket +4.44% · Galaxy Digital Insider Bought Shares Worth $2,003,840, According to a Recent SEC Filing"
+      "reason": "premarket +3.23% · Galaxy Digital Insider Bought Shares Worth $4,017,013, According to a Recent SEC Filing"
     },
     {
-      "symbol": "AVAH",
-      "gap": 4.17,
+      "symbol": "NAVN",
+      "gap": 14.82,
       "kept": false,
-      "sector": "Health Care",
-      "name": "Aveanna Healthcare Holdings Inc",
-      "reason": "premarket +4.17% · Aveanna Healthcare Holdings (AVAH) Stock Still Looks Cheap Following Its 391% Three Year R"
+      "sector": "Information Technology",
+      "name": "Navan, Inc.",
+      "reason": "premarket +14.82% · earnings just reported · Morgan Stanley Adjusts Price Target on Navan to $42 From $38, Maintains Overweight Rating"
     },
     {
-      "symbol": "PGNY",
-      "gap": 3.77,
+      "symbol": "MSTR",
+      "gap": 5.28,
       "kept": false,
-      "sector": "Health Care",
-      "name": "Progyny, Inc.",
-      "reason": "premarket +3.77% · Progyny, Inc. (PGNY) Hit a 52 Week High, Can the Run Continue?"
+      "sector": "Information Technology",
+      "name": "Strategy Inc",
+      "reason": "premarket +5.28% · Saylor walks back lost-coins post, calls quantum selloff a ‘Quantum Panic’"
+    },
+    {
+      "symbol": "AAON",
+      "gap": 5.04,
+      "kept": false,
+      "sector": "Industrials",
+      "name": "AAON, Inc.",
+      "reason": "premarket +5.04% · Can Modexus' $400M Hyperscaler Deal Drive Further Growth?"
+    },
+    {
+      "symbol": "CRCL",
+      "gap": 4.57,
+      "kept": false,
+      "sector": "Financials",
+      "name": "Circle Internet Group, Inc.",
+      "reason": "premarket +4.57% · YieldMax® ETFs Announces Weekly Distributions for Group 2 ETFs"
     }
   ],
   "requested": [],
   "takenRequests": [],
   "sectors": {
-    "SAIL": "Information Technology",
-    "ENTG": "Information Technology",
     "GLXY": "Financials",
-    "AVAH": "Health Care",
-    "PGNY": "Health Care"
+    "NAVN": "Information Technology",
+    "MSTR": "Information Technology",
+    "AAON": "Industrials",
+    "CRCL": "Financials"
   }
 }
