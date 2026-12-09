@@ -849,6 +849,19 @@
         "target": 35.97,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-09",
+        "ts": 1796827849,
+        "symbol": "DHI",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 146.76,
+        "stop": 143.36,
+        "target": 153.55,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {

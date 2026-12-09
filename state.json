@@ -2,9 +2,10 @@
   "date": "2026-12-09",
   "slotsDone": [
     "premarket",
-    "scan-09:40"
+    "scan-09:40",
+    "scan-09:50"
   ],
-  "aiCalls": 8,
+  "aiCalls": 14,
   "aiLimitHits": 0,
   "market": {
     "stance": "NEUTRAL",
@@ -102,12 +103,95 @@
           "judge": null
         }
       }
+    },
+    "COIN": {
+      "ts": 1796827857,
+      "price": 108.95,
+      "decision": {
+        "action": "PASS",
+        "reason": "0 of 6 agents for it",
+        "agents": [],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 8,
+              "why": "המניה נמצאת במגמת ירידה ברורה, הרבה מתחת לממוצעים של 50 ו-200 יום, והעלייה של היום היא רק ריבאונד ולא המשך מגמה, ולכן אין כניסה ללונג.",
+              "evidence": [
+                "Price 108.94 is below SMA50 144.73 and SMA200 169.19",
+                "Price is 35.61% below the 200-day average, and 52-week high is 284.74",
+                "Today's gain of 5.3% is a bounce within a longer downtrend, not a trend continuation"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "אין כאן פריצה נקייה או ריטסט: המחיר כבר רחוק מעל הרמה, בתוך מגמת ירידה מתחת ל-sma50 ו-sma200, והסטופ הלוגי רחוק מדי, לכן עדיף לא להיכנס.",
+              "evidence": [
+                "Price 108.94 is already above prevHigh 99.72 by about 9, so the breakout is extended, not a fresh br",
+                "Gap up of 4.85% and move of 5.3% came with no tight range; relVol only 1.35",
+                "Price 108.94 is below sma50 144.73 and sma200 169.19, a downtrend with overhead resistance"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "אין קטליזטור חדש וברור, והמחיר כבר זז חזק (גאפ של 4.85% ועלייה של 5.3%) בתוך מגמת ירידה, ולכן עדיף לא לסחור.",
+              "evidence": [
+                "Price already up 5.3% on the day with a 4.85% gap, so the bitcoin rally move is mostly priced in",
+                "Headlines are mixed (tokenized stocks volume vs. Binance competition, Armstrong stake loss) with no ",
+                "Next earnings 2027-02-11 is far away, so no near-term earnings catalyst"
+              ]
+            },
+            "strength": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 7,
+              "why": "המניה חזקה משמעותית מ-SPY היום, אבל היא רחוקה מתחת ל-SMA200 וב-SMA50 במגמת ירידה, ולכן אין תנאי מגמת עלייה ל-LONG.",
+              "evidence": [
+                "vsSpyPct +4.72 clearly beats SPY today",
+                "aboveSma200Pct -35.61, price far below the SMA200 (169.19)",
+                "price 108.94 below the SMA50 (144.73): a downtrend, not an uptrend"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 9,
+              "why": "טווח הפתיחה עדיין לא הושלם ואין פריצה מעליו, ולכן אין תנאי כניסה ללונג.",
+              "evidence": [
+                "orBreak is null",
+                "orHigh and orLow are null, so the opening range is not complete",
+                "barsSinceOpen is 5, below the required 8"
+              ]
+            },
+            "volume": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 7,
+              "why": "הנפח היחסי 1.35 אינו חריג מספיק כדי לאשר את התנועה, והמניה בטרנד ירידה חזק מתחת ל-SMA50 ו-SMA200, ולכן אין אות כניסה.",
+              "evidence": [
+                "relVol 1.35 is only modestly above normal, not unusual volume",
+                "Gap +4.85% and move since open +5.3% agree, but without strong volume",
+                "Price 108.94 is far below SMA50 144.73 and SMA200 169.19 (-35.6% vs SMA200), a downtrend"
+              ]
+            }
+          },
+          "support": 0,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
     }
   },
   "dayStartEquity": 9990.9,
   "halted": false,
   "mark": {
-    "ts": 1796827253,
+    "ts": 1796827856,
     "equity": 9990.9,
     "dayPct": 0
   }

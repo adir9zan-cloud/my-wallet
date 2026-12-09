@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-09 09:40 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-09 09:50 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1
 This week: -0.09% · SPY -1.99%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 8 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 14 AI calls
 
 ## Open positions (0)
 none
@@ -41,11 +41,21 @@ Lessons:
 - APO · screen score 4 (needs 5) · plan 120.12/116.82/126.72 (standard) · open
 - HOOD · below trend by 0.25% · plan 71.28/67.86/78.12 (standard) · open
 - NAVN 🌐 · below trend by 0.24% · plan 33.85/32.79/35.97 (standard) · open
+- DHI · screen score 4 (needs 5) · plan 146.76/143.36/153.55 (standard) · open
 - all time, screen: 30 graded, 16 would have won, 13 lost, average +0R
 - all time, trend: 7 graded, 2 would have won, 5 lost, average -0.2R
 - all time, agents: 4 graded, 1 would have won, 3 lost, average -0.46R
 
 ## Last 40 decisions (newest first)
+- 2026-12-09 COIN PASS · screen 8 · open
+  agents: momentum NONE 8, levels NONE 3, news NONE 2, strength NONE 7, breakout NONE 9, volume NONE 7
+  - momentum: המניה נמצאת במגמת ירידה ברורה, הרבה מתחת לממוצעים של 50 ו-200 יום, והעלייה של היום היא רק ריבאונד ולא המשך מגמה, ולכן אין כניסה ללונג.
+  - levels: אין כאן פריצה נקייה או ריטסט: המחיר כבר רחוק מעל הרמה, בתוך מגמת ירידה מתחת ל-sma50 ו-sma200, והסטופ הלוגי רחוק מדי, לכן עדיף לא להיכנס.
+  - news: אין קטליזטור חדש וברור, והמחיר כבר זז חזק (גאפ של 4.85% ועלייה של 5.3%) בתוך מגמת ירידה, ולכן עדיף לא לסחור.
+  - strength: המניה חזקה משמעותית מ-SPY היום, אבל היא רחוקה מתחת ל-SMA200 וב-SMA50 במגמת ירידה, ולכן אין תנאי מגמת עלייה ל-LONG.
+  - breakout: טווח הפתיחה עדיין לא הושלם ואין פריצה מעליו, ולכן אין תנאי כניסה ללונג.
+  - volume: הנפח היחסי 1.35 אינו חריג מספיק כדי לאשר את התנועה, והמניה בטרנד ירידה חזק מתחת ל-SMA50 ו-SMA200, ולכן אין אות כניסה.
+  gate: COIN: PASS
 - 2026-12-09 MP 🔥 PASS · screen 10 · open
   agents: momentum NONE 8, levels NONE 3, news NONE 7, strength NONE 7, breakout NONE 9, volume NONE 3
   - momentum: המניה מתחת לממוצע 200 ביום ב-23.7% במגמת ירידה ארוכה, והעלייה היום היא רק ריבאונד ולא המשך מגמה עולה, ולכן אין כניסה.
@@ -307,21 +317,12 @@ Lessons:
   - volume: הנפח גבוה והמחיר עולה, אבל המניה עדיין בתוך טווח הפתיחה, צמודה ל-VWAP ולממוצעים, והשוק נגד לונגים, ולכן אין ביטחון מספיק (8) לעסקה.
   gate: SHOP: PASS
 - 2026-12-07 MGNI 🔥 BELOW_TREND · screen 9 · late-morning · price by close -0.68% · shadow (simulated): flat -0.21R
-- 2026-12-07 SHOP 🔥 ⚡ PASS · screen 10 · open · price by close -4.08% · shadow (simulated): stop -1R
-  agents: momentum NONE 4, levels NONE 4, news NONE 3, strength NONE 6, breakout NONE 0, volume NONE 5
-  - momentum: המניה בטווח הפתיחה ובקושי מעל ממוצע 50, והשוק נגד לונגים, אז אין מספיק ביטחון בהמשך מגמה נקי.
-  - levels: אין פריצה נקיה או ריטסט מאושר, המחיר בתוך טווח הפתיחה צמוד ל-sma50 והשוק נגד לונגים, ולכן עדיף לא לסחור.
-  - news: הקטליזטור כבר מגולם במחיר אחרי גאפ של 5% ותנועה של 3.4%, המניה בתוך טווח הפתיחה והשוק נגד לונגים, ולכן אין כניסה.
-  - strength: המניה חזקה בבירור מול SPY ובמגמת עלייה, אך השוק נגד לונגים והמחיר עדיין בתוך טווח הפתיחה ללא פריצה, ולכן אין ביטחון מספיק (8) לעסקה.
-  - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל orHigh, ולכן אין תנאי כניסה ללונג.
-  - volume: הווליום והמחיר מסכימים, אבל המחיר עדיין בתוך טווח הפתיחה והשוק נגד לונגים, ולכן אין ביטחון מספיק לעסקה.
-  gate: SHOP: PASS
 
 ## Last trades
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (2 runs)
+## Today's reports (3 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -379,4 +380,31 @@ Breadth: 55% of S&P stocks up today, 49% up since the open, median +0.1%
 🎯 Near misses: APO (screen score 4 (needs 5)), HOOD (below trend by 0.25%), NAVN🌐 (below trend by 0.24%)
 
 Data: snapshot of 510 stocks OK + 75 market-wide movers · Yahoo requests this scan: 42 · newest price 09:40 NY
+```
+
+### 09:50 NY · scan (scan-09:50)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 09:50 NY 2026-12-09 (simulated, sp500)
+📅 Earnings soon, skipped: CIEN (reports 12-10 before the open)
+
+🔥 Hot movers: CHWY🌐 (volume x22.09, +4.99% from open, gap 20.08%), BMNR🌐 (volume x3.83, +3.37% from open, gap 3.78%), MP🌐 (volume x5.03, +6.08% from open, gap 2.25%)
+
+Screen: MP🔥🌐 10, COIN 8, HOOD 8, GLXY🌐 8, NAVN🌐 8, CHWY🔥🌐 8, BMNR🔥🌐 8, CMG 7, CRWD 7, SNDK 7, MSTR🌐 7, AAON🌐 7, CRCL🌐 7, APO 5, DHI 4, ALB 3, CSGP 3
+
+MP🔥🌐: above trend (price 39.53, EMA20 37.68, VWAP 39.02)
+
+COIN: above trend (price 108.95, EMA20 102.42, VWAP 106.75)
+
+Market (view from 10 min ago): NEUTRAL. SPY and QQQ are both below their 50-day averages (QQQ also below its 200-day), but the tape is flat to slightly up on light early volume with the Fed decision pending, and breadth is only mildly positive (55% up today, 49% up since open), so neither a clear long-friendly nor a clearly bearish setup.
+
+🔥🌐 MP: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+COIN: PASS
+0 of 6 agents for it
+
+🎯 Near misses: DHI (screen score 4 (needs 5))
+
+Data: snapshot of 510 stocks OK + 75 market-wide movers · Yahoo requests this scan: 13 · newest price 09:50 NY
 ```
