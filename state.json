@@ -4,9 +4,10 @@
     "premarket",
     "scan-09:40",
     "scan-09:50",
-    "scan-10:00"
+    "scan-10:00",
+    "scan-10:10"
   ],
-  "aiCalls": 22,
+  "aiCalls": 28,
   "aiLimitHits": 0,
   "market": {
     "stance": "NEUTRAL",
@@ -282,12 +283,95 @@
           }
         }
       }
+    },
+    "NU": {
+      "ts": 1796829049,
+      "price": 12.92,
+      "decision": {
+        "action": "PASS",
+        "reason": "0 of 6 agents for it",
+        "agents": [],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 8,
+              "why": "המחיר מתחת לממוצעים של 50 ו-200 יום, ולכן אין מגמת עלייה אלא רק קפיצה חדשותית בתוך מגמת ירידה, ולכן אין כניסה ל-LONG.",
+              "evidence": [
+                "Price 12.92 is below the SMA50 (13.14) and the SMA200 (13.77), so there is no Stage 2 uptrend",
+                "Price is 6.17% below the SMA200 and far below the 52-week high of 18.98",
+                "The gap-up of 4.91% came from the buyback news, not from a trend, and price is still inside the open"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "המחיר עדיין בתוך טווח הפתיחה ומתחת ל-SMA50 הקרוב (13.14), כך שהפוטנציאל קטן יחסית לסיכון עד הסטופ ב-12.52, ולכן אין כניסה ברורה.",
+              "evidence": [
+                "Price 12.92 is still inside the opening range (12.52-12.97), with no breakout above orHigh 12.97",
+                "The sma50 at 13.14 is only 0.22 above price, so resistance is close, and price is below sma200 13.77",
+                "The gap above prevHigh 12.1 has already run (gap +4.91%), so there is no fresh retest of a held leve"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 6,
+              "why": "הקטליזטור, תוכנית רכישה חוזרת של 2 מיליארד דולר, כבר תומחר בגאפ של כמעט 5% ובעלייה נוספת, והמגמה הכללית עדיין חלשה מתחת לממוצעים הנעים, ולכן אין יתרון לכניסה.",
+              "evidence": [
+                "The $2B buyback has already moved the price: gapPct 4.91 and movePct 2.54",
+                "Price 12.92 is above VWAP 12.83 and the opening range high 12.97 has not been broken (orBreak inside",
+                "Price is below sma50 13.14 and sma200 13.77, so the trend is still weak"
+              ]
+            },
+            "strength": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 7,
+              "why": "המניה חזקה מ-SPY היום, אבל היא מתחת ל-SMA200 ול-SMA50 ולא פרצה את טווח הפתיחה, ולכן אין מגמת עלייה ברורה.",
+              "evidence": [
+                "vsSpyPct +1.84 beats SPY, but aboveSma200Pct -6.17 (price below SMA200 13.77)",
+                "Price 12.92 below SMA50 13.14, so no uptrend",
+                "orBreak inside: price has not broken the opening range (orHigh 12.97)"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 9,
+              "why": "המחיר עדיין בתוך טווח הפתיחה (12.92 מתחת ל-12.97), ללא פריצה כלפי מעלה, ולכן אין כניסה ל-LONG.",
+              "evidence": [
+                "orBreak is \"inside\", not \"above\"",
+                "price 12.92 is below orHigh 12.97",
+                "barsSinceOpen 9 meets the minimum but no breakout has occurred"
+              ]
+            },
+            "volume": {
+              "action": "LONG",
+              "vote": false,
+              "confidence": 5,
+              "why": "נפח חריג של פי 2.68 עם עלייה במחיר מאז הפתיחה והודעת רכישה עצמית תומכים בעסקת לונג, אך הממוצעים הנעים מעל המחיר מגבילים את הפוטנציאל.",
+              "evidence": [
+                "relVol 2.68 with price up 2.54% since open, volume and price agree",
+                "Gap up 4.91% on $2B buyback news, held above open",
+                "Price 12.92 above VWAP 12.83 and EMA20 12.53"
+              ]
+            }
+          },
+          "support": 0,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
     }
   },
   "dayStartEquity": 9990.9,
   "halted": false,
   "mark": {
-    "ts": 1796828457,
+    "ts": 1796829050,
     "equity": 9990.9,
     "dayPct": 0
   }
