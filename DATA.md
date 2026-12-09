@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-09 12:30 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-09 13:01 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1
 This week: -0.09% · SPY -1.99%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 88 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 103 AI calls
 
 ## Open positions (0)
 none
@@ -51,6 +51,25 @@ Lessons:
 - all time, agents: 4 graded, 1 would have won, 3 lost, average -0.46R
 
 ## Last 40 decisions (newest first)
+- 2026-12-09 NU 🔥 PASS · judge PASS 6 · screen 9 · midday
+  agents: momentum NONE 7, levels NONE 3, news NONE 6, strength NONE 7, breakout LONG 6, volume LONG 6
+  - momentum: המניה מתחת לממוצעים של 50 ו-200 יום, ולכן אין מגמת עלייה ברורה, והעלייה היום היא גאפ על חדשות ולא המשך מגמה.
+  - levels: המחיר כבר אחרי הפריצה מעל טווח הפתיחה ונמצא ממש מתחת להתנגדות ב-SMA50 (13.14), אז יחס הסיכוי-סיכון חלש ואין כניסה נקייה.
+  - news: הקטליזטור, תוכנית הרכישה העצמית של 2 מיליארד דולר, כבר תומחר: הפער והמהלך כבר גדולים והמחיר קרוב לממוצעים הנעים שמעליו, ולכן אין יתרון נקי לכניסה.
+  - strength: המניה חזקה בהרבה מ-SPY היום, אבל היא עדיין מתחת לממוצעים ה-50 וה-200 ולכן אין מגמת עלייה, והזינוק נובע מחדשות חד-פעמיות.
+  - breakout: המחיר פרץ מעל טווח הפתיחה (12.97) אחרי 44 נרות, מעל VWAP ועם נפח גבוה וחדשות חיוביות, אז יש כניסה ארוכה עם סטop צמוד, אבל SMA50 קרוב כהתנגדות.
+  - volume: נפח חריג כפול עם מחיר שעולה באותו כיוון, פריצת טווח הפתיחה וקטליסט של באיבק מצדיקים לונג, כשהיעד הוא SMA200 בנקודה 13.77.
+  judge: שתי ההצבעות נשענות על אותו קטליסט של הבאיבק ועל אותה פריצת טווח פתיחה עם נפח, כך שזו בעצם ראיה אחת או שתיים בלבד, והכניסה היא רדיפה אחרי מהלך: התנגדות SMA50 נמצאת במרחק 0.12 בלבד מול סטופ הגיוני של כ-0.5, בתוך מגמת ירידה מתחת ל-SMA200, בשוק ניטרלי ולפני העלאת ריבית צפויה של הפד.
+  gate: NU: PASS
+- 2026-12-09 LULU 🔥 PASS · screen 10 · midday
+  agents: momentum NONE 8, levels NONE 3, news NONE 7, strength NONE 7, breakout NONE 9, volume LONG 5
+  - momentum: המניה מתחת לממוצעים של 50 ו-200 יום בירידה חדה, והעלייה היום היא רק ריבאונד אחרי דוחות חלשים, ולכן אין המשך מגמה עולה ללונג.
+  - levels: המחיר עדיין מתחת לרמת ההתנגדות 98.54 ומתחת ל-sma50, אין פריצה ואין ריטסט מאושר אחרי דוח חלש, ולכן אין כניסה.
+  - news: החדשות שליליות (סגירת קו הנעליים, אזהרת מכירות ויעד נמוך מהבנק), והמחיר כבר זז חזק עם נפח גבוה, ולכן אין קטליזטור לונג נקי שטרם התמחר.
+  - strength: המניה חזקה מהשוק היום אבל נמצאת במגמת ירידה ברורה (21% מתחת ל-SMA200) אחרי דוחות חלשים, ולכן אין כאן לונג של חוזק יחסי במגמה עולה.
+  - breakout: המחיר נמצא בתוך טווח הפתיחה ולא פרץ מעל 98, ולכן אין תנאי כניסה ל-LONG.
+  - volume: נפח חריג פי 5.5 עם עלייה של 4.6% מהפתיחה, מעל VWAP, תומכים בעסקה, אך המניה עדיין מתחת ל-SMA50 ו-SMA200 ולכן הביטחון בינוני.
+  gate: LULU: PASS
 - 2026-12-09 NU 🔥 ⚡ PASS · screen 10 · midday
   agents: momentum NONE 3, levels NONE 4, news NONE 3, strength NONE 4, breakout NONE 5, volume NONE 6
   - momentum: המחיר מתחת לממוצעים 50 ו-200 ולכן אין מגמת עלייה מאושרת, והמהלך נובע מחדשות על רכישה עצמית ולא מהמשך מגמה, כשהשוק נגד לונגים.
@@ -343,23 +362,12 @@ Lessons:
   - breakout: אין עסקה: המחיר עדיין בתוך טווח הפתיחה, עברו רק 7 נרות והשוק נגד לונגים.
   - volume: אין חריגה בנפח (relVol 1.04) והמחיר עדיין בתוך טווח הפתיחה כשהשוק נגד לונגים, ולכן אין סיבה להיכנס.
   gate: SNOW: PASS
-- 2026-12-08 CMCSA MARKET_VETO · screen 8 · open · price by close +1.13% · shadow (simulated): flat +0.59R
-  gate: market against longs, +2.89% vs SPY (needs +3%)
-- 2026-12-08 SAIL 🌐 ⚡ PASS · screen 9 · open · price by close -0.36% · shadow (simulated): stop -1R
-  agents: momentum NONE 5, levels NONE 4, news NONE 3, strength NONE 6, breakout NONE 0, volume LONG 8
-  - momentum: המגמה חזקה, אבל השוק נגד לונגים, יש התנגדות קרובה (27.35–27.86) אחרי נר היפוך אתמול ואין עדיין אישור המשך, ולכן אין ביטחון מספיק (8) לכניסה.
-  - levels: אין פריצה מעל הרמה 27.35 ואין טווח הדוק או ריטסט מאושר, והשוק נגד לונגים, לכן עדיף לא לסחור.
-  - news: הדוח הטוב כבר מתומחר: המניה קפצה בפער של 7.55% ועלתה עוד 4.22%, השוק נגד לונגים, ולכן אין יתרון ברור לכניסה.
-  - strength: המניה חזקה בבירור מול SPY אחרי דוחות, אבל השוק נגד לונגים, המחיר מתוח וקרוב להתנגדות 27.35, ולכן הביטחון נמוך מ-8 ולא נכנסים.
-  - breakout: אין עסקה: טווח הפתיחה עדיין לא הושלם (orBreak ריק ו-5 נרות בלבד), והשוק נגד פוזיציות לונג.
-  - volume: נפח חריג של פי 7.5 עם תנועה באותו כיוון אחרי דוח חזק, המחיר מעל VWAP וחזק משמעותית מהשוק, ולכן יש יתרון ללונג, אם כי היעד קרוב יחסית להתנגדות.
-  gate: SAIL: PASS
 
 ## Last trades
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (14 runs)
+## Today's reports (15 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -739,4 +747,30 @@ Market veto, except strong stocks: LULU🔥 +4.3% vs SPY, NU🔥🌐 +3.19% vs S
 🎯 Near misses: CMG (screen score 6 (needs 7)), GLXY🌐 (screen score 6 (needs 7))
 
 Data: snapshot of 510 stocks OK + 80 market-wide movers · Yahoo requests this scan: 17 · newest price 12:30 NY
+```
+
+### 13:01 NY · scan (scan-13:00)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 13:01 NY 2026-12-09 (simulated, sp500)
+📅 Earnings soon, skipped: CIEN (reports 12-10 before the open)
+
+🔥 Hot movers: CHWY🌐 (volume x6.07, +9.39% from open, gap 20.08%), LULU (volume x4.1, +4.64% from open, gap -3.08%), NU🌐 (volume x1.91, +3.33% from open, gap 4.91%)
+
+Screen (midday: needs 7+): LULU🔥 10, NU🔥🌐 9, NAVN🌐 8, CHWY🔥🌐 8, COIN 7, APO 6, CMG 6, HOOD 5, CRWD 5, SNDK 5, GLXY🌐 5, AAON🌐 5, CRCL🌐 5, DHI 4, CSGP 4, MSTR🌐 4, ALB 2
+
+LULU🔥: above trend (price 97.48, EMA20 96.83, VWAP 94.67)
+
+NU🔥🌐: above trend (price 13.02, EMA20 12.98, VWAP 12.9)
+
+Market: NEUTRAL. Both indices sit below their 50-day averages and VWAP, SPY is below its 200-day, and breadth is mixed (45% of stocks up, median -0.12%), but price is inside a flat opening range, so it isn't clearly bearish, and an expected Fed rate hike later today adds event risk that argues for waiting.
+Breadth: 45% of S&P stocks up today, 48% up since the open, median -0.12%
+
+🔥 LULU: PASS
+0 of 6 agents for it
+
+🔥🌐 NU: PASS
+שתי ההצבעות נשענות על אותו קטליסט של הבאיבק ועל אותה פריצת טווח פתיחה עם נפח, כך שזו בעצם ראיה אחת או שתיים בלבד, והכניסה היא רדיפה אחרי מהלך: התנגדות SMA50 נמצאת במרחק 0.12 בלבד מול סטופ הגיוני של כ-0.5, בתוך מגמת ירידה מתחת ל-SMA200, בשוק ניטרלי ולפני העלאת ריבית צפויה של הפד.
+
+Data: snapshot of 510 stocks OK + 80 market-wide movers · Yahoo requests this scan: 19 · newest price 13:01 NY
 ```
