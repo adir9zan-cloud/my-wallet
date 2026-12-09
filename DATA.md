@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-09 10:40 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-09 10:50 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1
 This week: -0.09% · SPY -1.99%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 53 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 54 AI calls
 
 ## Open positions (0)
 none
@@ -356,7 +356,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (8 runs)
+## Today's reports (9 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -569,4 +569,30 @@ COIN: PASS (verdict from the last 30 min)
 🎯 Near misses: NU🔥🌐 (agents for it 1 (needs 2))
 
 Data: snapshot of 510 stocks OK + 79 market-wide movers · Yahoo requests this scan: 11 · newest price 10:40 NY
+```
+
+### 10:50 NY · scan (scan-10:50)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 10:50 NY 2026-12-09 (simulated, sp500)
+📅 Earnings soon, skipped: CIEN (reports 12-10 before the open)
+
+🔥 Hot movers: CHWY🌐 (volume x10.34, +7.43% from open, gap 20.08%), PL🌐 (volume x4.07, +5.7% from open, gap 1.57%), NU🌐 (volume x3, +2.7% from open, gap 4.91%)
+
+Screen: NU🔥🌐 9, COIN 8, HOOD 8, SNDK 8, NAVN🌐 8, MSTR🌐 8, CHWY🔥🌐 8, CMG 7, GLXY🌐 7, AAON🌐 7, CRCL🌐 7, PL🔥🌐 7, APO 6, DHI 5, CRWD 5, CSGP 3, ALB 2
+
+NU🔥🌐: above trend (price 12.94, EMA20 12.74, VWAP 12.85)
+
+COIN: above trend (price 108.67, EMA20 107.51, VWAP 108.65)
+
+Market: NEUTRAL. SPY is inside its opening range, on low volume (relVol 0.65), and below both its 50-day and 200-day SMAs, while QQQ's opening-range breakout on heavy volume and the 53% of stocks up today are offset by a Fed decision pending today (a hike is expected) and a broader downtrend, so there is no clear edge for new longs.
+Breadth: 53% of S&P stocks up today, 59% up since the open, median +0.09%
+
+🔥🌐 NU: PASS (verdict from the last 30 min)
+1 of 6 agents for it
+
+COIN: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+Data: snapshot of 510 stocks OK + 78 market-wide movers · Yahoo requests this scan: 15 · newest price 10:50 NY
 ```

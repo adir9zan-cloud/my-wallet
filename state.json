@@ -8,21 +8,22 @@
     "scan-10:10",
     "scan-10:20",
     "scan-10:30",
-    "scan-10:40"
+    "scan-10:40",
+    "scan-10:50"
   ],
-  "aiCalls": 53,
+  "aiCalls": 54,
   "aiLimitHits": 0,
   "market": {
     "stance": "NEUTRAL",
-    "reason": "Breadth is healthy (64% of stocks up, median +0.27%, 11% up >2% vs 2% down) and price is above VWAP/EMA20, but SPY and QQQ sit below their 50-day SMAs (QQQ also below its 200-day), volume is light (relVol ~0.6), price is still inside the opening range, and a Fed decision is pending.",
-    "ts": 1796829641,
+    "reason": "SPY is inside its opening range, on low volume (relVol 0.65), and below both its 50-day and 200-day SMAs, while QQQ's opening-range breakout on heavy volume and the 53% of stocks up today are offset by a Fed decision pending today (a hike is expected) and a broader downtrend, so there is no clear edge for new longs.",
+    "ts": 1796831446,
     "breadth": {
       "stocks": 503,
-      "upTodayPct": 64,
-      "upSinceOpenPct": 69,
-      "medianChangePct": 0.27,
+      "upTodayPct": 53,
+      "upSinceOpenPct": 59,
+      "medianChangePct": 0.09,
       "downMoreThan2Pct": 2,
-      "upMoreThan2Pct": 11
+      "upMoreThan2Pct": 12
     }
   },
   "memory": {
@@ -542,7 +543,7 @@
   "dayStartEquity": 9990.9,
   "halted": false,
   "mark": {
-    "ts": 1796830852,
+    "ts": 1796831445,
     "equity": 9990.9,
     "dayPct": 0
   }
