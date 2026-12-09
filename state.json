@@ -18,21 +18,22 @@
     "scan-13:00",
     "scan-13:30",
     "scan-14:00",
-    "scan-14:30"
+    "scan-14:30",
+    "scan-14:45"
   ],
-  "aiCalls": 112,
+  "aiCalls": 119,
   "aiLimitHits": 0,
   "market": {
     "stance": "AGAINST_LONG",
-    "reason": "SPY trades below its VWAP, EMA20, 50-day and 200-day SMAs and has broken below the opening range, breadth is weak (only 33% of stocks up, median -0.47%, more big decliners than gainers), and an expected Fed rate hike adds event risk.",
-    "ts": 1796842857,
+    "reason": "SPY and QQQ sit below VWAP, the 50-day and 200-day averages, and SPY broke below its opening range, while breadth is weak (only 33% of stocks up, median -0.48%, 11% down over 2% versus 7% up) ahead of an expected Fed rate hike.",
+    "ts": 1796845546,
     "breadth": {
       "stocks": 503,
       "upTodayPct": 33,
-      "upSinceOpenPct": 37,
-      "medianChangePct": -0.47,
-      "downMoreThan2Pct": 9,
-      "upMoreThan2Pct": 6
+      "upSinceOpenPct": 39,
+      "medianChangePct": -0.48,
+      "downMoreThan2Pct": 11,
+      "upMoreThan2Pct": 7
     }
   },
   "memory": {
@@ -653,12 +654,95 @@
           }
         }
       }
+    },
+    "PL": {
+      "ts": 1796845546,
+      "price": 11.62,
+      "decision": {
+        "action": "PASS",
+        "reason": "0 of 6 agents for it",
+        "agents": [],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "המניה במגמת ירידה חזקה מתחת לממוצעים 50 ו-200, זה רק ריבאונד ולא המשך מגמה, השוק נגד לונגים ודוחות מחר, ולכן אין עסקה.",
+              "evidence": [
+                "Price 11.61 is below the SMA50 (13.66) and far below the SMA200 (25.12), -53.76% from the 200-day: a",
+                "Today's +5.59% move is a bounce inside a long decline, 52-week high 51.76 vs price 11.61",
+                "Opening range break is 'inside' (orHigh 11.72), so no breakout confirmation"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "אין בסיס הדוק לפריצה, המחיר מתוח מעל הפתיחה מתחת ל-sma50, השוק נגד לונג והדוחות מחר, ולכן אין כניסה.",
+              "evidence": [
+                "Price 11.61 is above prevHigh 10.96 but already extended: +5.59% from open, opening range high 11.72",
+                "No tight range before the move; relVol 5.4 suggests a spike, not a consolidation breakout",
+                "Price is below sma50 13.66 and far below sma200 25.12, a downtrend with overhead resistance"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "אין קטליזטור חדש וברור בכותרות, המחיר כבר זז חזק, והדוחות מחר אחרי הסגירה יוצרים סיכון בינארי בשוק לא תומך.",
+              "evidence": [
+                "Headlines are mostly about Rocket Lab and Berenberg's launch picks, not a new Planet Labs catalyst",
+                "Planet Labs items are generic opinion pieces (price target talk, overvalued view, stock fall)",
+                "Price already up 5.59% on the day with relVol 5.4, so any move is partly priced in"
+              ]
+            },
+            "strength": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "המניה חזקה מהשוק היום, אבל היא במגמת ירידה ברורה מתחת ל-SMA200, השוק נגד לונגים, ויש דוחות מחר, ולכן אין עסקה.",
+              "evidence": [
+                "vsSpyPct +5.93 beats SPY, but the market is against new longs and requires confidence 8",
+                "aboveSma200Pct -53.76 and price 11.61 below sma50 13.66 and sma200 25.12: a clear downtrend, not an ",
+                "Earnings due 2026-12-10 after the close: overnight event risk"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 0,
+              "why": "המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל orHigh, ולכן אין כניסה ללונג.",
+              "evidence": [
+                "orBreak is \"inside\", not \"above\"",
+                "price 11.61 is below orHigh 11.72",
+                "market is against new longs and earnings are due 2026-12-10 after the close"
+              ]
+            },
+            "volume": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "נפח חריג ותנועה חזקה, אבל המחיר עדיין בתוך טווח הפתיחה, השוק נגד לונגים, המניה במגמת ירידה ודוח רבעוני מחר – אין ביטחון מספיק לעסקה.",
+              "evidence": [
+                "relVol 5.4 and move since open +5.59% support the direction, but price is still inside the opening r",
+                "Market is against new longs; only relative strength vs SPY (+5.93%) justifies consideration, and 8 c",
+                "Earnings report 2026-12-10 after the close: overnight event risk"
+              ]
+            }
+          },
+          "support": 0,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
     }
   },
   "dayStartEquity": 9990.9,
   "halted": false,
   "mark": {
-    "ts": 1796844650,
+    "ts": 1796845546,
     "equity": 9990.9,
     "dayPct": 0
   }

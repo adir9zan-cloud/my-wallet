@@ -927,6 +927,32 @@
         "target": 119.4,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-09",
+        "ts": 1796845546,
+        "symbol": "MSTR",
+        "src": "global",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 68.53,
+        "stop": 62.7,
+        "target": 80.2,
+        "plan": "standard",
+        "status": "open"
+      },
+      {
+        "date": "2026-12-09",
+        "ts": 1796845540,
+        "symbol": "CRCL",
+        "src": "global",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 48.65,
+        "stop": 45.64,
+        "target": 54.67,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {
