@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-09 11:20 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-09 11:40 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1
 This week: -0.09% · SPY -1.99%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 66 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 75 AI calls
 
 ## Open positions (0)
 none
@@ -43,11 +43,23 @@ Lessons:
 - NAVN 🌐 · below trend by 0.24% · plan 33.85/32.79/35.97 (standard) · open
 - DHI · screen score 4 (needs 5) · plan 146.76/143.36/153.55 (standard) · open
 - NU 🔥 · agents for it 1 (needs 2) · plan 12.88/12.5/13.6 (agent) · open
+- CRWD · screen score 4 (needs 5) · plan 252.32/238.35/280.27 (standard) · open
 - all time, screen: 30 graded, 16 would have won, 13 lost, average +0R
 - all time, trend: 7 graded, 2 would have won, 5 lost, average -0.2R
 - all time, agents: 4 graded, 1 would have won, 3 lost, average -0.46R
 
 ## Last 40 decisions (newest first)
+- 2026-12-09 CHWY 🔥 PASS · judge PASS 4 · screen 8 · late-morning
+  agents: momentum LONG 6, levels NONE 3, news NONE 7, strength LONG 6, breakout NONE 3, volume LONG 6
+  - momentum: מניה פורצת מעל הממוצעים הנעים עם גאפ חזק, נפח חריג והמשך מגמה מעל VWAP ומעל טווח הפתיחה, ולכן כניסה ללונג להמשך המומנטום.
+  - levels: אין כאן בסיס הדוק או מבחן חוזר של רמה, והמחיר כבר מתוח מעל הפתיחה אחרי גאפ גדול, והרמות הרלוונטיות רחוקות מדי כדי לשים סטופ הגיוני.
+  - news: הדוחות הטובים כבר מתומחרים במלואם (גאפ של 22.6% ועלייה של 28%), ולכן אין יתרון בכניסה מאוחרת.
+  - strength: המניה מנצחת בבירור את SPY, נמצאת במגמת עלייה מעל ממוצעי 50 ו-200, ופרצה מעל טווח הפתיחה עם נפח חריג אחרי דוח חזק.
+  - breakout: הפריצה מעל orHigh היא של סנט בלבד אחרי גאפ של 22%, ולכן הסטוп הצמוד לפי הכללים קטן מהרעש (ATR) ואין יתרון סיכוי/סיכון ברור.
+  - volume: נפח חריג פי 9 עם פער למעלה והמשך עלייה אחרי פתיחה, פריצה מעל טווח הפתיחה ודוחות חזקים תומכים בעסקת לונג, אך הפער הגדול מעלה סיכון למימוש.
+  judge: שלושת הקולות נשענים על אותן עובדות (פער דוחות עם נפח חריג, מחיר מעל VWAP וטווח הפתיחה, וחוזק יחסי מול SPY), והפריצה מעל 26.40 היא של סנט אחד בלבד ועדיין לא מאושרת, אחרי מהלך של כשבעה ATR וביום החלטת ריבית של הפד בשוק ללא מגמה, ולכן עדיף להמתין לאישור הפריצה או לתיקון ל-VWAP במקום לרדוף אחרי המחיר.
+  gate: CHWY: PASS
+- 2026-12-09 COIN BELOW_TREND · screen 8 · late-morning
 - 2026-12-09 LULU 🔥 PASS · screen 9 · late-morning
   agents: momentum NONE 8, levels NONE 3, news NONE 7, strength NONE 8, breakout NONE 9, volume NONE 3
   - momentum: המניה במגמת ירידה ברורה מתחת לממוצעים של 50 ו-200 יום, ולכן אין המשכיות מגמה לונג.
@@ -340,23 +352,12 @@ Lessons:
   - breakout: אין טווח פתיחה שהושלם ואין פריצה מעל orHigh, וגם עברו רק 3 נרות, ולכן אין כניסה ל-LONG.
   - volume: הנפח גבוה והמחיר נע איתו, אבל המניה כבר מתוחה אחרי גאפ וזינוק של יום קודם, השוק נגד לונגים ואין אישור טווח פתיחה, ולכן הביטחון נמוך מהסף של 8.
   gate: CHTR: PASS
-- 2026-12-08 CMCSA ⚡ PASS · judge PASS 7 · screen 8 · open · price by close +0.94% · shadow (simulated): flat +0.31R
-  agents: momentum NONE 4, levels NONE 3, news NONE 4, strength LONG 8, breakout NONE 0, volume LONG 7
-  - momentum: המגמה חיובית אבל המניה בדיוק חזרה מעל ממוצע 200, השוק נגד לונגים והתנועה עדיין מוקדמת, אז אין ביטחון 8 הנדרש.
-  - levels: המחיר כבר רחוק מעל הרמה שנפרצה (prevHigh 25.49) ללא טווח הדוק או ריטסט, והשוק נגד לונגים, ולכן אין כאן כניסה נקייה עם סטופ קרוב.
-  - news: הקטליזטורים (שדרוג של Wolfe ועדכון ההנהלה) כבר גרמו לעלייה חדה של כ-3% עד 4%, השוק נגד לונגים, ולכן אין כאן יתרון ברור לכניסה.
-  - strength: המניה מכה את SPY ב-3.26% עם נפח חריג, שדרוג אנליסט ומגמת עלייה ברורה מעל SMA200, ולכן LONG למרות שוק חלש, עם סטופ הדוק.
-  - breakout: אין עסקה: טווח הפתיחה עדיין לא הושלם, ו-orBreak ריק, ולכן אי אפשר לאשר פריצה.
-  - volume: הווליום גבוה והמחיר עולה איתו, אבל השוק נגד לונגים והסף הנדרש הוא ביטחון 8, לכן הביטחון 7 לא מספיק לעסקה חזקה.
-  judge: החוזק היחסי, הנפח החריג עם שדרוג Wolfe והמגמה מעל SMA200 הם רק שלוש ראיות נפרדות, כי שתי ההצבעות נשענות על אותן עובדות; עם 3 נרות בלבד מהפתיחה, ללא טווח פתיחה מאושר, שוק נגד לונגים והחלטת פד ביום רביעי, הכניסה היא מרדף אחרי גאפ ואינה מגיעה לסף הביטחון 8 הנדרש.
-  gate: CMCSA: PASS
-- 2026-12-08 GFI 🔥 BELOW_TREND · screen 9 · open · price by close -0.36% · shadow (simulated): flat -0.11R
 
 ## Last trades
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (11 runs)
+## Today's reports (12 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -645,4 +646,36 @@ COIN: PASS (verdict from the last 30 min)
 0 of 6 agents for it
 
 Data: snapshot of 510 stocks OK + 82 market-wide movers · Yahoo requests this scan: 11 · newest price 11:20 NY
+```
+
+### 11:40 NY · scan (scan-11:40)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 11:40 NY 2026-12-09 (simulated, sp500)
+📅 Earnings soon, skipped: CIEN (reports 12-10 before the open)
+
+🔥 Hot movers: CHWY🌐 (volume x7.71, +6.92% from open, gap 20.08%), LULU (volume x5.35, +2.7% from open, gap -3.08%), PL🌐 (volume x3.17, +4.47% from open, gap 1.57%)
+
+Screen: LULU🔥 10, COIN 8, NAVN🌐 8, CHWY🔥🌐 8, PL🔥🌐 8, HOOD 7, GLXY🌐 7, MSTR🌐 7, APO 6, CMG 6, SNDK 6, AAON🌐 6, CRCL🌐 6, DHI 4, CRWD 4, CSGP 3, ALB 2
+
+LULU🔥: above trend (price 95.67, EMA20 95.03, VWAP 94.17)
+
+COIN: below trend (price 107.83, EMA20 108.13, VWAP 108.65)
+
+NAVN🌐: below trend (price 33.85, EMA20 33.71, VWAP 34.13)
+
+CHWY🔥🌐: above trend (price 26.41, EMA20 25.96, VWAP 25.77)
+
+Market: NEUTRAL. Indices sit below both the 50- and 200-day SMAs (SPY -1.4%, QQQ -4.8% vs the 200-day) and a Fed rate hike is due today, but breadth is roughly balanced (52% up, median +0.04%), price is inside the opening range, and SPY volume is light, so there is no clear trend to support new longs and no breakdown to rule them out.
+Breadth: 52% of S&P stocks up today, 57% up since the open, median +0.04%
+
+🔥 LULU: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+🔥🌐 CHWY: PASS
+שלושת הקולות נשענים על אותן עובדות (פער דוחות עם נפח חריג, מחיר מעל VWAP וטווח הפתיחה, וחוזק יחסי מול SPY), והפריצה מעל 26.40 היא של סנט אחד בלבד ועדיין לא מאושרת, אחרי מהלך של כשבעה ATR וביום החלטת ריבית של הפד בשוק ללא מגמה, ולכן עדיף להמתין לאישור הפריצה או לתיקון ל-VWAP במקום לרדוף אחרי המחיר.
+
+🎯 Near misses: CRWD (screen score 4 (needs 5))
+
+Data: snapshot of 510 stocks OK + 76 market-wide movers · Yahoo requests this scan: 19 · newest price 11:40 NY
 ```

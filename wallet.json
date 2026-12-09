@@ -875,6 +875,19 @@
         "target": 13.6,
         "plan": "agent",
         "status": "open"
+      },
+      {
+        "date": "2026-12-09",
+        "ts": 1796834447,
+        "symbol": "CRWD",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 252.32,
+        "stop": 238.35,
+        "target": 280.27,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {
