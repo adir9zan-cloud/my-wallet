@@ -7,108 +7,122 @@
     "be1R": false,
     "minConfBy": {}
   },
-  "weights": {},
+  "weights": {
+    "momentum": 0.77,
+    "strength": 0.89,
+    "breakout": 0.84,
+    "volume": 0.91
+  },
   "ctxWeights": {},
   "combos": [],
   "votes": {
     "momentum": {
-      "n": 2,
-      "hit": 0,
-      "avgRet": -1.85
-    },
-    "strength": {
-      "n": 8,
-      "hit": 38,
-      "avgRet": -0.22
-    },
-    "breakout": {
       "n": 4,
       "hit": 0,
-      "avgRet": -1.09
+      "avgRet": -1.83
+    },
+    "strength": {
+      "n": 11,
+      "hit": 27,
+      "avgRet": -0.68
+    },
+    "breakout": {
+      "n": 6,
+      "hit": 0,
+      "avgRet": -1.07
     },
     "volume": {
-      "n": 9,
-      "hit": 11,
-      "avgRet": -0.86
+      "n": 13,
+      "hit": 15,
+      "avgRet": -0.72
     }
   },
   "calls": {
     "momentum": {
-      "longN": 3,
+      "longN": 5,
       "longRight": 0,
-      "noneN": 32,
-      "noneMissed": 14,
+      "noneN": 48,
+      "noneMissed": 22,
       "longPct": 0,
-      "noneMissedPct": 44,
-      "acc": 28
+      "noneMissedPct": 46,
+      "acc": 27
     },
     "levels": {
       "longN": 0,
       "longRight": 0,
-      "noneN": 35,
-      "noneMissed": 14,
+      "noneN": 53,
+      "noneMissed": 22,
       "longPct": null,
-      "noneMissedPct": 40,
+      "noneMissedPct": 42,
       "acc": null
     },
     "news": {
       "longN": 0,
       "longRight": 0,
-      "noneN": 35,
-      "noneMissed": 14,
+      "noneN": 53,
+      "noneMissed": 22,
       "longPct": null,
-      "noneMissedPct": 40,
+      "noneMissedPct": 42,
       "acc": null
     },
     "strength": {
-      "longN": 9,
+      "longN": 12,
       "longRight": 3,
-      "noneN": 26,
-      "noneMissed": 11,
-      "longPct": 33,
-      "noneMissedPct": 42,
-      "acc": 46
+      "noneN": 41,
+      "noneMissed": 19,
+      "longPct": 25,
+      "noneMissedPct": 46,
+      "acc": 39
     },
     "breakout": {
-      "longN": 5,
+      "longN": 7,
       "longRight": 1,
-      "noneN": 30,
-      "noneMissed": 13,
-      "longPct": 20,
-      "noneMissedPct": 43,
-      "acc": 38
+      "noneN": 46,
+      "noneMissed": 21,
+      "longPct": 14,
+      "noneMissedPct": 46,
+      "acc": 34
     },
     "volume": {
-      "longN": 10,
-      "longRight": 3,
-      "noneN": 25,
-      "noneMissed": 11,
-      "longPct": 30,
-      "noneMissedPct": 44,
-      "acc": 43
+      "longN": 14,
+      "longRight": 4,
+      "noneN": 39,
+      "noneMissed": 18,
+      "longPct": 29,
+      "noneMissedPct": 46,
+      "acc": 41
     }
   },
-  "records": {},
+  "records": {
+    "momentum": "when you said NONE, the stock still won 46% of 48 times; when you said LONG it won 0% of 5",
+    "strength": "when you said NONE, the stock still won 46% of 41 times; when you said LONG it won 25% of 12",
+    "breakout": "when you said NONE, the stock still won 46% of 46 times; when you said LONG it won 14% of 7",
+    "volume": "when you said NONE, the stock still won 46% of 39 times; when you said LONG it won 29% of 14",
+    "levels": "when you said NONE, the stock still won 42% of 53 times",
+    "news": "when you said NONE, the stock still won 42% of 53 times"
+  },
   "lessons": [
     "All trades: 1 trade, 0% wins, average -0.08R",
-    "Skipped ideas: 52, 19% rose more than 1% by the close (average -0.5%)"
+    "Skipped ideas: 77, 23% rose more than 1% by the close (average -0.33%)",
+    "Shadow trades (simulated: ideas not taken): 29 trades, 48% wins, average -0.2R",
+    "Exits (30 real + simulated trades): as planned average -0.19R, stop to entry at +1R average -0.16R"
   ],
   "trial": null,
   "history": [],
   "lastChange": null,
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "trades": 1,
-  "graded": 13,
-  "shadows": 18,
+  "graded": 18,
+  "shadows": 29,
   "exits": {
-    "n": 19,
-    "plan": -0.23,
-    "be1R": -0.23
+    "n": 30,
+    "plan": -0.19,
+    "be1R": -0.16
   },
   "startedAt": null,
   "suggested": null,
   "whatIf": {
-    "date": "2026-12-08",
+    "date": "2026-12-09",
     "days": 30,
     "rows": [
       {
