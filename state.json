@@ -12,9 +12,10 @@
     "scan-10:50",
     "scan-11:00",
     "scan-11:20",
-    "scan-11:40"
+    "scan-11:40",
+    "scan-12:00"
   ],
-  "aiCalls": 75,
+  "aiCalls": 81,
   "aiLimitHits": 0,
   "market": {
     "stance": "NEUTRAL",
@@ -460,8 +461,8 @@
       }
     },
     "LULU": {
-      "ts": 1796833245,
-      "price": 95.19,
+      "ts": 1796835666,
+      "price": 96,
       "decision": {
         "action": "PASS",
         "reason": "0 of 6 agents for it",
@@ -471,67 +472,67 @@
             "momentum": {
               "action": "NONE",
               "vote": false,
-              "confidence": 8,
-              "why": "המניה במגמת ירידה ברורה מתחת לממוצעים של 50 ו-200 יום, ולכן אין המשכיות מגמה לונג.",
+              "confidence": 2,
+              "why": "המניה במגמת ירידה ברורה מתחת לממוצעים של 50 ו-200 יום, והעלייה היומית היא רק ריבאונד בתוך טווח הפתיחה, ולכן אין המשכיות מגמה ללונג.",
               "evidence": [
-                "Price 95.18 is below SMA50 102.15 and SMA200 123.87 (23% below the 200-day)",
-                "Gapped down 3.08% after earnings and cut outlook; price still below the prior close 96.12",
-                "Price is inside the opening range (91.44-98), with no breakout"
+                "Price 96 is below SMA50 102.15 and SMA200 123.87 (22.5% under the 200-day)",
+                "Stock is near its 52-week low of 90.38, versus a high of 225.98",
+                "Intraday bounce of +3.05% follows a -3.08% gap down and is still inside the opening range (high 98, "
               ]
             },
             "levels": {
               "action": "NONE",
               "vote": false,
               "confidence": 3,
-              "why": "אין פריצה ברורה או ריטסט מאושר, המחיר בתוך טווח הפתיחה ומתחת ל-sma50, והמגמה הכללית שלילית אחרי דוחות.",
+              "why": "המחיר באמצע טווח הפתיחה מתחת ל-sma50 אחרי דוח, בלי פריצה או ריטסט ברורים, ולכן אין setup.",
               "evidence": [
-                "Price 95.18 sits just above prevLow 95.11 but below prevHigh 98.54 and below sma50 102.15",
-                "Opening range 91.44-98 and price still inside it (orBreak inside)",
-                "Price below sma200 123.87, a clear downtrend, after post-earnings gap down -3.08%"
+                "Price 96 is inside the opening range (orHigh 98, orLow 91.44), no breakout",
+                "Price is below sma50 102.15 and sma200 123.87, a downtrend",
+                "Price is above prevLow 95.11 but below prevHigh 98.54, in the middle with no clean level"
               ]
             },
             "news": {
               "action": "NONE",
               "vote": false,
               "confidence": 7,
-              "why": "אין קטליסט חדש וחי: הדוח כבר פורסם והמחיר הגיב, המגמה עדיין שלילית והמחיר בתוך טווח הפתיחה, ולכן עדיף לא לסחור.",
+              "why": "אין קטליזטור חדש: הדוחות השליליים כבר תומחרו בתנועה חדה עם נפח גבוה, המחיר בתוך טווח הפתיחה ומתחת לממוצעים, ולכן אין יתרון ברור לכניסה ל-LONG.",
               "evidence": [
-                "Earnings were reported 12-08 after close; the news (footwear exit, outlook cut) is already priced in",
-                "Headlines contain no fresh positive catalyst; 'cheapest since 2018' is only commentary",
-                "Price 95.18 is below sma50 102.15 and sma200 123.87, still in a downtrend; inside the opening range "
+                "Earnings were just reported 12-08 and the headlines are negative: outlook cut, business reset, sales",
+                "Price gapped down -3.08%, then recovered +3.05% intraday on relVol 6.19, so the reaction has already",
+                "The price is inside the opening range (orBreak inside), below sma50 102.15 and sma200 123.87"
               ]
             },
             "strength": {
               "action": "NONE",
               "vote": false,
-              "confidence": 8,
-              "why": "המניה חזקה יותר מ-SPY היום, אבל היא במגמת ירידה חדה הרבה מתחת לממוצע 200 ולכן אין תנאי לקנייה.",
+              "confidence": 7,
+              "why": "המניה חזקה מ-SPY היום, אך היא במגמת ירידה ברורה (22.5% מתחת ל-SMA200) ולכן אין כניסת LONG.",
               "evidence": [
-                "vsSpyPct +1.81 beats SPY, but aboveSma200Pct is -23.16 (deep downtrend)",
-                "Price 95.18 below sma50 102.15 and sma200 123.87",
-                "Price inside opening range (orBreak inside), still below prevClose 96.12"
+                "vsSpyPct +2.98 beats SPY, but aboveSma200Pct -22.5 (price far below SMA200 123.87)",
+                "Price 96 below SMA50 102.15 - downtrend, not an uptrend",
+                "Day's move is a bounce after earnings reset; orBreak inside range (orHigh 98), price below prevClose"
               ]
             },
             "breakout": {
               "action": "NONE",
               "vote": false,
               "confidence": 9,
-              "why": "המחיר בתוך טווח הפתיחה ולא פרץ מעל orHigh, ולכן אין כניסה ל-LONG.",
+              "why": "המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל orHigh, ולכן אין כניסת לונג.",
               "evidence": [
-                "orBreak is inside (price 95.18 between orLow 91.44 and orHigh 98)",
-                "barsSinceOpen 23 meets the minimum, but there is no breakout above orHigh",
-                "Price is below sma50 102.15 and sma200 123.87"
+                "orBreak is \"inside\" (price 96 between orLow 91.44 and orHigh 98)",
+                "barsSinceOpen 32, range complete, but no breakout above orHigh 98",
+                "Price below sma50 102.15 and sma200 123.87"
               ]
             },
             "volume": {
               "action": "NONE",
               "vote": false,
               "confidence": 3,
-              "why": "הנפח גבוה והמחיר עלה מהפתיחה, אבל המחיר עדיין בתוך טווח הפתיחה, מתחת לממוצעים הנעים ובמגמת ירידה חזקה אחרי הדוחות, ולכן אין אות כניסה ברור.",
+              "why": "נפח חריג אחרי דוחות, אבל המחיר עדיין בתוך טווח הפתיחה, מתחת לממוצעים ולסגירה הקודמת במגמת ירידה, ולכן אין איתות נקי ללונג.",
               "evidence": [
-                "relVol 6.87 is high, and price is up 2.18% since the open",
-                "Gap down -3.08% after earnings; price 95.18 is still inside the opening range (91.44-98)",
-                "Price is below sma50 102.15 and sma200 123.87, a clear downtrend (-23% vs sma200)"
+                "relVol 6.19 with a gap of -3.08%, but price is only up 3.05% since the open, a partial recovery insi",
+                "Price 96 is below sma50 102.15 and sma200 123.87 (-22.5% from sma200), a clear downtrend after the e",
+                "Price is above vwap 94.27 and ema20 95.37, but below prevClose 96.12 and prevHigh 98.54, so the gap "
               ]
             }
           },
@@ -642,7 +643,7 @@
   "dayStartEquity": 9990.9,
   "halted": false,
   "mark": {
-    "ts": 1796834446,
+    "ts": 1796835665,
     "equity": 9990.9,
     "dayPct": 0
   }
