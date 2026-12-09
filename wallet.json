@@ -810,6 +810,45 @@
         "result": "flat",
         "r": -0.38,
         "at": 1796763040
+      },
+      {
+        "date": "2026-12-09",
+        "ts": 1796827242,
+        "symbol": "APO",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 120.12,
+        "stop": 116.82,
+        "target": 126.72,
+        "plan": "standard",
+        "status": "open"
+      },
+      {
+        "date": "2026-12-09",
+        "ts": 1796827253,
+        "symbol": "HOOD",
+        "src": "morning",
+        "stage": "trend",
+        "check": "below trend by 0.25%",
+        "entry": 71.28,
+        "stop": 67.86,
+        "target": 78.12,
+        "plan": "standard",
+        "status": "open"
+      },
+      {
+        "date": "2026-12-09",
+        "ts": 1796827251,
+        "symbol": "NAVN",
+        "src": "global",
+        "stage": "trend",
+        "check": "below trend by 0.24%",
+        "entry": 33.85,
+        "stop": 32.79,
+        "target": 35.97,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {

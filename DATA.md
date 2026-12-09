@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-09 09:00 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-09 09:40 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1
 This week: -0.09% · SPY -1.99%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: 0/8 trades · 1 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 8 AI calls
 
 ## Open positions (0)
 none
@@ -38,11 +38,26 @@ Lessons:
 - Skipped ideas: 52, 19% rose more than 1% by the close (average -0.5%)
 
 ## Near misses (information only, they never change a threshold)
+- APO · screen score 4 (needs 5) · plan 120.12/116.82/126.72 (standard) · open
+- HOOD · below trend by 0.25% · plan 71.28/67.86/78.12 (standard) · open
+- NAVN 🌐 · below trend by 0.24% · plan 33.85/32.79/35.97 (standard) · open
 - all time, screen: 30 graded, 16 would have won, 13 lost, average +0R
 - all time, trend: 7 graded, 2 would have won, 5 lost, average -0.2R
 - all time, agents: 4 graded, 1 would have won, 3 lost, average -0.46R
 
 ## Last 40 decisions (newest first)
+- 2026-12-09 MP 🔥 PASS · screen 10 · open
+  agents: momentum NONE 8, levels NONE 3, news NONE 7, strength NONE 7, breakout NONE 9, volume NONE 3
+  - momentum: המניה מתחת לממוצע 200 ביום ב-23.7% במגמת ירידה ארוכה, והעלייה היום היא רק ריבאונד ולא המשך מגמה עולה, ולכן אין כניסה.
+  - levels: המחיר כבר התרחק מעל הרמה 37.95 ונתקע בהתנגדות של ה-SMA50 בתוך מגמה שלילית, ולכן אין כניסה נקייה עם סטופ קרוב לרמה.
+  - news: הכותרות הן רק רעש כללי על מניות אדמות נדירות ללא קטליזטור חדש, המניה כבר עלתה כ-6.7% היום, והדוחות רחוקים, ולכן אין עסקה.
+  - strength: המניה מכה את SPY בבירור היום, אבל היא נמצאת 23.67% מתחת ל-SMA200 במגמת ירידה, ולכן אין תנאי מגמה עולה ל-LONG.
+  - breakout: אין עסקה: טווח הפתיחה עוד לא הושלם, אין פריצה מאומתת ועברו רק 3 נרות במקום 8 לפחות.
+  - volume: הנפח היחסי חלש יחסית (1.51), המחיר נתקל בהתנגדות ב-SMA50 ובמגמת ירידה כללית, ולכן אין אות חזק מספיק לכניסה.
+  gate: MP: PASS
+- 2026-12-09 MSTR 🌐 BELOW_TREND · screen 8 · open
+- 2026-12-09 NAVN 🌐 BELOW_TREND · screen 8 · open
+- 2026-12-09 HOOD BELOW_TREND · screen 8 · open
 - 2026-12-08 T 🔥 ⚡ PASS · screen 8 · late · price by close +0.15% · shadow (simulated): flat +0.08R
   agents: momentum NONE 2, levels NONE 3, news NONE 2, strength NONE 3, breakout NONE 4, volume NONE 5
   - momentum: המניה מתחת לממוצע 200 יום, זה רק ריבאונד אחרי פער למטה והשוק נגד לונגים, אז זו לא המשכיות מגמה נקייה.
@@ -301,33 +316,12 @@ Lessons:
   - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל orHigh, ולכן אין תנאי כניסה ללונג.
   - volume: הווליום והמחיר מסכימים, אבל המחיר עדיין בתוך טווח הפתיחה והשוק נגד לונגים, ולכן אין ביטחון מספיק לעסקה.
   gate: SHOP: PASS
-- 2026-12-07 RBLX 🌐 BELOW_TREND · screen 8 · open · price by close +1.24% · shadow (simulated): flat +0.3R
-- 2026-12-07 MGNI 🔥 ⚡ PASS · screen 9 · open · price by close -1.49% · shadow (simulated): flat -0.47R
-  agents: momentum NONE 5, levels NONE 4, news NONE 2, strength NONE 4, breakout NONE 0, volume NONE 4
-  - momentum: המגמה חזקה, אבל המחיר עדיין בתוך טווח הפתיחה, השוק נגד לונגים והמניה מתוחה, ולכן אין ודאות מספקת (נדרש 8) ועדיף לא להיכנס.
-  - levels: אין פריצה ברורה (המחיר בתוך טווח הפתיחה), אין ריטסט מאומת של רמה, והשוק נגד לונגים, ולכן עדיף לא להיכנס.
-  - news: אין קטליזטור חדש וחשוב בכותרות, המחיר כבר קפץ והשוק נגד לונגים, ולכן עדיף לא לסחור.
-  - strength: המניה חזקה יחסית ל-SPY ובמגמת עלייה, אבל השוק נגד לונגים, המחיר עדיין בתוך טווח הפתיחה והמניה מתוחה, ולכן אין ביטחון מספיק לכניסה.
-  - breakout: המחיר 30.47 עדיין בתוך טווח הפתיחה ולא פרץ מעל 30.81, והשוק נגד פוזיציות לונג, ולכן אין עסקה.
-  - volume: הנפח גבוה והמניה חזקה מול השוק, אבל היא עדיין בתוך טווח הפתיחה, השוק נגד לונגים והביטחון נמוך מ-8, ולכן אין עסקה.
-  gate: MGNI: PASS
-- 2026-12-07 SHOP 🔥 ⚡ PASS · screen 10 · open · price by close -3.73% · shadow (simulated): stop -1R
-  agents: momentum NONE 4, levels NONE 4, news NONE 2, strength NONE 6, breakout NONE 0, volume LONG 6
-  - momentum: המחיר עדיין מתחת לממוצע 50 יום, השוק נגד פוזיציות לונג, ואין אישור המשכיות מספיק חזק לביטחון 8, לכן אין עסקה.
-  - levels: אין טווח הדוק או ריטסט ברור, המחיר מתחת ל-SMA50, והשוק נגד לונגים, ולכן עדיף לא להיכנס.
-  - news: אין קטליזטור חדש וחשוב בכותרות, והמחיר כבר זינק בפער ובתנועה משמעותיים, והשוק נגד לונגים, ולכן NONE.
-  - strength: המניה חזקה בבירור מול SPY ובמגמת עלייה, אבל השוק נגד לונגים, המחיר נתקע מתחת ל-SMA50 והמהלך כבר מתוח אחרי גאפ, ולכן אין ביטחון של 8 הנדרש.
-  - breakout: אין עסקה: טווח הפתיחה עוד לא הושלם, אין פריצה מאושרת ועברו רק 5 נרות, והשוק נגד פוזיציות לונג.
-  - volume: הנפח גבוה והמחיר עולה איתו, אבל השוק נגד לונגים והמניה נתקלת בממוצע 50, ולכן הביטחון נמוך מ-8 ואין כניסה.
-  gate: SHOP: PASS
-- 2026-12-07 TCOM 🌐 MARKET_VETO · screen 8 · open · price by close +0.21% · shadow (simulated): flat +0.1R
-  gate: market against longs, +1.69% vs SPY (needs +3%)
 
 ## Last trades
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (1 runs)
+## Today's reports (2 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -356,4 +350,33 @@ NAVN (Navan, Inc.): premarket +14.82% · earnings just reported · Morgan Stanle
 MSTR (Strategy Inc): premarket +5.28% · Saylor walks back lost-coins post, calls quantum selloff a ‘Quantum Panic’
 AAON (AAON, Inc.): premarket +5.04% · Can Modexus' $400M Hyperscaler Deal Drive Further Growth?
 CRCL (Circle Internet Group, Inc.): premarket +4.57% · YieldMax® ETFs Announces Weekly Distributions for Group 2 ETFs
+```
+
+### 09:40 NY · scan (scan-09:40)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 09:40 NY 2026-12-09 (simulated, sp500)
+📅 Earnings soon, skipped: CIEN (reports 12-10 before the open)
+
+🔥 Hot movers: MOD🌐 (volume x68.68, +30.81% from open, gap -5.46%), MP🌐 (volume x3.07, +4.64% from open, gap 4.01%), CHWY🌐 (volume x16.12, +26.75% from open, gap -0.9%)
+
+Screen: MP🔥🌐 10, HOOD 8, NAVN🌐 8, MSTR🌐 8, AAON🌐 8, MOD🔥🌐 8, COIN 7, SNDK 7, GLXY🌐 7, CRCL🌐 7, CRWD 6, CHWY🔥🌐 6, CMG 5, ALB 5, APO 4, DHI 3, CSGP 3
+
+MP🔥🌐: above trend (price 39.66, EMA20 37.24, VWAP 38.57)
+
+HOOD: below trend (price 71.28, EMA20 69.91, VWAP 71.46)
+
+NAVN🌐: below trend (price 33.85, EMA20 30.14, VWAP 33.93)
+
+MSTR🌐: below trend (price 68.33, EMA20 65.66, VWAP 68.55)
+
+Market: NEUTRAL. SPY and QQQ are both below their 50-day averages (QQQ also below its 200-day), but the tape is flat to slightly up on light early volume with the Fed decision pending, and breadth is only mildly positive (55% up today, 49% up since open), so neither a clear long-friendly nor a clearly bearish setup.
+Breadth: 55% of S&P stocks up today, 49% up since the open, median +0.1%
+
+🔥🌐 MP: PASS
+0 of 6 agents for it
+
+🎯 Near misses: APO (screen score 4 (needs 5)), HOOD (below trend by 0.25%), NAVN🌐 (below trend by 0.24%)
+
+Data: snapshot of 510 stocks OK + 75 market-wide movers · Yahoo requests this scan: 42 · newest price 09:40 NY
 ```
