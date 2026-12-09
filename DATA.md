@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-09 14:45 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-09 15:00 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1
 This week: -0.09% · SPY -1.99%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 119 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 125 AI calls
 
 ## Open positions (0)
 none
@@ -49,11 +49,21 @@ Lessons:
 - COIN · screen score 6 (needs 7) · plan 107.98/102.27/119.4 (standard) · open
 - MSTR 🌐 · screen score 4 (needs 5) · plan 68.53/62.7/80.2 (standard) · open
 - CRCL 🌐 · screen score 4 (needs 5) · plan 48.65/45.64/54.67 (standard) · open
+- AAON 🌐 · screen score 4 (needs 5) · plan 90.11/86.29/97.75 (standard) · open
 - all time, screen: 30 graded, 16 would have won, 13 lost, average +0R
 - all time, trend: 7 graded, 2 would have won, 5 lost, average -0.2R
 - all time, agents: 4 graded, 1 would have won, 3 lost, average -0.46R
 
 ## Last 40 decisions (newest first)
+- 2026-12-09 LULU 🔥 ⚡ PASS · screen 10 · late
+  agents: momentum NONE 2, levels NONE 3, news NONE 2, strength NONE 3, breakout NONE 0, volume NONE 3
+  - momentum: המניה במגמת ירידה מתחת לממוצעים 50 ו-200 והעלייה היום היא קפיצה אחרי דוחות גרועים ולא המשך מגמה, ולכן אין כניסה.
+  - levels: אין פריצה ברורה מעל 98.54, המחיר מתחת ל-sma50, השוק נגד לונגים והסטאפ לא מגיע לרמת הביטחון הנדרשת, ולכן NONE.
+  - news: אין קטליזטור חדש: הדוחות כבר מתומחרים, הכותרות שליליות, השוק נגד לונגים והמניה מתחת לממוצעים, ולכן עדיף לא לסחור.
+  - strength: המניה חזקה מ-SPY היום, אבל היא רחוק מתחת ל-SMA200 ובמגמת ירידה, והשוק נגד לונגים, ולכן אין כניסה.
+  - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל orHigh, השוק נגד לונגים והמגמה שלילית, ולכן אין עסקה.
+  - volume: הנפח חריג והמחיר עולה, אבל המניה עדיין בתוך טווח הפתיחה, בטרנד ירידה חזק, השוק נגד לונגים והחדשות שליליות, ולכן אין ביטחון מספיק לעסקה.
+  gate: LULU: PASS
 - 2026-12-09 PL 🔥 ⚡ PASS · screen 7 · late
   agents: momentum NONE 2, levels NONE 3, news NONE 2, strength NONE 2, breakout NONE 0, volume NONE 3
   - momentum: המניה במגמת ירידה חזקה מתחת לממוצעים 50 ו-200, זה רק ריבאונד ולא המשך מגמה, השוק נגד לונגים ודוחות מחר, ולכן אין עסקה.
@@ -339,22 +349,12 @@ Lessons:
   - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל 177.37, והשוק נגד לונגים, לכן אין עסקה.
   - volume: נפח חריג ותנועה חזקה תומכים, אבל המחיר עדיין בתוך טווח הפתיחה, השוק נגד לונגים, והביטחון לא מגיע ל-8 הנדרש.
   gate: CHTR: PASS
-- 2026-12-08 SAIL 🌐 ⚡ PASS · judge PASS 6 · screen 9 · open · price by close -1.22% · shadow (simulated): flat -0.32R
-  agents: momentum NONE 5, levels NONE 4, news NONE 3, strength LONG 8, breakout LONG 8, volume LONG 8
-  - momentum: המגמה חזקה אבל המחיר קרוב להתנגדות 27.35-27.86 אחרי יום היפוך אתמול, והשוק נגד לונגים, אז יחס סיכוי/סיכון לא מספיק ואין ביטחון 8.
-  - levels: המניה חזקה אחרי דוחות, אבל היא קרובה להתנגדות ב-27.35, יחס סיכון-סיכוי גרוע והשוק נגד לונגים, ולכן אין כניסה.
-  - news: הדוחות החזקים כבר מתומחרים במחיר (גאפ של 7.55% ועלייה של 5.11%), השוק מנוגד ללונג, ולכן אין יתרון ברור לכניסה.
-  - strength: המניה מכה את ה-SPY ב-5.38% אחרי דוחות חזקים, במגמת עלייה ברורה ופורצת את טווח הפתיחה, ולכן LONG למרות שהשוק נגד.
-  - breakout: פריצה מעל טווח הפתיחה אחרי דוחות חזקים ונפח גבוה, והמניה חזקה יותר מהשוק, אבל הסטופ צמוד מאוד והשוק נגד, ולכן הביטחון רק 8.
-  - volume: נפח חריג פי 5.84 אחרי דוח חזק, המחיר ממשיך לעלות מעל פתיחה, VWAP וטווח הפתיחה, וחזק משמעותית מהשוק, ולכן יש תמיכה בלונג.
-  judge: הדוח החזק, הנפח החריג והחוזק היחסי אמיתיים, אבל הפריצה מעל טווח הפתיחה שולית (0.06$). ההתנגדות ב-27.35 וב-27.86 קרובה ונותנת יחס סיכוי-סיכון חלש (כ-0.7$ רווח מול כ-1$ סיכון עד VWAP), והשוק נגד לונגים עם סיכון אירוע של הפד, כך שאין כאן ביטחון 8.
-  gate: SAIL: PASS
 
 ## Last trades
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (19 runs)
+## Today's reports (20 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -871,4 +871,37 @@ Market veto, except strong stocks: PL🔥🌐 +6.22% vs SPY (judge needs 8).
 🎯 Near misses: MSTR🌐 (screen score 4 (needs 5)), CRCL🌐 (screen score 4 (needs 5))
 
 Data: snapshot of 510 stocks OK + 78 market-wide movers · Yahoo requests this scan: 19 · newest price 14:45 NY
+```
+
+### 15:00 NY · scan (scan-15:00)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 15:00 NY 2026-12-09 (simulated, sp500)
+📅 Earnings soon, skipped: CIEN (reports 12-10 before the open)
+
+🔥 Hot movers: CHWY🌐 (volume x5.41, +4.11% from open, gap 20.08%), LULU (volume x3.24, +5.09% from open, gap -3.08%), PL🌐 (volume x2.46, +5.71% from open, gap 1.57%)
+
+Screen: LULU🔥 10, CHWY🔥🌐 8, NAVN🌐 7, PL🔥🌐 7, COIN 5, HOOD 5, APO 5, CMG 5, CSGP 5, CRWD 5, SNDK 5, GLXY🌐 5, MSTR🌐 4, AAON🌐 4, CRCL🌐 4, DHI 3, ALB 2
+
+LULU🔥: above trend (price 97.9, EMA20 96.88, VWAP 96.13)
+
+CHWY🔥🌐: below trend (price 25.72, EMA20 26.18, VWAP 26.42)
+
+NAVN🌐: below trend (price 33.54, EMA20 33.69, VWAP 34.06)
+
+PL🔥🌐: above trend (price 11.6, EMA20 11.48, VWAP 11.42)
+
+Market (view from 15 min ago): AGAINST_LONG. SPY and QQQ sit below VWAP, the 50-day and 200-day averages, and SPY broke below its opening range, while breadth is weak (only 33% of stocks up, median -0.48%, 11% down over 2% versus 7% up) ahead of an expected Fed rate hike.
+
+Market veto, except strong stocks: LULU🔥 +5.37% vs SPY, PL🔥🌐 +5.99% vs SPY (judge needs 8).
+
+🔥 ⚡ LULU: PASS
+0 of 6 agents for it
+
+🔥🌐 ⚡ PL: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+🎯 Near misses: AAON🌐 (screen score 4 (needs 5))
+
+Data: snapshot of 510 stocks OK + 78 market-wide movers · Yahoo requests this scan: 13 · newest price 15:00 NY
 ```

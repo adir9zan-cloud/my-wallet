@@ -953,6 +953,19 @@
         "target": 54.67,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-09",
+        "ts": 1796846447,
+        "symbol": "AAON",
+        "src": "global",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 90.11,
+        "stop": 86.29,
+        "target": 97.75,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {
