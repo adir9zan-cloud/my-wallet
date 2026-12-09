@@ -862,6 +862,19 @@
         "target": 153.55,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-09",
+        "ts": 1796830853,
+        "symbol": "NU",
+        "src": "hot",
+        "stage": "agents",
+        "check": "agents for it 1 (needs 2)",
+        "entry": 12.88,
+        "stop": 12.5,
+        "target": 13.6,
+        "plan": "agent",
+        "status": "open"
       }
     ],
     "totals": {

@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-09 10:30 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-09 10:40 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1
 This week: -0.09% · SPY -1.99%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 47 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 53 AI calls
 
 ## Open positions (0)
 none
@@ -42,11 +42,21 @@ Lessons:
 - HOOD · below trend by 0.25% · plan 71.28/67.86/78.12 (standard) · open
 - NAVN 🌐 · below trend by 0.24% · plan 33.85/32.79/35.97 (standard) · open
 - DHI · screen score 4 (needs 5) · plan 146.76/143.36/153.55 (standard) · open
+- NU 🔥 · agents for it 1 (needs 2) · plan 12.88/12.5/13.6 (agent) · open
 - all time, screen: 30 graded, 16 would have won, 13 lost, average +0R
 - all time, trend: 7 graded, 2 would have won, 5 lost, average -0.2R
 - all time, agents: 4 graded, 1 would have won, 3 lost, average -0.46R
 
 ## Last 40 decisions (newest first)
+- 2026-12-09 NU 🔥 PASS · screen 9 · open
+  agents: momentum NONE 8, levels NONE 3, news NONE 3, strength NONE 3, breakout NONE 9, volume LONG 6
+  - momentum: המניה מתחת לממוצעים של 50 ו-200 יום, והעלייה היא רק קפיצה בעקבות חדשות בתוך מגמת ירידה, ולכן אין המשך מגמה ברור ללונג.
+  - levels: המחיר כבר התרחק מהרמה (prevHigh 12.1) אחרי גאפ, עדיין בתוך טווח הפתיחה, ו-sma50 קרוב מעל ומגביל את הפוטנציאל, ולכן אין כניסה נקייה עם סטop צמוד.
+  - news: הבייבק כבר מתומחר אחרי גאפ של כמעט 5% ומחזור גבוה, המחיר בתוך טווח הפתיחה ומתחת לממוצעים הנעים, ולכן אין יתרון ברור.
+  - strength: המניה חזקה מהשוק היום בגלל חדשות על רכישה עצמית, אבל היא מתחת ל-SMA200 וב-SMA50, כלומר אין מגמת עלייה, ולכן לא נכנסים ללונג.
+  - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל orHigh, ולכן אין סיגנל כניסה.
+  - volume: נפח חריג של 2.38 פי עם תנועת מחיר באותו כיוון (גאפ ועלייה מהפתיחה) ותמיכת חדשות על הרכישה העצמית, אך המחיר עדיין מתחת ל-SMA50 ול-SMA200 ולכן הביטחון בינוני.
+  gate: NU: PASS
 - 2026-12-09 COIN PASS · screen 8 · open
   agents: momentum NONE 2, levels NONE 3, news NONE 3, strength NONE 7, breakout NONE 8, volume NONE 4
   - momentum: המניה מתחת לממוצעים של 50 ו-200 יום במגמת ירידה ברורה, והעלייה היום היא רק קפיצה בתוך טווח הפתיחה ולא המשך מגמה עולה.
@@ -341,13 +351,12 @@ Lessons:
   - breakout: המחיר 32.26 עדיין בתוך טווח הפתיחה (מתחת ל-32.5) ולכן אין פריצה למעלה, והשוק נגד לונגים, אז אין עסקה.
   - volume: הנפח החריג והמהלך חיובי, אבל השוק נגד לונגים, המחיר עדיין בתוך טווח הפתיחה וליד ה-VWAP וצריך ביטחון 8, ולכן עדיף לא להיכנס.
   gate: SM: PASS
-- 2026-12-07 MOD 🔥 BELOW_TREND · screen 8 · midday · price by close -1.45% · shadow (simulated): flat -0.38R
 
 ## Last trades
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (7 runs)
+## Today's reports (8 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -533,4 +542,31 @@ COIN: PASS
 0 of 6 agents for it
 
 Data: snapshot of 510 stocks OK + 80 market-wide movers · Yahoo requests this scan: 14 · newest price 10:30 NY
+```
+
+### 10:40 NY · scan (scan-10:40)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 10:40 NY 2026-12-09 (simulated, sp500)
+📅 Earnings soon, skipped: CIEN (reports 12-10 before the open)
+
+🔥 Hot movers: CHWY🌐 (volume x11.09, +6.28% from open, gap 20.08%), PL🌐 (volume x3.97, +5.88% from open, gap 1.57%), NU🌐 (volume x3.14, +2.22% from open, gap 4.91%)
+
+Screen: NU🔥🌐 9, COIN 8, HOOD 8, SNDK 8, NAVN🌐 8, MSTR🌐 8, CRCL🌐 8, CHWY🔥🌐 8, CMG 7, GLXY🌐 7, AAON🌐 7, PL🔥🌐 7, APO 6, DHI 5, CRWD 5, CSGP 3, ALB 2
+
+NU🔥🌐: above trend (price 12.88, EMA20 12.69, VWAP 12.84)
+
+COIN: above trend (price 109.54, EMA20 107.35, VWAP 108.64)
+
+Market (view from 20 min ago): NEUTRAL. Breadth is healthy (64% of stocks up, median +0.27%, 11% up >2% vs 2% down) and price is above VWAP/EMA20, but SPY and QQQ sit below their 50-day SMAs (QQQ also below its 200-day), volume is light (relVol ~0.6), price is still inside the opening range, and a Fed decision is pending.
+
+🔥🌐 NU: PASS
+1 of 6 agents for it
+
+COIN: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+🎯 Near misses: NU🔥🌐 (agents for it 1 (needs 2))
+
+Data: snapshot of 510 stocks OK + 79 market-wide movers · Yahoo requests this scan: 11 · newest price 10:40 NY
 ```
