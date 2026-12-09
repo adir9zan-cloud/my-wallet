@@ -9,9 +9,10 @@
     "scan-10:20",
     "scan-10:30",
     "scan-10:40",
-    "scan-10:50"
+    "scan-10:50",
+    "scan-11:00"
   ],
-  "aiCalls": 54,
+  "aiCalls": 60,
   "aiLimitHits": 0,
   "market": {
     "stance": "NEUTRAL",
@@ -111,8 +112,8 @@
       }
     },
     "COIN": {
-      "ts": 1796830254,
-      "price": 109.86,
+      "ts": 1796832057,
+      "price": 108.79,
       "decision": {
         "action": "PASS",
         "reason": "0 of 6 agents for it",
@@ -123,66 +124,66 @@
               "action": "NONE",
               "vote": false,
               "confidence": 2,
-              "why": "המניה מתחת לממוצעים של 50 ו-200 יום במגמת ירידה ברורה, והעלייה היום היא רק קפיצה בתוך טווח הפתיחה ולא המשך מגמה עולה.",
+              "why": "המניה בתוך מגמת ירידה ברורה מתחת לממוצעים 50 ו-200 יום, והעלייה היום היא רק קפיצה בלי פריצה, ולכן אין כאן המשך מגמה ללונג.",
               "evidence": [
-                "Price 109.85 is below SMA50 144.73 and SMA200 169.19 (35% below SMA200)",
-                "Long-term downtrend: 52w high 284.74, price near low area",
-                "Intraday strength (+6.18%, vs SPY +5.89%) is only a bounce, still inside opening range (orHigh 110.6"
+                "Price 108.79 is below SMA50 144.73 and SMA200 169.19 (-35.7% vs SMA200)",
+                "Long-term downtrend: 52-week high 284.74 vs price 108.79, near the 52-week low of 90.32",
+                "Today's +5.15% gap-and-go is a bounce inside the opening range (orHigh 110.61, no breakout)"
               ]
             },
             "levels": {
               "action": "NONE",
               "vote": false,
               "confidence": 3,
-              "why": "המחיר בתוך טווח הפתיחה, מתחת ל-SMA50 במגמת ירידה, ואין פריצה נקייה או ריטסט של רמה שהחזיקה, ולכן אין עסקה.",
+              "why": "המחיר בתוך טווח הפתיחה, מתחת לממוצעים הארוכים ואין פריצה או ריטסט ברורים של רמה, ולכן אין עסקה.",
               "evidence": [
-                "Price 109.85 is inside the opening range (orHigh 110.61, orLow 103.46), with no break yet",
-                "Price is far below sma50 144.73 and sma200 169.19, so the trend is down and this is a bounce",
-                "Price is already well above prevHigh 99.72 after the gap, so there is no clean retest of a level tha"
+                "Price 108.79 is inside the opening range (orHigh 110.61, orLow 103.46), with no breakout",
+                "Price is far below sma50 144.73 and sma200 169.19, a heavy downtrend",
+                "The gap up above prevHigh 99.72 has already happened, so there is no tight range or retest of a held"
               ]
             },
             "news": {
               "action": "NONE",
               "vote": false,
               "confidence": 3,
-              "why": "אין קטליזטור חדש וחשוב שהמחיר טרם הגיב אליו: הראלי בביטקוין כבר מתומחר בעלייה של 6% ובפער, והחדשות האחרות מעורבות.",
+              "why": "אין קטליזטור חדש וחשוב בכותרות, והמחיר כבר זז כ-5% על הקפיצה בביטקוין, לכן עדיף לא להיכנס.",
               "evidence": [
-                "The price already rose 6.18% on the day, with a 4.85% gap up, so the Bitcoin rally headline is large",
-                "The headlines are mixed: tokenized stocks volume is positive, but Binance is close to overtaking Coi",
-                "The next earnings report is 2027-02-11, too far away to act as a catalyst"
+                "Headlines are sentiment/opinion (Burry, Needham target debate), no hard catalyst",
+                "Bitcoin rebound headline already priced: gap 4.85%, move 5.15% today",
+                "Next earnings 2027-02-11, far away; price below SMA50 and SMA200"
               ]
             },
             "strength": {
               "action": "NONE",
               "vote": false,
               "confidence": 7,
-              "why": "המניה חזקה משמעותית מ-SPY היום, אבל היא נמצאת במגמת ירידה ברורה (35% מתחת ל-SMA200), ולכן אין תנאי לפוזיציית LONG.",
+              "why": "המניה חזקה מהשוק היום, אבל היא במגמת ירידה חזקה (35.7% מתחת ל-SMA200) ולא פרצה את טווח הפתיחה, ולכן אין כניסה ל-LONG.",
               "evidence": [
-                "vsSpyPct 5.89 clearly beats SPY today",
-                "movePct 6.18 with relVol 1.77",
-                "aboveSma200Pct -35.07: price far below SMA200, a downtrend"
+                "vsSpyPct +4.71 beats SPY clearly, but aboveSma200Pct -35.7 means a long-term downtrend",
+                "Price 108.79 is below sma50 144.73 and sma200 169.19",
+                "Opening range break is inside (orHigh 110.61), no breakout confirmed"
               ]
             },
             "breakout": {
               "action": "NONE",
               "vote": false,
               "confidence": 8,
-              "why": "המחיר 109.85 עדיין בתוך טווח הפתיחה ומתחת ל-orHigh 110.61, ולכן אין פריצה כלפי מעלה ואין כניסה.",
+              "why": "המחיר עדיין בתוך טווח הפתיחה ומתחת ל-110.61, ללא פריצה כלפי מעלה, ולכן אין כניסה.",
               "evidence": [
                 "orBreak is \"inside\", not \"above\"",
-                "price 109.85 is below orHigh 110.61",
-                "barsSinceOpen 13 meets the minimum, but there is no breakout"
+                "price 108.79 is below orHigh 110.61",
+                "barsSinceOpen 19 meets the minimum of 8, but there is no breakout"
               ]
             },
             "volume": {
               "action": "NONE",
               "vote": false,
-              "confidence": 4,
-              "why": "הנפח היחסי בינוני בלבד (1.77), המחיר עדיין בתוך טווח הפתיחה וקרוב למגמת ירידה ארוכת טווח, ולכן אין מספיק ביטחון לכניסה.",
+              "confidence": 3,
+              "why": "נפח חריג בינוני בלבד (1.72), המחיר עדיין בתוך טווח הפתיחה ללא פריצה ונמצא מתחת לממוצעים הארוכים, ולכן אין יתרון ברור לכניסה.",
               "evidence": [
-                "relVol 1.77 is only moderately elevated",
-                "Gap +4.85% and move since open +6.18% agree with the volume, which is supportive",
-                "Price 109.85 is above VWAP 108.57 but still inside the opening range (orHigh 110.61)"
+                "relVol 1.72 is only moderately elevated",
+                "Gap +4.85% and move since open +5.15%, price 108.79 near VWAP 108.65",
+                "Price inside opening range (orHigh 110.61), no breakout"
               ]
             }
           },
@@ -543,7 +544,7 @@
   "dayStartEquity": 9990.9,
   "halted": false,
   "mark": {
-    "ts": 1796831445,
+    "ts": 1796832058,
     "equity": 9990.9,
     "dayPct": 0
   }
