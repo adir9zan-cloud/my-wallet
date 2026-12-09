@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-09 09:50 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-09 10:00 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1
 This week: -0.09% · SPY -1.99%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 14 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 22 AI calls
 
 ## Open positions (0)
 none
@@ -47,6 +47,16 @@ Lessons:
 - all time, agents: 4 graded, 1 would have won, 3 lost, average -0.46R
 
 ## Last 40 decisions (newest first)
+- 2026-12-09 GME 🔥 PASS · judge PASS 4 · screen 10 · open
+  agents: momentum LONG 6, levels NONE 3, news NONE 2, strength LONG 6, breakout NONE 9, volume LONG 5
+  - momentum: המניה הפכה פער פתיחה שלילי למגמה עולה חזקה מעל כל הממוצעים ועם נפח גבוה, והחדשות לא שברו את המגמה, לכן כניסה ארוכה להמשך מגמה.
+  - levels: המחיר רק מעל prevHigh אחרי תנועה מורחבת ולא אחרי טווח צר, עדיין בתוך טווח הפתיחה וללא ריטסט מאושר, ולכן עדיף לא לרדוף.
+  - news: החדשות (פספוס בהכנסות, מכירת הביטקוין) כבר מתומחרות, המחיר כבר זז כ-5% ואין קטליזטור חדש שלא התממש, לכן אין עסקה.
+  - strength: המניה מובילה בבירור על פני SPY (‎+4.46%) ונמצאת במגמת עלייה מעל ה-SMA200, עם נפח גבוה, ולכן LONG, אך היא עדיין בתוך טווח הפתיחה והחדשות מעורבות.
+  - breakout: אין כניסה: המחיר עדיין בתוך טווח הפתיחה (מתחת ל-26.29) ורק 7 נרות מהפתיחה, ולכן תנאי ה-LONG לא מתקיימים.
+  - volume: נפח חריג פי 2.6 עם תנועה עולה של 5% מהפתיחה וחזרה מעל VWAP תומכים בלונג, אך המחיר עדיין בתוך טווח הפתיחה והחדשות מעורבות, ולכן הביטחון בינוני.
+  judge: שני הקולות נשענים בעיקר על אותן עובדות (מגמה מעל הממוצעים, נפח גבוה וחוזק מול SPY), והמחיר עדיין בתוך טווח הפתיחה ממש מתחת להתנגדות 26.29 אחרי תנועה של 1.2 ATR מהפתיחה, עם קטליזטור דוחות שלילי והחלטת הפד בהמתנה, ולכן עדיף להמתין לפריצה מאושרת של טווח הפתיחה או לתיקון לכיוון VWAP במקום לרדוף אחרי המחיר.
+  gate: GME: PASS
 - 2026-12-09 COIN PASS · screen 8 · open
   agents: momentum NONE 8, levels NONE 3, news NONE 2, strength NONE 7, breakout NONE 9, volume NONE 7
   - momentum: המניה נמצאת במגמת ירידה ברורה, הרבה מתחת לממוצעים של 50 ו-200 יום, והעלייה של היום היא רק ריבאונד ולא המשך מגמה, ולכן אין כניסה ללונג.
@@ -316,13 +326,12 @@ Lessons:
   - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל orHigh, והשוק נגד פוזיציות לונג, ולכן אין כניסה.
   - volume: הנפח גבוה והמחיר עולה, אבל המניה עדיין בתוך טווח הפתיחה, צמודה ל-VWAP ולממוצעים, והשוק נגד לונגים, ולכן אין ביטחון מספיק (8) לעסקה.
   gate: SHOP: PASS
-- 2026-12-07 MGNI 🔥 BELOW_TREND · screen 9 · late-morning · price by close -0.68% · shadow (simulated): flat -0.21R
 
 ## Last trades
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (3 runs)
+## Today's reports (4 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -407,4 +416,29 @@ COIN: PASS
 🎯 Near misses: DHI (screen score 4 (needs 5))
 
 Data: snapshot of 510 stocks OK + 75 market-wide movers · Yahoo requests this scan: 13 · newest price 09:50 NY
+```
+
+### 10:00 NY · scan (scan-10:00)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 10:00 NY 2026-12-09 (simulated, sp500)
+📅 Earnings soon, skipped: CIEN (reports 12-10 before the open)
+
+🔥 Hot movers: CHWY🌐 (volume x18.47, +6.27% from open, gap 20.08%), BMNR🌐 (volume x3.18, +3.85% from open, gap 3.78%), GME🌐 (volume x5.99, +5.13% from open, gap -2.13%)
+
+Screen: GME🔥🌐 10, COIN 8, HOOD 8, GLXY🌐 8, NAVN🌐 8, MSTR🌐 8, CRCL🌐 8, CHWY🔥🌐 8, BMNR🔥🌐 8, CMG 7, SNDK 7, CRWD 6, AAON🌐 6, APO 5, DHI 4, ALB 3, CSGP 3
+
+GME🔥🌐: above trend (price 26.15, EMA20 25.69, VWAP 25.47)
+
+COIN: above trend (price 110.24, EMA20 103.93, VWAP 107.61)
+
+Market (view from 20 min ago): NEUTRAL. SPY and QQQ are both below their 50-day averages (QQQ also below its 200-day), but the tape is flat to slightly up on light early volume with the Fed decision pending, and breadth is only mildly positive (55% up today, 49% up since open), so neither a clear long-friendly nor a clearly bearish setup.
+
+🔥🌐 GME: PASS
+שני הקולות נשענים בעיקר על אותן עובדות (מגמה מעל הממוצעים, נפח גבוה וחוזק מול SPY), והמחיר עדיין בתוך טווח הפתיחה ממש מתחת להתנגדות 26.29 אחרי תנועה של 1.2 ATR מהפתיחה, עם קטליזטור דוחות שלילי והחלטת הפד בהמתנה, ולכן עדיף להמתין לפריצה מאושרת של טווח הפתיחה או לתיקון לכיוון VWAP במקום לרדוף אחרי המחיר.
+
+COIN: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+Data: snapshot of 510 stocks OK + 78 market-wide movers · Yahoo requests this scan: 13 · newest price 10:00 NY
 ```

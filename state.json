@@ -3,9 +3,10 @@
   "slotsDone": [
     "premarket",
     "scan-09:40",
-    "scan-09:50"
+    "scan-09:50",
+    "scan-10:00"
   ],
-  "aiCalls": 14,
+  "aiCalls": 22,
   "aiLimitHits": 0,
   "market": {
     "stance": "NEUTRAL",
@@ -186,12 +187,107 @@
           "judge": null
         }
       }
+    },
+    "GME": {
+      "ts": 1796828457,
+      "price": 26.15,
+      "decision": {
+        "action": "PASS",
+        "confidence": 4,
+        "entry": 26.15,
+        "stop": 25.3,
+        "target": 28.3,
+        "independent": 3,
+        "reason": "שני הקולות נשענים בעיקר על אותן עובדות (מגמה מעל הממוצעים, נפח גבוה וחוזק מול SPY), והמחיר עדיין בתוך טווח הפתיחה ממש מתחת להתנגדות 26.29 אחרי תנועה של 1.2 ATR מהפתיחה, עם קטליזטור דוחות שלילי והחלטת הפד בהמתנה, ולכן עדיף להמתין לפריצה מאושרת של טווח הפתיחה או לתיקון לכיוון VWAP במקום לרדוף אחרי המחיר.",
+        "agents": [
+          "momentum",
+          "strength"
+        ],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 6,
+              "why": "המניה הפכה פער פתיחה שלילי למגמה עולה חזקה מעל כל הממוצעים ועם נפח גבוה, והחדשות לא שברו את המגמה, לכן כניסה ארוכה להמשך מגמה.",
+              "evidence": [
+                "Price 26.15 is above the 50-day (25.54), 200-day (22.96), EMA20 (25.69) and VWAP (25.47)",
+                "Up 5.13% from the open after a -2.13% gap, and above prevHigh 26.03",
+                "Relative volume 2.6, and +4.46% versus SPY"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "המחיר רק מעל prevHigh אחרי תנועה מורחבת ולא אחרי טווח צר, עדיין בתוך טווח הפתיחה וללא ריטסט מאושר, ולכן עדיף לא לרדוף.",
+              "evidence": [
+                "Price 26.15 is just above prevHigh 26.03, but the move came after a wide range (open 24.87, OR 24.70",
+                "Still inside the opening range, 0.14 below orHigh 26.29, with no confirmed break",
+                "Already up 5.13% on the day with relVol 2.6, so entering here chases an extended move"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "החדשות (פספוס בהכנסות, מכירת הביטקוין) כבר מתומחרות, המחיר כבר זז כ-5% ואין קטליזטור חדש שלא התממש, לכן אין עסקה.",
+              "evidence": [
+                "Earnings reported 12-08: revenue miss but record operating profit, mixed",
+                "Bitcoin sale news is already out; price moved +5.13% intraday (movePct) despite the headlines",
+                "Price 26.15 is inside the opening range (orHigh 26.29), gapPct -2.13 shows a reversal already underw"
+              ]
+            },
+            "strength": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 6,
+              "why": "המניה מובילה בבירור על פני SPY (‎+4.46%) ונמצאת במגמת עלייה מעל ה-SMA200, עם נפח גבוה, ולכן LONG, אך היא עדיין בתוך טווח הפתיחה והחדשות מעורבות.",
+              "evidence": [
+                "vsSpyPct +4.46 – clearly beats SPY today",
+                "movePct +5.13 since open on relVol 2.6",
+                "Price 13.87% above SMA200; SMA50 25.54 > SMA200 22.96 – uptrend"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 9,
+              "why": "אין כניסה: המחיר עדיין בתוך טווח הפתיחה (מתחת ל-26.29) ורק 7 נרות מהפתיחה, ולכן תנאי ה-LONG לא מתקיימים.",
+              "evidence": [
+                "orBreak is \"inside\" (price 26.15 below orHigh 26.29)",
+                "barsSinceOpen is 7, below the required 8",
+                "Opening range 24.7-26.29 is not confirmed as broken to the upside"
+              ]
+            },
+            "volume": {
+              "action": "LONG",
+              "vote": false,
+              "confidence": 5,
+              "why": "נפח חריג פי 2.6 עם תנועה עולה של 5% מהפתיחה וחזרה מעל VWAP תומכים בלונג, אך המחיר עדיין בתוך טווח הפתיחה והחדשות מעורבות, ולכן הביטחון בינוני.",
+              "evidence": [
+                "relVol 2.6 with price up 5.13% since open, volume and direction agree",
+                "Gapped down -2.13% then reversed, price 26.15 above VWAP 25.47 and EMA20 25.69",
+                "Above SMA50 25.54 and SMA200 22.96, vsSpy +4.46%"
+              ]
+            }
+          },
+          "support": 2,
+          "needed": 2,
+          "bear": "Entry at 26.15 is a chase into resistance after a +5.13% move off the open, just 0.12 below prior high (26.03) and 0.14 below the opening-range high (26.29), with price still \"inside\" the range, so no breakout is confirmed. It's already 1.2 ATR above the open and 0.68 above VWAP, so the risk/reward is poor. The catalyst is also negative: a Q3 revenue miss and the Bitcoin dump. Relative strength of +4.46% vs SPY (correlation only 0.33) looks like a one-off squeeze-bounce, likely to fade back toward VWAP (25.47) and EMA20 (25.69).",
+          "judge": {
+            "action": "PASS",
+            "confidence": 4,
+            "reason": "שני הקולות נשענים בעיקר על אותן עובדות (מגמה מעל הממוצעים, נפח גבוה וחוזק מול SPY), והמחיר עדיין בתוך טווח הפתיחה ממש מתחת להתנגדות 26.29 אחרי תנועה של 1.2 ATR מהפתיחה, עם קטליזטור דוחות שלילי והחלטת הפד בהמתנה, ולכן עדיף להמתין לפריצה מאושרת של טווח הפתיחה או לתיקון לכיוון VWAP במקום לרדוף אחרי המחיר."
+          }
+        }
+      }
     }
   },
   "dayStartEquity": 9990.9,
   "halted": false,
   "mark": {
-    "ts": 1796827856,
+    "ts": 1796828457,
     "equity": 9990.9,
     "dayPct": 0
   }
