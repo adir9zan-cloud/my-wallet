@@ -888,6 +888,32 @@
         "target": 280.27,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-09",
+        "ts": 1796837451,
+        "symbol": "CMG",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 6 (needs 7)",
+        "entry": 40.41,
+        "stop": 39.59,
+        "target": 42.04,
+        "plan": "standard",
+        "status": "open"
+      },
+      {
+        "date": "2026-12-09",
+        "ts": 1796837447,
+        "symbol": "GLXY",
+        "src": "global",
+        "stage": "screen",
+        "check": "screen score 6 (needs 7)",
+        "entry": 10.53,
+        "stop": 9.52,
+        "target": 12.56,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {

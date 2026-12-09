@@ -13,21 +13,22 @@
     "scan-11:00",
     "scan-11:20",
     "scan-11:40",
-    "scan-12:00"
+    "scan-12:00",
+    "scan-12:30"
   ],
-  "aiCalls": 81,
+  "aiCalls": 88,
   "aiLimitHits": 0,
   "market": {
-    "stance": "NEUTRAL",
-    "reason": "Indices sit below both the 50- and 200-day SMAs (SPY -1.4%, QQQ -4.8% vs the 200-day) and a Fed rate hike is due today, but breadth is roughly balanced (52% up, median +0.04%), price is inside the opening range, and SPY volume is light, so there is no clear trend to support new longs and no breakdown to rule them out.",
-    "ts": 1796834447,
+    "stance": "AGAINST_LONG",
+    "reason": "SPY and QQQ sit below their 50-day averages and QQQ is more than 5% under its 200-day, both are stuck inside the opening range and under VWAP ahead of an expected Fed hike, and breadth is soft (45% of stocks up, median change -0.08%).",
+    "ts": 1796837451,
     "breadth": {
       "stocks": 503,
-      "upTodayPct": 52,
-      "upSinceOpenPct": 57,
-      "medianChangePct": 0.04,
-      "downMoreThan2Pct": 5,
-      "upMoreThan2Pct": 9
+      "upTodayPct": 45,
+      "upSinceOpenPct": 51,
+      "medianChangePct": -0.08,
+      "downMoreThan2Pct": 6,
+      "upMoreThan2Pct": 8
     }
   },
   "memory": {
@@ -293,84 +294,82 @@
       }
     },
     "NU": {
-      "ts": 1796830853,
-      "price": 12.88,
+      "ts": 1796837451,
+      "price": 13.02,
       "decision": {
         "action": "PASS",
-        "reason": "1 of 6 agents for it",
-        "agents": [
-          "volume"
-        ],
+        "reason": "0 of 6 agents for it",
+        "agents": [],
         "votes": {
           "agents": {
             "momentum": {
               "action": "NONE",
               "vote": false,
-              "confidence": 8,
-              "why": "המניה מתחת לממוצעים של 50 ו-200 יום, והעלייה היא רק קפיצה בעקבות חדשות בתוך מגמת ירידה, ולכן אין המשך מגמה ברור ללונג.",
+              "confidence": 3,
+              "why": "המחיר מתחת לממוצעים 50 ו-200 ולכן אין מגמת עלייה מאושרת, והמהלך נובע מחדשות על רכישה עצמית ולא מהמשך מגמה, כשהשוק נגד לונגים.",
               "evidence": [
-                "Price 12.88 is below SMA50 13.14 and SMA200 13.77 (-6.46% vs 200d), so no confirmed uptrend",
-                "Gap-up of 4.91% on buyback news is an event-driven bounce inside a downtrend, 52-week high 18.98 is ",
-                "Price is still inside the opening range (OR high 12.97) with no breakout, only slightly above VWAP 1"
+                "Price 13.02 is below both SMA50 (13.14) and SMA200 (13.77), so there is no confirmed uptrend",
+                "Price is 5.45% below SMA200 and far from the 52-week high of 18.98",
+                "The rise comes from a buyback news gap (+4.91%), not an established trend"
               ]
             },
             "levels": {
               "action": "NONE",
               "vote": false,
-              "confidence": 3,
-              "why": "המחיר כבר התרחק מהרמה (prevHigh 12.1) אחרי גאפ, עדיין בתוך טווח הפתיחה, ו-sma50 קרוב מעל ומגביל את הפוטנציאל, ולכן אין כניסה נקייה עם סטop צמוד.",
+              "confidence": 4,
+              "why": "המחיר כבר צמוד להתנגדות ה-sma50 (13.14) כך שהיחס סיכון-סכוי גרוע, והשוק נגד לונגים ולכן אין כניסה נקייה.",
               "evidence": [
-                "Price 12.88 is inside the opening range (orLow 12.52 to orHigh 12.97), so there is no breakout yet",
-                "Price is 0.78 above prevHigh 12.1, so a stop just beyond that level would be about 0.8 away, roughly",
-                "sma50 13.14 is only 0.26 above price and acts as resistance; price is also below sma200 13.77"
+                "Price 13.02 is above the OR high 12.97 and VWAP 12.89, but it is only 0.12 below the sma50 at 13.14",
+                "The first target is sma50 at 13.14, so the reward is about 0.12 against a stop of about 0.13, which ",
+                "The market is against longs and the setup is not clean enough for confidence 8"
               ]
             },
             "news": {
               "action": "NONE",
               "vote": false,
               "confidence": 3,
-              "why": "הבייבק כבר מתומחר אחרי גאפ של כמעט 5% ומחזור גבוה, המחיר בתוך טווח הפתיחה ומתחת לממוצעים הנעים, ולכן אין יתרון ברור.",
+              "why": "הבייבק הוא קטליזטור אמיתי, אבל המחיר כבר זינק כ-8% מהסגירה הקודמת, השוק נגד לונגים והמניה מתחת לממוצעים הנעים, ולכן אין כאן יתרון מספיק.",
               "evidence": [
-                "Catalyst is a $2B buyback, doubled after Investor Day; headline says stock already soared about 7%",
-                "Gap of 4.91% and relVol 2.38 show the news is already priced in",
-                "Price 12.88 is just above VWAP 12.84, inside the opening range (orHigh 12.97), with no breakout"
+                "The $2B buyback is a real catalyst, but the price already gapped up 4.91% and moved 3.33% since the ",
+                "The headlines say the stock is already up about 7%, so the news is mostly priced in",
+                "The market is against new longs, which requires confidence 8, and the price is below sma50 13.14 and"
               ]
             },
             "strength": {
               "action": "NONE",
               "vote": false,
-              "confidence": 3,
-              "why": "המניה חזקה מהשוק היום בגלל חדשות על רכישה עצמית, אבל היא מתחת ל-SMA200 וב-SMA50, כלומר אין מגמת עלייה, ולכן לא נכנסים ללונג.",
+              "confidence": 4,
+              "why": "המניה חזקה מ-SPY היום, אבל היא מתחת ל-SMA200 ול-SMA50 (אין מגמת עלייה) והשוק נגד לונגים, ולכן אין כאן עסקה.",
               "evidence": [
-                "vsSpyPct +1.79 beats SPY, driven by buyback news gap +4.91%",
-                "aboveSma200Pct -6.46: price below sma200 (13.77) and sma50 (13.14), so no uptrend",
-                "orBreak inside: price 12.88 is still inside opening range (12.52-12.97)"
+                "vsSpyPct +3.19 beats SPY, driven by $2B buyback news and relVol 1.98",
+                "Price 13.02 is 5.45% below SMA200 (13.77) and below SMA50 (13.14), so no uptrend",
+                "Market is against new longs; strict confidence 8 needed"
               ]
             },
             "breakout": {
               "action": "NONE",
               "vote": false,
-              "confidence": 9,
-              "why": "המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל orHigh, ולכן אין סיגנל כניסה.",
+              "confidence": 5,
+              "why": "הפריצה תקפה טכנית, אבל המחיר צמוד לשבירה, מתחת ל-SMA50 ו-SMA200, והשוק נגד לונגים, ולכן אין ביטחון מספיק (8) לעסקה.",
               "evidence": [
-                "orBreak is inside",
-                "price 12.88 is within orLow 12.52 and orHigh 12.97",
-                "barsSinceOpen 15 meets the 8 minimum but there is no breakout above"
+                "orBreak above, barsSinceOpen 37, range complete, so the technical setup is valid",
+                "Price 13.02 is only 0.05 above orHigh 12.97; a stop at orHigh gives almost no room",
+                "Overhead resistance: sma50 13.14 and sma200 13.77, price 5.45% below sma200"
               ]
             },
             "volume": {
-              "action": "LONG",
-              "vote": true,
+              "action": "NONE",
+              "vote": false,
               "confidence": 6,
-              "why": "נפח חריג של 2.38 פי עם תנועת מחיר באותו כיוון (גאפ ועלייה מהפתיחה) ותמיכת חדשות על הרכישה העצמית, אך המחיר עדיין מתחת ל-SMA50 ול-SMA200 ולכן הביטחון בינוני.",
+              "why": "הסיגנל טוב, אבל השוק נגד לונגים, יש התנגדות צמודה ב-SMA50 והמחזור המשוער רק בינוני, ולכן אין ביטחון 8 שנדרש.",
               "evidence": [
-                "relVol 2.38 with price moving up: gap +4.91% and +2.22% since open",
-                "Price 12.88 above VWAP 12.84 and EMA20 12.69, +1.79% vs SPY",
-                "$2B buyback catalyst supports the gap"
+                "relVol 1.98 with price up 3.33% since the open and a 4.91% gap, so volume confirms the move",
+                "Price is above the opening range high (12.97), VWAP (12.89) and EMA20 (12.95)",
+                "The $2B buyback catalyst is real, and the stock beats SPY by 3.19%"
               ]
             }
           },
-          "support": 1,
+          "support": 0,
           "needed": 2,
           "bear": null,
           "judge": null
@@ -643,7 +642,7 @@
   "dayStartEquity": 9990.9,
   "halted": false,
   "mark": {
-    "ts": 1796835665,
+    "ts": 1796837450,
     "equity": 9990.9,
     "dayPct": 0
   }
