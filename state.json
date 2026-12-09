@@ -16,21 +16,22 @@
     "scan-12:00",
     "scan-12:30",
     "scan-13:00",
-    "scan-13:30"
+    "scan-13:30",
+    "scan-14:00"
   ],
-  "aiCalls": 103,
+  "aiCalls": 112,
   "aiLimitHits": 0,
   "market": {
-    "stance": "NEUTRAL",
-    "reason": "Both indices sit below their 50-day averages and VWAP, SPY is below its 200-day, and breadth is mixed (45% of stocks up, median -0.12%), but price is inside a flat opening range, so it isn't clearly bearish, and an expected Fed rate hike later today adds event risk that argues for waiting.",
-    "ts": 1796839262,
+    "stance": "AGAINST_LONG",
+    "reason": "SPY trades below its VWAP, EMA20, 50-day and 200-day SMAs and has broken below the opening range, breadth is weak (only 33% of stocks up, median -0.47%, more big decliners than gainers), and an expected Fed rate hike adds event risk.",
+    "ts": 1796842857,
     "breadth": {
       "stocks": 503,
-      "upTodayPct": 45,
-      "upSinceOpenPct": 48,
-      "medianChangePct": -0.12,
-      "downMoreThan2Pct": 7,
-      "upMoreThan2Pct": 8
+      "upTodayPct": 33,
+      "upSinceOpenPct": 37,
+      "medianChangePct": -0.47,
+      "downMoreThan2Pct": 9,
+      "upMoreThan2Pct": 6
     }
   },
   "memory": {
@@ -557,97 +558,97 @@
       }
     },
     "CHWY": {
-      "ts": 1796834447,
-      "price": 26.41,
+      "ts": 1796842857,
+      "price": 26.82,
       "decision": {
         "action": "PASS",
-        "confidence": 4,
-        "entry": 26.41,
-        "stop": 25.77,
-        "target": 27.99,
+        "confidence": 6,
+        "entry": 26.83,
+        "stop": 26.4,
+        "target": 27.62,
         "independent": 3,
-        "reason": "שלושת הקולות נשענים על אותן עובדות (פער דוחות עם נפח חריג, מחיר מעל VWAP וטווח הפתיחה, וחוזק יחסי מול SPY), והפריצה מעל 26.40 היא של סנט אחד בלבד ועדיין לא מאושרת, אחרי מהלך של כשבעה ATR וביום החלטת ריבית של הפד בשוק ללא מגמה, ולכן עדיף להמתין לאישור הפריצה או לתיקון ל-VWAP במקום לרדוף אחרי המחיר.",
+        "reason": "שלושת הקולות נשענים בעיקר על אותן ראיות (דוח חזק עם גאפ ונפח חריג, חוזק יחסי מול SPY ומחיר מעל טווח הפתיחה ו-VWAP), אבל המניה כבר מתוחה מאוד אחרי עלייה של כ-30% מהסגירה הקודמת, נעצרת סמוך ל-EMA20, והשוק החלש עם סיכון החלטת הריבית לא מצדיקים את רף הביטחון 8 שנדרש.",
         "agents": [
-          "momentum",
           "strength",
+          "breakout",
           "volume"
         ],
         "votes": {
           "agents": {
             "momentum": {
-              "action": "LONG",
-              "vote": true,
+              "action": "NONE",
+              "vote": false,
               "confidence": 6,
-              "why": "מניה פורצת מעל הממוצעים הנעים עם גאפ חזק, נפח חריג והמשך מגמה מעל VWAP ומעל טווח הפתיחה, ולכן כניסה ללונג להמשך המומנטום.",
+              "why": "המניה חזקה אחרי דוח עם נפח חריג, אבל היא יצאה ממגמת ירידה (מתחת ל-200 יום לפני הגאפ), נעה צמוד ל-EMA20 ול-VWAP והשוק נגד לונגים, ולכן אין ביטחון 8 לכניסה.",
               "evidence": [
-                "Price 26.41 is above the 50-day (20.64) and 200-day (22.33) averages, and the gap cleared the 200-da",
-                "Gap of +22.58% on earnings with relative volume 9.42 shows institutional demand",
-                "Up 4.74% from the open after 27 bars, above VWAP 25.77 and EMA20 25.96"
+                "Price 26.83 is above the 50-day (20.64), 200-day (22.33), EMA20 (26.76), VWAP (26.46) and the openin",
+                "Gap of 22.58% on earnings with relative volume 13.35x, and +6.4% since the open",
+                "Before the gap the stock (20.57) was below its 200-day, so this is an earnings reversal, not an esta"
               ]
             },
             "levels": {
               "action": "NONE",
               "vote": false,
-              "confidence": 3,
-              "why": "אין כאן בסיס הדוק או מבחן חוזר של רמה, והמחיר כבר מתוח מעל הפתיחה אחרי גאפ גדול, והרמות הרלוונטיות רחוקות מדי כדי לשים סטופ הגיוני.",
+              "confidence": 5,
+              "why": "הפריצה כבר התרחשה והמחיר מתוח מעל הרמה בלי טווח הדוק או ריטסט, והשוק נגד לונגים, ולכן אין כאן יתרון מספק.",
               "evidence": [
-                "Price 26.41 is only just above orHigh 26.4, and the opening range (24.4-26.4) is wide, not tight",
-                "prevHigh 20.91 and sma50 20.64 are about 5.5 below price after a 22.58% gap, so they are no use as a",
-                "The only nearby level is orHigh 26.4, and a stop just beyond it is within noise of the entry (ATR 0."
+                "Gap +22.58% on earnings beat, relVol 13.35, price 26.83 above orHigh 26.4 and vwap 26.46",
+                "Price is only 0.07 above ema20 (26.76), already 0.43 above the 26.4 level, with no tight range or re",
+                "The market is against new longs today, so the bar is confidence 8 and this setup does not reach it"
               ]
             },
             "news": {
               "action": "NONE",
               "vote": false,
-              "confidence": 7,
-              "why": "הדוחות הטובים כבר מתומחרים במלואם (גאפ של 22.6% ועלייה של 28%), ולכן אין יתרון בכניסה מאוחרת.",
+              "confidence": 3,
+              "why": "הרילס כבר תומחר: הפער של 22.6% ועלייה של 27% ביום, השוק נגד לונגים, ואין יתרון נכנס ברור, לכן אין עסקה.",
               "evidence": [
-                "Earnings reported 2026-12-09 before the open; headlines show a 28% surge on the beat and raised outl",
-                "gapPct 22.58% and movePct 4.74%, with relVol 9.42, so the catalyst is already priced in",
-                "Price 26.41 is at the top of the opening range (orHigh 26.4) and 0.01 above it, extended from the pr"
+                "Earnings reported today before the open; gapPct 22.58% and movePct 6.4% already priced in the beat",
+                "Headlines say stock up ~27.5% and on track for best day ever, so the catalyst is already used",
+                "Price 26.83 is near the top of the day, only 0.07 above ema20 and 0.37 above vwap, with little room "
               ]
             },
             "strength": {
               "action": "LONG",
               "vote": true,
-              "confidence": 6,
-              "why": "המניה מנצחת בבירור את SPY, נמצאת במגמת עלייה מעל ממוצעי 50 ו-200, ופרצה מעל טווח הפתיחה עם נפח חריג אחרי דוח חזק.",
+              "confidence": 8,
+              "why": "המניה חזקה בהרבה מ-SPY אחרי דוח מצוין, במגמת עלייה ומעל VWAP, ולכן LONG למרות שהשוק נגד, אך עם סטופ הדוק.",
               "evidence": [
-                "vsSpyPct 4.41 means it clearly beats SPY today",
-                "aboveSma200Pct 18.27, price above SMA50 20.64 and SMA200 22.33",
-                "Price 26.41 is above VWAP 25.77 and EMA20 25.96, with an opening-range break above 26.40"
+                "vsSpyPct +6.66: clearly beats SPY since the open",
+                "Price 26.83 is 20.15% above the SMA200 (22.33) and above the SMA50 (20.64)",
+                "Earnings beat with gap +22.58%, relVol 13.35, price above the opening range high (26.40), VWAP (26.4"
               ]
             },
             "breakout": {
-              "action": "NONE",
-              "vote": false,
-              "confidence": 3,
-              "why": "הפריצה מעל orHigh היא של סנט בלבד אחרי גאפ של 22%, ולכן הסטוп הצמוד לפי הכללים קטן מהרעש (ATR) ואין יתרון סיכוי/סיכון ברור.",
+              "action": "LONG",
+              "vote": true,
+              "confidence": 8,
+              "why": "הפריצה מעל טווח הפתיחה אושרה עם נפח חריג ודוח חזק, והסטופ הדוק ברמת orHigh, ולכן יש יתרון גם מול שוק חלש.",
               "evidence": [
-                "orBreak is above and barsSinceOpen is 27, so the technical conditions are met",
-                "Price 26.41 is only 0.01 above orHigh 26.4, so the breakout is marginal",
-                "A stop at or just under orHigh 26.4 is smaller than normal noise (ATR 0.79)"
+                "orBreak is above: price 26.83 vs orHigh 26.4",
+                "barsSinceOpen 56 (at least 8), so the opening range is complete",
+                "Earnings gap of 22.58% on relVol 13.35, with a beat-and-raise and a bigger buyback"
               ]
             },
             "volume": {
               "action": "LONG",
               "vote": true,
-              "confidence": 6,
-              "why": "נפח חריג פי 9 עם פער למעלה והמשך עלייה אחרי פתיחה, פריצה מעל טווח הפתיחה ודוחות חזקים תומכים בעסקת לונג, אך הפער הגדול מעלה סיכון למימוש.",
+              "confidence": 8,
+              "why": "נפח חריג של פי 13 עם גאפ של 22% ותנועה נוספת באותו כיוון אחרי דוח חזק, והמחיר מעל VWAP וטווח הפתיחה, ולכן יש המשך מגמה אף שהשוק חלש.",
               "evidence": [
-                "relVol 9.42 with earnings beat and raised outlook",
-                "Gap +22.58% and price +4.74% since open, same direction",
-                "Price 26.41 above VWAP 25.77 and EMA20 25.96"
+                "relVol 13.35 with a gap of +22.58%, an earnings beat and a larger buyback",
+                "Price is up 6.4% since the open, so volume and price move together",
+                "Price 26.83 is above the opening range high 26.4, VWAP 26.46 and EMA20 26.76"
               ]
             }
           },
           "support": 3,
           "needed": 2,
-          "bear": "The bear case: this is a chase of an already-exhausted earnings gap. CHWY gapped 22.6% and has run to 26.41, which is 4.7% above the open and 1.6% above VWAP (25.77). That puts it at the very top of the opening range (ORH 26.40) with a 9.4x relative volume spike. That is the profile of a late-morning breakout buyer getting the high. With ATR at just 0.79, the stop is tight, and a routine fade back to VWAP or the 20 EMA (25.96) costs roughly 0.45 to 0.65, which is most of an ATR. Post-earnings gaps often retrace to fill, and the 52-week high at 37.34 is far off, so no clear room to run. Correla",
+          "bear": "**Bear case: the news is already priced in and the entry is late.**\n\nCHWY gapped +22.6% on earnings with 13x relative volume. The entry at 26.83 is the day's high zone, 56 bars in. It sits only 0.07 above EMA20 (26.76) and 0.37 above VWAP (26.46), so the stock is stalling. Price has risen 6.4% from the open, and earnings gaps often fade into the close. Overhead supply from the 52-week high (37.34) is a long way off, while a gap-fill target is far below. The market is against longs, and correlation to SPY is only 0.34, so the stock's own momentum is all that supports it. The ATR is 0.79, so the",
           "judge": {
             "action": "PASS",
-            "confidence": 4,
-            "reason": "שלושת הקולות נשענים על אותן עובדות (פער דוחות עם נפח חריג, מחיר מעל VWAP וטווח הפתיחה, וחוזק יחסי מול SPY), והפריצה מעל 26.40 היא של סנט אחד בלבד ועדיין לא מאושרת, אחרי מהלך של כשבעה ATR וביום החלטת ריבית של הפד בשוק ללא מגמה, ולכן עדיף להמתין לאישור הפריצה או לתיקון ל-VWAP במקום לרדוף אחרי המחיר."
+            "confidence": 6,
+            "reason": "שלושת הקולות נשענים בעיקר על אותן ראיות (דוח חזק עם גאפ ונפח חריג, חוזק יחסי מול SPY ומחיר מעל טווח הפתיחה ו-VWAP), אבל המניה כבר מתוחה מאוד אחרי עלייה של כ-30% מהסגירה הקודמת, נעצרת סמוך ל-EMA20, והשוק החלש עם סיכון החלטת הריבית לא מצדיקים את רף הביטחון 8 שנדרש."
           }
         }
       }
@@ -656,7 +657,7 @@
   "dayStartEquity": 9990.9,
   "halted": false,
   "mark": {
-    "ts": 1796841050,
+    "ts": 1796842861,
     "equity": 9990.9,
     "dayPct": 0
   }

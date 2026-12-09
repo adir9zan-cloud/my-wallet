@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-09 13:30 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-09 14:00 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1
 This week: -0.09% · SPY -1.99%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 103 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 112 AI calls
 
 ## Open positions (0)
 none
@@ -52,6 +52,17 @@ Lessons:
 - all time, agents: 4 graded, 1 would have won, 3 lost, average -0.46R
 
 ## Last 40 decisions (newest first)
+- 2026-12-09 CHWY 🔥 ⚡ PASS · judge PASS 6 · screen 8 · midday
+  agents: momentum NONE 6, levels NONE 5, news NONE 3, strength LONG 8, breakout LONG 8, volume LONG 8
+  - momentum: המניה חזקה אחרי דוח עם נפח חריג, אבל היא יצאה ממגמת ירידה (מתחת ל-200 יום לפני הגאפ), נעה צמוד ל-EMA20 ול-VWAP והשוק נגד לונגים, ולכן אין ביטחון 8 לכניסה.
+  - levels: הפריצה כבר התרחשה והמחיר מתוח מעל הרמה בלי טווח הדוק או ריטסט, והשוק נגד לונגים, ולכן אין כאן יתרון מספק.
+  - news: הרילס כבר תומחר: הפער של 22.6% ועלייה של 27% ביום, השוק נגד לונגים, ואין יתרון נכנס ברור, לכן אין עסקה.
+  - strength: המניה חזקה בהרבה מ-SPY אחרי דוח מצוין, במגמת עלייה ומעל VWAP, ולכן LONG למרות שהשוק נגד, אך עם סטופ הדוק.
+  - breakout: הפריצה מעל טווח הפתיחה אושרה עם נפח חריג ודוח חזק, והסטופ הדוק ברמת orHigh, ולכן יש יתרון גם מול שוק חלש.
+  - volume: נפח חריג של פי 13 עם גאפ של 22% ותנועה נוספת באותו כיוון אחרי דוח חזק, והמחיר מעל VWAP וטווח הפתיחה, ולכן יש המשך מגמה אף שהשוק חלש.
+  judge: שלושת הקולות נשענים בעיקר על אותן ראיות (דוח חזק עם גאפ ונפח חריג, חוזק יחסי מול SPY ומחיר מעל טווח הפתיחה ו-VWAP), אבל המניה כבר מתוחה מאוד אחרי עלייה של כ-30% מהסגירה הקודמת, נעצרת סמוך ל-EMA20, והשוק החלש עם סיכון החלטת הריבית לא מצדיקים את רף הביטחון 8 שנדרש.
+  gate: CHWY: PASS
+- 2026-12-09 LULU 🔥 BELOW_TREND · screen 10 · midday
 - 2026-12-09 PL 🔥 BELOW_TREND · screen 7 · midday
 - 2026-12-09 CHWY 🔥 BELOW_TREND · screen 8 · midday
 - 2026-12-09 NU 🔥 PASS · judge PASS 6 · screen 9 · midday
@@ -336,23 +347,12 @@ Lessons:
   - breakout: הפריצה תקינה אבל המחיר צמוד להתנגדות של prevHigh, הסטופ הדוק מדי, השוק נגד לונגים והביטחון לא מגיע ל-8.
   - volume: הנפח היחסי 1.33 חלש מכדי להיחשב חריג, השוק נגד לונגים והמחיר כבר בהתנגדות של שיא אתמול, ולכן אין כניסה.
   gate: BB: PASS
-- 2026-12-08 BAH 🔥 ⚡ PASS · judge PASS 7 · screen 8 · open · price by close -2.16% · shadow (simulated): stop -1R
-  agents: momentum LONG 8, levels NONE 6, news NONE 3, strength LONG 8, breakout LONG 8, volume LONG 8
-  - momentum: המניה פורצת לשיא של 52 שבועות מעל כל הממוצעים בנפח גבוה וחזקה משמעותית מהשוק, ולכן המשך מגמה הגיוני, אם כי היא מתוחה והשוק נגדה.
-  - levels: פריצה חזקה מעל שיא 52 שבועות, אבל המחיר כבר מתוח, אין טווח הדוק או ריטסט, והשוק נגד לונגים, ולכן אין ביטחון מספיק (נדרש 8).
-  - news: אין קטליזטור ממשי בכותרות, המחיר כבר זינק ונמצא מעל שיא 52 שבועות, והשוק נגד לונגים, ולכן עדיף לא לסחור.
-  - strength: המניה מכה את SPY בכ-4% עם נפח חריג, פריצה מעל טווח הפתיחה ומגמת עלייה ברורה, אך השוק נגד ולכן הביטחון מוגבל.
-  - breakout: פריצה ברורה מעל טווח הפתיחה עם נפח גבוה וחוזק יחסי חזק מול השוק, והסטופ הצמוד מצדיק עסקה למרות שהשוק נגד.
-  - volume: יש נפח חריג (2.48x) עם תנועת מחיר באותו כיוון, פריצה מעל שיא 52 שבועות וטווח הפתיחה, וחוזק יחסי חריג מול שוק חלש, אך המניה מתוחה ולכן הביטחון רק 8.
-  judge: יש פריצה אמיתית לשיא 52 שבועות עם נפח חריג וחוזק יחסי, אבל ארבעת הקולות נשענים על אותן חמש עובדות. המניה כבר עברה כ-1.4 ATR היום ונמצאת 46% מעל הממוצע ל-200 יום, השוק נגד והעלאת ריבית צפויה ביום רביעי, ולכן הביטחון לא מגיע לרף 8 הנדרש.
-  gate: BAH: PASS
-- 2026-12-08 CMCSA BELOW_TREND · screen 8 · open · price by close +1.73% · shadow (simulated): flat +0.89R
 
 ## Last trades
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (16 runs)
+## Today's reports (17 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -786,4 +786,33 @@ Market (view from 30 min ago): NEUTRAL. Both indices sit below their 50-day aver
 🎯 Near misses: COIN (screen score 6 (needs 7))
 
 Data: snapshot of 510 stocks OK + 80 market-wide movers · Yahoo requests this scan: 11 · newest price 13:30 NY
+```
+
+### 14:00 NY · scan (scan-14:00)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 14:00 NY 2026-12-09 (simulated, sp500)
+📅 Earnings soon, skipped: CIEN (reports 12-10 before the open)
+
+🔥 Hot movers: CHWY🌐 (volume x5.64, +8.58% from open, gap 20.08%), LULU (volume x3.58, +3.15% from open, gap -3.08%), PL🌐 (volume x2.14, +2.73% from open, gap 1.57%)
+
+Screen (midday: needs 7+): LULU🔥 10, CHWY🔥🌐 8, NAVN🌐 7, PL🔥🌐 7, COIN 6, HOOD 5, APO 5, CMG 5, DHI 5, CRWD 5, SNDK 5, GLXY🌐 5, MSTR🌐 5, CSGP 4, AAON🌐 4, CRCL🌐 4, ALB 3
+
+LULU🔥: below trend (price 96.09, EMA20 97.02, VWAP 94.97)
+
+CHWY🔥🌐: above trend (price 26.82, EMA20 26.76, VWAP 26.46)
+
+NAVN🌐: below trend (price 33.53, EMA20 33.99, VWAP 34.12)
+
+PL🔥🌐: below trend (price 11.27, EMA20 11.33, VWAP 11.55)
+
+Market: AGAINST_LONG. SPY trades below its VWAP, EMA20, 50-day and 200-day SMAs and has broken below the opening range, breadth is weak (only 33% of stocks up, median -0.47%, more big decliners than gainers), and an expected Fed rate hike adds event risk.
+Breadth: 33% of S&P stocks up today, 37% up since the open, median -0.47%
+
+Market veto, except strong stocks: CHWY🔥🌐 +8.84% vs SPY (judge needs 8).
+
+🔥🌐 ⚡ CHWY: PASS
+שלושת הקולות נשענים בעיקר על אותן ראיות (דוח חזק עם גאפ ונפח חריג, חוזק יחסי מול SPY ומחיר מעל טווח הפתיחה ו-VWAP), אבל המניה כבר מתוחה מאוד אחרי עלייה של כ-30% מהסגירה הקודמת, נעצרת סמוך ל-EMA20, והשוק החלש עם סיכון החלטת הריבית לא מצדיקים את רף הביטחון 8 שנדרש.
+
+Data: snapshot of 510 stocks OK + 79 market-wide movers · Yahoo requests this scan: 19 · newest price 14:01 NY
 ```
