@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-09 14:00 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-09 14:30 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -352,7 +352,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (17 runs)
+## Today's reports (18 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -815,4 +815,27 @@ Market veto, except strong stocks: CHWY🔥🌐 +8.84% vs SPY (judge needs 8).
 שלושת הקולות נשענים בעיקר על אותן ראיות (דוח חזק עם גאפ ונפח חריג, חוזק יחסי מול SPY ומחיר מעל טווח הפתיחה ו-VWAP), אבל המניה כבר מתוחה מאוד אחרי עלייה של כ-30% מהסגירה הקודמת, נעצרת סמוך ל-EMA20, והשוק החלש עם סיכון החלטת הריבית לא מצדיקים את רף הביטחון 8 שנדרש.
 
 Data: snapshot of 510 stocks OK + 79 market-wide movers · Yahoo requests this scan: 19 · newest price 14:01 NY
+```
+
+### 14:30 NY · scan (scan-14:30)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 14:30 NY 2026-12-09 (simulated, sp500)
+📅 Earnings soon, skipped: CIEN (reports 12-10 before the open)
+
+🔥 Hot movers: CHWY🌐 (volume x5.45, +5.75% from open, gap 20.08%), LULU (volume x3.41, +2.95% from open, gap -3.08%), PL🌐 (volume x2.23, +3.83% from open, gap 1.57%)
+
+Screen (midday: needs 7+): LULU🔥 10, CHWY🔥🌐 8, NAVN🌐 7, PL🔥🌐 7, DHI 6, CMG 5, CSGP 5, CRWD 5, GLXY🌐 5, MSTR🌐 5, CRCL🌐 5, COIN 4, HOOD 4, APO 4, SNDK 4, AAON🌐 4, ALB 3
+
+LULU🔥: below trend (price 95.9, EMA20 96.64, VWAP 95.03)
+
+CHWY🔥🌐: below trend (price 26.12, EMA20 26.53, VWAP 26.45)
+
+NAVN🌐: below trend (price 33.6, EMA20 33.81, VWAP 34.09)
+
+PL🔥🌐: below trend (price 11.39, EMA20 11.36, VWAP 11.54)
+
+No stock above trend (EMA20 and VWAP). No agents were called.
+
+Data: snapshot of 510 stocks OK + 79 market-wide movers · Yahoo requests this scan: 11 · newest price 14:30 NY
 ```
