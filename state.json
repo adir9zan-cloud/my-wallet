@@ -5,21 +5,22 @@
     "scan-09:40",
     "scan-09:50",
     "scan-10:00",
-    "scan-10:10"
+    "scan-10:10",
+    "scan-10:20"
   ],
-  "aiCalls": 28,
+  "aiCalls": 35,
   "aiLimitHits": 0,
   "market": {
     "stance": "NEUTRAL",
-    "reason": "SPY and QQQ are both below their 50-day averages (QQQ also below its 200-day), but the tape is flat to slightly up on light early volume with the Fed decision pending, and breadth is only mildly positive (55% up today, 49% up since open), so neither a clear long-friendly nor a clearly bearish setup.",
-    "ts": 1796827253,
+    "reason": "Breadth is healthy (64% of stocks up, median +0.27%, 11% up >2% vs 2% down) and price is above VWAP/EMA20, but SPY and QQQ sit below their 50-day SMAs (QQQ also below its 200-day), volume is light (relVol ~0.6), price is still inside the opening range, and a Fed decision is pending.",
+    "ts": 1796829641,
     "breadth": {
       "stocks": 503,
-      "upTodayPct": 55,
-      "upSinceOpenPct": 49,
-      "medianChangePct": 0.1,
+      "upTodayPct": 64,
+      "upSinceOpenPct": 69,
+      "medianChangePct": 0.27,
       "downMoreThan2Pct": 2,
-      "upMoreThan2Pct": 8
+      "upMoreThan2Pct": 11
     }
   },
   "memory": {
@@ -366,12 +367,95 @@
           "judge": null
         }
       }
+    },
+    "GLXY": {
+      "ts": 1796829641,
+      "price": 10.7,
+      "decision": {
+        "action": "PASS",
+        "reason": "0 of 6 agents for it",
+        "agents": [],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "המחיר הרבה מתחת לממוצעים ב-50 וב-200 ימים ובמגמת ירידה ארוכה, ולכן הזינוק התוך-יומי הוא רק ריבאונד ולא המשך מגמה שמתאים לשיטה.",
+              "evidence": [
+                "Price 10.7 is far below SMA50 15.81 and SMA200 22.58 (-52.61% vs SMA200)",
+                "Near 52-week low (low52 9.54, high52 36.1): a long-term downtrend",
+                "Opening range break is 'inside' (orHigh 11.01); price has not broken out"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "אין פריצה מאושרת (המחיר בתוך טווח הפתיחה), הנפח חלש והמגמה הכללית יורדת הרבה מתחת ל-sma50, ולכן עדיף לא לסחור.",
+              "evidence": [
+                "Price 10.7 is above prevHigh 10.37 and open 10.3, but orBreak is 'inside' (OR high 11.01 not broken)",
+                "Price 10.7 is far below sma50 15.81 and sma200 22.58 (-52.61% vs sma200), a downtrend",
+                "relVol 1.14 shows no volume expansion, and there is no tight range before the move"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "הקטליזטור (UBS) כבר תומחר בעלייה של כ-4% והמגמה הכללית שלילית, ולכן אין יתרון ברור להיכנס עכשיו.",
+              "evidence": [
+                "UBS partnership headline is a potential catalyst, but price already gapped +4.04% and moved +3.88%",
+                "Insider buys are mild positives, not major catalysts",
+                "Price far below SMA50 (15.81) and SMA200 (22.58): downtrend"
+              ]
+            },
+            "strength": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 8,
+              "why": "המניה אמנם חזקה מ-SPY היום, אבל היא בטרנד ירידה ברור (52% מתחת ל-SMA200) ולכן אין כניסה ל-LONG.",
+              "evidence": [
+                "vsSpyPct +3.35 beats SPY, but aboveSma200Pct -52.61",
+                "Price 10.7 below sma50 15.81 and sma200 22.58: a clear downtrend",
+                "Opening range break is 'inside' (orHigh 11.01, orLow 10.3)"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 8,
+              "why": "המחיר עדיין בתוך טווח הפתיחה (orBreak הוא inside) ולא פרץ מעל 11.01, ולכן אין כניסה ללונג.",
+              "evidence": [
+                "orBreak is \"inside\", so there is no breakout",
+                "price 10.7 is below orHigh 11.01",
+                "barsSinceOpen 11 meets the minimum, but the break condition is not met"
+              ]
+            },
+            "volume": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "נפח המסחר כמעט רגיל (relVol 1.14), המחיר עדיין בתוך טווח הפתיחה והמניה במגמת ירידה חזקה, לכן אין אות לקנייה.",
+              "evidence": [
+                "relVol 1.14 is barely above normal, not unusual volume",
+                "Gap +4.04% and move since open +3.88% agree, but without volume backing",
+                "Price 10.7 is inside the opening range (orHigh 11.01, no breakout)"
+              ]
+            }
+          },
+          "support": 0,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
     }
   },
   "dayStartEquity": 9990.9,
   "halted": false,
   "mark": {
-    "ts": 1796829050,
+    "ts": 1796829641,
     "equity": 9990.9,
     "dayPct": 0
   }

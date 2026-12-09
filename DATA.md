@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-09 10:10 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-09 10:20 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1
 This week: -0.09% · SPY -1.99%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 28 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 35 AI calls
 
 ## Open positions (0)
 none
@@ -47,6 +47,15 @@ Lessons:
 - all time, agents: 4 graded, 1 would have won, 3 lost, average -0.46R
 
 ## Last 40 decisions (newest first)
+- 2026-12-09 GLXY 🌐 PASS · screen 9 · open
+  agents: momentum NONE 2, levels NONE 3, news NONE 3, strength NONE 8, breakout NONE 8, volume NONE 3
+  - momentum: המחיר הרבה מתחת לממוצעים ב-50 וב-200 ימים ובמגמת ירידה ארוכה, ולכן הזינוק התוך-יומי הוא רק ריבאונד ולא המשך מגמה שמתאים לשיטה.
+  - levels: אין פריצה מאושרת (המחיר בתוך טווח הפתיחה), הנפח חלש והמגמה הכללית יורדת הרבה מתחת ל-sma50, ולכן עדיף לא לסחור.
+  - news: הקטליזטור (UBS) כבר תומחר בעלייה של כ-4% והמגמה הכללית שלילית, ולכן אין יתרון ברור להיכנס עכשיו.
+  - strength: המניה אמנם חזקה מ-SPY היום, אבל היא בטרנד ירידה ברור (52% מתחת ל-SMA200) ולכן אין כניסה ל-LONG.
+  - breakout: המחיר עדיין בתוך טווח הפתיחה (orBreak הוא inside) ולא פרץ מעל 11.01, ולכן אין כניסה ללונג.
+  - volume: נפח המסחר כמעט רגיל (relVol 1.14), המחיר עדיין בתוך טווח הפתיחה והמניה במגמת ירידה חזקה, לכן אין אות לקנייה.
+  gate: GLXY: PASS
 - 2026-12-09 NU 🔥 PASS · screen 9 · open
   agents: momentum NONE 8, levels NONE 3, news NONE 6, strength NONE 7, breakout NONE 9, volume LONG 5
   - momentum: המחיר מתחת לממוצעים של 50 ו-200 יום, ולכן אין מגמת עלייה אלא רק קפיצה חדשותית בתוך מגמת ירידה, ולכן אין כניסה ל-LONG.
@@ -317,21 +326,12 @@ Lessons:
 - 2026-12-07 MOD 🔥 BELOW_TREND · screen 8 · midday · price by close -1.45% · shadow (simulated): flat -0.38R
 - 2026-12-07 SM 🔥 BELOW_TREND · screen 8 · midday · price by close -1.43% · shadow (simulated): flat -0.51R
 - 2026-12-07 SHOP 🔥 BELOW_TREND · screen 9 · late-morning · price by close -2.52% · shadow (simulated): flat -0.61R
-- 2026-12-07 SM 🔥 ⚡ PASS · screen 8 · late-morning · price by close -1.55% · shadow (simulated): flat -0.55R
-  agents: momentum NONE 3, levels NONE 4, news NONE 3, strength NONE 4, breakout NONE 2, volume NONE 4
-  - momentum: המחיר מתחת לממוצע 50 יום, התנועה מונעת מחדשות ולא מטרנד, והשוק נגד לונגים, ולכן אין כניסה.
-  - levels: אין כרגע סטאפ נקי: המחיר רחוק מעל הרמה שנפרצה, בתוך טווח הפתיחה ומתחת ל-sma50, והשוק נגד לונגים, לכן עדיף לא להיכנס.
-  - news: הידיעה על רכישת הנכסים כבר מגולמת במחיר אחרי תנועה של 6.3% ושוק נגד לונגים, ולכן אין יתרון מספיק לכניסה.
-  - strength: המניה חזקה מאוד מול SPY, אבל המגמה לא ברורה (מתחת ל-SMA50, בקושי מעל SMA200), השוק נגד לונגים, והמחיר עדיין בתוך טווח הפתיחה אחרי תנועה חדה מחדשות, ולכן אין סיבה מספקת לכניסה.
-  - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל 32.5, והשוק נגד לונגים, ולכן אין עסקה.
-  - volume: הנפח גבוה והמחיר עולה, אבל המסחר עדיין בתוך טווח הפתיחה, השוק נגד לונגים, והמניה מתחת ל-SMA50, ולכן אין מספיק ודאות (נדרש 8) לעסקה.
-  gate: SM: PASS
 
 ## Last trades
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (5 runs)
+## Today's reports (6 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -466,4 +466,30 @@ COIN: PASS (verdict from the last 30 min)
 0 of 6 agents for it
 
 Data: snapshot of 510 stocks OK + 77 market-wide movers · Yahoo requests this scan: 15 · newest price 10:10 NY
+```
+
+### 10:20 NY · scan (scan-10:20)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 10:20 NY 2026-12-09 (simulated, sp500)
+📅 Earnings soon, skipped: CIEN (reports 12-10 before the open)
+
+🔥 Hot movers: CHWY🌐 (volume x13.73, +5.2% from open, gap 20.08%), PL🌐 (volume x4.78, +6.61% from open, gap 1.57%), NU🌐 (volume x3.69, +2.3% from open, gap 4.91%)
+
+Screen: GLXY🌐 9, NU🔥🌐 9, COIN 8, HOOD 8, NAVN🌐 8, MSTR🌐 8, CRCL🌐 8, CHWY🔥🌐 8, CMG 7, AAON🌐 7, PL🔥🌐 7, APO 6, SNDK 6, CRWD 5, DHI 4, CSGP 3, ALB 2
+
+GLXY🌐: above trend (price 10.7, EMA20 10.48, VWAP 10.67)
+
+NU🔥🌐: above trend (price 12.89, EMA20 12.6, VWAP 12.84)
+
+Market: NEUTRAL. Breadth is healthy (64% of stocks up, median +0.27%, 11% up >2% vs 2% down) and price is above VWAP/EMA20, but SPY and QQQ sit below their 50-day SMAs (QQQ also below its 200-day), volume is light (relVol ~0.6), price is still inside the opening range, and a Fed decision is pending.
+Breadth: 64% of S&P stocks up today, 69% up since the open, median +0.27%
+
+🌐 GLXY: PASS
+0 of 6 agents for it
+
+🔥🌐 NU: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+Data: snapshot of 510 stocks OK + 81 market-wide movers · Yahoo requests this scan: 17 · newest price 10:20 NY
 ```
