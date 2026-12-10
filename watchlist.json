@@ -1,89 +1,89 @@
 {
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "source": "sp500 (503 loaded, 10 chosen by the agent)",
   "symbols": [
+    "ED",
+    "GLW",
+    "AMD",
+    "AMAT",
+    "GEV",
+    "CAT",
+    "HSY",
     "COIN",
-    "HOOD",
-    "APO",
-    "CMG",
-    "DHI",
-    "ALB",
-    "CSGP",
-    "CIEN",
-    "CRWD",
-    "SNDK",
-    "GLXY",
-    "NAVN",
-    "MSTR",
-    "AAON",
-    "CRCL"
+    "DECK",
+    "TGT",
+    "CLDX",
+    "LIFE",
+    "STGW",
+    "GKOS",
+    "HUM"
   ],
   "reasons": {
-    "COIN": "גאפ חיובי של 4.6%, ארק ממשיכה לקנות מניות קריפטו, זרימת חדשות חזקה סביב הסקטור",
-    "HOOD": "גאפ חיובי של 2.8%, מסחר שבעה ימים בשבוע מתחיל ב-11 בדצמבר, ארק מוסיפה לפוזיציה",
-    "APO": "גאפ של 1.75%, חידוש הנהגה וביטחון בניהול, פתיחת 401(k) לנכסים אלטרנטיביים",
-    "CMG": "גאפ של 1.7% ועליית יעד מחיר מ-JPMorgan ל-42 דולר",
-    "DHI": "גאפ של 1.4% והעלאות יעד מחיר מסיטי ומוולס פארגו ל-160 דולר",
-    "ALB": "גאפ של 1.5% לאחר ירידה חדה, הפסקת הפעילות בקמרטון מצמצמת היצע ועשויה לתת ריבאונד",
-    "CSGP": "גאפ של 1.9%, שורת חדשות עסקיות חיוביות ואימוץ הפלטפורמה",
-    "CIEN": "שדרוג ל-Buy, מומנטום בתשתיות מרכזי נתונים ו-AI, ירידה קלה בפתיחה כנקודת כניסה",
-    "CRWD": "אנליסטים חיוביים על סייבר ב-2027, ירידה של 2.9% בפתיחה כהזדמנות לריבאונד",
-    "SNDK": "היצע NAND מצומצם ומנכ\"ל אופטימי, ירידה קלה בפתיחה כנקודת כניסה",
-    "GLXY": "🌐 premarket +3.23% · Galaxy Digital Insider Bought Shares Worth $4,017,013, According to a Recent SEC Filing",
-    "NAVN": "🌐 premarket +14.82% · earnings just reported · Morgan Stanley Adjusts Price Target on Navan to $42 From $38, Maintains Overweight Rating",
-    "MSTR": "🌐 premarket +5.28% · Saylor walks back lost-coins post, calls quantum selloff a ‘Quantum Panic’",
-    "AAON": "🌐 premarket +5.04% · Can Modexus' $400M Hyperscaler Deal Drive Further Growth?",
-    "CRCL": "🌐 premarket +4.57% · YieldMax® ETFs Announces Weekly Distributions for Group 2 ETFs"
+    "ED": "הסימול היחיד עם גאפ חיובי (+2%), מגמה דפנסיבית ויעד מחיר מועלה, חוזק יחסי בשוק חלש",
+    "GLW": "שודרגה ל-Strong Buy, כותרות חיוביות על תפקידה בשרשרת האספקה של שבבים, ירידה קלה בגאפ שיכולה להיקנות",
+    "AMD": "ביקוש לשבבי AI מוגבל רק באספקה, צפי לצמיחה של מעל 80% ב-2027, גאפ שלילי מתון כהזדמנות לקפיצה",
+    "AMAT": "אנליסטים (TD Cowen, מורנינגסטאר) רואים שהמכירה הייתה מוגזמת, דירוג Buy ויעד גבוה בהרבה מהמחיר",
+    "GEV": "BMO רואה 45% פוטנציאל, צבר הזמנות ענק, ירידה מאז הקיץ עם סיכוי לריבאונד",
+    "CAT": "גאפ שלילי של כ-3% על הורדת יעד, מניה חזקה ונזילה לריבאונד תוך יומי",
+    "HSY": "חצתה מעל ממוצע 200 יום, מגמה טכנית נקייה ורכישה אסטרטגית, גאפ קל כנקודת כניסה",
+    "COIN": "נזילות גבוהה ותנודתיות לטרייד יומי, גאפ שלילי של 3% עם פוטנציאל ריבאונד (סיכון גבוה)",
+    "DECK": "גאפ שלילי עם דירוג Hold ויעד 85 מעל המחיר; ריבאונד אפשרי אך סיכון גבוה",
+    "TGT": "ירידה אחרי הורדה ל-Sell; רק למסחר ריבאונד קצר וזהיר, ביטחון נמוך",
+    "CLDX": "🌐 premarket +5.09% · Celldex Therapeutics Prices $250.6 Million Share Offering",
+    "LIFE": "🌐 premarket +4.72% · Ethos stock rises on Russell 3000 index inclusion news",
+    "STGW": "🌐 premarket +4.14% · Stagwell Acquires Experiential Marketing Agency Envy Create",
+    "GKOS": "🌐 premarket +3.71% · Beta Bionics Initiates Pivotal Study of Fully Closed-Loop iLet System",
+    "HUM": "🌐 premarket +3.62% · Humana Rallies 64.4% YTD: Is It Too Late to Buy the Stock Now?"
   },
   "global": [
     {
-      "symbol": "GLXY",
-      "gap": 3.23,
-      "kept": true,
-      "sector": "Financials",
-      "name": "Galaxy Digital Inc.",
-      "reason": "premarket +3.23% · Galaxy Digital Insider Bought Shares Worth $4,017,013, According to a Recent SEC Filing"
-    },
-    {
-      "symbol": "NAVN",
-      "gap": 14.82,
+      "symbol": "CLDX",
+      "gap": 5.09,
       "kept": false,
-      "sector": "Information Technology",
-      "name": "Navan, Inc.",
-      "reason": "premarket +14.82% · earnings just reported · Morgan Stanley Adjusts Price Target on Navan to $42 From $38, Maintains Overweight Rating"
+      "sector": "Health Care",
+      "name": "Celldex Therapeutics, Inc.",
+      "reason": "premarket +5.09% · Celldex Therapeutics Prices $250.6 Million Share Offering"
     },
     {
-      "symbol": "MSTR",
-      "gap": 5.28,
-      "kept": false,
-      "sector": "Information Technology",
-      "name": "Strategy Inc",
-      "reason": "premarket +5.28% · Saylor walks back lost-coins post, calls quantum selloff a ‘Quantum Panic’"
-    },
-    {
-      "symbol": "AAON",
-      "gap": 5.04,
-      "kept": false,
-      "sector": "Industrials",
-      "name": "AAON, Inc.",
-      "reason": "premarket +5.04% · Can Modexus' $400M Hyperscaler Deal Drive Further Growth?"
-    },
-    {
-      "symbol": "CRCL",
-      "gap": 4.57,
+      "symbol": "LIFE",
+      "gap": 4.72,
       "kept": false,
       "sector": "Financials",
-      "name": "Circle Internet Group, Inc.",
-      "reason": "premarket +4.57% · YieldMax® ETFs Announces Weekly Distributions for Group 2 ETFs"
+      "name": "Ethos Technologies Inc.",
+      "reason": "premarket +4.72% · Ethos stock rises on Russell 3000 index inclusion news"
+    },
+    {
+      "symbol": "STGW",
+      "gap": 4.14,
+      "kept": false,
+      "sector": "Communication Services",
+      "name": "Stagwell Inc.",
+      "reason": "premarket +4.14% · Stagwell Acquires Experiential Marketing Agency Envy Create"
+    },
+    {
+      "symbol": "GKOS",
+      "gap": 3.71,
+      "kept": false,
+      "sector": "Health Care",
+      "name": "Glaukos Corporation",
+      "reason": "premarket +3.71% · Beta Bionics Initiates Pivotal Study of Fully Closed-Loop iLet System"
+    },
+    {
+      "symbol": "HUM",
+      "gap": 3.62,
+      "kept": false,
+      "sector": "Health Care",
+      "name": "Humana Inc.",
+      "reason": "premarket +3.62% · Humana Rallies 64.4% YTD: Is It Too Late to Buy the Stock Now?"
     }
   ],
   "requested": [],
   "takenRequests": [],
   "sectors": {
-    "GLXY": "Financials",
-    "NAVN": "Information Technology",
-    "MSTR": "Information Technology",
-    "AAON": "Industrials",
-    "CRCL": "Financials"
+    "CLDX": "Health Care",
+    "LIFE": "Financials",
+    "STGW": "Communication Services",
+    "GKOS": "Health Care",
+    "HUM": "Health Care"
   }
 }
