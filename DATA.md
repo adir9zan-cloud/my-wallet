@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-10 10:00 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-10 10:10 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1
 This week: -0.09% · SPY -2.41%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 8 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 9 AI calls
 
 ## Open positions (0)
 none
@@ -43,11 +43,14 @@ Lessons:
 ## Near misses (information only, they never change a threshold)
 - LIFE 🌐 · screen score 4 (needs 5) · plan 36.43/34.73/39.84 (standard) · open
 - HSY · screen score 4 (needs 5) · plan 174.99/170.79/183.39 (standard) · open
+- ADBE 🔥 · below trend by 0.03% · plan 206.18/199.48/219.58 (standard) · open
 - all time, screen: 39 graded, 20 would have won, 18 lost, average -0.04R
 - all time, trend: 9 graded, 3 would have won, 6 lost, average -0.12R
 - all time, agents: 5 graded, 2 would have won, 3 lost, average -0.29R
 
 ## Last 40 decisions (newest first)
+- 2026-12-10 GEV BELOW_TREND · screen 8 · open
+- 2026-12-10 AVGO 🔥 BELOW_TREND · screen 9 · open
 - 2026-12-10 AMD MARKET_VETO · screen 8 · open
   gate: market against longs, +2.11% vs SPY (needs +3%)
 - 2026-12-10 AVGO 🔥 ⚡ PASS · screen 10 · open
@@ -301,30 +304,12 @@ Lessons:
   - breakout: הפריצה אמיתית, אבל המחיר כבר רחוק מדי מ-orHigh, כך שסטוף ברמת הפריצה רחב מטווח הפתיחה, השוק נגד לונגים והתנגדות קרובה ב-209.
   - volume: הנפח והמחיר תומכים, אבל המניה מתוחה אחרי תנועה של ATR שלם, צמודה להתנגדות ב-209, השוק נגד לונגים, ויחס הסיכוי-סיכון חלש, ולכן אין ביטחון 8.
   gate: MOD: PASS
-- 2026-12-08 MOD 🔥 ⚡ PASS · screen 9 · midday · price by close +2.05% · shadow (simulated): flat +0.41R
-  agents: momentum NONE 3, levels NONE 4, news NONE 3, strength NONE 4, breakout NONE 5, volume NONE 5
-  - momentum: המניה עדיין מתחת לממוצע 200 הימים, הרחק מהשיא השנתי והשוק נגד לונגים, ולכן אין המשך מגמה ברור ברמת ביטחון 8.
-  - levels: אין כאן פריצה נקייה או ריטסט מוכח, המחיר נתקע מתחת להתנגדות 209.51 והשוק נגד לונגים, ולכן עדיף לא להיכנס.
-  - news: הקטליסט (עסקת סמסונג) כבר תומחר בקפיצה חדה, השוק נגד לונגים, והמניה עדיין מתחת ל-SMA200, ולכן אין כאן יתרון מספיק.
-  - strength: המניה חזקה בהרבה מ-SPY, אבל היא מתחת ל-SMA200 (אין מגמת עלייה), השוק נגד לונגים והסיכון גבוה, ולכן אין עסקה.
-  - breakout: הפריצה תקפה אבל השוק נגד לונגים, המחיר מרוחק מהסטופ והתנגדות ב-SMA200 קרובה, ולכן יחס הסיכון/סיכוי לא מספיק לביטחון 8.
-  - volume: הנפח גבוה והמחיר תומך, אבל השוק נגד לונגים, המניה מתחת ל-SMA200 והתנגדות קרובה ב-209.5, ולכן אין ביטחון של 8 הנדרש לעסקה.
-  gate: MOD: PASS
-- 2026-12-08 SAIL 🌐 ⚡ PASS · screen 9 · midday · price by close -0.47% · shadow (simulated): flat -0.08R
-  agents: momentum NONE 4, levels NONE 4, news NONE 3, strength LONG 6, breakout NONE 2, volume NONE 5
-  - momentum: המגמה חזקה אבל המחיר עדיין בתוך טווח הפתיחה, השוק נגד לונגים והסיכוי/סיכון עד השיא קטן, ולכן אין כניסה.
-  - levels: המחיר עדיין בתוך טווח הפתיחה, קרוב להתנגדות של prevHigh 27.35, והשוק נגד לונגים, ולכן אין כאן סטאפ ברור ואין ביטחון מספיק.
-  - news: הדוח כבר תומחר בגאפ ובעלייה חדה, המחיר בתוך טווח הפתיחה והשוק נגד לונגים, לכן אין יתרון ברור.
-  - strength: המניה חזקה בהרבה מ-SPY ובמגמת עלייה אחרי דוחות, אבל השוק נגד לונגים והמחיר עדיין בתוך טווח הפתיחה, ולכן הביטחון לא מגיע ל-8 הנדרש.
-  - breakout: המחיר עדיין בתוך טווח הפתיחה (מתחת ל-26.59), אין פריצה מאושרת והשוק נגד לונגים, ולכן אין עסקה.
-  - volume: הנפח והמחיר תומכים זה בזה אחרי דוחות, אבל המניה עדיין בתוך טווח הפתיחה, קרובה להתנגדות 27.35, והשוק נגד לונגים, ולכן אין ביטחון מספיק לעסקה.
-  gate: SAIL: PASS
 
 ## Last trades
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (4 runs)
+## Today's reports (5 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -436,4 +421,32 @@ Market veto, except strong stocks: AVGO🔥 +4.6% vs SPY (judge needs 8).
 0 of 6 agents for it
 
 Data: snapshot of 509 stocks OK + 64 market-wide movers · Yahoo requests this scan: 10 · newest price 10:00 NY
+```
+
+### 10:10 NY · scan (scan-10:10)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 10:10 NY 2026-12-10 (simulated, sp500)
+📅 Earnings soon, skipped: PL🔥🌐 (reports tonight after the close)
+
+🔥 Hot movers: ADBE (volume x10.57, +4.28% from open, gap -4.99%), PL🌐 (volume x6.06, +6.16% from open, gap 1.61%), AVGO (volume x5.89, +2.37% from open, gap 2.4%)
+
+Screen: ADBE🔥 10, GKOS🌐 9, AVGO🔥 9, GEV 8, CAT 8, GLW 7, AMD 6, COIN 6, TGT 6, CLDX🌐 6, HUM🌐 6, AMAT 5, DECK 5, LIFE🌐 4, HSY 3, STGW🌐 3, ED 2
+
+ADBE🔥: below trend (price 206.18, EMA20 206.24, VWAP 202.99)
+
+GKOS🌐: above trend (price 264.77, EMA20 259.54, VWAP 263.74)
+
+AVGO🔥: below trend (price 331.63, EMA20 326.76, VWAP 336.38)
+
+GEV: below trend (price 714.5, EMA20 728.53, VWAP 724.53)
+
+Market: AGAINST_LONG. SPY and QQQ both trade below their 50-day and 200-day SMAs, SPY has broken below its opening range and sits under VWAP and EMA20, and breadth is weak (only 7% of S&P stocks up today, median change -1.38%, 32% down more than 2%) amid a Fed rate hike and inflation worries.
+Breadth: 7% of S&P stocks up today, 25% up since the open, median -1.38%
+
+Market veto: no new buys (no stock beats SPY by 3%+ since the open).
+
+🎯 Near misses: ADBE🔥 (below trend by 0.03%)
+
+Data: snapshot of 509 stocks OK + 59 market-wide movers · Yahoo requests this scan: 17 · newest price 10:10 NY
 ```

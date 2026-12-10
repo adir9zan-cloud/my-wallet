@@ -1033,6 +1033,19 @@
         "target": 183.39,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-10",
+        "ts": 1796915452,
+        "symbol": "ADBE",
+        "src": "hot",
+        "stage": "trend",
+        "check": "below trend by 0.03%",
+        "entry": 206.18,
+        "stop": 199.48,
+        "target": 219.58,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {
