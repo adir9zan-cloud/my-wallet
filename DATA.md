@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-10 15:01 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-10 15:30 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -287,7 +287,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (21 runs)
+## Today's reports (22 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -789,4 +789,11 @@ Scan 15:01 NY 2026-12-10 (simulated, sp500)
 No new entries at 15:01 NY (new positions only 09:30-15:00).
 
 Data: snapshot of 509 stocks OK · Yahoo requests this scan: 8 · newest price 15:01 NY
+```
+
+### 15:30 NY · manage (manage)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Management 15:30 NY 2026-12-10 (exits and stops only, no new positions)
+No open positions to manage.
 ```
