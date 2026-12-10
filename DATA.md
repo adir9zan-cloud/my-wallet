@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-10 10:10 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-10 10:20 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -44,6 +44,7 @@ Lessons:
 - LIFE 🌐 · screen score 4 (needs 5) · plan 36.43/34.73/39.84 (standard) · open
 - HSY · screen score 4 (needs 5) · plan 174.99/170.79/183.39 (standard) · open
 - ADBE 🔥 · below trend by 0.03% · plan 206.18/199.48/219.58 (standard) · open
+- DECK · screen score 4 (needs 5) · plan 74.78/72.36/79.63 (standard) · open
 - all time, screen: 39 graded, 20 would have won, 18 lost, average -0.04R
 - all time, trend: 9 graded, 3 would have won, 6 lost, average -0.12R
 - all time, agents: 5 graded, 2 would have won, 3 lost, average -0.29R
@@ -309,7 +310,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (5 runs)
+## Today's reports (6 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -449,4 +450,31 @@ Market veto: no new buys (no stock beats SPY by 3%+ since the open).
 🎯 Near misses: ADBE🔥 (below trend by 0.03%)
 
 Data: snapshot of 509 stocks OK + 59 market-wide movers · Yahoo requests this scan: 17 · newest price 10:10 NY
+```
+
+### 10:20 NY · scan (scan-10:20)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 10:20 NY 2026-12-10 (simulated, sp500)
+📅 Earnings soon, skipped: PL🔥🌐 (reports tonight after the close)
+
+🔥 Hot movers: ADBE (volume x9.06, +3.28% from open, gap -4.99%), PL🌐 (volume x6.36, +7.41% from open, gap 1.61%), AVGO (volume x5.11, +2.3% from open, gap 2.4%)
+
+Screen: GKOS🌐 10, ADBE🔥 10, AVGO🔥 9, GEV 8, GLW 7, CAT 7, AMD 6, COIN 6, CLDX🌐 6, HUM🌐 6, AMAT 5, TGT 5, DECK 4, LIFE🌐 4, HSY 3, STGW🌐 3, ED 2
+
+GKOS🌐: above trend (price 266.33, EMA20 260.96, VWAP 264.06)
+
+ADBE🔥: below trend (price 204.19, EMA20 205.77, VWAP 203.15)
+
+AVGO🔥: below trend (price 331.4, EMA20 327.6, VWAP 336.18)
+
+GEV: below trend (price 714.56, EMA20 726.18, VWAP 723.57)
+
+Market (view from 10 min ago): AGAINST_LONG. SPY and QQQ both trade below their 50-day and 200-day SMAs, SPY has broken below its opening range and sits under VWAP and EMA20, and breadth is weak (only 7% of S&P stocks up today, median change -1.38%, 32% down more than 2%) amid a Fed rate hike and inflation worries.
+
+Market veto: no new buys (no stock beats SPY by 3%+ since the open).
+
+🎯 Near misses: DECK (screen score 4 (needs 5))
+
+Data: snapshot of 509 stocks OK + 59 market-wide movers · Yahoo requests this scan: 11 · newest price 10:20 NY
 ```

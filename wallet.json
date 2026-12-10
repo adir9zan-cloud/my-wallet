@@ -1046,6 +1046,19 @@
         "target": 219.58,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-10",
+        "ts": 1796916040,
+        "symbol": "DECK",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 74.78,
+        "stop": 72.36,
+        "target": 79.63,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {
