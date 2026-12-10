@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-10 11:00 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-10 11:20 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -294,7 +294,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (10 runs)
+## Today's reports (11 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -570,4 +570,27 @@ Market veto, except strong stocks: LION🔥🌐 +5.21% vs SPY, CLDX🌐 +3.46% v
 🎯 Near misses: TGT (screen score 4 (needs 5))
 
 Data: snapshot of 509 stocks OK + 59 market-wide movers · Yahoo requests this scan: 15 · newest price 11:00 NY
+```
+
+### 11:20 NY · scan (scan-11:20)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 11:20 NY 2026-12-10 (simulated, sp500)
+📅 Earnings soon, skipped: PL🔥🌐 (reports tonight after the close)
+
+🔥 Hot movers: ADBE (volume x5.23, +2.26% from open, gap -4.99%), PL🌐 (volume x5.13, +4.29% from open, gap 1.61%), AVGO (volume x3.3, +1.19% from open, gap 2.4%)
+
+Screen: ADBE🔥 9, GLW 7, CAT 7, AVGO🔥 7, AMAT 6, GEV 6, GKOS🌐 6, AMD 5, COIN 5, DECK 5, CLDX🌐 5, LIFE🌐 5, HUM🌐 5, TGT 4, HSY 3, STGW🌐 3, ED 2
+
+ADBE🔥: below trend (price 202.18, EMA20 203.32, VWAP 202.95)
+
+GLW: below trend (price 102.61, EMA20 103.71, VWAP 104.25)
+
+CAT: below trend (price 541.84, EMA20 545.15, VWAP 544.59)
+
+AVGO🔥: below trend (price 327.81, EMA20 328.02, VWAP 333.39)
+
+No stock above trend (EMA20 and VWAP). No agents were called.
+
+Data: snapshot of 509 stocks OK + 62 market-wide movers · Yahoo requests this scan: 11 · newest price 11:20 NY
 ```
