@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-10 10:40 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-10 10:51 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1
 This week: -0.09% · SPY -2.41%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 9 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 10 AI calls
 
 ## Open positions (0)
 none
@@ -50,6 +50,7 @@ Lessons:
 - all time, agents: 5 graded, 2 would have won, 3 lost, average -0.29R
 
 ## Last 40 decisions (newest first)
+- 2026-12-10 LION 🔥 BELOW_TREND · screen 9 · open
 - 2026-12-10 MU 🔥 BELOW_TREND · screen 8 · open
 - 2026-12-10 GLW BELOW_TREND · screen 7 · open
 - 2026-12-10 GEV BELOW_TREND · screen 8 · open
@@ -280,21 +281,12 @@ Lessons:
   - volume: נפח חריג פי 3.34 יחד עם עלייה של 4% מהפתיחה ומעל VWAP ופריצת טווח הפתיחה תומכים בעסקת לונג, אך המחיר עדיין מתחת ל-SMA200 ולסגירה הקודמת ולכן הביטחון בינוני.
   judge: שני הקולות נשענים על אותן עובדות (פריצת טווח הפתיחה, VWAP ונפח חריג), ולכן יש בפועל רק שתי ראיות עצמאיות, כלומר המבנה הטכני והנפח יחד עם החוזק היחסי, בעוד שהמחיר כבר עלה כ-1.6 ATR מהפתיחה, הסגירה הקודמת ב-22.98 חוסמת ממש מעל הכניסה, הזרז הוא ראלי סימפתיה של מתחרים על רקע אמירה שלילית של המנכ"ל, והשוק ניטרלי מתחת לממוצעים ארוכים, ולכן יחס הסיכוי לסיכון אינו מצדיק רדיפה אחרי המהלך.
   gate: T: PASS
-- 2026-12-08 MOD 🔥 PASS · screen 10 · midday · price by close -0.38% · shadow (simulated): flat -0.08R
-  agents: momentum NONE 3, levels NONE 7, news NONE 7, strength NONE 7, breakout NONE 3, volume LONG 6
-  - momentum: המחיר עדיין מתחת לממוצע 200 והרחק מהשיא השנתי, ולכן זו קפיצה מונעת חדשות ולא המשך מגמה עולה נקי.
-  - levels: המחיר עדיין מתחת לרמת ההתנגדות 209.51 ול-sma200, אחרי עלייה חדה בלי טווח צר או ריטסט, ולכן אין כניסה נקייה.
-  - news: הידיעה המרכזית (עסקת סמסונג) כבר גרמה לזינוק חד במחיר, והמחיר נמצא מתחת להתנגדות של SMA200, ולכן אין יתרון נקי להיכנס עכשיו.
-  - strength: המניה מנצחת בבירור את SPY היום, אבל היא נמצאת מתחת לממוצע 200 ולכן אין מגמת עלייה ברורה, ולכן לא נכנסים לונג.
-  - breakout: הפריצה אמנם תקפה, אבל המחיר מתוח רחוק מעל ה-orHigh והתנגדות קרובה (SMA200 ו-prevHigh) יוצרת יחס סיכון-סיכוי גרוע, ולכן אין כניסה.
-  - volume: יש נפח חריג (2.36x) יחד עם תנועה חזקה באותו כיוון מעל VWAP ומעל טווח הפתיחה, ולכן זה תומך בלונג, אבל ההתנגדות ב-SMA200 וב-209.5 קרובה ולכן הביטחון בינוני.
-  gate: MOD: PASS
 
 ## Last trades
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (8 runs)
+## Today's reports (9 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -511,4 +503,30 @@ Market (view from 30 min ago): AGAINST_LONG. SPY and QQQ both trade below their 
 Market veto: no new buys (no stock beats SPY by 3%+ since the open).
 
 Data: snapshot of 509 stocks OK + 59 market-wide movers · Yahoo requests this scan: 11 · newest price 10:40 NY
+```
+
+### 10:51 NY · scan (scan-10:50)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 10:51 NY 2026-12-10 (simulated, sp500)
+📅 Earnings soon, skipped: PL🔥🌐 (reports tonight after the close)
+
+🔥 Hot movers: ADBE (volume x6.66, +3.18% from open, gap -4.99%), PL🌐 (volume x5.78, +6.87% from open, gap 1.61%), LION🌐 (volume x8.98, +3.64% from open, gap -1.03%)
+
+Screen: ADBE🔥 10, GKOS🌐 9, LION🔥🌐 9, GEV 7, COIN 7, CAT 6, CLDX🌐 6, HUM🌐 6, GLW 5, AMD 5, AMAT 5, TGT 5, HSY 4, DECK 4, LIFE🌐 4, STGW🌐 3, ED 2
+
+ADBE🔥: below trend (price 204, EMA20 204.29, VWAP 202.99)
+
+GKOS🌐: above trend (price 265.37, EMA20 263.24, VWAP 264.57)
+
+LION🔥🌐: below trend (price 13.95, EMA20 13.71, VWAP 14.04)
+
+GEV: below trend (price 715.6, EMA20 720.65, VWAP 721.53)
+
+Market: AGAINST_LONG. SPY and QQQ are both below their 50-day and 200-day SMAs and below the opening range and VWAP after a Fed rate hike and hot inflation data, and breadth is weak (only 6% of S&P 500 stocks up on the day, median change -1.52%, 36% down more than 2%), so the market does not support new longs.
+Breadth: 6% of S&P stocks up today, 24% up since the open, median -1.52%
+
+Market veto: no new buys (no stock beats SPY by 3%+ since the open).
+
+Data: snapshot of 509 stocks OK + 64 market-wide movers · Yahoo requests this scan: 18 · newest price 10:51 NY
 ```
