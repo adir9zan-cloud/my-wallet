@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-10 13:00 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-10 13:31 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -294,7 +294,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (15 runs)
+## Today's reports (16 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -694,4 +694,21 @@ No stock above trend (EMA20 and VWAP). No agents were called.
 🎯 Near misses: CAT (screen score 6 (needs 7)), CLDX🌐 (screen score 6 (needs 7))
 
 Data: snapshot of 509 stocks OK + 66 market-wide movers · Yahoo requests this scan: 8 · newest price 13:00 NY
+```
+
+### 13:31 NY · scan (scan-13:30)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 13:31 NY 2026-12-10 (simulated, sp500)
+📅 Earnings soon, skipped: PL🔥🌐 (reports tonight after the close)
+
+🔥 Hot movers: PL🌐 (volume x3.72, +5.25% from open, gap 1.61%), LION🌐 (volume x4.7, +3.05% from open, gap -1.03%), VKTX🌐 (volume x4.01, +13.76% from open, gap -0.29%)
+
+Screen (midday: needs 7+): LION🔥🌐 9, GLW 6, AMAT 6, CAT 6, COIN 6, CLDX🌐 6, AMD 5, GEV 5, DECK 5, GKOS🌐 5, VKTX🔥🌐 5, LIFE🌐 4, HUM🌐 4, HSY 3, TGT 3, STGW🌐 3, ED 2
+
+LION🔥🌐: below trend (price 13.87, EMA20 13.85, VWAP 13.99)
+
+No stock above trend (EMA20 and VWAP). No agents were called.
+
+Data: snapshot of 509 stocks OK + 65 market-wide movers · Yahoo requests this scan: 10 · newest price 13:31 NY
 ```
