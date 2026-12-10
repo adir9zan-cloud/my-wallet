@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-10 09:50 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-10 10:00 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -324,7 +324,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (3 runs)
+## Today's reports (4 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -410,4 +410,30 @@ Market veto, except strong stocks: AVGO🔥 +5.52% vs SPY (judge needs 8).
 🎯 Near misses: HSY (screen score 4 (needs 5))
 
 Data: snapshot of 509 stocks OK + 62 market-wide movers · Yahoo requests this scan: 11 · newest price 09:50 NY
+```
+
+### 10:00 NY · scan (scan-10:00)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 10:00 NY 2026-12-10 (simulated, sp500)
+📅 Earnings soon, skipped: PL🔥🌐 (reports tonight after the close)
+
+🔥 Hot movers: ADBE (volume x12.21, +3.18% from open, gap -4.99%), AVGO (volume x6.87, +5.11% from open, gap 2.4%), PL🌐 (volume x6.34, +5.24% from open, gap 1.61%)
+
+Screen: ADBE🔥 10, AVGO🔥 10, AMD 8, GEV 8, GKOS🌐 7, HUM🌐 7, GLW 6, AMAT 6, CAT 6, COIN 6, TGT 6, CLDX🌐 6, DECK 5, LIFE🌐 5, HSY 4, STGW🌐 3, ED 2
+
+ADBE🔥: below trend (price 204, EMA20 206.31, VWAP 202.76)
+
+AVGO🔥: above trend (price 340.51, EMA20 325.83, VWAP 335.53)
+
+AMD: above trend (price 442.76, EMA20 434.17, VWAP 436.85)
+
+Market (view from 20 min ago): AGAINST_LONG. SPY and QQQ are both below their 50-day SMAs and QQQ is below its 200-day SMA, SPY is only slightly above its VWAP after a gap down, breadth is weak (only 20% of stocks up today, median change -0.6%, 6% down more than 2% against 2% up more than 2%), and headlines point to a Fed rate hike and inflation worries, so the index bounce is not backed by broad participation.
+
+Market veto, except strong stocks: AVGO🔥 +4.6% vs SPY (judge needs 8).
+
+🔥 ⚡ AVGO: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+Data: snapshot of 509 stocks OK + 64 market-wide movers · Yahoo requests this scan: 10 · newest price 10:00 NY
 ```
