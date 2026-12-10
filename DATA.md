@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-10 12:01 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-10 12:30 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -48,6 +48,10 @@ Lessons:
 - TGT · screen score 4 (needs 5) · plan 166.53/162.69/174.21 (standard) · open
 - AMD · screen score 4 (needs 5) · plan 419.01/388.63/479.78 (standard) · open
 - LION 🔥 · below trend by 0.07% · plan 13.99/13.65/14.67 (standard) · open
+- GLW · screen score 6 (needs 7) · plan 101.63/95.55/113.79 (standard) · open
+- AMAT · screen score 6 (needs 7) · plan 306.06/287.52/343.14 (standard) · open
+- GEV · screen score 6 (needs 7) · plan 706/670.77/776.46 (standard) · open
+- COIN · screen score 6 (needs 7) · plan 99.98/93.88/112.18 (standard) · open
 - all time, screen: 39 graded, 20 would have won, 18 lost, average -0.04R
 - all time, trend: 9 graded, 3 would have won, 6 lost, average -0.12R
 - all time, agents: 5 graded, 2 would have won, 3 lost, average -0.29R
@@ -288,7 +292,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (13 runs)
+## Today's reports (14 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -641,4 +645,32 @@ Market veto, except strong stocks: CLDX🌐 +3.64% vs SPY (judge needs 8).
 0 of 6 agents for it
 
 Data: snapshot of 509 stocks OK + 70 market-wide movers · Yahoo requests this scan: 19 · newest price 12:01 NY
+```
+
+### 12:30 NY · scan (scan-12:30)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 12:30 NY 2026-12-10 (simulated, sp500)
+📅 Earnings soon, skipped: PL🔥🌐 (reports tonight after the close)
+
+🔥 Hot movers: PL🌐 (volume x4.45, +5.83% from open, gap 1.61%), ADBE (volume x3.86, +1.32% from open, gap -4.99%), LION🌐 (volume x5.81, +2.6% from open, gap -1.03%)
+
+Screen (midday: needs 7+): LION🔥🌐 8, CAT 7, CLDX🌐 7, GLW 6, AMAT 6, GEV 6, COIN 6, ADBE🔥 6, DECK 5, GKOS🌐 5, AMD 4, HSY 4, LIFE🌐 4, HUM🌐 4, TGT 3, STGW🌐 3, ED 2
+
+LION🔥🌐: below trend (price 13.81, EMA20 13.86, VWAP 14)
+
+CAT: below trend (price 539, EMA20 541.37, VWAP 542.69)
+
+CLDX🌐: above trend (price 28.94, EMA20 28.82, VWAP 28.8)
+
+Market (view from 30 min ago): AGAINST_LONG. SPY and QQQ are both below the 50- and 200-day SMAs, broke below the opening range, and trade under VWAP after a Fed rate hike, while breadth is very weak (only 7% of S&P 500 stocks up, median -1.72%, 41% down more than 2%).
+
+Market veto, except strong stocks: CLDX🌐 +3.99% vs SPY (judge needs 8).
+
+🌐 ⚡ CLDX: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+🎯 Near misses: GLW (screen score 6 (needs 7)), AMAT (screen score 6 (needs 7)), GEV (screen score 6 (needs 7)), COIN (screen score 6 (needs 7))
+
+Data: snapshot of 509 stocks OK + 67 market-wide movers · Yahoo requests this scan: 10 · newest price 12:30 NY
 ```

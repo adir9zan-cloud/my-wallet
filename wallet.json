@@ -1098,6 +1098,58 @@
         "target": 14.67,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-10",
+        "ts": 1796923849,
+        "symbol": "GLW",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 6 (needs 7)",
+        "entry": 101.63,
+        "stop": 95.55,
+        "target": 113.79,
+        "plan": "standard",
+        "status": "open"
+      },
+      {
+        "date": "2026-12-10",
+        "ts": 1796923848,
+        "symbol": "AMAT",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 6 (needs 7)",
+        "entry": 306.06,
+        "stop": 287.52,
+        "target": 343.14,
+        "plan": "standard",
+        "status": "open"
+      },
+      {
+        "date": "2026-12-10",
+        "ts": 1796923840,
+        "symbol": "GEV",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 6 (needs 7)",
+        "entry": 706,
+        "stop": 670.77,
+        "target": 776.46,
+        "plan": "standard",
+        "status": "open"
+      },
+      {
+        "date": "2026-12-10",
+        "ts": 1796923848,
+        "symbol": "COIN",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 6 (needs 7)",
+        "entry": 99.98,
+        "stop": 93.88,
+        "target": 112.18,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {
