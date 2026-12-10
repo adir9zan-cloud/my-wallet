@@ -1007,6 +1007,19 @@
         "result": "flat",
         "r": -0.07,
         "at": 1796849439
+      },
+      {
+        "date": "2026-12-10",
+        "ts": 1796913610,
+        "symbol": "LIFE",
+        "src": "global",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 36.43,
+        "stop": 34.73,
+        "target": 39.84,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {

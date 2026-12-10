@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-10 09:01 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-10 09:40 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1
 This week: -0.09% · SPY -2.41%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: 0/8 trades · 1 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 8 AI calls
 
 ## Open positions (0)
 none
@@ -41,11 +41,25 @@ Lessons:
 - Exits (30 real + simulated trades): as planned average -0.19R, stop to entry at +1R average -0.16R
 
 ## Near misses (information only, they never change a threshold)
+- LIFE 🌐 · screen score 4 (needs 5) · plan 36.43/34.73/39.84 (standard) · open
 - all time, screen: 39 graded, 20 would have won, 18 lost, average -0.04R
 - all time, trend: 9 graded, 3 would have won, 6 lost, average -0.12R
 - all time, agents: 5 graded, 2 would have won, 3 lost, average -0.29R
 
 ## Last 40 decisions (newest first)
+- 2026-12-10 AVGO 🔥 ⚡ PASS · screen 10 · open
+  agents: momentum NONE 2, levels NONE 4, news NONE 2, strength NONE 3, breakout NONE 0, volume NONE 6
+  - momentum: המניה מתחת לממוצע 200 יום והשוק נגד לונגים, ולכן אין המשך מגמה עולה ברור ולא נכנסים.
+  - levels: המחיר כבר זינק מעל הרמה אחרי גאפ, אין טווח הדוק או ריטסט נקי, השוק נגד לונגים והמחיר עדיין מתחת ל-SMA200, אז אין יתרון מספיק.
+  - news: אין קטליסט חדש וחשוב שטרם התומחר: הגאפ כבר מגלם את הדוחות, הכותרות מעורבות והשוק נגד פוזיציות לונג.
+  - strength: המניה חזקה יותר מ-SPY היום, אבל היא מתחת ל-SMA200 (מגמה לא עולה) והשוק מתנגד ללונגים, ולכן אין כניסה.
+  - breakout: טווח הפתיחה עדיין לא הושלם ואין פריצה מאושרת, ולכן אין כניסה.
+  - volume: הנפח גבוה והמחיר נע באותו כיוון, אבל השוק נגד לונגים, המניה מתחת ל-SMA200 ועברו רק 3 נרות, ולכן הביטחון לא מגיע ל-8 הנדרש.
+  gate: AVGO: PASS
+- 2026-12-10 GKOS 🌐 MARKET_VETO · screen 8 · open
+  gate: market against longs, -0.46% vs SPY (needs +3%)
+- 2026-12-10 CAT BELOW_TREND · screen 8 · open
+- 2026-12-10 ADBE 🔥 BELOW_TREND · screen 9 · open
 - 2026-12-09 LULU 🔥 ⚡ PASS · screen 10 · late · price by close -0.09% · shadow (simulated): flat -0.01R
   agents: momentum NONE 2, levels NONE 3, news NONE 2, strength NONE 3, breakout NONE 0, volume NONE 3
   - momentum: המניה במגמת ירידה מתחת לממוצעים 50 ו-200 והעלייה היום היא קפיצה אחרי דוחות גרועים ולא המשך מגמה, ולכן אין כניסה.
@@ -303,49 +317,12 @@ Lessons:
   - volume: הנפח והמחיר תומכים זה בזה אחרי דוחות, אבל המניה עדיין בתוך טווח הפתיחה, קרובה להתנגדות 27.35, והשוק נגד לונגים, ולכן אין ביטחון מספיק לעסקה.
   gate: SAIL: PASS
 - 2026-12-08 BAH 🔥 BELOW_TREND · screen 8 · late-morning · price by close -0.89% · shadow (simulated): flat -0.36R
-- 2026-12-08 CHTR ⚡ PASS · judge PASS 6 · screen 8 · late-morning · price by close -1.34% · shadow (simulated): flat -0.3R
-  agents: momentum NONE 7, levels NONE 4, news NONE 3, strength LONG 8, breakout LONG 8, volume LONG 8
-  - momentum: המומנטום חזק, אבל המניה מתוחה אחרי גאפ וקפיצה, רק חזרה מעל ממוצע 200 והשוק נגד לונגים, ולכן הביטחון 7 ולא מספיק ל-8 הנדרש.
-  - levels: המחיר כבר רחוק מעל הרמות אחרי פער ותנועה של 7.7%, אין פריצה טרייה או ריטסט נקי, והשוק נגד לונגים, לכן עדיף לא להיכנס.
-  - news: הקטליזטור כבר מגולם במחיר אחרי עלייה של 7.74% ופער של 4.61%, והשוק נגד לונגים, ולכן אין כאן כניסה אטרקטיבית.
-  - strength: המניה מכה את SPY ב-8% עם נפח חריג, פריצת טווח פתיחה ומעל VWAP ו-SMA200, ולכן יש יתרון ברור גם מול שוק חלש.
-  - breakout: פריצה מעל טווח הפתיחה שמחזיקה 27 נרות, עם נפח חריג וחוזק יחסי חזק מול השוק, והסיכון קטן ומוגדר מתחת ל-orHigh.
-  - volume: מחזור חריג פי 2.88 עם תנועה חזקה באותו כיוון, פריצת טווח הפתיחה ומעל VWAP, וחוזק יחסי מובהק מול השוק בזכות חדשות ספציפיות לחברה.
-  judge: שלושת הקולות נשענים בעיקר על אותן עובדות (חוזק יחסי מבוסס חדשות, פריצת טווח הפתיחה מעל VWAP ונפח חריג). המחיר כבר מתוח כ-0.8 ATR מעל טווח הפתיחה וכ-2.4% מעל VWAP, והשוק נגד לונגים עם סיכון החלטת הפד מחר, ולכן אין ביטחון 8 הנדרש.
-  gate: CHTR: PASS
-- 2026-12-08 SAIL 🌐 ⚡ PASS · screen 9 · late-morning · price by close -0.55% · shadow (simulated): flat -0.1R
-  agents: momentum NONE 5, levels NONE 4, news NONE 3, strength NONE 5, breakout NONE 0, volume NONE 5
-  - momentum: המגמה חזקה, אבל המחיר עדיין בתוך טווח הפתיחה, השוק נגד לונגים והתנגדות קרובה, ולכן אין מספיק ביטחון לכניסה.
-  - levels: המניה עדיין בתוך טווח הפתיחה מתחת לרמת ההתנגדות 27.35, השוק נגד לונגים, ואין פריצה או רטסט מאושרים ברמה, ולכן אין עסקה.
-  - news: הדיווח כבר גרם לגאפ ולעלייה חדה, המחיר קרוב לשיא והשוק נגד לונגים, ולכן אין יתרון נקי לכניסה.
-  - strength: המניה חזקה בבירור מול SPY ובמגמת עלייה, אבל השוק נגד לונגים, אין פריצה מעל טווח הפתיחה וההתנגדות קרובה, ולכן אין ביטחון מספיק (8) לעסקה.
-  - breakout: המחיר 26.47 עדיין בתוך טווח הפתיחה ומתחת ל-orHigh 26.59, אין פריצה, ולכן אין עסקת לונג.
-  - volume: הווליום והמחיר תומכים זה בזה, אבל המניה עדיין בתוך טווח הפתיחה, יחס הסיכוי-סיכון חלש מול השיא הקודם, והשוק נגד לונגים, ולכן אין כניסה.
-  gate: SAIL: PASS
-- 2026-12-08 CMCSA ⚡ PASS · screen 8 · late-morning · price by close +0.94% · shadow (simulated): flat +0.49R
-  agents: momentum NONE 4, levels NONE 4, news NONE 3, strength NONE 5, breakout NONE 0, volume NONE 5
-  - momentum: המסחר נגד השוק, המחיר עדיין בתוך טווח הפתיחה ללא פריצה, והמניה רחוקה מהשיא השנתי, ולכן אין המשך מגמה ברור ברמת ביטחון 8.
-  - levels: אין כאן פריצה נקייה או ריטסט של רמה, המחיר כבר רחוק מעל הרמות והשוק נגד לונגים, ולכן עדיף לא להיכנס.
-  - news: הקטליזטור (שדרוג של Wolfe) כבר תומחר בגאפ ובעלייה של כ-3%, המחיר בתוך טווח הפתיחה והשוק נגד לונגים, ולכן אין יתרון מספיק.
-  - strength: המניה חזקה מול SPY, אבל המגמה לא נקייה (SMA50 מתחת ל-SMA200), אין פריצה מעל טווח הפתיחה והשוק נגד לונגים, ולכן אין ביטחון מספיק.
-  - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל 27.18, והשוק נגד לונגים, ולכן אין עסקה.
-  - volume: הנפח והמחיר תומכים זה בזה, אבל המניה עדיין בתוך טווח הפתיחה, כבר מתוחה אחרי גאפ ותנועה, והשוק נגד לונגים, ולכן אין ביטחון מספיק לעסקה.
-  gate: CMCSA: PASS
-- 2026-12-08 CHTR ⚡ PASS · screen 8 · late-morning · price by close +0.84% · shadow (simulated): flat +0.25R
-  agents: momentum NONE 4, levels NONE 4, news NONE 3, strength NONE 6, breakout NONE 0, volume NONE 4
-  - momentum: המניה מעל הממוצעים אך עדיין בתוך טווח הפתיחה, רחוקה מאוד מ-SMA50, השוק נגד לונגים והביטחון נמוך מ-8, ולכן אין כניסה.
-  - levels: אין כאן פריצה נקייה או ריטסט של רמה, המחיר מתוח הרבה מעל prevHigh והשוק נגד לונגים, ולכן עדיף לא להיכנס.
-  - news: הקטליזטור כבר תומחר בעלייה של כמעט 5-6%, השוק נגד לונגים ואין כניסה נקייה, לכן אין עסקה.
-  - strength: המניה חזקה בהרבה מ-SPY ובמגמת עלייה, אבל השוק נגד לונגים, המחיר עדיין בתוך טווח הפתיחה ללא פריצה, והמניה מתוחה אחרי גאפ, ולכן אין ביטחון מספיק (8) לכניסה.
-  - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל 177.37, והשוק נגד לונגים, לכן אין עסקה.
-  - volume: נפח חריג ותנועה חזקה תומכים, אבל המחיר עדיין בתוך טווח הפתיחה, השוק נגד לונגים, והביטחון לא מגיע ל-8 הנדרש.
-  gate: CHTR: PASS
 
 ## Last trades
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (1 runs)
+## Today's reports (2 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -374,4 +351,35 @@ LIFE (Ethos Technologies Inc.): premarket +4.72% · Ethos stock rises on Russell
 STGW (Stagwell Inc.): premarket +4.14% · Stagwell Acquires Experiential Marketing Agency Envy Create
 GKOS (Glaukos Corporation): premarket +3.71% · Beta Bionics Initiates Pivotal Study of Fully Closed-Loop iLet System
 HUM (Humana Inc.): premarket +3.62% · Humana Rallies 64.4% YTD: Is It Too Late to Buy the Stock Now?
+```
+
+### 09:40 NY · scan (scan-09:40)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 09:40 NY 2026-12-10 (simulated, sp500)
+📅 Earnings soon, skipped: PL🔥🌐 (reports tonight after the close)
+
+🔥 Hot movers: PL🌐 (volume x4.45, +12.75% from open, gap -7.43%), ADBE (volume x13.36, +2.66% from open, gap -4.99%), AVGO (volume x6.59, +4.47% from open, gap 2.4%)
+
+Screen: AVGO🔥 10, ADBE🔥 9, CAT 8, GKOS🌐 8, AMD 7, GEV 7, HSY 7, TGT 7, HUM🌐 7, COIN 6, DECK 6, CLDX🌐 6, ED 5, GLW 5, AMAT 5, LIFE🌐 4, STGW🌐 3
+
+AVGO🔥: above trend (price 338.44, EMA20 317.7, VWAP 331.48)
+
+ADBE🔥: below trend (price 202.98, EMA20 207.31, VWAP 202.35)
+
+CAT: below trend (price 553.87, EMA20 564.02, VWAP 550.6)
+
+GKOS🌐: above trend (price 264.25, EMA20 255.78, VWAP 262.98)
+
+Market: AGAINST_LONG. SPY and QQQ are both below their 50-day SMAs and QQQ is below its 200-day SMA, SPY is only slightly above its VWAP after a gap down, breadth is weak (only 20% of stocks up today, median change -0.6%, 6% down more than 2% against 2% up more than 2%), and headlines point to a Fed rate hike and inflation worries, so the index bounce is not backed by broad participation.
+Breadth: 20% of S&P stocks up today, 45% up since the open, median -0.6%
+
+Market veto, except strong stocks: AVGO🔥 +4.05% vs SPY (judge needs 8).
+
+🔥 ⚡ AVGO: PASS
+0 of 6 agents for it
+
+🎯 Near misses: LIFE🌐 (screen score 4 (needs 5))
+
+Data: snapshot of 509 stocks OK + 53 market-wide movers · Yahoo requests this scan: 40 · newest price 09:40 NY
 ```
