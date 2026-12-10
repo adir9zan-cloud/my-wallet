@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-10 12:30 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-10 13:00 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -52,6 +52,8 @@ Lessons:
 - AMAT · screen score 6 (needs 7) · plan 306.06/287.52/343.14 (standard) · open
 - GEV · screen score 6 (needs 7) · plan 706/670.77/776.46 (standard) · open
 - COIN · screen score 6 (needs 7) · plan 99.98/93.88/112.18 (standard) · open
+- CAT · screen score 6 (needs 7) · plan 535.6/517.5/571.81 (standard) · open
+- CLDX 🌐 · screen score 6 (needs 7) · plan 28.78/27.72/30.9 (standard) · open
 - all time, screen: 39 graded, 20 would have won, 18 lost, average -0.04R
 - all time, trend: 9 graded, 3 would have won, 6 lost, average -0.12R
 - all time, agents: 5 graded, 2 would have won, 3 lost, average -0.29R
@@ -292,7 +294,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (14 runs)
+## Today's reports (15 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -673,4 +675,23 @@ Market veto, except strong stocks: CLDX🌐 +3.99% vs SPY (judge needs 8).
 🎯 Near misses: GLW (screen score 6 (needs 7)), AMAT (screen score 6 (needs 7)), GEV (screen score 6 (needs 7)), COIN (screen score 6 (needs 7))
 
 Data: snapshot of 509 stocks OK + 67 market-wide movers · Yahoo requests this scan: 10 · newest price 12:30 NY
+```
+
+### 13:00 NY · scan (scan-13:00)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 13:00 NY 2026-12-10 (simulated, sp500)
+📅 Earnings soon, skipped: PL🔥🌐 (reports tonight after the close)
+
+🔥 Hot movers: PL🌐 (volume x4.05, +6.33% from open, gap 1.61%), ADBE (volume x3.47, +1.29% from open, gap -4.99%), LION🌐 (volume x5.15, +2.6% from open, gap -1.03%)
+
+Screen (midday: needs 7+): LION🔥🌐 8, GLW 6, AMAT 6, CAT 6, COIN 6, CLDX🌐 6, ADBE🔥 6, AMD 5, GEV 5, DECK 5, HSY 4, LIFE🌐 4, GKOS🌐 4, HUM🌐 4, TGT 3, STGW🌐 3, ED 2
+
+LION🔥🌐: below trend (price 13.81, EMA20 13.84, VWAP 13.99)
+
+No stock above trend (EMA20 and VWAP). No agents were called.
+
+🎯 Near misses: CAT (screen score 6 (needs 7)), CLDX🌐 (screen score 6 (needs 7))
+
+Data: snapshot of 509 stocks OK + 66 market-wide movers · Yahoo requests this scan: 8 · newest price 13:00 NY
 ```

@@ -1150,6 +1150,32 @@
         "target": 112.18,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-10",
+        "ts": 1796925650,
+        "symbol": "CAT",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 6 (needs 7)",
+        "entry": 535.6,
+        "stop": 517.5,
+        "target": 571.81,
+        "plan": "standard",
+        "status": "open"
+      },
+      {
+        "date": "2026-12-10",
+        "ts": 1796925632,
+        "symbol": "CLDX",
+        "src": "global",
+        "stage": "screen",
+        "check": "screen score 6 (needs 7)",
+        "entry": 28.78,
+        "stop": 27.72,
+        "target": 30.9,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {
