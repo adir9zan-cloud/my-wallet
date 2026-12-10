@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-10 10:30 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-10 10:40 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -50,6 +50,7 @@ Lessons:
 - all time, agents: 5 graded, 2 would have won, 3 lost, average -0.29R
 
 ## Last 40 decisions (newest first)
+- 2026-12-10 MU 🔥 BELOW_TREND · screen 8 · open
 - 2026-12-10 GLW BELOW_TREND · screen 7 · open
 - 2026-12-10 GEV BELOW_TREND · screen 8 · open
 - 2026-12-10 AVGO 🔥 BELOW_TREND · screen 9 · open
@@ -288,21 +289,12 @@ Lessons:
   - breakout: הפריצה אמנם תקפה, אבל המחיר מתוח רחוק מעל ה-orHigh והתנגדות קרובה (SMA200 ו-prevHigh) יוצרת יחס סיכון-סיכוי גרוע, ולכן אין כניסה.
   - volume: יש נפח חריג (2.36x) יחד עם תנועה חזקה באותו כיוון מעל VWAP ומעל טווח הפתיחה, ולכן זה תומך בלונג, אבל ההתנגדות ב-SMA200 וב-209.5 קרובה ולכן הביטחון בינוני.
   gate: MOD: PASS
-- 2026-12-08 SAIL 🌐 ⚡ PASS · screen 9 · midday · price by close -0.85% · shadow (simulated): flat -0.16R
-  agents: momentum NONE 5, levels NONE 4, news NONE 4, strength NONE 4, breakout NONE 0, volume NONE 6
-  - momentum: המגמה חזקה אבל המחיר עדיין בתוך טווח הפתיחה, קרוב להתנגדות, והשוק נגד לונגים, ולכן אין כניסה ברורה כרגע.
-  - levels: המחיר עדיין בתוך טווח הפתיחה מתחת לרמת ההתנגדות 27.35, השוק נגד לונגים, והיחס סיכוי/סיכון חלש אחרי ריצה חזקה.
-  - news: הקטalyst של הדוחות כבר תומחר בגאפ ובעלייה החדה, השוק נגד לונגים, והמחיר עדיין בתוך טווח הפתיחה ולכן אין יתרון ברור.
-  - strength: המניה חזקה מאוד מול SPY ובמגמת עלייה, אבל השוק נגד לונגים, המחיר עדיין בתוך טווח הפתיחה והמניה מתוחה אחרי דוחות, ולכן אין יתרון מספיק לכניסה.
-  - breakout: המחיר עדיין בתוך טווח הפתיחה (מתחת ל-26.59) ולכן אין פריצה, והשוק נגד לונגים, אז אין עסקה.
-  - volume: הנפח והמחיר מאשרים זה את זה אחרי דוח, אבל המניה עדיין בתוך טווח הפתיחה, קרובה להתנגדות, והשוק נגד לונגים, ולכן אין ביטחון מספיק לעסקה.
-  gate: SAIL: PASS
 
 ## Last trades
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (7 runs)
+## Today's reports (8 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -494,4 +486,29 @@ Market (view from 20 min ago): AGAINST_LONG. SPY and QQQ both trade below their 
 Market veto: no new buys (no stock beats SPY by 3%+ since the open).
 
 Data: snapshot of 509 stocks OK + 61 market-wide movers · Yahoo requests this scan: 11 · newest price 10:30 NY
+```
+
+### 10:40 NY · scan (scan-10:40)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 10:40 NY 2026-12-10 (simulated, sp500)
+📅 Earnings soon, skipped: PL🔥🌐 (reports tonight after the close)
+
+🔥 Hot movers: PL🌐 (volume x5.95, +6.48% from open, gap 1.61%), ADBE (volume x7.43, +1.76% from open, gap -4.99%), MU (volume x2.69, +3.07% from open, gap -1.67%)
+
+Screen: GKOS🌐 10, MU🔥 8, GLW 7, CAT 7, COIN 7, ADBE🔥 7, AMD 6, GEV 6, CLDX🌐 6, HUM🌐 6, AMAT 5, DECK 5, TGT 5, LIFE🌐 4, HSY 3, STGW🌐 3, ED 2
+
+GKOS🌐: above trend (price 266.45, EMA20 262.72, VWAP 264.54)
+
+MU🔥: below trend (price 749.05, EMA20 745.29, VWAP 754.28)
+
+GLW: below trend (price 103.04, EMA20 104.65, VWAP 105.01)
+
+CAT: below trend (price 541.6, EMA20 547.62, VWAP 545.03)
+
+Market (view from 30 min ago): AGAINST_LONG. SPY and QQQ both trade below their 50-day and 200-day SMAs, SPY has broken below its opening range and sits under VWAP and EMA20, and breadth is weak (only 7% of S&P stocks up today, median change -1.38%, 32% down more than 2%) amid a Fed rate hike and inflation worries.
+
+Market veto: no new buys (no stock beats SPY by 3%+ since the open).
+
+Data: snapshot of 509 stocks OK + 59 market-wide movers · Yahoo requests this scan: 11 · newest price 10:40 NY
 ```
