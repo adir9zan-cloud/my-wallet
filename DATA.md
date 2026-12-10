@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-10 11:20 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-10 11:40 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -46,11 +46,14 @@ Lessons:
 - ADBE 🔥 · below trend by 0.03% · plan 206.18/199.48/219.58 (standard) · open
 - DECK · screen score 4 (needs 5) · plan 74.78/72.36/79.63 (standard) · open
 - TGT · screen score 4 (needs 5) · plan 166.53/162.69/174.21 (standard) · open
+- AMD · screen score 4 (needs 5) · plan 419.01/388.63/479.78 (standard) · open
+- LION 🔥 · below trend by 0.07% · plan 13.99/13.65/14.67 (standard) · open
 - all time, screen: 39 graded, 20 would have won, 18 lost, average -0.04R
 - all time, trend: 9 graded, 3 would have won, 6 lost, average -0.12R
 - all time, agents: 5 graded, 2 would have won, 3 lost, average -0.29R
 
 ## Last 40 decisions (newest first)
+- 2026-12-10 AMAT BELOW_TREND · screen 6 · late-morning
 - 2026-12-10 CLDX 🌐 ⚡ PASS · screen 7 · open
   agents: momentum NONE 2, levels NONE 3, news NONE 2, strength NONE 2, breakout NONE 0, volume NONE 3
   - momentum: המניה מתחת לממוצעים של 50 ו-200 יום, אין מגמת עלייה, יש הנפקה מדללת והשוק נגד לונגים, ולכן אין כניסה.
@@ -280,21 +283,12 @@ Lessons:
   - breakout: הפריצה אמיתית אבל המחיר כבר רחוק מדי מעל הטווח, הסטop הנדרש רחב מהטווח, והשוק נגד לונגים, ולכן אין כניסה.
   - volume: נפח חריג עם תנועה באותו כיוון תומך בעסקה, אבל השוק נגד לונגים והמניה מתחת להתנגדות ב-209, ולכן הביטחון נמוך מ-8 ואין כניסה מחמירה.
   gate: MOD: PASS
-- 2026-12-08 APP PASS · screen 8 · midday · price by close +2.98% · shadow (simulated): flat +0.81R
-  agents: momentum NONE 3, levels NONE 3, news NONE 7, strength LONG 6, breakout LONG 5, volume NONE 4
-  - momentum: המניה רק חזרה מעל ממוצע 200 והממוצע 50 עדיין מתחתיו, ולכן זו התאוששות ולא המשך מגמה עולה בריאה.
-  - levels: הפריצה מעל 412.7 כבר קרתה והמחיר מורחב ללא טווח הדוק, והסטופ הצמוד קטן מדי מול ה-ATR, לכן עדיף לחכות לרטסט של הרמה.
-  - news: אין קטליזטור חיובי חדש: הדוח השורטיסטי שלילי, המחיר כבר זז חזק ביום, והשאר רעש כללי.
-  - strength: המניה מנצחת את SPY בכ-4.9% ונמצאת מעל SMA200, VWAP ופריצת טווח הפתיחה, אבל דוח השורט מוסיף סיכון ולכן הביטחון בינוני.
-  - breakout: המחיר פרץ מעל גבוה טווח הפתיחה אחרי 61 נרות, מעל VWAP עם נפח גבוה, אז יש סיכוי להמשך, אבל דוח השורט מוריד את הביטחון.
-  - volume: הנפח היחסי 1.8 לא חריג מספיק, וסיכון הכותרת מדוח השורט של Culper מגביר את אי הוודאות, ולכן אין כאן יתרון ברור לעסקה.
-  gate: APP: PASS
 
 ## Last trades
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (11 runs)
+## Today's reports (12 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -593,4 +587,29 @@ AVGO🔥: below trend (price 327.81, EMA20 328.02, VWAP 333.39)
 No stock above trend (EMA20 and VWAP). No agents were called.
 
 Data: snapshot of 509 stocks OK + 62 market-wide movers · Yahoo requests this scan: 11 · newest price 11:20 NY
+```
+
+### 11:40 NY · scan (scan-11:40)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 11:40 NY 2026-12-10 (simulated, sp500)
+📅 Earnings soon, skipped: PL🔥🌐 (reports tonight after the close)
+
+🔥 Hot movers: PL🌐 (volume x4.98, +4.74% from open, gap 1.61%), ADBE (volume x4.68, +2.17% from open, gap -4.99%), LION🌐 (volume x7.3, +3.9% from open, gap -1.03%)
+
+Screen: LION🔥🌐 9, ADBE🔥 8, GLW 6, AMAT 6, CAT 6, COIN 6, CLDX🌐 6, GEV 5, DECK 5, GKOS🌐 5, HUM🌐 5, AMD 4, HSY 4, TGT 4, LIFE🌐 4, STGW🌐 3, ED 2
+
+LION🔥🌐: below trend (price 13.99, EMA20 13.83, VWAP 14)
+
+ADBE🔥: below trend (price 202, EMA20 202.9, VWAP 202.9)
+
+GLW: below trend (price 102.21, EMA20 103.23, VWAP 104.01)
+
+AMAT: below trend (price 306.44, EMA20 308.58, VWAP 311.54)
+
+No stock above trend (EMA20 and VWAP). No agents were called.
+
+🎯 Near misses: AMD (screen score 4 (needs 5)), LION🔥🌐 (below trend by 0.07%)
+
+Data: snapshot of 509 stocks OK + 66 market-wide movers · Yahoo requests this scan: 11 · newest price 11:40 NY
 ```

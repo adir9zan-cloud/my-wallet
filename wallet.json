@@ -1072,6 +1072,32 @@
         "target": 174.21,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-10",
+        "ts": 1796920854,
+        "symbol": "AMD",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 419.01,
+        "stop": 388.63,
+        "target": 479.78,
+        "plan": "standard",
+        "status": "open"
+      },
+      {
+        "date": "2026-12-10",
+        "ts": 1796920851,
+        "symbol": "LION",
+        "src": "hot",
+        "stage": "trend",
+        "check": "below trend by 0.07%",
+        "entry": 13.99,
+        "stop": 13.65,
+        "target": 14.67,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {
