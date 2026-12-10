@@ -1,13 +1,13 @@
 # Paper wallet: all data
-Updated 2026-12-10 15:30 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-10 15:50 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
 
 ## Wallet
 Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1 closed trades, 0 wins
-📈 Since the start: -0.09% (-9.1$) · SPY -2.41% · 5 trading days (0 up, 1 down)
-This week: -0.09% · SPY -2.41%
+📈 Since the start: -0.09% (-9.1$) · SPY -4.62% · 6 trading days (0 up, 1 down)
+This week: -0.09% · SPY -4.62%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
 Today: +0% (limit -3%) · 0/8 trades · 31 AI calls
@@ -16,7 +16,7 @@ Today: +0% (limit -3%) · 0/8 trades · 31 AI calls
 none
 
 ## Learning
-1 real closed trades · 18 agent calls graded · updated 2026-12-09
+1 real closed trades · 19 agent calls graded · updated 2026-12-10
 NOT STARTED: starts at 30 real closed trades. Everything below is suggested, not applied (1 of 30 trades): every vote weight is 1, no lessons or track records reach the prompts, no setting changes.
 Now: judge confidence 7 · screen score 5 · trend margin 0% · skipping nothing
 🔁 What-if, last 30 days (real + simulated trades; information only, no setting changes):
@@ -28,40 +28,42 @@ Now: judge confidence 7 · screen score 5 · trend margin 0% · skipping nothing
 - Target 1.5R: 0 trades · 1 without data
 - Target 3R: 0 trades · 1 without data
 - No ⚡ against-market trades: 0 trades
-Vote weights: momentum 0.77, strength 0.89, breakout 0.84, volume 0.91
-- momentum calls: 4 graded, 0% rose, average -1.83%
-- strength calls: 11 graded, 27% rose, average -0.68%
+Vote weights: momentum 0.78, strength 0.9, breakout 0.86, volume 0.93
+- momentum calls: 5 graded, 0% rose, average -1.77%
+- strength calls: 12 graded, 25% rose, average -0.75%
 - breakout calls: 6 graded, 0% rose, average -1.07%
 - volume calls: 13 graded, 15% rose, average -0.72%
 
 Lessons:
 - All trades: 1 trade, 0% wins, average -0.08R
-- Skipped ideas: 77, 23% rose more than 1% by the close (average -0.33%)
-- Shadow trades (simulated: ideas not taken): 29 trades, 48% wins, average -0.2R
-- Exits (30 real + simulated trades): as planned average -0.19R, stop to entry at +1R average -0.16R
+- Skipped ideas: 92, 21% rose more than 1% by the close (average -0.66%)
+- Shadow trades (simulated: ideas not taken): 41 trades, 39% wins, average -0.31R
+- Shadow, decision PASS: 21 trades, 43% wins, average -0.33R
+- Shadow, source 🔥 hot movers: 21 trades, 33% wins, average -0.36R
+- Exits (42 real + simulated trades): as planned average -0.3R, stop to entry at +1R average -0.28R
 
 ## Near misses (information only, they never change a threshold)
-- LIFE 🌐 · screen score 4 (needs 5) · plan 36.43/34.73/39.84 (standard) · open
-- HSY · screen score 4 (needs 5) · plan 174.99/170.79/183.39 (standard) · open
-- ADBE 🔥 · below trend by 0.03% · plan 206.18/199.48/219.58 (standard) · open
-- DECK · screen score 4 (needs 5) · plan 74.78/72.36/79.63 (standard) · open
-- TGT · screen score 4 (needs 5) · plan 166.53/162.69/174.21 (standard) · open
-- AMD · screen score 4 (needs 5) · plan 419.01/388.63/479.78 (standard) · open
-- LION 🔥 · below trend by 0.07% · plan 13.99/13.65/14.67 (standard) · open
-- GLW · screen score 6 (needs 7) · plan 101.63/95.55/113.79 (standard) · open
-- AMAT · screen score 6 (needs 7) · plan 306.06/287.52/343.14 (standard) · open
-- GEV · screen score 6 (needs 7) · plan 706/670.77/776.46 (standard) · open
-- COIN · screen score 6 (needs 7) · plan 99.98/93.88/112.18 (standard) · open
-- CAT · screen score 6 (needs 7) · plan 535.6/517.5/571.81 (standard) · open
-- CLDX 🌐 · screen score 6 (needs 7) · plan 28.78/27.72/30.9 (standard) · open
-- GKOS 🌐 · screen score 4 (needs 5) · plan 256.12/248.32/271.72 (standard) · open
-- all time, screen: 39 graded, 20 would have won, 18 lost, average -0.04R
-- all time, trend: 9 graded, 3 would have won, 6 lost, average -0.12R
+- LIFE 🌐 · screen score 4 (needs 5) · plan 36.43/34.73/39.84 (standard) · flat -0.41R
+- HSY · screen score 4 (needs 5) · plan 174.99/170.79/183.39 (standard) · flat +0.66R
+- ADBE 🔥 · below trend by 0.03% · plan 206.18/199.48/219.58 (standard) · stop -1R
+- DECK · screen score 4 (needs 5) · plan 74.78/72.36/79.63 (standard) · flat -0.03R
+- TGT · screen score 4 (needs 5) · plan 166.53/162.69/174.21 (standard) · flat -0.3R
+- AMD · screen score 4 (needs 5) · plan 419.01/388.63/479.78 (standard) · flat -0.16R
+- LION 🔥 · below trend by 0.07% · plan 13.99/13.65/14.67 (standard) · flat -0.46R
+- GLW · screen score 6 (needs 7) · plan 101.63/95.55/113.79 (standard) · flat +0.01R
+- AMAT · screen score 6 (needs 7) · plan 306.06/287.52/343.14 (standard) · flat -0.32R
+- GEV · screen score 6 (needs 7) · plan 706/670.77/776.46 (standard) · flat -0.3R
+- COIN · screen score 6 (needs 7) · plan 99.98/93.88/112.18 (standard) · flat +0.18R
+- CAT · screen score 6 (needs 7) · plan 535.6/517.5/571.81 (standard) · flat -0.3R
+- CLDX 🌐 · screen score 6 (needs 7) · plan 28.78/27.72/30.9 (standard) · flat -0.65R
+- GKOS 🌐 · screen score 4 (needs 5) · plan 256.12/248.32/271.72 (standard) · flat -0.05R
+- all time, screen: 51 graded, 23 would have won, 27 lost, average -0.06R
+- all time, trend: 11 graded, 3 would have won, 8 lost, average -0.23R
 - all time, agents: 5 graded, 2 would have won, 3 lost, average -0.29R
 
 ## Last 40 decisions (newest first)
-- 2026-12-10 COIN BELOW_TREND · screen 6 · late
-- 2026-12-10 CLDX 🌐 ⚡ PASS · screen 7 · midday
+- 2026-12-10 COIN BELOW_TREND · screen 6 · late · price by close +1.23% · shadow (simulated): flat +0.2R
+- 2026-12-10 CLDX 🌐 ⚡ PASS · screen 7 · midday · price by close -2.87% · shadow (simulated): stop -1R
   agents: momentum NONE 2, levels NONE 3, news NONE 2, strength NONE 3, breakout NONE 0, volume NONE 3
   - momentum: המניה מתחת לממוצעים של 50 ו-200 יום, אין מגמת עלייה ברורה, השוק נגד פוזיציות לונג והנפקת מניות חדשה לוחצת על המחיר, ולכן אין כניסה.
   - levels: אין פריצה נקיה: המחיר בתוך טווח הפתיחה, מתחת ל-sma50, השוק נגד לונגים ויש הנפקה מדללת, ולכן עדיף לא לסחור.
@@ -70,8 +72,8 @@ Lessons:
   - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל orHigh, השוק נגד לונגים, ולכן אין כניסה.
   - volume: הנפח גבוה אבל המחיר עדיין בתוך טווח הפתיחה, יש הנפקת מניות מדללת, המגמה שלילית והשוק נגד לונגים, ולכן אין מספיק ביטחון לעסקה.
   gate: CLDX: PASS
-- 2026-12-10 AMAT BELOW_TREND · screen 6 · late-morning
-- 2026-12-10 CLDX 🌐 ⚡ PASS · screen 7 · open
+- 2026-12-10 AMAT BELOW_TREND · screen 6 · late-morning · price by close -2.04% · shadow (simulated): flat -0.34R
+- 2026-12-10 CLDX 🌐 ⚡ PASS · screen 7 · open · price by close -2.8% · shadow (simulated): stop -1R
   agents: momentum NONE 2, levels NONE 3, news NONE 2, strength NONE 2, breakout NONE 0, volume NONE 3
   - momentum: המניה מתחת לממוצעים של 50 ו-200 יום, אין מגמת עלייה, יש הנפקה מדללת והשוק נגד לונגים, ולכן אין כניסה.
   - levels: אין פריצה נקייה: המחיר בתוך טווח הפתיחה ומתחת ל-sma50, השוק נגד לונגים, וההנפקה של 250 מיליון דולר יוצרת לחץ מכירה, ולכן עדיף לא להיכנס.
@@ -80,7 +82,7 @@ Lessons:
   - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל 29.76, ולכן אין כניסה ללונג.
   - volume: אין כניסה: נפח חריג אך המחיר עדיין בתוך טווח הפתיחה, מתחת לממוצעים הנעים, השוק נגד לונגים, והנפקת המניות מהווה לחץ מכירה.
   gate: CLDX: PASS
-- 2026-12-10 LION 🔥 ⚡ PASS · judge PASS 6 · screen 9 · open
+- 2026-12-10 LION 🔥 ⚡ PASS · judge PASS 6 · screen 9 · open · price by close -1.53% · shadow (simulated): flat -0.48R
   agents: momentum LONG 8, levels NONE 4, news NONE 3, strength LONG 8, breakout NONE 3, volume failed
   - momentum: מגמת עלייה נקייה מעל ממוצעי 50 ו-200, פריצה מעל הטווח הפותח והגבוה של אתמול בנפח חריג וחוזק יחסי חזק מול השוק, לכן לונג על המשך מגמה.
   - levels: הפריצה מעל 13.98 דקה ומאוחרת אחרי עלייה של 4.38%, הסטופ הטבעי קרוב מדי ביחס ל-ATR והשוק נגד לונגים, ולכן עדיף לא להיכנס.
@@ -89,14 +91,14 @@ Lessons:
   - breakout: הפריצה אמיתית, אבל המחיר כבר רחוק מדי מעל orHigh, כך שסטופ ב-13.66 רחב מגודל הטווח, והשוק נגד לונגים, ולכן אין עסקה.
   judge: שני הקולות נשענים על אותן עובדות (מגמה, פריצת טווח פותח, נפח חריג וחוזק יחסי), כך שיש רק כארבע ראיות נפרדות. הכניסה מתוחה, ב-VWAP וכ-0.9 ATR מעל EMA20, והשוק חלש מאוד עם רוחב של 6% בלבד, ולכן העסקה לא עוברת את רף הביטחון 8.
   gate: LION: PASS
-- 2026-12-10 LION 🔥 BELOW_TREND · screen 9 · open
-- 2026-12-10 MU 🔥 BELOW_TREND · screen 8 · open
-- 2026-12-10 GLW BELOW_TREND · screen 7 · open
-- 2026-12-10 GEV BELOW_TREND · screen 8 · open
-- 2026-12-10 AVGO 🔥 BELOW_TREND · screen 9 · open
-- 2026-12-10 AMD MARKET_VETO · screen 8 · open
+- 2026-12-10 LION 🔥 BELOW_TREND · screen 9 · open · price by close -0.82% · shadow (simulated): flat -0.34R
+- 2026-12-10 MU 🔥 BELOW_TREND · screen 8 · open · price by close -3.78% · shadow (simulated): flat -0.55R
+- 2026-12-10 GLW BELOW_TREND · screen 7 · open · price by close -1.36% · shadow (simulated): flat -0.23R
+- 2026-12-10 GEV BELOW_TREND · screen 8 · open · price by close -2.66% · shadow (simulated): flat -0.54R
+- 2026-12-10 AVGO 🔥 BELOW_TREND · screen 9 · open · price by close -1.45% · shadow (simulated): flat -0.35R
+- 2026-12-10 AMD MARKET_VETO · screen 8 · open · price by close -6.15% · shadow (simulated): stop -1R
   gate: market against longs, +2.11% vs SPY (needs +3%)
-- 2026-12-10 AVGO 🔥 ⚡ PASS · screen 10 · open
+- 2026-12-10 AVGO 🔥 ⚡ PASS · screen 10 · open · price by close -3.44% · shadow (simulated): stop -1R
   agents: momentum NONE 2, levels NONE 4, news NONE 2, strength NONE 3, breakout NONE 0, volume NONE 6
   - momentum: המניה מתחת לממוצע 200 יום והשוק נגד לונגים, ולכן אין המשך מגמה עולה ברור ולא נכנסים.
   - levels: המחיר כבר זינק מעל הרמה אחרי גאפ, אין טווח הדוק או ריטסט נקי, השוק נגד לונגים והמחיר עדיין מתחת ל-SMA200, אז אין יתרון מספיק.
@@ -105,10 +107,10 @@ Lessons:
   - breakout: טווח הפתיחה עדיין לא הושלם ואין פריצה מאושרת, ולכן אין כניסה.
   - volume: הנפח גבוה והמחיר נע באותו כיוון, אבל השוק נגד לונגים, המניה מתחת ל-SMA200 ועברו רק 3 נרות, ולכן הביטחון לא מגיע ל-8 הנדרש.
   gate: AVGO: PASS
-- 2026-12-10 GKOS 🌐 MARKET_VETO · screen 8 · open
+- 2026-12-10 GKOS 🌐 MARKET_VETO · screen 8 · open · price by close -3.24% · shadow (simulated): stop -1R
   gate: market against longs, -0.46% vs SPY (needs +3%)
-- 2026-12-10 CAT BELOW_TREND · screen 8 · open
-- 2026-12-10 ADBE 🔥 BELOW_TREND · screen 9 · open
+- 2026-12-10 CAT BELOW_TREND · screen 8 · open · price by close -4.29% · shadow (simulated): stop -1R
+- 2026-12-10 ADBE 🔥 BELOW_TREND · screen 9 · open · price by close +0.11% · shadow (simulated): flat +0.03R
 - 2026-12-09 LULU 🔥 ⚡ PASS · screen 10 · late · price by close -0.09% · shadow (simulated): flat -0.01R
   agents: momentum NONE 2, levels NONE 3, news NONE 2, strength NONE 3, breakout NONE 0, volume NONE 3
   - momentum: המניה במגמת ירידה מתחת לממוצעים 50 ו-200 והעלייה היום היא קפיצה אחרי דוחות גרועים ולא המשך מגמה, ולכן אין כניסה.
@@ -287,7 +289,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (22 runs)
+## Today's reports (23 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -796,4 +798,47 @@ Data: snapshot of 509 stocks OK · Yahoo requests this scan: 8 · newest price 1
 🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
 Management 15:30 NY 2026-12-10 (exits and stops only, no new positions)
 No open positions to manage.
+```
+
+### 15:50 NY · close (close)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Close 2026-12-10 (simulated)
+Nothing left to sell at the close.
+
+
+Today: 0 new trades, 0 closed, net 0$
+
+Equity: 9990.9$ (-0.09% since the start)
+
+SPY since the start: -4.62%
+
+AI calls today: 31
+
+🧠 Journal: 15 decisions today · 1 closed trades · 19 agent votes graded. Learning starts after 30 real trades (1 of 30).
+Vote weights, suggested, not applied (1 of 30 trades): momentum 0.78, strength 0.9, breakout 0.86, volume 0.93
+
+🎯 Near misses today: 14 · would have won 3, lost 11 · average -0.22R
+
+- LIFE🌐: screen score 4 (needs 5) → neither -0.41R
+
+- HSY: screen score 4 (needs 5) → neither +0.66R
+
+- ADBE🔥: below trend by 0.03% → hit stop -1R
+
+- DECK: screen score 4 (needs 5) → neither -0.03R
+
+- TGT: screen score 4 (needs 5) → neither -0.3R
+
+- AMD: screen score 4 (needs 5) → neither -0.16R
+
+- LION🔥: below trend by 0.07% → neither -0.46R
+
+- GLW: screen score 6 (needs 7) → neither +0.01R
+
+- +6 more in the app (Trades tab)
+
+All near misses so far: 67 · would have won 42% / lost 57% · average -0.11R (information only, thresholds unchanged)
+
+👥 Shadow trades (ideas not taken, simulated): 15 · would have won 2, lost 13 · average -0.57R (information for learning, not real)
 ```
