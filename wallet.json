@@ -1059,6 +1059,19 @@
         "target": 79.63,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-10",
+        "ts": 1796918453,
+        "symbol": "TGT",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 166.53,
+        "stop": 162.69,
+        "target": 174.21,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {
