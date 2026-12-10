@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-10 09:40 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-10 09:50 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -42,11 +42,14 @@ Lessons:
 
 ## Near misses (information only, they never change a threshold)
 - LIFE 🌐 · screen score 4 (needs 5) · plan 36.43/34.73/39.84 (standard) · open
+- HSY · screen score 4 (needs 5) · plan 174.99/170.79/183.39 (standard) · open
 - all time, screen: 39 graded, 20 would have won, 18 lost, average -0.04R
 - all time, trend: 9 graded, 3 would have won, 6 lost, average -0.12R
 - all time, agents: 5 graded, 2 would have won, 3 lost, average -0.29R
 
 ## Last 40 decisions (newest first)
+- 2026-12-10 AMD MARKET_VETO · screen 8 · open
+  gate: market against longs, +2.11% vs SPY (needs +3%)
 - 2026-12-10 AVGO 🔥 ⚡ PASS · screen 10 · open
   agents: momentum NONE 2, levels NONE 4, news NONE 2, strength NONE 3, breakout NONE 0, volume NONE 6
   - momentum: המניה מתחת לממוצע 200 יום והשוק נגד לונגים, ולכן אין המשך מגמה עולה ברור ולא נכנסים.
@@ -316,13 +319,12 @@ Lessons:
   - breakout: המחיר עדיין בתוך טווח הפתיחה (מתחת ל-26.59), אין פריצה מאושרת והשוק נגד לונגים, ולכן אין עסקה.
   - volume: הנפח והמחיר תומכים זה בזה אחרי דוחות, אבל המניה עדיין בתוך טווח הפתיחה, קרובה להתנגדות 27.35, והשוק נגד לונגים, ולכן אין ביטחון מספיק לעסקה.
   gate: SAIL: PASS
-- 2026-12-08 BAH 🔥 BELOW_TREND · screen 8 · late-morning · price by close -0.89% · shadow (simulated): flat -0.36R
 
 ## Last trades
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (2 runs)
+## Today's reports (3 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -382,4 +384,30 @@ Market veto, except strong stocks: AVGO🔥 +4.05% vs SPY (judge needs 8).
 🎯 Near misses: LIFE🌐 (screen score 4 (needs 5))
 
 Data: snapshot of 509 stocks OK + 53 market-wide movers · Yahoo requests this scan: 40 · newest price 09:40 NY
+```
+
+### 09:50 NY · scan (scan-09:50)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 09:50 NY 2026-12-10 (simulated, sp500)
+🔥 Hot movers: ADBE (volume x16.3, +2.79% from open, gap -4.99%), AVGO (volume x8.2, +6.17% from open, gap 2.4%), MU (volume x4.83, +6.13% from open, gap -1.67%)
+
+Screen: ADBE🔥 9, AVGO🔥 9, AMD 8, GEV 8, MU🔥 8, GLW 7, CAT 7, COIN 7, DECK 7, GKOS🌐 7, HUM🌐 7, AMAT 6, TGT 6, CLDX🌐 5, HSY 4, LIFE🌐 4, STGW🌐 3, ED 2
+
+ADBE🔥: below trend (price 203.23, EMA20 206.7, VWAP 202.6)
+
+AVGO🔥: above trend (price 343.95, EMA20 322.46, VWAP 333.46)
+
+AMD: above trend (price 441.44, EMA20 432.33, VWAP 435.8)
+
+Market (view from 10 min ago): AGAINST_LONG. SPY and QQQ are both below their 50-day SMAs and QQQ is below its 200-day SMA, SPY is only slightly above its VWAP after a gap down, breadth is weak (only 20% of stocks up today, median change -0.6%, 6% down more than 2% against 2% up more than 2%), and headlines point to a Fed rate hike and inflation worries, so the index bounce is not backed by broad participation.
+
+Market veto, except strong stocks: AVGO🔥 +5.52% vs SPY (judge needs 8).
+
+🔥 ⚡ AVGO: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+🎯 Near misses: HSY (screen score 4 (needs 5))
+
+Data: snapshot of 509 stocks OK + 62 market-wide movers · Yahoo requests this scan: 11 · newest price 09:50 NY
 ```

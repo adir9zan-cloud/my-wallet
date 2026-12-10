@@ -1020,6 +1020,19 @@
         "target": 39.84,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-10",
+        "ts": 1796914203,
+        "symbol": "HSY",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 174.99,
+        "stop": 170.79,
+        "target": 183.39,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {
