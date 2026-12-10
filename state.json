@@ -12,20 +12,21 @@
     "scan-10:50",
     "scan-11:00",
     "scan-11:20",
-    "scan-11:40"
+    "scan-11:40",
+    "scan-12:00"
   ],
-  "aiCalls": 24,
+  "aiCalls": 31,
   "aiLimitHits": 0,
   "market": {
     "stance": "AGAINST_LONG",
-    "reason": "SPY and QQQ are both below their 50-day and 200-day SMAs and below the opening range and VWAP after a Fed rate hike and hot inflation data, and breadth is weak (only 6% of S&P 500 stocks up on the day, median change -1.52%, 36% down more than 2%), so the market does not support new longs.",
-    "ts": 1796917861,
+    "reason": "SPY and QQQ are both below the 50- and 200-day SMAs, broke below the opening range, and trade under VWAP after a Fed rate hike, while breadth is very weak (only 7% of S&P 500 stocks up, median -1.72%, 41% down more than 2%).",
+    "ts": 1796922061,
     "breadth": {
       "stocks": 503,
-      "upTodayPct": 6,
-      "upSinceOpenPct": 24,
-      "medianChangePct": -1.52,
-      "downMoreThan2Pct": 36,
+      "upTodayPct": 7,
+      "upSinceOpenPct": 21,
+      "medianChangePct": -1.72,
+      "downMoreThan2Pct": 41,
       "upMoreThan2Pct": 1
     }
   },
@@ -201,8 +202,8 @@
       }
     },
     "CLDX": {
-      "ts": 1796918457,
-      "price": 28.9,
+      "ts": 1796922061,
+      "price": 28.92,
       "decision": {
         "action": "PASS",
         "reason": "0 of 6 agents for it",
@@ -213,66 +214,66 @@
               "action": "NONE",
               "vote": false,
               "confidence": 2,
-              "why": "המניה מתחת לממוצעים של 50 ו-200 יום, אין מגמת עלייה, יש הנפקה מדללת והשוק נגד לונגים, ולכן אין כניסה.",
+              "why": "המניה מתחת לממוצעים של 50 ו-200 יום, אין מגמת עלייה ברורה, השוק נגד פוזיציות לונג והנפקת מניות חדשה לוחצת על המחיר, ולכן אין כניסה.",
               "evidence": [
-                "Price 28.9 is below SMA50 29.73 and SMA200 33.31 (-13.24% vs 200d), so no uptrend",
-                "Fresh $250M share offering adds supply and dilution",
-                "Price is still inside the opening range (orHigh 29.76), with no breakout"
+                "Price 28.92 is below SMA50 (29.73) and SMA200 (33.31), so there is no uptrend",
+                "Price is 13.18% below SMA200 and well off the 52-week high of 45.14",
+                "Price is still inside the opening range (28.16 to 29.76), with no breakout"
               ]
             },
             "levels": {
               "action": "NONE",
               "vote": false,
               "confidence": 3,
-              "why": "אין פריצה נקייה: המחיר בתוך טווח הפתיחה ומתחת ל-sma50, השוק נגד לונגים, וההנפקה של 250 מיליון דולר יוצרת לחץ מכירה, ולכן עדיף לא להיכנס.",
+              "why": "אין פריצה נקיה: המחיר בתוך טווח הפתיחה, מתחת ל-sma50, השוק נגד לונגים ויש הנפקה מדללת, ולכן עדיף לא לסחור.",
               "evidence": [
-                "Price 28.90 is above prevHigh 28.84 only by 0.06, which is not a clean breakout",
-                "Price is below sma50 29.73 and the opening-range high 29.76, so it sits inside the opening range",
-                "The market is against longs and the required confidence is 8"
+                "The price of 28.92 is only just above prevHigh 28.84, and it is inside the opening range (orHigh 29.",
+                "It is below sma50 29.73 and sma200 33.31, so the trend is down",
+                "The market is against longs, and a $250M share offering is a dilution overhang"
               ]
             },
             "news": {
               "action": "NONE",
               "vote": false,
               "confidence": 2,
-              "why": "הכותרות המרכזיות שליליות (הנפקת מניות מדללת וכישלון בתרופה לאקזמה), אין קטליזטור חיובי ברור, המניה מתחת לממוצעים והשוק נגד לונגים, ולכן אין עסקה.",
+              "why": "אין קטליזטור חיובי אמיתי: הכותרות הן הנפקת מניות מדללת ונפילה בניסוי באקזמה, המחיר בתוך טווח הפתיחה והשוק נגד לונגים, ולכן אין עסקה.",
               "evidence": [
-                "Main headlines are a $250M share offering, which is dilutive and a negative catalyst",
-                "Eczema drug stumbled, a negative pipeline headline",
-                "Price is below SMA50 (29.73) and SMA200 (33.31)"
+                "The main headlines are a $250M share offering, which dilutes shareholders and is not a bullish catal",
+                "The eczema drug stumbled, which is negative for the pipeline",
+                "The stock is up only 2.7% since the open and gapped 0.14%, with price inside the opening range"
               ]
             },
             "strength": {
               "action": "NONE",
               "vote": false,
-              "confidence": 2,
-              "why": "המניה אמנם חזקה מ-SPY היום, אבל היא במגמת ירידה מתחת ל-SMA200, יש הנפקה מדללת והשוק נגד לונגים, ולכן אין עסקה.",
+              "confidence": 3,
+              "why": "המניה חזקה מ-SPY היום, אבל היא במגמת ירידה (מתחת ל-SMA200), בתוך טווח הפתיחה, עם הנפקת מניות חדשה והשוק נגד לונגים, ולכן אין כניסה.",
               "evidence": [
-                "vsSpyPct +3.46 beats SPY, but the stock is 13.24% below SMA200 (downtrend)",
-                "Price 28.9 is below SMA50 29.73 and SMA200 33.31",
-                "A $250M share offering was just priced, which is dilutive"
+                "vsSpyPct +3.64 beats SPY, but the stock is 13.18% below SMA200 (downtrend)",
+                "Price 28.92 is below SMA50 29.73 and inside the opening range (orBreak inside)",
+                "A $250M share offering was priced, which is a headwind; the market is against longs"
               ]
             },
             "breakout": {
               "action": "NONE",
               "vote": false,
               "confidence": 0,
-              "why": "המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל 29.76, ולכן אין כניסה ללונג.",
+              "why": "המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל orHigh, השוק נגד לונגים, ולכן אין כניסה.",
               "evidence": [
-                "orBreak is inside: price 28.9 is below orHigh 29.76",
-                "Market is against new longs; strict confidence 8 needed",
-                "Price is under sma50 29.73 and sma200 33.31"
+                "orBreak is inside, not above",
+                "price 28.92 is below orHigh 29.76",
+                "market is against new longs; price below sma50 29.73 and sma200 33.31"
               ]
             },
             "volume": {
               "action": "NONE",
               "vote": false,
               "confidence": 3,
-              "why": "אין כניסה: נפח חריג אך המחיר עדיין בתוך טווח הפתיחה, מתחת לממוצעים הנעים, השוק נגד לונגים, והנפקת המניות מהווה לחץ מכירה.",
+              "why": "הנפח גבוה אבל המחיר עדיין בתוך טווח הפתיחה, יש הנפקת מניות מדללת, המגמה שלילית והשוק נגד לונגים, ולכן אין מספיק ביטחון לעסקה.",
               "evidence": [
-                "relVol 4.21 is high, but the move since the open is only 2.63% and the gap is 0.14%",
-                "Price is inside the opening range (orBreak inside), below orHigh 29.76",
-                "Price 28.9 is below sma50 29.73 and sma200 33.31 (13.24% under the 200-day)"
+                "relVol 3.6 is high, but the move since open is only 2.7% and the price is still inside the opening r",
+                "The company priced a $250M share offering, which is dilutive and caps upside",
+                "Price 28.92 is below sma50 29.73 and sma200 33.31, so the trend is down"
               ]
             }
           },
@@ -287,7 +288,7 @@
   "dayStartEquity": 9990.9,
   "halted": false,
   "mark": {
-    "ts": 1796920855,
+    "ts": 1796922061,
     "equity": 9990.9,
     "dayPct": 0
   }

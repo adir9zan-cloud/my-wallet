@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-10 11:40 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-10 12:01 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1
 This week: -0.09% · SPY -2.41%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 24 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 31 AI calls
 
 ## Open positions (0)
 none
@@ -53,6 +53,15 @@ Lessons:
 - all time, agents: 5 graded, 2 would have won, 3 lost, average -0.29R
 
 ## Last 40 decisions (newest first)
+- 2026-12-10 CLDX 🌐 ⚡ PASS · screen 7 · midday
+  agents: momentum NONE 2, levels NONE 3, news NONE 2, strength NONE 3, breakout NONE 0, volume NONE 3
+  - momentum: המניה מתחת לממוצעים של 50 ו-200 יום, אין מגמת עלייה ברורה, השוק נגד פוזיציות לונג והנפקת מניות חדשה לוחצת על המחיר, ולכן אין כניסה.
+  - levels: אין פריצה נקיה: המחיר בתוך טווח הפתיחה, מתחת ל-sma50, השוק נגד לונגים ויש הנפקה מדללת, ולכן עדיף לא לסחור.
+  - news: אין קטליזטור חיובי אמיתי: הכותרות הן הנפקת מניות מדללת ונפילה בניסוי באקזמה, המחיר בתוך טווח הפתיחה והשוק נגד לונגים, ולכן אין עסקה.
+  - strength: המניה חזקה מ-SPY היום, אבל היא במגמת ירידה (מתחת ל-SMA200), בתוך טווח הפתיחה, עם הנפקת מניות חדשה והשוק נגד לונגים, ולכן אין כניסה.
+  - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל orHigh, השוק נגד לונגים, ולכן אין כניסה.
+  - volume: הנפח גבוה אבל המחיר עדיין בתוך טווח הפתיחה, יש הנפקת מניות מדללת, המגמה שלילית והשוק נגד לונגים, ולכן אין מספיק ביטחון לעסקה.
+  gate: CLDX: PASS
 - 2026-12-10 AMAT BELOW_TREND · screen 6 · late-morning
 - 2026-12-10 CLDX 🌐 ⚡ PASS · screen 7 · open
   agents: momentum NONE 2, levels NONE 3, news NONE 2, strength NONE 2, breakout NONE 0, volume NONE 3
@@ -274,21 +283,12 @@ Lessons:
   - breakout: הפריצה אמיתית, אבל המחיר כבר רחוק מעל orHigh, ההתנגדות של אתמול קרובה מאוד, והשוק נגד לונגים, ולכן יחס הסיכון לתשואה גרוע ואין כניסה.
   - volume: הנפח גבוה והמחיר עולה, אבל השוק נגד לונגים, הגאפ כמעט נסגר והיחס סיכוי/סיכון חלש (כ-1.4), אז אין ביטחון 8 הנדרש.
   gate: T: PASS
-- 2026-12-08 MOD 🔥 ⚡ PASS · screen 9 · late · price by close +0.11% · shadow (simulated): flat +0.04R
-  agents: momentum NONE 3, levels NONE 4, news NONE 3, strength NONE 4, breakout NONE 3, volume LONG 6
-  - momentum: המחיר עדיין מתחת לממוצע 200 יום, השוק נגד לונגים והעלייה מונעת מחדשות, ולכן אין המשך מגמה ברור.
-  - levels: המחיר עדיין מתחת לרמת ההתנגדות 209.51 ול-SMA200, השוק נגד לונגים, ואין פריצה או ריטסט ברור, ולכן עדיף לא להיכנס.
-  - news: הקטליזטור (עסקת סמסונג) כבר תומחר בזינוק חד, המניה קרובה להתנגדות ב-SMA200 והשוק נגד לונגים, ולכן אין כאן יתרון ברור.
-  - strength: המניה חזקה מאוד מול SPY, אבל היא עדיין מתחת ל-SMA200 (אין מגמת עלייה מאושרת) והשוק נגד לונגים, ולכן אין כניסה.
-  - breakout: הפריצה אמיתית אבל המחיר כבר רחוק מדי מעל הטווח, הסטop הנדרש רחב מהטווח, והשוק נגד לונגים, ולכן אין כניסה.
-  - volume: נפח חריג עם תנועה באותו כיוון תומך בעסקה, אבל השוק נגד לונגים והמניה מתחת להתנגדות ב-209, ולכן הביטחון נמוך מ-8 ואין כניסה מחמירה.
-  gate: MOD: PASS
 
 ## Last trades
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (12 runs)
+## Today's reports (13 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -612,4 +612,33 @@ No stock above trend (EMA20 and VWAP). No agents were called.
 🎯 Near misses: AMD (screen score 4 (needs 5)), LION🔥🌐 (below trend by 0.07%)
 
 Data: snapshot of 509 stocks OK + 66 market-wide movers · Yahoo requests this scan: 11 · newest price 11:40 NY
+```
+
+### 12:01 NY · scan (scan-12:00)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 12:01 NY 2026-12-10 (simulated, sp500)
+📅 Earnings soon, skipped: PL🔥🌐 (reports tonight after the close)
+
+🔥 Hot movers: PL🌐 (volume x4.81, +7.08% from open, gap 1.61%), LION🌐 (volume x6.69, +3.9% from open, gap -1.03%), ADBE (volume x4.25, +1.99% from open, gap -4.99%)
+
+Screen: LION🔥🌐 9, ADBE🔥 8, CLDX🌐 7, GLW 6, AMAT 6, GEV 6, CAT 6, COIN 6, DECK 5, GKOS🌐 5, HUM🌐 5, AMD 4, HSY 4, LIFE🌐 4, TGT 3, STGW🌐 3, ED 1
+
+LION🔥🌐: below trend (price 13.99, EMA20 13.87, VWAP 14)
+
+ADBE🔥: below trend (price 201.65, EMA20 202.4, VWAP 202.84)
+
+CLDX🌐: above trend (price 28.92, EMA20 28.72, VWAP 28.79)
+
+GLW: below trend (price 102.01, EMA20 102.76, VWAP 103.78)
+
+Market: AGAINST_LONG. SPY and QQQ are both below the 50- and 200-day SMAs, broke below the opening range, and trade under VWAP after a Fed rate hike, while breadth is very weak (only 7% of S&P 500 stocks up, median -1.72%, 41% down more than 2%).
+Breadth: 7% of S&P stocks up today, 21% up since the open, median -1.72%
+
+Market veto, except strong stocks: CLDX🌐 +3.64% vs SPY (judge needs 8).
+
+🌐 ⚡ CLDX: PASS
+0 of 6 agents for it
+
+Data: snapshot of 509 stocks OK + 70 market-wide movers · Yahoo requests this scan: 19 · newest price 12:01 NY
 ```
