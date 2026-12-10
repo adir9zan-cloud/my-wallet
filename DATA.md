@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-10 14:30 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-10 14:45 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -54,11 +54,13 @@ Lessons:
 - COIN · screen score 6 (needs 7) · plan 99.98/93.88/112.18 (standard) · open
 - CAT · screen score 6 (needs 7) · plan 535.6/517.5/571.81 (standard) · open
 - CLDX 🌐 · screen score 6 (needs 7) · plan 28.78/27.72/30.9 (standard) · open
+- GKOS 🌐 · screen score 4 (needs 5) · plan 256.12/248.32/271.72 (standard) · open
 - all time, screen: 39 graded, 20 would have won, 18 lost, average -0.04R
 - all time, trend: 9 graded, 3 would have won, 6 lost, average -0.12R
 - all time, agents: 5 graded, 2 would have won, 3 lost, average -0.29R
 
 ## Last 40 decisions (newest first)
+- 2026-12-10 COIN BELOW_TREND · screen 6 · late
 - 2026-12-10 CLDX 🌐 ⚡ PASS · screen 7 · midday
   agents: momentum NONE 2, levels NONE 3, news NONE 2, strength NONE 3, breakout NONE 0, volume NONE 3
   - momentum: המניה מתחת לממוצעים של 50 ו-200 יום, אין מגמת עלייה ברורה, השוק נגד פוזיציות לונג והנפקת מניות חדשה לוחצת על המחיר, ולכן אין כניסה.
@@ -280,21 +282,12 @@ Lessons:
 - 2026-12-09 MSTR 🌐 BELOW_TREND · screen 8 · open · price by close +1.96% · shadow (simulated): flat +0.23R
 - 2026-12-09 NAVN 🌐 BELOW_TREND · screen 8 · open · price by close -0.89% · shadow (simulated): flat -0.28R
 - 2026-12-09 HOOD BELOW_TREND · screen 8 · open · price by close +2.79% · shadow (simulated): flat +0.58R
-- 2026-12-08 T 🔥 ⚡ PASS · screen 8 · late · price by close +0.15% · shadow (simulated): flat +0.08R
-  agents: momentum NONE 2, levels NONE 3, news NONE 2, strength NONE 3, breakout NONE 4, volume NONE 5
-  - momentum: המניה מתחת לממוצע 200 יום, זה רק ריבאונד אחרי פער למטה והשוק נגד לונגים, אז זו לא המשכיות מגמה נקייה.
-  - levels: המחיר עדיין מתחת לרמת prevLow ב-22.95 אחרי מהלך מורחב, אין טווח הדוק או ריטסט נקי, והשוק נגד לונגים, לכן אין כניסה.
-  - news: אין קטליזטור חדש ספציפי ל-T, המהלך כבר קרה (פער של -4.83% ועלייה של 4.28%), והשוק נגד פוזיציות לונג, ולכן עדיף לא לסחור.
-  - strength: המניה חזקה מאוד מול SPY היום, אך היא מתחת ל-SMA200 (לא במגמת עלייה) והשוק נגד לונגים, ולכן אין כניסה.
-  - breakout: הפריצה אמיתית, אבל המחיר כבר רחוק מעל orHigh, ההתנגדות של אתמול קרובה מאוד, והשוק נגד לונגים, ולכן יחס הסיכון לתשואה גרוע ואין כניסה.
-  - volume: הנפח גבוה והמחיר עולה, אבל השוק נגד לונגים, הגאפ כמעט נסגר והיחס סיכוי/סיכון חלש (כ-1.4), אז אין ביטחון 8 הנדרש.
-  gate: T: PASS
 
 ## Last trades
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (19 runs)
+## Today's reports (20 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -762,4 +755,29 @@ LION🔥🌐: below trend (price 13.86, EMA20 13.84, VWAP 13.97)
 No stock above trend (EMA20 and VWAP). No agents were called.
 
 Data: snapshot of 509 stocks OK + 60 market-wide movers · Yahoo requests this scan: 8 · newest price 14:30 NY
+```
+
+### 14:45 NY · scan (scan-14:45)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 14:45 NY 2026-12-10 (simulated, sp500)
+📅 Earnings soon, skipped: PL🔥🌐 (reports tonight after the close)
+
+🔥 Hot movers: PL🌐 (volume x3.32, +3.91% from open, gap 1.61%), VKTX🌐 (volume x4.07, +15.44% from open, gap -0.29%), LION🌐 (volume x3.94, +3.01% from open, gap -1.03%)
+
+Screen: LION🔥🌐 9, GLW 6, CAT 6, COIN 6, AMD 5, AMAT 5, DECK 5, LIFE🌐 5, VKTX🔥🌐 5, GEV 4, CLDX🌐 4, GKOS🌐 4, HSY 3, TGT 3, STGW🌐 3, HUM🌐 3, ED 2
+
+LION🔥🌐: below trend (price 13.87, EMA20 13.85, VWAP 13.97)
+
+GLW: below trend (price 100.89, EMA20 100.91, VWAP 102.61)
+
+CAT: below trend (price 533.78, EMA20 533.92, VWAP 541.17)
+
+COIN: below trend (price 99.84, EMA20 99.66, VWAP 101.83)
+
+No stock above trend (EMA20 and VWAP). No agents were called.
+
+🎯 Near misses: GKOS🌐 (screen score 4 (needs 5))
+
+Data: snapshot of 509 stocks OK + 65 market-wide movers · Yahoo requests this scan: 11 · newest price 14:45 NY
 ```

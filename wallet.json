@@ -1176,6 +1176,19 @@
         "target": 30.9,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-10",
+        "ts": 1796931935,
+        "symbol": "GKOS",
+        "src": "global",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 256.12,
+        "stop": 248.32,
+        "target": 271.72,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {
