@@ -1340,6 +1340,19 @@
         "target": 247.37,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-11",
+        "ts": 1797012054,
+        "symbol": "VST",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 6 (needs 7)",
+        "entry": 129.22,
+        "stop": 124.8,
+        "target": 138.06,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {
