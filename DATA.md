@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-11 14:30 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-11 14:45 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -286,7 +286,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (18 runs)
+## Today's reports (19 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -758,4 +758,28 @@ Breadth: 59% of S&P stocks up today, 60% up since the open, median +0.43%
 שני הקולות נשענים על אותן עובדות (פריצת טווח הפתיחה, נפח גבוה וכותרת Citi), ולכן יש רק כ-3 ראיות נפרדות; המהלך היומי כבר גדול מ-ATR, המחיר רחוק כ-10 נקודות מעל VWAP, ה-SMA200 קרוב מעל כהתנגדות, והשוק בתיקון בתוך מגמת ירידה, כך שיחס הסיכוי לסיכון עם סטופ סביר הוא כ-1.6 בלבד, והסטופ ההדוק ב-345 נמצא בתוך הרעש.
 
 Data: snapshot of 510 stocks OK + 66 market-wide movers · Yahoo requests this scan: 20 · newest price 14:28 NY
+```
+
+### 14:45 NY · scan (scan-14:45)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 14:45 NY 2026-12-11 (simulated, sp500)
+🔥 Hot movers: ALK🌐 (volume x1.55, +5.2% from open, gap 5.56%), BIDU🌐 (volume x1.59, +2.65% from open, gap 4.34%), AVGO (volume x1.54, +6.22% from open, gap 2.32%)
+
+Screen: AVGO🔥 9, CORT🌐 8, UAL 7, DAL 7, LUV 7, NRG 7, AAL🌐 7, RYAAY🌐 7, ALK🔥🌐 7, BIDU🔥🌐 7, RCL 6, CEG 6, VST 6, LI🌐 6, APP 5, NCLH 5, ABNB 4, ACAD🌐 2
+
+AVGO🔥: above trend (price 350.7, EMA20 350.51, VWAP 341.02)
+
+CORT🌐: below trend (price 73.49, EMA20 73.65, VWAP 75.74)
+
+UAL: below trend (price 112.32, EMA20 112.65, VWAP 111.79)
+
+DAL: below trend (price 85.82, EMA20 86.21, VWAP 86.26)
+
+Market (view from 15 min ago): NEUTRAL. Intraday tape is constructive (SPY and QQQ above the opening range, near VWAP/EMA20, 59-60% of stocks up, median +0.43%, very high relative volume), but both indexes sit below their 50-day and 200-day SMAs (SPY -3.7%, QQQ -6.4% versus the 200-day) after a sharp sell-off, so this looks like a bounce within a downtrend rather than a clear green light for new longs.
+
+🔥 AVGO: PASS (verdict from the last 30 min)
+שני הקולות נשענים על אותן עובדות (פריצת טווח הפתיחה, נפח גבוה וכותרת Citi), ולכן יש רק כ-3 ראיות נפרדות; המהלך היומי כבר גדול מ-ATR, המחיר רחוק כ-10 נקודות מעל VWAP, ה-SMA200 קרוב מעל כהתנגדות, והשוק בתיקון בתוך מגמת ירידה, כך שיחס הסיכוי לסיכון עם סטופ סביר הוא כ-1.6 בלבד, והסטופ ההדוק ב-345 נמצא בתוך הרעש.
+
+Data: snapshot of 510 stocks OK + 65 market-wide movers · Yahoo requests this scan: 11 · newest price 14:45 NY
 ```
