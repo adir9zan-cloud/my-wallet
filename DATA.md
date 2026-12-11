@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-11 13:30 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-11 14:00 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -52,11 +52,14 @@ Lessons:
 - NCLH · screen score 4 (needs 5) · plan 19.43/18.81/20.68 (standard) · open
 - CEG · screen score 6 (needs 7) · plan 230.19/221.6/247.37 (standard) · open
 - VST · screen score 6 (needs 7) · plan 129.22/124.8/138.06 (standard) · open
+- HBAN 🔥 · screen score 6 (needs 7) · plan 13.14/12.84/13.74 (standard) · open
+- UAL · below trend by 0.24% · plan 112.63/109.1/119.7 (standard) · open
 - all time, screen: 51 graded, 23 would have won, 27 lost, average -0.06R
 - all time, trend: 11 graded, 3 would have won, 8 lost, average -0.23R
 - all time, agents: 5 graded, 2 would have won, 3 lost, average -0.29R
 
 ## Last 40 decisions (newest first)
+- 2026-12-11 UAL BELOW_TREND · screen 7 · midday
 - 2026-12-11 RYAAY 🌐 BELOW_TREND · screen 8 · midday
 - 2026-12-11 DAL BLOCKED · judge BUY 5 · screen 8 · midday
   agents: momentum LONG 6, levels NONE 3, news NONE 7, strength LONG 6, breakout LONG 6, volume LONG 6
@@ -269,13 +272,12 @@ Lessons:
   gate: CHWY: PASS
 - 2026-12-09 LULU 🔥 BELOW_TREND · screen 10 · midday · price by close +1.79% · shadow (simulated): flat +0.5R
 - 2026-12-09 PL 🔥 BELOW_TREND · screen 7 · midday · price by close +1.76% · shadow (simulated): flat +0.3R
-- 2026-12-09 CHWY 🔥 BELOW_TREND · screen 8 · midday · price by close -0.77% · shadow (simulated): stop -1R
 
 ## Last trades
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (16 runs)
+## Today's reports (17 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -699,4 +701,27 @@ UAL: blocked, confidence 5 (verdict from the last 30 min)
 פריצת טווח הפתיחה מעל VWAP בנפח חריג וזרז ברור של ירידת הנפט תומכים בלונג, אך שלושת הקולות נשענים על אותן עובדות, המהלך כבר מתוח והשוק בירידה ארוכת טווח, ולכן הביטחון מתון.
 
 Data: snapshot of 510 stocks OK + 67 market-wide movers · Yahoo requests this scan: 11 · newest price 13:30 NY
+```
+
+### 14:00 NY · scan (scan-14:00)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 14:00 NY 2026-12-11 (simulated, sp500)
+🔥 Hot movers: BIDU🌐 (volume x1.78, +3% from open, gap 4.34%), ALK🌐 (volume x1.73, +5.7% from open, gap 5.56%), HBAN (volume x4.1, +0.81% from open, gap -3.77%)
+
+Screen (midday: needs 7+): CORT🌐 9, RYAAY🌐 8, UAL 7, DAL 7, LUV 7, RCL 7, NRG 7, LI🌐 7, AAL🌐 7, BIDU🔥🌐 7, ALK🔥🌐 7, CEG 6, VST 6, HBAN🔥 6, APP 5, NCLH 5, ABNB 4, ACAD🌐 2
+
+CORT🌐: below trend (price 73.54, EMA20 74.13, VWAP 75.93)
+
+RYAAY🌐: below trend (price 59.71, EMA20 59.92, VWAP 59.99)
+
+UAL: below trend (price 112.63, EMA20 112.9, VWAP 111.73)
+
+DAL: below trend (price 86.36, EMA20 86.58, VWAP 86.27)
+
+No stock above trend (EMA20 and VWAP). No agents were called.
+
+🎯 Near misses: HBAN🔥 (screen score 6 (needs 7)), UAL (below trend by 0.24%)
+
+Data: snapshot of 510 stocks OK + 70 market-wide movers · Yahoo requests this scan: 11 · newest price 14:00 NY
 ```

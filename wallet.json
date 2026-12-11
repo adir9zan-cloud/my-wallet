@@ -1353,6 +1353,32 @@
         "target": 138.06,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-11",
+        "ts": 1797015651,
+        "symbol": "HBAN",
+        "src": "hot",
+        "stage": "screen",
+        "check": "screen score 6 (needs 7)",
+        "entry": 13.14,
+        "stop": 12.84,
+        "target": 13.74,
+        "plan": "standard",
+        "status": "open"
+      },
+      {
+        "date": "2026-12-11",
+        "ts": 1797015649,
+        "symbol": "UAL",
+        "src": "morning",
+        "stage": "trend",
+        "check": "below trend by 0.24%",
+        "entry": 112.63,
+        "stop": 109.1,
+        "target": 119.7,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {
