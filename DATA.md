@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-11 10:50 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-11 11:00 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -267,7 +267,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (9 runs)
+## Today's reports (10 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -509,4 +509,28 @@ LUV: blocked, confidence 5
 1 of 6 agents for it
 
 Data: snapshot of 510 stocks OK + 71 market-wide movers · Yahoo requests this scan: 19 · newest price 10:50 NY
+```
+
+### 11:00 NY · scan (scan-11:00)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 11:00 NY 2026-12-11 (simulated, sp500)
+🔥 Hot movers: ALK🌐 (volume x3.33, +7.32% from open, gap 5.56%), BIDU🌐 (volume x3.58, +2.97% from open, gap 4.34%), BIRK🌐 (volume x3.42, +6.54% from open, gap -1.56%)
+
+Screen: LUV 9, RCL 9, VST 9, LI🌐 9, UAL 8, DAL 8, AAL🌐 8, RYAAY🌐 8, ALK🔥🌐 8, BIDU🔥🌐 8, CEG 7, NRG 7, CORT🌐 7, BIRK🔥🌐 7, APP 5, NCLH 5, ABNB 4, ACAD🌐 1
+
+LUV: above trend (price 44.62, EMA20 43.97, VWAP 44.12)
+
+RCL: below trend (price 335.41, EMA20 335.72, VWAP 339.43)
+
+VST: below trend (price 129.63, EMA20 130.5, VWAP 131.44)
+
+LI🌐: below trend (price 11.49, EMA20 11.34, VWAP 11.5)
+
+Market (view from 10 min ago): NEUTRAL. Intraday action is constructive (opening-range breakout above, price above VWAP and EMA20, strong breadth with 66% of S&P stocks up and median +0.67%, high relative volume), but both SPY and QQQ remain well below their 50- and 200-day SMAs after a big selloff the prior day, so the broader trend is still damaged.
+
+LUV: blocked, confidence 5 (verdict from the last 30 min)
+פריצת טווח פתיחה מעל VWAP ו-SMA50 עם נפח חריג וזרז ענפי של ירידת נפט נותנת יחס סיכוי/סיכון של כ-2.9, אך ארבעת הקולות נשענים על אותן עובדות, המחיר כבר מתוח, השוק הרחב פגוע והזרז עלול להתהפך, ולכן הביטחון בינוני.
+
+Data: snapshot of 510 stocks OK + 69 market-wide movers · Yahoo requests this scan: 11 · newest price 11:00 NY
 ```
