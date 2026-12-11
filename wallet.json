@@ -1379,6 +1379,19 @@
         "target": 119.7,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-11",
+        "ts": 1797019255,
+        "symbol": "APP",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 445.55,
+        "stop": 424.53,
+        "target": 487.6,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {
