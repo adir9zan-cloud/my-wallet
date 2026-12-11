@@ -1314,6 +1314,19 @@
         "target": 88.81,
         "plan": "judge",
         "status": "open"
+      },
+      {
+        "date": "2026-12-11",
+        "ts": 1797007243,
+        "symbol": "NCLH",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 19.43,
+        "stop": 18.81,
+        "target": 20.68,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {

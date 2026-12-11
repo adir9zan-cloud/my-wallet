@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-11 11:20 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-11 11:40 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -49,6 +49,7 @@ Lessons:
 - AAL 🌐 · agents for it 1 (needs 2) · plan 12.97/12.7/13.33 (agent) · open
 - LI 🌐 · below trend by 0.17% · plan 11.49/11.09/12.3 (standard) · open
 - DAL · judge confidence 6 (needs 7) · plan 85.87/84.83/88.81 (judge) · open
+- NCLH · screen score 4 (needs 5) · plan 19.43/18.81/20.68 (standard) · open
 - all time, screen: 51 graded, 23 would have won, 27 lost, average -0.06R
 - all time, trend: 11 graded, 3 would have won, 8 lost, average -0.23R
 - all time, agents: 5 graded, 2 would have won, 3 lost, average -0.29R
@@ -278,7 +279,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (11 runs)
+## Today's reports (12 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -572,4 +573,29 @@ DAL: blocked, confidence 6
 🎯 Near misses: DAL (judge confidence 6 (needs 7))
 
 Data: snapshot of 510 stocks OK + 69 market-wide movers · Yahoo requests this scan: 20 · newest price 11:20 NY
+```
+
+### 11:40 NY · scan (scan-11:40)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 11:40 NY 2026-12-11 (simulated, sp500)
+🔥 Hot movers: ALK🌐 (volume x2.85, +6.65% from open, gap 5.56%), BIDU🌐 (volume x2.85, +3.6% from open, gap 4.34%), HBAN (volume x5.57, +1.27% from open, gap -3.77%)
+
+Screen: UAL 8, DAL 8, LUV 8, VST 8, CORT🌐 8, LI🌐 8, AAL🌐 8, RYAAY🌐 8, ALK🔥🌐 8, BIDU🔥🌐 8, HBAN🔥 7, RCL 6, CEG 6, NRG 6, APP 5, ABNB 5, NCLH 4, ACAD🌐 3
+
+UAL: above trend (price 112.83, EMA20 111.65, VWAP 111.14)
+
+DAL: above trend (price 86.24, EMA20 85.45, VWAP 85.18)
+
+Market (view from 20 min ago): NEUTRAL. Intraday tape is constructive (SPY and QQQ above opening-range highs and EMA20, 69% of stocks up, 22% up more than 2% versus 6% down more than 2%, QQQ relVol 8.4), but both indices sit below their 50- and 200-day SMAs after a big Thursday selloff and SPY is still below VWAP, so the broader trend is down and longs should be selective.
+
+UAL: blocked, confidence 5 (verdict from the last 30 min)
+שלוש ההצבעות נשענות על אותן ראיות (פריצת טווח פתיחה מעל VWAP, נפח חריג של פי 3.55, וזרז ירידת הנפט), כלומר שלוש ראיות נפרדות בלבד, ולכן עסקת לונג מוצדקת בביטחון מתון בלבד ועם יעד שמרני, כי המניה כבר עלתה כ-2.2 ATR מהסגירה הקודמת, השוק הרחב במגמת ירידה, והזרז הגאופוליטי שביר.
+
+DAL: blocked, confidence 6 (verdict from the last 30 min)
+חמשת הקולות נשענים על אותן ארבע ראיות נפרדות: מגמה מעל SMA50 ו-SMA200, פריצת טווח הפתיחה מעל VWAP, נפח יחסי 2.78, וזרז ירידת הנפט שמסביר גם את החוזק מול SPY. המחיר רק 0.8% מעל VWAP ולכן אינו מתוח מדי, והסטופ מתחת ל-84.83 נותן יחס סיכוי/סיכון של כ-2.8. מנגד, השוק הרחב במגמת ירידה והזרז גיאופוליטי ועלול להתהפך, ולכן הביטחון בינוני.
+
+🎯 Near misses: NCLH (screen score 4 (needs 5))
+
+Data: snapshot of 510 stocks OK + 68 market-wide movers · Yahoo requests this scan: 10 · newest price 11:40 NY
 ```
