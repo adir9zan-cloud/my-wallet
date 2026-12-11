@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-11 13:00 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-11 13:30 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -57,6 +57,7 @@ Lessons:
 - all time, agents: 5 graded, 2 would have won, 3 lost, average -0.29R
 
 ## Last 40 decisions (newest first)
+- 2026-12-11 RYAAY 🌐 BELOW_TREND · screen 8 · midday
 - 2026-12-11 DAL BLOCKED · judge BUY 5 · screen 8 · midday
   agents: momentum LONG 6, levels NONE 3, news NONE 7, strength LONG 6, breakout LONG 6, volume LONG 6
   - momentum: המניה בטרנד עולה ברור מעל ממוצעי 50 ו-200, שומרת על הגאפ ועל VWAP בנפח גבוה, ולכן יש המשכיות מגמה ללונג.
@@ -269,22 +270,12 @@ Lessons:
 - 2026-12-09 LULU 🔥 BELOW_TREND · screen 10 · midday · price by close +1.79% · shadow (simulated): flat +0.5R
 - 2026-12-09 PL 🔥 BELOW_TREND · screen 7 · midday · price by close +1.76% · shadow (simulated): flat +0.3R
 - 2026-12-09 CHWY 🔥 BELOW_TREND · screen 8 · midday · price by close -0.77% · shadow (simulated): stop -1R
-- 2026-12-09 NU 🔥 PASS · judge PASS 6 · screen 9 · midday · price by close +0.04% · shadow (simulated): stop -1R
-  agents: momentum NONE 7, levels NONE 3, news NONE 6, strength NONE 7, breakout LONG 6, volume LONG 6
-  - momentum: המניה מתחת לממוצעים של 50 ו-200 יום, ולכן אין מגמת עלייה ברורה, והעלייה היום היא גאפ על חדשות ולא המשך מגמה.
-  - levels: המחיר כבר אחרי הפריצה מעל טווח הפתיחה ונמצא ממש מתחת להתנגדות ב-SMA50 (13.14), אז יחס הסיכוי-סיכון חלש ואין כניסה נקייה.
-  - news: הקטליזטור, תוכנית הרכישה העצמית של 2 מיליארד דולר, כבר תומחר: הפער והמהלך כבר גדולים והמחיר קרוב לממוצעים הנעים שמעליו, ולכן אין יתרון נקי לכניסה.
-  - strength: המניה חזקה בהרבה מ-SPY היום, אבל היא עדיין מתחת לממוצעים ה-50 וה-200 ולכן אין מגמת עלייה, והזינוק נובע מחדשות חד-פעמיות.
-  - breakout: המחיר פרץ מעל טווח הפתיחה (12.97) אחרי 44 נרות, מעל VWAP ועם נפח גבוה וחדשות חיוביות, אז יש כניסה ארוכה עם סטop צמוד, אבל SMA50 קרוב כהתנגדות.
-  - volume: נפח חריג כפול עם מחיר שעולה באותו כיוון, פריצת טווח הפתיחה וקטליסט של באיבק מצדיקים לונג, כשהיעד הוא SMA200 בנקודה 13.77.
-  judge: שתי ההצבעות נשענות על אותו קטליסט של הבאיבק ועל אותה פריצת טווח פתיחה עם נפח, כך שזו בעצם ראיה אחת או שתיים בלבד, והכניסה היא רדיפה אחרי מהלך: התנגדות SMA50 נמצאת במרחק 0.12 בלבד מול סטופ הגיוני של כ-0.5, בתוך מגמת ירידה מתחת ל-SMA200, בשוק ניטרלי ולפני העלאת ריבית צפויה של הפד.
-  gate: NU: PASS
 
 ## Last trades
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (15 runs)
+## Today's reports (16 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -684,4 +675,28 @@ DAL: blocked, confidence 5
 🎯 Near misses: VST (screen score 6 (needs 7))
 
 Data: snapshot of 510 stocks OK + 67 market-wide movers · Yahoo requests this scan: 20 · newest price 13:00 NY
+```
+
+### 13:30 NY · scan (scan-13:30)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 13:30 NY 2026-12-11 (simulated, sp500)
+🔥 Hot movers: BIRK🌐 (volume x2.06, +5.85% from open, gap -1.56%), BIDU🌐 (volume x1.9, +3.07% from open, gap 4.34%), ALK🌐 (volume x1.86, +5.83% from open, gap 5.56%)
+
+Screen (midday: needs 7+): CORT🌐 9, UAL 8, RCL 8, RYAAY🌐 8, DAL 7, LUV 7, VST 7, NRG 7, LI🌐 7, AAL🌐 7, BIRK🔥🌐 7, BIDU🔥🌐 7, ALK🔥🌐 7, CEG 6, APP 5, NCLH 5, ABNB 4, ACAD🌐 2
+
+CORT🌐: below trend (price 74.46, EMA20 74.35, VWAP 76)
+
+UAL: above trend (price 113, EMA20 112.93, VWAP 111.64)
+
+RCL: below trend (price 331.97, EMA20 332.96, VWAP 334.53)
+
+RYAAY🌐: below trend (price 59.68, EMA20 60.14, VWAP 60.02)
+
+Market (view from 30 min ago): NEUTRAL. Intraday strength is real (SPY and QQQ above VWAP, EMA20 and the opening range, with 66% of stocks up and a 0.75% median gain on heavy relative volume), but both indexes remain below their 50- and 200-day SMAs (SPY -3.5%, QQQ -6.2% vs the 200-day) after a roughly 10% drawdown, so this looks like a bounce within a downtrend rather than a clean backdrop for new longs.
+
+UAL: blocked, confidence 5 (verdict from the last 30 min)
+פריצת טווח הפתיחה מעל VWAP בנפח חריג וזרז ברור של ירידת הנפט תומכים בלונג, אך שלושת הקולות נשענים על אותן עובדות, המהלך כבר מתוח והשוק בירידה ארוכת טווח, ולכן הביטחון מתון.
+
+Data: snapshot of 510 stocks OK + 67 market-wide movers · Yahoo requests this scan: 11 · newest price 13:30 NY
 ```
