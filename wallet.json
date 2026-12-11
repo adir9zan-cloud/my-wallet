@@ -160,6 +160,11 @@
       "date": "2026-12-10",
       "equity": 9990.9,
       "spy": 705.11
+    },
+    {
+      "date": "2026-12-11",
+      "equity": 9990.9,
+      "spy": 706
     }
   ],
   "proposals": {},
@@ -1248,7 +1253,10 @@
         "stop": 94.65,
         "target": 105.94,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": -0.42,
+        "at": 1797022236
       },
       {
         "date": "2026-12-11",
@@ -1261,7 +1269,10 @@
         "stop": 42.9,
         "target": 45.25,
         "plan": "agent",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": 0.62,
+        "at": 1797022238
       },
       {
         "date": "2026-12-11",
@@ -1274,7 +1285,10 @@
         "stop": 183.92,
         "target": 196.55,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": 0.23,
+        "at": 1797022236
       },
       {
         "date": "2026-12-11",
@@ -1287,7 +1301,10 @@
         "stop": 12.7,
         "target": 13.33,
         "plan": "agent",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": -0.17,
+        "at": 1797022237
       },
       {
         "date": "2026-12-11",
@@ -1300,7 +1317,10 @@
         "stop": 11.09,
         "target": 12.3,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": -0.01,
+        "at": 1797022226
       },
       {
         "date": "2026-12-11",
@@ -1313,7 +1333,10 @@
         "stop": 84.83,
         "target": 88.81,
         "plan": "judge",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": -0.41,
+        "at": 1797022235
       },
       {
         "date": "2026-12-11",
@@ -1326,7 +1349,10 @@
         "stop": 18.81,
         "target": 20.68,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": -0.45,
+        "at": 1797022235
       },
       {
         "date": "2026-12-11",
@@ -1339,7 +1365,10 @@
         "stop": 221.6,
         "target": 247.37,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": -0.34,
+        "at": 1797022237
       },
       {
         "date": "2026-12-11",
@@ -1352,7 +1381,10 @@
         "stop": 124.8,
         "target": 138.06,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": -0.76,
+        "at": 1797022239
       },
       {
         "date": "2026-12-11",
@@ -1365,7 +1397,10 @@
         "stop": 12.84,
         "target": 13.74,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "stop",
+        "r": -1,
+        "at": 1797017100
       },
       {
         "date": "2026-12-11",
@@ -1378,7 +1413,10 @@
         "stop": 109.1,
         "target": 119.7,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": -0.04,
+        "at": 1797022234
       },
       {
         "date": "2026-12-11",
@@ -1391,27 +1429,36 @@
         "stop": 424.53,
         "target": 487.6,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": -0.01,
+        "at": 1797022239
       }
     ],
     "totals": {
       "screen": {
-        "n": 51,
-        "won": 23,
-        "lost": 27,
-        "sumR": -3.2
+        "n": 58,
+        "won": 24,
+        "lost": 33,
+        "sumR": -5.95
       },
       "trend": {
-        "n": 11,
+        "n": 13,
         "won": 3,
-        "lost": 8,
-        "sumR": -2.58
+        "lost": 10,
+        "sumR": -2.63
       },
       "agents": {
-        "n": 5,
-        "won": 2,
-        "lost": 3,
-        "sumR": -1.47
+        "n": 7,
+        "won": 3,
+        "lost": 4,
+        "sumR": -1.02
+      },
+      "judge": {
+        "n": 1,
+        "won": 0,
+        "lost": 1,
+        "sumR": -0.41
       }
     }
   }
