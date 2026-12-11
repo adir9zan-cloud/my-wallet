@@ -1,12 +1,116 @@
 {
   "date": "2026-12-11",
   "slotsDone": [
-    "premarket"
+    "premarket",
+    "scan-09:40"
   ],
-  "aiCalls": 1,
+  "aiCalls": 8,
   "aiLimitHits": 0,
-  "market": null,
-  "memory": {},
+  "market": {
+    "stance": "NEUTRAL",
+    "reason": "SPY and QQQ trade below both their 50- and 200-day SMAs (4-8% under the 200-day) in a downtrend after a prior sharp drop, but breadth is decent (63% of stocks up, median +0.33%, more +2% movers than -2%) and price sits near VWAP/EMA20 with flat action, so longs are selective rather than broadly supported or ruled out.",
+    "ts": 1797000043,
+    "breadth": {
+      "stocks": 503,
+      "upTodayPct": 63,
+      "upSinceOpenPct": 36,
+      "medianChangePct": 0.33,
+      "downMoreThan2Pct": 6,
+      "upMoreThan2Pct": 9
+    }
+  },
+  "memory": {
+    "LUV": {
+      "ts": 1797000043,
+      "price": 43.66,
+      "decision": {
+        "action": "PASS",
+        "reason": "1 of 6 agents for it",
+        "agents": [
+          "volume"
+        ],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "המחיר מתחת לממוצע 50 והמגמה לא ברורה, והעלייה נובעת מגאפ חדשותי (נפט) ולא מהמשך מגמה, ולכן אין כניסה.",
+              "evidence": [
+                "Price 43.53 is below the SMA50 of 43.69, so it is not above both averages",
+                "Only 1.24% above the SMA200 (43), and the 52-week high of 55.11 is far away, so there is no establis",
+                "The 4.79% gap came from an oil-price and news catalyst, and the intraday move since the open is only"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "המחיר נתקע מתחת ל-sma50 (43.69), הפער כבר מתוח ואין טווח צר לפני פריצה, והיחס סיכוי/סיכון עד ההתנגדות גרוע, לכן עדיף לא להיכנס.",
+              "evidence": [
+                "Price 43.53 is above prevHigh 42.99 and VWAP 43.38, but below sma50 43.69",
+                "Gap up 4.79% on relVol 4.06 is already extended, with no tight range before the break",
+                "Stop just under the level (42.9) risks 0.63 to reach sma50 at 43.69, only 0.16 away"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 6,
+              "why": "הקטליסט (ירידת מחירי הנפט והסכם הטימסטרס) כבר תומחר בגאפ של כמעט 5%, ולכן אין יתרון ברור לכניסה כעת.",
+              "evidence": [
+                "The oil-price drop and the Teamsters contract extension are the only relevant headlines, and the sto",
+                "relVol is 4.06 and price is 43.53, above VWAP 43.38, but the catalyst looks largely priced in",
+                "Price is only 1.24% above sma200 and just below sma50 (43.69), so there is little room before resist"
+              ]
+            },
+            "strength": {
+              "action": "LONG",
+              "vote": false,
+              "confidence": 5,
+              "why": "המניה מנצחת בבירור את SPY (+3.41%) עם נפח חריג ומעל ממוצע 200, אך המגמה גבולית כי המחיר עדיין מתחת ל-SMA50, ולכן ביטחון בינוני.",
+              "evidence": [
+                "vsSpyPct +3.41: clearly beats SPY today",
+                "Price 43.53 is 1.24% above SMA200 (43), and above EMA20 41.62 and VWAP 43.38",
+                "relVol 4.06 with a gap up of 4.79% on oil-drop airline news"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 9,
+              "why": "טווח הפתיחה עדיין לא הושלם ואין פריצה מאושרת, ולכן אין עסקה.",
+              "evidence": [
+                "orBreak is null",
+                "orHigh and orLow are null",
+                "barsSinceOpen is 3, below the required 8, so the opening range is not complete"
+              ]
+            },
+            "volume": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 6,
+              "why": "נפח חריג פי 4 עם עלייה במחיר מעל הפתיחה וה-VWAP ופער חיובי תומכים בלונג, אך ממוצע 50 קרוב מעל ולכן הביטחון בינוני.",
+              "evidence": [
+                "relVol 4.06 with price up 1.48% since the open, so volume and price move together",
+                "Gap up 4.79% and price held above the open (42.9) and above the previous high (42.99)",
+                "Price 43.53 is above VWAP 43.38 and above the 200-day SMA (43)"
+              ]
+            }
+          },
+          "support": 1,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
+    }
+  },
   "dayStartEquity": 9990.9,
-  "halted": false
+  "halted": false,
+  "mark": {
+    "ts": 1797000044,
+    "equity": 9990.9,
+    "dayPct": 0
+  }
 }

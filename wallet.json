@@ -1236,6 +1236,32 @@
         "result": "flat",
         "r": -0.05,
         "at": 1796935802
+      },
+      {
+        "date": "2026-12-11",
+        "ts": 1797000043,
+        "symbol": "NRG",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 98.41,
+        "stop": 94.65,
+        "target": 105.94,
+        "plan": "standard",
+        "status": "open"
+      },
+      {
+        "date": "2026-12-11",
+        "ts": 1797000038,
+        "symbol": "LUV",
+        "src": "morning",
+        "stage": "agents",
+        "check": "agents for it 1 (needs 2)",
+        "entry": 43.53,
+        "stop": 42.9,
+        "target": 45.25,
+        "plan": "agent",
+        "status": "open"
       }
     ],
     "totals": {

@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-11 09:00 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-11 09:40 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1
 This week: -0.09% · SPY -4.62%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: 0/8 trades · 1 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 8 AI calls
 
 ## Open positions (0)
 none
@@ -43,11 +43,25 @@ Lessons:
 - Exits (42 real + simulated trades): as planned average -0.3R, stop to entry at +1R average -0.28R
 
 ## Near misses (information only, they never change a threshold)
+- NRG · screen score 4 (needs 5) · plan 98.41/94.65/105.94 (standard) · open
+- LUV · agents for it 1 (needs 2) · plan 43.53/42.9/45.25 (agent) · open
 - all time, screen: 51 graded, 23 would have won, 27 lost, average -0.06R
 - all time, trend: 11 graded, 3 would have won, 8 lost, average -0.23R
 - all time, agents: 5 graded, 2 would have won, 3 lost, average -0.29R
 
 ## Last 40 decisions (newest first)
+- 2026-12-11 LUV PASS · screen 10 · open
+  agents: momentum NONE 3, levels NONE 3, news NONE 6, strength LONG 5, breakout NONE 9, volume LONG 6
+  - momentum: המחיר מתחת לממוצע 50 והמגמה לא ברורה, והעלייה נובעת מגאפ חדשותי (נפט) ולא מהמשך מגמה, ולכן אין כניסה.
+  - levels: המחיר נתקע מתחת ל-sma50 (43.69), הפער כבר מתוח ואין טווח צר לפני פריצה, והיחס סיכוי/סיכון עד ההתנגדות גרוע, לכן עדיף לא להיכנס.
+  - news: הקטליסט (ירידת מחירי הנפט והסכם הטימסטרס) כבר תומחר בגאפ של כמעט 5%, ולכן אין יתרון ברור לכניסה כעת.
+  - strength: המניה מנצחת בבירור את SPY (+3.41%) עם נפח חריג ומעל ממוצע 200, אך המגמה גבולית כי המחיר עדיין מתחת ל-SMA50, ולכן ביטחון בינוני.
+  - breakout: טווח הפתיחה עדיין לא הושלם ואין פריצה מאושרת, ולכן אין עסקה.
+  - volume: נפח חריג פי 4 עם עלייה במחיר מעל הפתיחה וה-VWAP ופער חיובי תומכים בלונג, אך ממוצע 50 קרוב מעל ולכן הביטחון בינוני.
+  gate: LUV: PASS
+- 2026-12-11 VST BELOW_TREND · screen 9 · open
+- 2026-12-11 DAL BELOW_TREND · screen 9 · open
+- 2026-12-11 CORT 🌐 BELOW_TREND · screen 10 · open
 - 2026-12-10 COIN BELOW_TREND · screen 6 · late · price by close +1.23% · shadow (simulated): flat +0.2R
 - 2026-12-10 CLDX 🌐 ⚡ PASS · screen 7 · midday · price by close -2.87% · shadow (simulated): stop -1R
   agents: momentum NONE 2, levels NONE 3, news NONE 2, strength NONE 3, breakout NONE 0, volume NONE 3
@@ -258,24 +272,12 @@ Lessons:
   - breakout: טווח הפתיחה עדיין לא הושלם ואין פריצה מעליו, ולכן אין תנאי כניסה ללונג.
   - volume: הנפח היחסי 1.35 אינו חריג מספיק כדי לאשר את התנועה, והמניה בטרנד ירידה חזק מתחת ל-SMA50 ו-SMA200, ולכן אין אות כניסה.
   gate: COIN: PASS
-- 2026-12-09 MP 🔥 PASS · screen 10 · open · price by close -3.43% · shadow (simulated): stop -1R
-  agents: momentum NONE 8, levels NONE 3, news NONE 7, strength NONE 7, breakout NONE 9, volume NONE 3
-  - momentum: המניה מתחת לממוצע 200 ביום ב-23.7% במגמת ירידה ארוכה, והעלייה היום היא רק ריבאונד ולא המשך מגמה עולה, ולכן אין כניסה.
-  - levels: המחיר כבר התרחק מעל הרמה 37.95 ונתקע בהתנגדות של ה-SMA50 בתוך מגמה שלילית, ולכן אין כניסה נקייה עם סטופ קרוב לרמה.
-  - news: הכותרות הן רק רעש כללי על מניות אדמות נדירות ללא קטליזטור חדש, המניה כבר עלתה כ-6.7% היום, והדוחות רחוקים, ולכן אין עסקה.
-  - strength: המניה מכה את SPY בבירור היום, אבל היא נמצאת 23.67% מתחת ל-SMA200 במגמת ירידה, ולכן אין תנאי מגמה עולה ל-LONG.
-  - breakout: אין עסקה: טווח הפתיחה עוד לא הושלם, אין פריצה מאומתת ועברו רק 3 נרות במקום 8 לפחות.
-  - volume: הנפח היחסי חלש יחסית (1.51), המחיר נתקל בהתנגדות ב-SMA50 ובמגמת ירידה כללית, ולכן אין אות חזק מספיק לכניסה.
-  gate: MP: PASS
-- 2026-12-09 MSTR 🌐 BELOW_TREND · screen 8 · open · price by close +1.96% · shadow (simulated): flat +0.23R
-- 2026-12-09 NAVN 🌐 BELOW_TREND · screen 8 · open · price by close -0.89% · shadow (simulated): flat -0.28R
-- 2026-12-09 HOOD BELOW_TREND · screen 8 · open · price by close +2.79% · shadow (simulated): flat +0.58R
 
 ## Last trades
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (1 runs)
+## Today's reports (2 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -304,4 +306,31 @@ ACAD (ACADIA Pharmaceuticals Inc.): premarket +5.56% · Acadia Pharmaceuticals A
 LI (Li Auto Inc.): premarket +5.45% · Can NIO's New Product Pipeline Sustain Its Growth Momentum?
 AAL (American Airlines Group, Inc.): premarket +5.41% · US Airline Shares Rise as Brent and WTI Crude Prices Fall More Than 5% Amid Middle East De
 RYAAY (Ryanair Holdings plc): premarket +5.29% · Auto & Transport Roundup: Market Talk
+```
+
+### 09:40 NY · scan (scan-09:40)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 09:40 NY 2026-12-11 (simulated, sp500)
+🔥 Hot movers: BIDU🌐 (volume x5.59, +1.88% from open, gap 4.34%), DNTH🌐 (volume x4.61, +3.44% from open, gap 0.44%), BILI🌐 (volume x4.09, +1.8% from open, gap 3.24%)
+
+Screen: LUV 10, CORT🌐 10, DAL 9, VST 9, LI🌐 9, UAL 8, AAL🌐 8, BIDU🔥🌐 8, BILI🔥🌐 8, APP 7, RCL 7, NCLH 7, CEG 6, RYAAY🌐 6, DNTH🔥🌐 6, NRG 4, ABNB 3, ACAD🌐 2
+
+LUV: above trend (price 43.66, EMA20 41.62, VWAP 43.38)
+
+CORT🌐: below trend (price 73.61, EMA20 71.01, VWAP 77.81)
+
+DAL: below trend (price 83.67, EMA20 81.37, VWAP 83.97)
+
+VST: below trend (price 132.3, EMA20 132.16, VWAP 133.74)
+
+Market: NEUTRAL. SPY and QQQ trade below both their 50- and 200-day SMAs (4-8% under the 200-day) in a downtrend after a prior sharp drop, but breadth is decent (63% of stocks up, median +0.33%, more +2% movers than -2%) and price sits near VWAP/EMA20 with flat action, so longs are selective rather than broadly supported or ruled out.
+Breadth: 63% of S&P stocks up today, 36% up since the open, median +0.33%
+
+LUV: PASS
+1 of 6 agents for it
+
+🎯 Near misses: NRG (screen score 4 (needs 5)), LUV (agents for it 1 (needs 2))
+
+Data: snapshot of 510 stocks OK + 55 market-wide movers · Yahoo requests this scan: 42 · newest price 09:40 NY
 ```
