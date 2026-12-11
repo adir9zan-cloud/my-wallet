@@ -8,115 +8,118 @@
     "scan-10:10",
     "scan-10:20",
     "scan-10:30",
-    "scan-10:40"
+    "scan-10:40",
+    "scan-10:50"
   ],
-  "aiCalls": 45,
+  "aiCalls": 54,
   "aiLimitHits": 0,
   "market": {
     "stance": "NEUTRAL",
-    "reason": "Intraday breadth is decent (59% of stocks up, median +0.28%, more >2% gainers than losers) but SPY and QQQ remain 4-7% below their falling 200-day SMAs, sit inside the opening range near VWAP, and show only modest relative volume, so the longer-term trend is bearish while today's tape is merely mildly positive.",
-    "ts": 1797001851,
+    "reason": "Intraday action is constructive (opening-range breakout above, price above VWAP and EMA20, strong breadth with 66% of S&P stocks up and median +0.67%, high relative volume), but both SPY and QQQ remain well below their 50- and 200-day SMAs after a big selloff the prior day, so the broader trend is still damaged.",
+    "ts": 1797004243,
     "breadth": {
       "stocks": 503,
-      "upTodayPct": 59,
-      "upSinceOpenPct": 61,
-      "medianChangePct": 0.28,
-      "downMoreThan2Pct": 9,
-      "upMoreThan2Pct": 14
+      "upTodayPct": 66,
+      "upSinceOpenPct": 72,
+      "medianChangePct": 0.67,
+      "downMoreThan2Pct": 8,
+      "upMoreThan2Pct": 20
     }
   },
   "memory": {
     "LUV": {
-      "ts": 1797001851,
-      "price": 44.16,
+      "ts": 1797004243,
+      "price": 44.67,
       "decision": {
-        "action": "PASS",
-        "confidence": 4,
-        "entry": 44.16,
-        "stop": 43.2,
-        "target": 46,
+        "action": "BUY",
+        "confidence": 5,
+        "entry": 44.67,
+        "stop": 44.08,
+        "target": 46.39,
         "independent": 3,
-        "reason": "יש שלוש ראיות נפרדות בלבד: חוזק יחסי בנפח חריג, מגמה מעל הממוצעים וה-VWAP, וקטליזטור ירידת הנפט. הכניסה ב-44.16 היא ממש מתחת לגבול העליון של טווח הפתיחה (44.20), בלי פריצה, אחרי מהלך של כ-1.9 ATR מסגירת אתמול, בשוק ניטרלי עם מגמה ארוכה שלילית, ולכן עדיף להמתין לפריצה מאושרת מעל 44.20 במקום לרדוף אחרי המחיר.",
+        "reason": "פריצת טווח פתיחה מעל VWAP ו-SMA50 עם נפח חריג וזרז ענפי של ירידת נפט נותנת יחס סיכוי/סיכון של כ-2.9, אך ארבעת הקולות נשענים על אותן עובדות, המחיר כבר מתוח, השוק הרחב פגוע והזרז עלול להתהפך, ולכן הביטחון בינוני.",
         "agents": [
+          "levels",
           "strength",
+          "breakout",
           "volume"
         ],
         "votes": {
           "agents": {
             "momentum": {
-              "action": "NONE",
+              "action": "LONG",
               "vote": false,
-              "confidence": 4,
-              "why": "המניה מעל הממוצעים אך רק בקושי, עדיין בתוך טווח הפתיחה ללא פריצה, והעלייה נובעת מגאפ חדשותי ולא מטרנד מבוסס, ולכן אין כניסה כרגע.",
+              "confidence": 5,
+              "why": "המחיר מעל כל הממוצעים וה-VWAP, פרץ את טווח הפתיחה בנפח גבוה והמגמה נמשכת, אבל זו חזרה טרייה מעל הממוצעים אחרי פער ולכן הביטחון בינוני.",
               "evidence": [
-                "Price 44.16 is above SMA50 43.69 and SMA200 43, but only by about 1% and 2.7%, so the trend is not c",
-                "Price is inside the opening range (high 44.2, low 42.65), with no breakout",
-                "Price is 44.16 against a 52-week high of 55.11, still far from highs"
+                "Price 44.67 is above the SMA50 (43.69), SMA200 (43), EMA20 (43.82) and VWAP (44.08)",
+                "Opening range broken to the upside (OR high 44.2), up 4.15% since the open",
+                "Relative volume 3.65 and +3.6% vs SPY, so the move is not just market beta"
               ]
             },
             "levels": {
-              "action": "NONE",
-              "vote": false,
+              "action": "LONG",
+              "vote": true,
               "confidence": 6,
-              "why": "המחיר עדיין בתוך טווח הפתיחה אחרי גאפ גדול, אין טווח הדוק או ריטסט נקי לרמה, ולכן אין כניסה טובה כרגע.",
+              "why": "פריצה מעל טווח הפתיחה 44.2 ומעל VWAP ו-sma50 עם נפח גבוה, סטופ צמוד מתחת לרמה ויחס סיכוי/סיכון של כ-3 ל-1, אבל המניה כבר עלתה 4% ולכן הביטחון בינוני.",
               "evidence": [
-                "Price 44.16 is above prevHigh 42.99, sma50 43.69 and vwap 43.71, but the break of prevHigh came on t",
-                "Price is still inside the opening range (orHigh 44.2, orLow 42.65) and has not broken out",
-                "Already up 2.96% on the day with a 4.76% gap; entering here is chasing, 0.47 above sma50 and no rete"
+                "Price 44.67 is above the opening range high 44.2 (orBreak above), and above prevHigh 42.99 and sma50",
+                "Price is above VWAP 44.08 and ema20 43.82, with relVol 3.65 and +3.6% vs SPY",
+                "Gap above prevHigh held: the open at 42.89 was never lost, so the level acted as support"
               ]
             },
             "news": {
               "action": "NONE",
               "vote": false,
-              "confidence": 6,
-              "why": "הידיעות על ירידת מחירי הנפט והארכת החוזה כבר באו לידי ביטוי בפער ובתנועה החדים במחיר, ולכן אין קטליזטור חדש שלא תומחר.",
+              "confidence": 7,
+              "why": "הקטליזטור (ירידת מחירי הנפט) כבר תומחר בגאפ של 4.76% ובתנועה של 4.15%, ולכן אין יתרון בכניסה מאוחרת.",
               "evidence": [
-                "The oil-price drop and the airline rally are already priced in: gap of 4.76% and move of 2.96%, with",
-                "The Teamsters tentative contract extension is minor news, and the next earnings report is 2027-01-27",
-                "Price is 44.16, inside the opening range (high 44.2) and above VWAP at 43.71, so there is no breakou"
+                "The only relevant catalyst is oil falling on easing Middle East tensions, which lifted airline stock",
+                "LUV already gapped up 4.76% and moved 4.15% with relVol 3.65, so the catalyst is priced in",
+                "Price 44.67 is above VWAP 44.08 and above the opening range, so chasing offers a poor risk/reward"
               ]
             },
             "strength": {
               "action": "LONG",
               "vote": true,
               "confidence": 6,
-              "why": "המניה מכה את SPY בבירור (+2.82%) בנפח חריג, נסחרת מעל SMA200, SMA50 ו-VWAP, ויש רוח גבית מירידת מחירי הנפט, ולכן LONG.",
+              "why": "המניה מנצחת בבירור את ה-SPY, פרצה מעל טווח הפתיחה ונמצאת מעל ממוצע 200 עם נפח גבוה, ולכן LONG.",
               "evidence": [
-                "vsSpyPct +2.82: clearly beats SPY today",
-                "movePct +2.96 with relVol 3.97 (heavy volume)",
-                "Price 44.16 is above SMA200 (+2.7%), SMA50 43.69, EMA20 42.73 and VWAP 43.71"
+                "vsSpyPct +3.6 – strongly beats SPY today",
+                "movePct +4.15 with relVol 3.65",
+                "Price 44.67 above SMA200 43 (+3.88%) and SMA50 43.69"
               ]
             },
             "breakout": {
-              "action": "NONE",
-              "vote": false,
-              "confidence": 8,
-              "why": "המחיר עדיין בתוך טווח הפתיחה (44.16 מתחת ל-44.2) ואין פריצה מעל, ולכן אין כניסה ל-LONG.",
+              "action": "LONG",
+              "vote": true,
+              "confidence": 7,
+              "why": "המחיר פרץ מעל גבוה טווח הפתיחה אחרי 17 נרות, עם נפח חריג ומעל VWAP וכל הממוצעים, והסטופ הדוק מתחת ל-orHigh.",
               "evidence": [
-                "orBreak is \"inside\", not \"above\"",
-                "price 44.16 is below orHigh 44.2",
-                "barsSinceOpen 9 meets the minimum of 8, but the breakout condition is not met"
+                "orBreak is above: price 44.67 is over orHigh 44.2, and barsSinceOpen is 17 (at least 8)",
+                "Price is above VWAP 44.08, EMA20 43.82, SMA50 43.69 and SMA200 43",
+                "relVol is 3.65 and vsSpyPct is +3.6, with airlines rising as oil falls"
               ]
             },
             "volume": {
               "action": "LONG",
               "vote": true,
               "confidence": 6,
-              "why": "וולום יחסי גבוה כמעט פי 4 יחד עם תנועה מעלה מהפתיחה, מעל VWAP וממוצעים, ולכן יש תמיכה בלונג עם סטופ הדוק.",
+              "why": "בעקבות ירידת מחירי הנפט המניה פרצה למעלה עם נפח חריג פי 3.65 ותנועה באותו כיוון, מעל VWAP וטווח הפתיחה, ולכן יש תמיכה בלונג.",
               "evidence": [
-                "relVol 3.97 with price up 2.96% since open",
-                "Gap up 4.76% held, price 44.16 above open 42.89 and VWAP 43.71",
-                "Above SMA50 43.69, SMA200 43 and EMA20 42.73"
+                "relVol 3.65 with price up 4.15% since open, same direction",
+                "Gap up 4.76% and held, price 44.67 above open 42.89",
+                "Opening range break above orHigh 44.2"
               ]
             }
           },
-          "support": 2,
+          "support": 4,
           "needed": 2,
-          "bear": "**Bear case:** The move is already spent. LUV gapped up 4.8% and has run about 3% (~1.7 ATR) on a news-driven oil drop, yet it's still *inside* the opening range (high 44.20), so entry at 44.16 is buying right at resistance with no breakout. Price sits above VWAP (43.71) and well above its prior high (42.99), so any fade has a lot of air below. Overhead is the 50-day SMA (43.69), which is basically a coin flip with the price. Oil headlines are reversible, and relVol of 3.97 at this point suggests a crowded chase. Risk/reward is poor: a gap-fill toward 42.7–43.7 is likely.",
+          "bear": "**Bear case:** This is a news-driven gap that's already largely priced in. LUV is up 4.15% on an oil-plunge headline, and the entry at 44.67 is stretched, about 0.6 above VWAP (44.08) and roughly 2.6 ATR-adjusted pops from the prior close. Only ~0.5 sits above the opening-range high (44.2), leaving little room before resistance near 52-week-high-driven supply. Oil moves on Middle East \"easing\" headlines reverse quickly; if crude bounces, airlines give back the gap fast. The stop must sit near VWAP or the OR high, so risk (~0.6-0.9) is small but gap-fill risk toward 42.99 is large. Chasing at t",
           "judge": {
-            "action": "PASS",
-            "confidence": 4,
-            "reason": "יש שלוש ראיות נפרדות בלבד: חוזק יחסי בנפח חריג, מגמה מעל הממוצעים וה-VWAP, וקטליזטור ירידת הנפט. הכניסה ב-44.16 היא ממש מתחת לגבול העליון של טווח הפתיחה (44.20), בלי פריצה, אחרי מהלך של כ-1.9 ATR מסגירת אתמול, בשוק ניטרלי עם מגמה ארוכה שלילית, ולכן עדיף להמתין לפריצה מאושרת מעל 44.20 במקום לרדוף אחרי המחיר."
+            "action": "BUY",
+            "confidence": 5,
+            "reason": "פריצת טווח פתיחה מעל VWAP ו-SMA50 עם נפח חריג וזרז ענפי של ירידת נפט נותנת יחס סיכוי/סיכון של כ-2.9, אך ארבעת הקולות נשענים על אותן עובדות, המחיר כבר מתוח, השוק הרחב פגוע והזרז עלול להתהפך, ולכן הביטחון בינוני."
           }
         }
       }
@@ -390,7 +393,7 @@
   "dayStartEquity": 9990.9,
   "halted": false,
   "mark": {
-    "ts": 1797003643,
+    "ts": 1797004243,
     "equity": 9990.9,
     "dayPct": 0
   }
