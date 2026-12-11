@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-11 10:01 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-11 10:10 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1
 This week: -0.09% · SPY -4.62%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 14 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 31 AI calls
 
 ## Open positions (0)
 none
@@ -51,6 +51,26 @@ Lessons:
 - all time, agents: 5 graded, 2 would have won, 3 lost, average -0.29R
 
 ## Last 40 decisions (newest first)
+- 2026-12-11 AAL 🌐 PASS · judge PASS 5 · screen 9 · open
+  agents: momentum NONE 7, levels NONE 3, news NONE 6, strength NONE 7, breakout LONG 6, volume LONG 6
+  - momentum: המחיר מתחת לממוצע 200 יום ורק בקושי מעל ממוצע 50 יום, ולכן אין מגמת עלייה ברורה אלא רק פער עלייה בעקבות ירידת הנפט.
+  - levels: המחיר כבר התרחק מעל הרמה אחרי גאפ, אין טווח צר או ריטסט נקי, והיחס סיכוי/סיכון חלש מול ה-SMA200 מעל, ולכן עדיף לא להיכנס.
+  - news: הקטליזטור של ירידת מחירי הנפט כבר התממש בגאפ של 5.33% ובעלייה בתוך היום, ולכן אין יתרון נקי להיכנס עכשיו.
+  - strength: המניה חזקה מ-SPY היום, אבל היא מתחת ל-SMA200 ולכן אין מגמת עלייה ברורה, ולכן לא נכנסים ל-LONG.
+  - breakout: הפריצה מעל טווח הפתיחה אושרה עם נפח גבוה ומחיר מעל VWAP, והסטופ בתחתית הטווח כי הטווח צר, אבל SMA200 ב-13.33 מגביל את הפוטנציאל.
+  - volume: יש נפח חריג (2.14x) עם תנועה באותו כיוון, פריצה מעל טווח הפתיחה ו-VWAP וקטליזטור של ירידת נפט; ההתנגדות ב-SMA200 (13.33) מגבילה את היעד ולכן הביטחון בינוני.
+  judge: שני הקולות נשענים על אותן עובדות (פריצת טווח הפתיחה, נפח 2.14x ונפילת הנפט), כך שבפועל יש רק כשלוש ראיות נפרדות. המחיר עומד בדיוק על גבול הטווח אחרי גאפ של 5.3% שתלוי בקטליזטור מאקרו הפיך, ה-SMA200 היורד ב-13.33 קרוב, יחס הסיכוי-סיכון הוא כ-1.4 בלבד והמגמה הרחבה בשוק דובית, ולכן עדיף לוותר.
+  gate: AAL: PASS
+- 2026-12-11 LUV PASS · judge PASS 4 · screen 10 · open
+  agents: momentum NONE 4, levels NONE 6, news NONE 6, strength LONG 6, breakout NONE 8, volume LONG 6
+  - momentum: המניה מעל הממוצעים אך רק בקושי, עדיין בתוך טווח הפתיחה ללא פריצה, והעלייה נובעת מגאפ חדשותי ולא מטרנד מבוסס, ולכן אין כניסה כרגע.
+  - levels: המחיר עדיין בתוך טווח הפתיחה אחרי גאפ גדול, אין טווח הדוק או ריטסט נקי לרמה, ולכן אין כניסה טובה כרגע.
+  - news: הידיעות על ירידת מחירי הנפט והארכת החוזה כבר באו לידי ביטוי בפער ובתנועה החדים במחיר, ולכן אין קטליזטור חדש שלא תומחר.
+  - strength: המניה מכה את SPY בבירור (+2.82%) בנפח חריג, נסחרת מעל SMA200, SMA50 ו-VWAP, ויש רוח גבית מירידת מחירי הנפט, ולכן LONG.
+  - breakout: המחיר עדיין בתוך טווח הפתיחה (44.16 מתחת ל-44.2) ואין פריצה מעל, ולכן אין כניסה ל-LONG.
+  - volume: וולום יחסי גבוה כמעט פי 4 יחד עם תנועה מעלה מהפתיחה, מעל VWAP וממוצעים, ולכן יש תמיכה בלונג עם סטופ הדוק.
+  judge: יש שלוש ראיות נפרדות בלבד: חוזק יחסי בנפח חריג, מגמה מעל הממוצעים וה-VWAP, וקטליזטור ירידת הנפט. הכניסה ב-44.16 היא ממש מתחת לגבול העליון של טווח הפתיחה (44.20), בלי פריצה, אחרי מהלך של כ-1.9 ATR מסגירת אתמול, בשוק ניטרלי עם מגמה ארוכה שלילית, ולכן עדיף להמתין לפריצה מאושרת מעל 44.20 במקום לרדוף אחרי המחיר.
+  gate: LUV: PASS
 - 2026-12-11 LI 🌐 BELOW_TREND · screen 9 · open
 - 2026-12-11 LI 🌐 PASS · screen 10 · open
   agents: momentum NONE 8, levels NONE 3, news NONE 2, strength NONE 7, breakout NONE 9, volume LONG 5
@@ -246,30 +266,12 @@ Lessons:
   - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל הגבוה, ולכן אין כניסה ל-LONG.
   - volume: נפח חריג גבוה אבל המחיר עדיין בתוך טווח הפתיחה, מתחת לממוצעים ועם חדשות שליליות על הורדת תחזית, ולכן אין אות כניסה ברור.
   gate: LULU: PASS
-- 2026-12-09 GLXY 🌐 PASS · screen 9 · open · price by close +0.28% · shadow (simulated): flat +0.03R
-  agents: momentum NONE 2, levels NONE 3, news NONE 3, strength NONE 8, breakout NONE 8, volume NONE 3
-  - momentum: המחיר הרבה מתחת לממוצעים ב-50 וב-200 ימים ובמגמת ירידה ארוכה, ולכן הזינוק התוך-יומי הוא רק ריבאונד ולא המשך מגמה שמתאים לשיטה.
-  - levels: אין פריצה מאושרת (המחיר בתוך טווח הפתיחה), הנפח חלש והמגמה הכללית יורדת הרבה מתחת ל-sma50, ולכן עדיף לא לסחור.
-  - news: הקטליזטור (UBS) כבר תומחר בעלייה של כ-4% והמגמה הכללית שלילית, ולכן אין יתרון ברור להיכנס עכשיו.
-  - strength: המניה אמנם חזקה מ-SPY היום, אבל היא בטרנד ירידה ברור (52% מתחת ל-SMA200) ולכן אין כניסה ל-LONG.
-  - breakout: המחיר עדיין בתוך טווח הפתיחה (orBreak הוא inside) ולא פרץ מעל 11.01, ולכן אין כניסה ללונג.
-  - volume: נפח המסחר כמעט רגיל (relVol 1.14), המחיר עדיין בתוך טווח הפתיחה והמניה במגמת ירידה חזקה, לכן אין אות לקנייה.
-  gate: GLXY: PASS
-- 2026-12-09 NU 🔥 PASS · screen 9 · open · price by close +0.81% · shadow (simulated): flat +0.26R
-  agents: momentum NONE 8, levels NONE 3, news NONE 6, strength NONE 7, breakout NONE 9, volume LONG 5
-  - momentum: המחיר מתחת לממוצעים של 50 ו-200 יום, ולכן אין מגמת עלייה אלא רק קפיצה חדשותית בתוך מגמת ירידה, ולכן אין כניסה ל-LONG.
-  - levels: המחיר עדיין בתוך טווח הפתיחה ומתחת ל-SMA50 הקרוב (13.14), כך שהפוטנציאל קטן יחסית לסיכון עד הסטופ ב-12.52, ולכן אין כניסה ברורה.
-  - news: הקטליזטור, תוכנית רכישה חוזרת של 2 מיליארד דולר, כבר תומחר בגאפ של כמעט 5% ובעלייה נוספת, והמגמה הכללית עדיין חלשה מתחת לממוצעים הנעים, ולכן אין יתרון לכניסה.
-  - strength: המניה חזקה מ-SPY היום, אבל היא מתחת ל-SMA200 ול-SMA50 ולא פרצה את טווח הפתיחה, ולכן אין מגמת עלייה ברורה.
-  - breakout: המחיר עדיין בתוך טווח הפתיחה (12.92 מתחת ל-12.97), ללא פריצה כלפי מעלה, ולכן אין כניסה ל-LONG.
-  - volume: נפח חריג של פי 2.68 עם עלייה במחיר מאז הפתיחה והודעת רכישה עצמית תומכים בעסקת לונג, אך הממוצעים הנעים מעל המחיר מגבילים את הפוטנציאל.
-  gate: NU: PASS
 
 ## Last trades
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (4 runs)
+## Today's reports (5 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -374,4 +376,30 @@ LUV: PASS (verdict from the last 30 min)
 1 of 6 agents for it
 
 Data: snapshot of 510 stocks OK + 55 market-wide movers · Yahoo requests this scan: 13 · newest price 10:01 NY
+```
+
+### 10:10 NY · scan (scan-10:10)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 10:10 NY 2026-12-11 (simulated, sp500)
+🔥 Hot movers: ALK🌐 (volume x3.56, +5.18% from open, gap 5.56%), BIDU🌐 (volume x5.36, +2.44% from open, gap 4.34%), BIRK🌐 (volume x4.76, +5.22% from open, gap -1.56%)
+
+Screen: LUV 10, VST 10, AAL🌐 9, UAL 8, NCLH 8, NRG 8, LI🌐 8, RYAAY🌐 8, ALK🔥🌐 8, BIDU🔥🌐 8, BIRK🔥🌐 8, DAL 7, RCL 7, CEG 7, CORT🌐 6, APP 5, ABNB 4, ACAD🌐 2
+
+LUV: above trend (price 44.16, EMA20 42.73, VWAP 43.71)
+
+VST: below trend (price 130.22, EMA20 131.15, VWAP 131.85)
+
+AAL🌐: above trend (price 12.7, EMA20 12.33, VWAP 12.53)
+
+Market: NEUTRAL. Intraday breadth is decent (59% of stocks up, median +0.28%, more >2% gainers than losers) but SPY and QQQ remain 4-7% below their falling 200-day SMAs, sit inside the opening range near VWAP, and show only modest relative volume, so the longer-term trend is bearish while today's tape is merely mildly positive.
+Breadth: 59% of S&P stocks up today, 61% up since the open, median +0.28%
+
+LUV: PASS
+יש שלוש ראיות נפרדות בלבד: חוזק יחסי בנפח חריג, מגמה מעל הממוצעים וה-VWAP, וקטליזטור ירידת הנפט. הכניסה ב-44.16 היא ממש מתחת לגבול העליון של טווח הפתיחה (44.20), בלי פריצה, אחרי מהלך של כ-1.9 ATR מסגירת אתמול, בשוק ניטרלי עם מגמה ארוכה שלילית, ולכן עדיף להמתין לפריצה מאושרת מעל 44.20 במקום לרדוף אחרי המחיר.
+
+🌐 AAL: PASS
+שני הקולות נשענים על אותן עובדות (פריצת טווח הפתיחה, נפח 2.14x ונפילת הנפט), כך שבפועל יש רק כשלוש ראיות נפרדות. המחיר עומד בדיוק על גבול הטווח אחרי גאפ של 5.3% שתלוי בקטליזטור מאקרו הפיך, ה-SMA200 היורד ב-13.33 קרוב, יחס הסיכוי-סיכון הוא כ-1.4 בלבד והמגמה הרחבה בשוק דובית, ולכן עדיף לוותר.
+
+Data: snapshot of 510 stocks OK + 61 market-wide movers · Yahoo requests this scan: 20 · newest price 10:10 NY
 ```
