@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-11 09:50 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-11 10:01 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -51,6 +51,7 @@ Lessons:
 - all time, agents: 5 graded, 2 would have won, 3 lost, average -0.29R
 
 ## Last 40 decisions (newest first)
+- 2026-12-11 LI 🌐 BELOW_TREND · screen 9 · open
 - 2026-12-11 LI 🌐 PASS · screen 10 · open
   agents: momentum NONE 8, levels NONE 3, news NONE 2, strength NONE 7, breakout NONE 9, volume LONG 5
   - momentum: המניה נמצאת הרבה מתחת לממוצע 200 יום ובמגמת ירידה כללית, ולכן הקפיצה היא רק ריבאונד ולא המשך מגמה עולה.
@@ -263,22 +264,12 @@ Lessons:
   - breakout: המחיר עדיין בתוך טווח הפתיחה (12.92 מתחת ל-12.97), ללא פריצה כלפי מעלה, ולכן אין כניסה ל-LONG.
   - volume: נפח חריג של פי 2.68 עם עלייה במחיר מאז הפתיחה והודעת רכישה עצמית תומכים בעסקת לונג, אך הממוצעים הנעים מעל המחיר מגבילים את הפוטנציאל.
   gate: NU: PASS
-- 2026-12-09 GME 🔥 PASS · judge PASS 4 · screen 10 · open · price by close -3.06% · shadow (simulated): stop -1R
-  agents: momentum LONG 6, levels NONE 3, news NONE 2, strength LONG 6, breakout NONE 9, volume LONG 5
-  - momentum: המניה הפכה פער פתיחה שלילי למגמה עולה חזקה מעל כל הממוצעים ועם נפח גבוה, והחדשות לא שברו את המגמה, לכן כניסה ארוכה להמשך מגמה.
-  - levels: המחיר רק מעל prevHigh אחרי תנועה מורחבת ולא אחרי טווח צר, עדיין בתוך טווח הפתיחה וללא ריטסט מאושר, ולכן עדיף לא לרדוף.
-  - news: החדשות (פספוס בהכנסות, מכירת הביטקוין) כבר מתומחרות, המחיר כבר זז כ-5% ואין קטליזטור חדש שלא התממש, לכן אין עסקה.
-  - strength: המניה מובילה בבירור על פני SPY (‎+4.46%) ונמצאת במגמת עלייה מעל ה-SMA200, עם נפח גבוה, ולכן LONG, אך היא עדיין בתוך טווח הפתיחה והחדשות מעורבות.
-  - breakout: אין כניסה: המחיר עדיין בתוך טווח הפתיחה (מתחת ל-26.29) ורק 7 נרות מהפתיחה, ולכן תנאי ה-LONG לא מתקיימים.
-  - volume: נפח חריג פי 2.6 עם תנועה עולה של 5% מהפתיחה וחזרה מעל VWAP תומכים בלונג, אך המחיר עדיין בתוך טווח הפתיחה והחדשות מעורבות, ולכן הביטחון בינוני.
-  judge: שני הקולות נשענים בעיקר על אותן עובדות (מגמה מעל הממוצעים, נפח גבוה וחוזק מול SPY), והמחיר עדיין בתוך טווח הפתיחה ממש מתחת להתנגדות 26.29 אחרי תנועה של 1.2 ATR מהפתיחה, עם קטליזטור דוחות שלילי והחלטת הפד בהמתנה, ולכן עדיף להמתין לפריצה מאושרת של טווח הפתיחה או לתיקון לכיוון VWAP במקום לרדוף אחרי המחיר.
-  gate: GME: PASS
 
 ## Last trades
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (3 runs)
+## Today's reports (4 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -359,4 +350,28 @@ LUV: PASS (verdict from the last 30 min)
 🎯 Near misses: ABNB (screen score 4 (needs 5))
 
 Data: snapshot of 510 stocks OK + 58 market-wide movers · Yahoo requests this scan: 14 · newest price 09:50 NY
+```
+
+### 10:01 NY · scan (scan-10:00)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 10:01 NY 2026-12-11 (simulated, sp500)
+🔥 Hot movers: ALK🌐 (volume x3.73, +4.3% from open, gap 5.56%), BIRK🌐 (volume x5.24, +4.63% from open, gap -1.56%), BIDU🌐 (volume x6.12, +1.56% from open, gap 4.34%)
+
+Screen: LUV 10, VST 10, CORT🌐 10, LI🌐 9, AAL🌐 9, UAL 8, RCL 8, NCLH 8, CEG 8, NRG 8, RYAAY🌐 8, ALK🔥🌐 8, BIRK🔥🌐 8, BIDU🔥🌐 8, APP 7, DAL 7, ABNB 4, ACAD🌐 2
+
+LUV: above trend (price 44.03, EMA20 42.57, VWAP 43.63)
+
+VST: below trend (price 129.74, EMA20 131.08, VWAP 132.04)
+
+CORT🌐: below trend (price 74.53, EMA20 72.61, VWAP 77.05)
+
+LI🌐: below trend (price 11.5, EMA20 11.13, VWAP 11.55)
+
+Market (view from 20 min ago): NEUTRAL. SPY and QQQ trade below both their 50- and 200-day SMAs (4-8% under the 200-day) in a downtrend after a prior sharp drop, but breadth is decent (63% of stocks up, median +0.33%, more +2% movers than -2%) and price sits near VWAP/EMA20 with flat action, so longs are selective rather than broadly supported or ruled out.
+
+LUV: PASS (verdict from the last 30 min)
+1 of 6 agents for it
+
+Data: snapshot of 510 stocks OK + 55 market-wide movers · Yahoo requests this scan: 13 · newest price 10:01 NY
 ```
