@@ -1288,6 +1288,19 @@
         "target": 13.33,
         "plan": "agent",
         "status": "open"
+      },
+      {
+        "date": "2026-12-11",
+        "ts": 1797003643,
+        "symbol": "LI",
+        "src": "global",
+        "stage": "trend",
+        "check": "below trend by 0.17%",
+        "entry": 11.49,
+        "stop": 11.09,
+        "target": 12.3,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {

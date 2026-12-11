@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-11 10:30 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-11 10:40 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -47,6 +47,7 @@ Lessons:
 - LUV · agents for it 1 (needs 2) · plan 43.53/42.9/45.25 (agent) · open
 - ABNB · screen score 4 (needs 5) · plan 188.13/183.92/196.55 (standard) · open
 - AAL 🌐 · agents for it 1 (needs 2) · plan 12.97/12.7/13.33 (agent) · open
+- LI 🌐 · below trend by 0.17% · plan 11.49/11.09/12.3 (standard) · open
 - all time, screen: 51 graded, 23 would have won, 27 lost, average -0.06R
 - all time, trend: 11 graded, 3 would have won, 8 lost, average -0.23R
 - all time, agents: 5 graded, 2 would have won, 3 lost, average -0.29R
@@ -273,7 +274,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (7 runs)
+## Today's reports (8 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -458,4 +459,33 @@ UAL: blocked, confidence 5
 🎯 Near misses: AAL🌐 (agents for it 1 (needs 2))
 
 Data: snapshot of 510 stocks OK + 64 market-wide movers · Yahoo requests this scan: 15 · newest price 10:30 NY
+```
+
+### 10:40 NY · scan (scan-10:40)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 10:40 NY 2026-12-11 (simulated, sp500)
+🔥 Hot movers: ALK🌐 (volume x3.64, +8.13% from open, gap 5.56%), BIDU🌐 (volume x3.9, +2.74% from open, gap 4.34%), BIRK🌐 (volume x3.86, +6.54% from open, gap -1.56%)
+
+Screen: VST 9, LI🌐 9, AAL🌐 9, UAL 8, DAL 8, LUV 8, RCL 8, RYAAY🌐 8, ALK🔥🌐 8, BIDU🔥🌐 8, CEG 7, NRG 7, CORT🌐 7, BIRK🔥🌐 7, NCLH 6, APP 5, ABNB 5, ACAD🌐 2
+
+VST: below trend (price 130.49, EMA20 131.1, VWAP 131.66)
+
+LI🌐: below trend (price 11.49, EMA20 11.28, VWAP 11.51)
+
+AAL🌐: above trend (price 12.93, EMA20 12.58, VWAP 12.68)
+
+UAL: above trend (price 112.81, EMA20 109.38, VWAP 110.49)
+
+Market (view from 30 min ago): NEUTRAL. Intraday breadth is decent (59% of stocks up, median +0.28%, more >2% gainers than losers) but SPY and QQQ remain 4-7% below their falling 200-day SMAs, sit inside the opening range near VWAP, and show only modest relative volume, so the longer-term trend is bearish while today's tape is merely mildly positive.
+
+🌐 AAL: PASS (verdict from the last 30 min)
+1 of 6 agents for it
+
+UAL: blocked, confidence 5 (verdict from the last 30 min)
+שלושה דברים תומכים בלונג: פריצה של טווח הפתיחה מעל VWAP, נפח חריג פי 3 שמלווה את התנועה, וקטליזטור ענפי של ירידה בנפט עם חוזק ברור מול SPY, אבל המניה כבר מתוחה בכ-ATR מעל VWAP, השוק הרחב בטרנד יורד והקטליזטור הגאופוליטי עלול להתהפך, ולכן הביטחון בינוני והסטופ מתחת ל-VWAP.
+
+🎯 Near misses: LI🌐 (below trend by 0.17%)
+
+Data: snapshot of 510 stocks OK + 67 market-wide movers · Yahoo requests this scan: 11 · newest price 10:40 NY
 ```
