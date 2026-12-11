@@ -1,89 +1,89 @@
 {
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "source": "sp500 (503 loaded, 10 chosen by the agent)",
   "symbols": [
-    "ED",
-    "GLW",
-    "AMD",
-    "AMAT",
-    "GEV",
-    "CAT",
-    "HSY",
-    "COIN",
-    "DECK",
-    "TGT",
-    "CLDX",
-    "LIFE",
-    "STGW",
-    "GKOS",
-    "HUM"
+    "APP",
+    "ABNB",
+    "UAL",
+    "DAL",
+    "LUV",
+    "RCL",
+    "NCLH",
+    "CEG",
+    "VST",
+    "NRG",
+    "CORT",
+    "ACAD",
+    "LI",
+    "AAL",
+    "RYAAY"
   ],
   "reasons": {
-    "ED": "הסימול היחיד עם גאפ חיובי (+2%), מגמה דפנסיבית ויעד מחיר מועלה, חוזק יחסי בשוק חלש",
-    "GLW": "שודרגה ל-Strong Buy, כותרות חיוביות על תפקידה בשרשרת האספקה של שבבים, ירידה קלה בגאפ שיכולה להיקנות",
-    "AMD": "ביקוש לשבבי AI מוגבל רק באספקה, צפי לצמיחה של מעל 80% ב-2027, גאפ שלילי מתון כהזדמנות לקפיצה",
-    "AMAT": "אנליסטים (TD Cowen, מורנינגסטאר) רואים שהמכירה הייתה מוגזמת, דירוג Buy ויעד גבוה בהרבה מהמחיר",
-    "GEV": "BMO רואה 45% פוטנציאל, צבר הזמנות ענק, ירידה מאז הקיץ עם סיכוי לריבאונד",
-    "CAT": "גאפ שלילי של כ-3% על הורדת יעד, מניה חזקה ונזילה לריבאונד תוך יומי",
-    "HSY": "חצתה מעל ממוצע 200 יום, מגמה טכנית נקייה ורכישה אסטרטגית, גאפ קל כנקודת כניסה",
-    "COIN": "נזילות גבוהה ותנודתיות לטרייד יומי, גאפ שלילי של 3% עם פוטנציאל ריבאונד (סיכון גבוה)",
-    "DECK": "גאפ שלילי עם דירוג Hold ויעד 85 מעל המחיר; ריבאונד אפשרי אך סיכון גבוה",
-    "TGT": "ירידה אחרי הורדה ל-Sell; רק למסחר ריבאונד קצר וזהיר, ביטחון נמוך",
-    "CLDX": "🌐 premarket +5.09% · Celldex Therapeutics Prices $250.6 Million Share Offering",
-    "LIFE": "🌐 premarket +4.72% · Ethos stock rises on Russell 3000 index inclusion news",
-    "STGW": "🌐 premarket +4.14% · Stagwell Acquires Experiential Marketing Agency Envy Create",
-    "GKOS": "🌐 premarket +3.71% · Beta Bionics Initiates Pivotal Study of Fully Closed-Loop iLet System",
-    "HUM": "🌐 premarket +3.62% · Humana Rallies 64.4% YTD: Is It Too Late to Buy the Stock Now?"
+    "APP": "גאפ של 4.3% אחרי שדרוג של JPMorgan ל-Overweight (יעד 525), הוספה לרשימת Best Ideas של Wedbush",
+    "ABNB": "גאפ של 3.5% אחרי שדרוגים כפולים של JPMorgan ו-Piper Sandler ל-Overweight",
+    "UAL": "הגאפ החזק ביותר ברשימה (5.1%), בגלל ירידת מחירי הנפט והרגעת המתיחות במזרח התיכון",
+    "DAL": "גאפ של 3.9% עם רוח גבית מנפט זול יותר ומהתחזקות מניות התעופה",
+    "LUV": "גאפ של 3.3% עם מגמה סקטוריאלית חיובית של התעופה, וגם הארכת חוזה זמנית עם ה-Teamsters",
+    "RCL": "גאפ של 3.7% ומומנטום חיובי בסקטור השייט, עם תמיכה מניתוח UBS על קרניבל",
+    "NCLH": "גאפ של 3.9% והמשך התאוששות בסקטור השייט, אחרי ירידות קודמות",
+    "CEG": "גאפ של 4.2% במניית כוח הקשורה לבינה מלאכותית, עם יעד מחיר גבוה של Goldman (313)",
+    "VST": "גאפ של 3.6% ויעד מחיר שהועלה ל-189 על ידי Goldman",
+    "NRG": "גאפ של 3.8% עם ביקוש גובר לחשמל ומכירת מפעל ב-4 מיליארד דולר. יש לשים לב לדיווח על דליפת מידע",
+    "CORT": "🌐 premarket +12.96% · Corcept stock surges 30% following FDA review extension for Relacorilant",
+    "ACAD": "🌐 premarket +5.56% · Acadia Pharmaceuticals And 2 Other Biotech Stocks To Watch",
+    "LI": "🌐 premarket +5.45% · Can NIO's New Product Pipeline Sustain Its Growth Momentum?",
+    "AAL": "🌐 premarket +5.41% · US Airline Shares Rise as Brent and WTI Crude Prices Fall More Than 5% Amid Middle East De",
+    "RYAAY": "🌐 premarket +5.29% · Auto & Transport Roundup: Market Talk"
   },
   "global": [
     {
-      "symbol": "CLDX",
-      "gap": 5.09,
+      "symbol": "CORT",
+      "gap": 12.96,
       "kept": false,
       "sector": "Health Care",
-      "name": "Celldex Therapeutics, Inc.",
-      "reason": "premarket +5.09% · Celldex Therapeutics Prices $250.6 Million Share Offering"
+      "name": "Corcept Therapeutics Incorporat",
+      "reason": "premarket +12.96% · Corcept stock surges 30% following FDA review extension for Relacorilant"
     },
     {
-      "symbol": "LIFE",
-      "gap": 4.72,
-      "kept": false,
-      "sector": "Financials",
-      "name": "Ethos Technologies Inc.",
-      "reason": "premarket +4.72% · Ethos stock rises on Russell 3000 index inclusion news"
-    },
-    {
-      "symbol": "STGW",
-      "gap": 4.14,
-      "kept": false,
-      "sector": "Communication Services",
-      "name": "Stagwell Inc.",
-      "reason": "premarket +4.14% · Stagwell Acquires Experiential Marketing Agency Envy Create"
-    },
-    {
-      "symbol": "GKOS",
-      "gap": 3.71,
+      "symbol": "ACAD",
+      "gap": 5.56,
       "kept": false,
       "sector": "Health Care",
-      "name": "Glaukos Corporation",
-      "reason": "premarket +3.71% · Beta Bionics Initiates Pivotal Study of Fully Closed-Loop iLet System"
+      "name": "ACADIA Pharmaceuticals Inc.",
+      "reason": "premarket +5.56% · Acadia Pharmaceuticals And 2 Other Biotech Stocks To Watch"
     },
     {
-      "symbol": "HUM",
-      "gap": 3.62,
+      "symbol": "LI",
+      "gap": 5.45,
       "kept": false,
-      "sector": "Health Care",
-      "name": "Humana Inc.",
-      "reason": "premarket +3.62% · Humana Rallies 64.4% YTD: Is It Too Late to Buy the Stock Now?"
+      "sector": "Consumer Discretionary",
+      "name": "Li Auto Inc.",
+      "reason": "premarket +5.45% · Can NIO's New Product Pipeline Sustain Its Growth Momentum?"
+    },
+    {
+      "symbol": "AAL",
+      "gap": 5.41,
+      "kept": false,
+      "sector": "Industrials",
+      "name": "American Airlines Group, Inc.",
+      "reason": "premarket +5.41% · US Airline Shares Rise as Brent and WTI Crude Prices Fall More Than 5% Amid Middle East De"
+    },
+    {
+      "symbol": "RYAAY",
+      "gap": 5.29,
+      "kept": false,
+      "sector": "Industrials",
+      "name": "Ryanair Holdings plc",
+      "reason": "premarket +5.29% · Auto & Transport Roundup: Market Talk"
     }
   ],
   "requested": [],
   "takenRequests": [],
   "sectors": {
-    "CLDX": "Health Care",
-    "LIFE": "Financials",
-    "STGW": "Communication Services",
-    "GKOS": "Health Care",
-    "HUM": "Health Care"
+    "CORT": "Health Care",
+    "ACAD": "Health Care",
+    "LI": "Consumer Discretionary",
+    "AAL": "Industrials",
+    "RYAAY": "Industrials"
   }
 }
