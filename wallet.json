@@ -1275,6 +1275,19 @@
         "target": 196.55,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-11",
+        "ts": 1797003055,
+        "symbol": "AAL",
+        "src": "global",
+        "stage": "agents",
+        "check": "agents for it 1 (needs 2)",
+        "entry": 12.97,
+        "stop": 12.7,
+        "target": 13.33,
+        "plan": "agent",
+        "status": "open"
       }
     ],
     "totals": {

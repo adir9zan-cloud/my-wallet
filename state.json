@@ -6,9 +6,10 @@
     "scan-09:50",
     "scan-10:00",
     "scan-10:10",
-    "scan-10:20"
+    "scan-10:20",
+    "scan-10:30"
   ],
-  "aiCalls": 31,
+  "aiCalls": 45,
   "aiLimitHits": 0,
   "market": {
     "stance": "NEUTRAL",
@@ -203,17 +204,104 @@
       }
     },
     "AAL": {
-      "ts": 1797001851,
-      "price": 12.7,
+      "ts": 1797003056,
+      "price": 12.98,
       "decision": {
         "action": "PASS",
-        "confidence": 5,
-        "entry": 12.7,
-        "stop": 12.26,
-        "target": 13.33,
-        "independent": 3,
-        "reason": "שני הקולות נשענים על אותן עובדות (פריצת טווח הפתיחה, נפח 2.14x ונפילת הנפט), כך שבפועל יש רק כשלוש ראיות נפרדות. המחיר עומד בדיוק על גבול הטווח אחרי גאפ של 5.3% שתלוי בקטליזטור מאקרו הפיך, ה-SMA200 היורד ב-13.33 קרוב, יחס הסיכוי-סיכון הוא כ-1.4 בלבד והמגמה הרחבה בשוק דובית, ולכן עדיף לוותר.",
+        "reason": "1 of 6 agents for it",
         "agents": [
+          "breakout"
+        ],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "המניה עדיין מתחת לממוצע 200 יום והעלייה היא קפיצה בעקבות חדשות על ירידת הנפט ולא המשך מגמה, ולכן אין כניסה.",
+              "evidence": [
+                "Price 12.97 is below the 200-day SMA of 13.33 (-2.74%), so there is no long-term uptrend",
+                "Price is above the 50-day SMA (12.68) and the opening range high (12.7), but the 5.33% gap came on o",
+                "Price is 31% below the 52-week high of 18.79, so this is a rebound inside a downtrend, not a Minervi"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "המחיר כבר עלה מעל הרמות (12.7 ו-sma50), הכניסה מורחקת והיעד ב-sma200 קרוב מדי, כך שיחס סיכוי-סיכון חלש ועדיף לחכות לריטסט.",
+              "evidence": [
+                "Price 12.97 is above orHigh 12.7, prevHigh 12.36, sma50 12.68 and vwap 12.59, so the breakout has al",
+                "The entry is extended, 0.27 above the 12.7 level; it is not a fresh breakout or a retest",
+                "sma200 at 13.33 sits only 0.36 above price. A stop at 12.68 risks 0.29, which gives about 1.2R"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "הקטליזטור של ירידת מחירי הנפט כבר מתומחר בעליית המחיר של יותר מ-4% ובגאפ של יותר מ-5%, ולכן אין יתרון בכניסה מאוחרת.",
+              "evidence": [
+                "The oil-price drop is a real catalyst for airlines, but the stock has already gapped up 5.33% and is",
+                "Price of 12.97 is well above the opening range high of 12.70 and VWAP of 12.59, so the move is alrea",
+                "Next earnings is 2027-01-26, which is not a near-term catalyst"
+              ]
+            },
+            "strength": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 7,
+              "why": "המניה חזקה מהשוק היום, אבל היא עדיין מתחת ל-SMA200 ולכן אין מגמת עלייה ברורה ואין כניסה.",
+              "evidence": [
+                "vsSpyPct +3.62 beats SPY clearly",
+                "aboveSma200Pct -2.74: price 12.97 is below sma200 13.33",
+                "Not a confirmed uptrend, since price is only above sma50 12.68"
+              ]
+            },
+            "breakout": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 6,
+              "why": "המחיר פרץ מעל גבוה טווח הפתיחה (12.7) אחרי 13 נרות, עם נפח יחסי גבוה וחוזק מעל VWAP, והסטופ הדוק בגבול הטווח, אך SMA200 ב-13.33 מגביל את הפוטנציאל.",
+              "evidence": [
+                "orBreak is above: price 12.97 vs orHigh 12.7",
+                "barsSinceOpen 13, at least 8, so the opening range is complete",
+                "Price is above VWAP 12.59 and EMA20 12.5"
+              ]
+            },
+            "volume": {
+              "action": "LONG",
+              "vote": false,
+              "confidence": 5,
+              "why": "נפח גבוה פי 2 עם תנועה באותו כיוון ופריצה מעל טווח הפתיחה תומכים בעסקה, אבל המחיר כבר מתוח והממוצע ל-200 יום (13.33) קרוב מלמעלה, ולכן הביטחון בינוני.",
+              "evidence": [
+                "relVol 2.03 with price up 4.14% since the open, so volume confirms the move",
+                "Gap up 5.33%, with price holding above the opening range high of 12.70",
+                "Price above VWAP 12.59, EMA20 12.5 and SMA50 12.68"
+              ]
+            }
+          },
+          "support": 1,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
+    },
+    "UAL": {
+      "ts": 1797003056,
+      "price": 112.88,
+      "decision": {
+        "action": "BUY",
+        "confidence": 5,
+        "entry": 112.88,
+        "stop": 109.6,
+        "target": 118.2,
+        "independent": 3,
+        "reason": "שלושה דברים תומכים בלונג: פריצה של טווח הפתיחה מעל VWAP, נפח חריג פי 3 שמלווה את התנועה, וקטליזטור ענפי של ירידה בנפט עם חוזק ברור מול SPY, אבל המניה כבר מתוחה בכ-ATR מעל VWAP, השוק הרחב בטרנד יורד והקטליזטור הגאופוליטי עלול להתהפך, ולכן הביטחון בינוני והסטופ מתחת ל-VWAP.",
+        "agents": [
+          "levels",
+          "strength",
           "breakout",
           "volume"
         ],
@@ -222,77 +310,77 @@
             "momentum": {
               "action": "NONE",
               "vote": false,
-              "confidence": 7,
-              "why": "המחיר מתחת לממוצע 200 יום ורק בקושי מעל ממוצע 50 יום, ולכן אין מגמת עלייה ברורה אלא רק פער עלייה בעקבות ירידת הנפט.",
+              "confidence": 3,
+              "why": "המניה בפריצה מרווחת אחרי גאפ שנגרם מחדשות על נפט, אבל המגמה הארוכה עדיין לא ברורה והממוצע ל-50 יום מתחת ל-200, ולכן אין המשך מגמה נקי.",
               "evidence": [
-                "Price 12.70 is below the 200-day SMA 13.33 (-4.69%)",
-                "Price only just above the 50-day SMA 12.68, no clear margin",
-                "Gap-up +5.33% driven by an oil-price drop, not a trend base"
+                "Price 112.88 is above the 50-day (106.65) and 200-day (107.82) averages, but only 4.69% above the 20",
+                "The 200-day (107.82) is above the 50-day (106.65), so the longer-term trend is not clearly up",
+                "Gap up of 5.01% on 3.06x relative volume was driven by an oil-price drop, a news catalyst rather tha"
               ]
             },
             "levels": {
-              "action": "NONE",
-              "vote": false,
-              "confidence": 3,
-              "why": "המחיר כבר התרחק מעל הרמה אחרי גאפ, אין טווח צר או ריטסט נקי, והיחס סיכוי/סיכון חלש מול ה-SMA200 מעל, ולכן עדיף לא להיכנס.",
+              "action": "LONG",
+              "vote": true,
+              "confidence": 6,
+              "why": "פריצה מעל טווח הפתיחה ומעל הרמות הקודמות בנפח גבוה, והסטופ ממוקם מתחת לרמה שנפרצה, אך המחיר כבר מעט מתוח.",
               "evidence": [
-                "Price 12.70 is at the opening-range high (orHigh 12.70), already 0.34 above prevHigh 12.36, so a bre",
-                "sma50 12.68 is right under price and sma200 13.33 is overhead, so there is little room before resist",
-                "The 5.33% gap is news-driven (oil down), not a tight range or a retest of a level that held"
+                "Price 112.88 is above the opening range high 110.23, prevHigh 106.99 and sma50 106.65",
+                "Gap of 5.01% on relVol 3.06, with price above VWAP 109.76",
+                "The opening range was tight (107 to 110.23) and the break held for 13 bars"
               ]
             },
             "news": {
               "action": "NONE",
               "vote": false,
-              "confidence": 6,
-              "why": "הקטליזטור של ירידת מחירי הנפט כבר התממש בגאפ של 5.33% ובעלייה בתוך היום, ולכן אין יתרון נקי להיכנס עכשיו.",
+              "confidence": 7,
+              "why": "הקטליזטור, ירידת מחירי הנפט, כבר תומחר בעלייה של יותר מ-5% בפער ובמהלך היום, ולכן אין יתרון בכניסה כעת.",
               "evidence": [
-                "The oil-price drop and easing Middle East tensions are already priced in: gapPct is 5.33% and the pr",
-                "The only other headline (the FAA router outage) is a negative and does not support a long",
-                "nextEarnings is 2027-01-26, too far away to be a catalyst"
+                "The only real catalyst is the drop in oil prices on easing Middle East tensions, and the price has a",
+                "gapPct 5.01 and movePct 5.23, relVol 3.06, so the move is mostly priced in",
+                "The price of 112.88 is well above the VWAP of 109.76 and the EMA20 of 108.57, so entering now would "
               ]
             },
             "strength": {
-              "action": "NONE",
-              "vote": false,
-              "confidence": 7,
-              "why": "המניה חזקה מ-SPY היום, אבל היא מתחת ל-SMA200 ולכן אין מגמת עלייה ברורה, ולכן לא נכנסים ל-LONG.",
+              "action": "LONG",
+              "vote": true,
+              "confidence": 6,
+              "why": "המניה מובילה בבירור מעל SPY, נמצאת מעל ה-SMA200 ופרצה את טווח הפתיחה בנפח גבוה, לכן LONG.",
               "evidence": [
-                "vsSpyPct +1.91: AAL clearly beats SPY today",
-                "aboveSma200Pct -4.69: price is below the SMA200 (12.7 vs 13.33), so no long-term uptrend",
-                "Price is only just above the SMA50 (12.7 vs 12.68)"
+                "vsSpyPct +4.71 – clearly beats SPY today",
+                "movePct +5.23 with relVol 3.06",
+                "Price 112.88 is 4.69% above SMA200 (107.82) and above SMA50 (106.65)"
               ]
             },
             "breakout": {
               "action": "LONG",
               "vote": true,
               "confidence": 6,
-              "why": "הפריצה מעל טווח הפתיחה אושרה עם נפח גבוה ומחיר מעל VWAP, והסטופ בתחתית הטווח כי הטווח צר, אבל SMA200 ב-13.33 מגביל את הפוטנציאל.",
+              "why": "הפריצה מעל טווח הפתיחה מאושרת עם נפח גבוה ומעל VWAP, אך המחיר כבר מורחב מעל הפריצה ולכן הביטחון בינוני.",
               "evidence": [
-                "orBreak is above, with price 12.7 at orHigh 12.7",
-                "barsSinceOpen is 9, so the opening range is complete",
-                "Price is above VWAP 12.53, EMA20 12.33 and SMA50 12.68"
+                "orBreak is above: price 112.88 is over orHigh 110.23",
+                "barsSinceOpen 13, so the opening range is complete (at least 8)",
+                "relVol 3.06, gap +5.01%, price above VWAP 109.76 and EMA20 108.57"
               ]
             },
             "volume": {
               "action": "LONG",
               "vote": true,
               "confidence": 6,
-              "why": "יש נפח חריג (2.14x) עם תנועה באותו כיוון, פריצה מעל טווח הפתיחה ו-VWAP וקטליזטור של ירידת נפט; ההתנגדות ב-SMA200 (13.33) מגבילה את היעד ולכן הביטחון בינוני.",
+              "why": "הנפח החריג מלווה בתנועת מחיר חזקה מעל פריצת טווח הפתיחה ו-VWAP, ולכן יש תמיכה בלונג, אבל המניה כבר מורחבת אחרי גאפ ותנועה גדולה, ולכן הביטחון בינוני.",
               "evidence": [
-                "relVol 2.14 with price moving up: gap +5.33% and +2.05% since the open",
-                "Price 12.7 is at the opening-range high (orBreak above), above VWAP 12.53 and EMA20 12.33",
-                "Above the prior-day high 12.36 and SMA50 12.68; +1.91% vs SPY"
+                "relVol 3.06 with price up 5.23% since the open, so volume and price move together",
+                "Gap up 5.01% and the price holds above the gap at 112.88, vs the open at 107.26",
+                "Price is above the opening range high of 110.23 (orBreak above)"
               ]
             }
           },
-          "support": 2,
+          "support": 4,
           "needed": 2,
-          "bear": "**Bear case:** The move is a news-driven gap that's already largely spent. AAL gapped +5.3% on an oil drop, a catalyst that can reverse on any Middle East headline. Entry at 12.7 sits exactly at the opening-range high, only 0.03 above the 50-day SMA (12.68), and under the falling 200-day (13.33), which is about 5% overhead. Price is 0.17 above VWAP, so buyers are extended. ATR is 0.56, so a stop under VWAP or the 12.45 open risks about 0.25 to 0.45 while the nearest resistance is 13.33. Reward-to-risk is thin, and the FAA cancellation headline adds downside risk. A fade back into the gap is th",
+          "bear": "**Bear case:** The entry is chasing an extended, news-driven gap. Price is 112.88, already +5.2% on the day, about 3.2% above VWAP (109.76) and 4.3 points over the EMA20 (108.57), roughly one ATR of stretch. The catalyst is an oil drop on Middle East headlines, which can reverse as fast as it came. Price sits just under the 52-week high of 138.77 only in the sense of far-off resistance, but the 200-day SMA (107.82) is barely behind it. A fade back to VWAP or the opening range high (110.23) costs about 2.6 to 3.9% against a long. Gap-and-extend entries after 13 bars have poor reward-to-risk.",
           "judge": {
-            "action": "PASS",
+            "action": "BUY",
             "confidence": 5,
-            "reason": "שני הקולות נשענים על אותן עובדות (פריצת טווח הפתיחה, נפח 2.14x ונפילת הנפט), כך שבפועל יש רק כשלוש ראיות נפרדות. המחיר עומד בדיוק על גבול הטווח אחרי גאפ של 5.3% שתלוי בקטליזטור מאקרו הפיך, ה-SMA200 היורד ב-13.33 קרוב, יחס הסיכוי-סיכון הוא כ-1.4 בלבד והמגמה הרחבה בשוק דובית, ולכן עדיף לוותר."
+            "reason": "שלושה דברים תומכים בלונג: פריצה של טווח הפתיחה מעל VWAP, נפח חריג פי 3 שמלווה את התנועה, וקטליזטור ענפי של ירידה בנפט עם חוזק ברור מול SPY, אבל המניה כבר מתוחה בכ-ATR מעל VWAP, השוק הרחב בטרנד יורד והקטליזטור הגאופוליטי עלול להתהפך, ולכן הביטחון בינוני והסטופ מתחת ל-VWAP."
           }
         }
       }
@@ -301,7 +389,7 @@
   "dayStartEquity": 9990.9,
   "halted": false,
   "mark": {
-    "ts": 1797002452,
+    "ts": 1797003055,
     "equity": 9990.9,
     "dayPct": 0
   }
