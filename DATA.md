@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-11 14:00 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-11 14:30 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1
 This week: -0.09% · SPY -4.62%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 105 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 114 AI calls
 
 ## Open positions (0)
 none
@@ -59,6 +59,17 @@ Lessons:
 - all time, agents: 5 graded, 2 would have won, 3 lost, average -0.29R
 
 ## Last 40 decisions (newest first)
+- 2026-12-11 AVGO 🔥 PASS · judge PASS 6 · screen 9 · midday
+  agents: momentum NONE 7, levels LONG 6, news NONE 7, strength NONE 7, breakout NONE 7, volume LONG 6
+  - momentum: המחיר מתחת לממוצע 200 יום והמניה רחוקה מהשיא, לכן זה ריבאונד מחדשות ולא המשך מגמה עולה ברורה.
+  - levels: פריצה מעל השיא הקודם אחרי טווח פתיחה צר, עם נפח גבוה ומעל VWAP ו-SMA50, והסטופ צמוד מתחת לרמה שנפרצה.
+  - news: הקטליזטור (דירוג סיטי על ביקוש גוגל) כבר תומחר בעליית מחיר של יותר מ-6%, ולכן אין יתרון כניסה כעת.
+  - strength: המניה חזקה מאוד מול SPY היום, אבל היא עדיין מתחת ל-SMA200 ולכן אין מגמת עלייה ברורה, ולכן לא נכנסים ללונג.
+  - breakout: הפריצה קיימת, אבל המחיר רחוק מדי מעל orHigh ולכן סטופ סביר יהיה רחב יותר מטווח הפתיחה, ולכן אין כניסה.
+  - volume: הנפח גבוה פי 2.55 והמחיר עלה 6% מהפתיחה מעל טווח הפתיחה ו-VWAP, כך שהנפח מאשר את התנועה, אבל המחיר מתחת ל-SMA200 ולכן הביטחון בינוני.
+  judge: שני הקולות נשענים על אותן עובדות (פריצת טווח הפתיחה, נפח גבוה וכותרת Citi), ולכן יש רק כ-3 ראיות נפרדות; המהלך היומי כבר גדול מ-ATR, המחיר רחוק כ-10 נקודות מעל VWAP, ה-SMA200 קרוב מעל כהתנגדות, והשוק בתיקון בתוך מגמת ירידה, כך שיחס הסיכוי לסיכון עם סטופ סביר הוא כ-1.6 בלבד, והסטופ ההדוק ב-345 נמצא בתוך הרעש.
+  gate: AVGO: PASS
+- 2026-12-11 LUV BELOW_TREND · screen 7 · midday
 - 2026-12-11 UAL BELOW_TREND · screen 7 · midday
 - 2026-12-11 RYAAY 🌐 BELOW_TREND · screen 8 · midday
 - 2026-12-11 DAL BLOCKED · judge BUY 5 · screen 8 · midday
@@ -270,14 +281,12 @@ Lessons:
   - volume: נפח חריג של פי 13 עם גאפ של 22% ותנועה נוספת באותו כיוון אחרי דוח חזק, והמחיר מעל VWAP וטווח הפתיחה, ולכן יש המשך מגמה אף שהשוק חלש.
   judge: שלושת הקולות נשענים בעיקר על אותן ראיות (דוח חזק עם גאפ ונפח חריג, חוזק יחסי מול SPY ומחיר מעל טווח הפתיחה ו-VWAP), אבל המניה כבר מתוחה מאוד אחרי עלייה של כ-30% מהסגירה הקודמת, נעצרת סמוך ל-EMA20, והשוק החלש עם סיכון החלטת הריבית לא מצדיקים את רף הביטחון 8 שנדרש.
   gate: CHWY: PASS
-- 2026-12-09 LULU 🔥 BELOW_TREND · screen 10 · midday · price by close +1.79% · shadow (simulated): flat +0.5R
-- 2026-12-09 PL 🔥 BELOW_TREND · screen 7 · midday · price by close +1.76% · shadow (simulated): flat +0.3R
 
 ## Last trades
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (17 runs)
+## Today's reports (18 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -724,4 +733,29 @@ No stock above trend (EMA20 and VWAP). No agents were called.
 🎯 Near misses: HBAN🔥 (screen score 6 (needs 7)), UAL (below trend by 0.24%)
 
 Data: snapshot of 510 stocks OK + 70 market-wide movers · Yahoo requests this scan: 11 · newest price 14:00 NY
+```
+
+### 14:30 NY · scan (scan-14:30)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 14:30 NY 2026-12-11 (simulated, sp500)
+🔥 Hot movers: ALK🌐 (volume x1.59, +5.51% from open, gap 5.56%), BIDU🌐 (volume x1.64, +2.79% from open, gap 4.34%), AVGO (volume x1.58, +6.22% from open, gap 2.32%)
+
+Screen (midday: needs 7+): AVGO🔥 9, UAL 7, DAL 7, LUV 7, RCL 7, NRG 7, CORT🌐 7, LI🌐 7, AAL🌐 7, RYAAY🌐 7, ALK🔥🌐 7, BIDU🔥🌐 7, CEG 6, VST 6, APP 5, NCLH 5, ABNB 4, ACAD🌐 2
+
+AVGO🔥: above trend (price 350.7, EMA20 350.38, VWAP 340.83)
+
+UAL: below trend (price 112.66, EMA20 112.81, VWAP 111.77)
+
+DAL: below trend (price 86, EMA20 86.39, VWAP 86.27)
+
+LUV: below trend (price 44.04, EMA20 44.17, VWAP 44.45)
+
+Market: NEUTRAL. Intraday tape is constructive (SPY and QQQ above the opening range, near VWAP/EMA20, 59-60% of stocks up, median +0.43%, very high relative volume), but both indexes sit below their 50-day and 200-day SMAs (SPY -3.7%, QQQ -6.4% versus the 200-day) after a sharp sell-off, so this looks like a bounce within a downtrend rather than a clear green light for new longs.
+Breadth: 59% of S&P stocks up today, 60% up since the open, median +0.43%
+
+🔥 AVGO: PASS
+שני הקולות נשענים על אותן עובדות (פריצת טווח הפתיחה, נפח גבוה וכותרת Citi), ולכן יש רק כ-3 ראיות נפרדות; המהלך היומי כבר גדול מ-ATR, המחיר רחוק כ-10 נקודות מעל VWAP, ה-SMA200 קרוב מעל כהתנגדות, והשוק בתיקון בתוך מגמת ירידה, כך שיחס הסיכוי לסיכון עם סטופ סביר הוא כ-1.6 בלבד, והסטופ ההדוק ב-345 נמצא בתוך הרעש.
+
+Data: snapshot of 510 stocks OK + 66 market-wide movers · Yahoo requests this scan: 20 · newest price 14:28 NY
 ```

@@ -17,21 +17,22 @@
     "scan-12:30",
     "scan-13:00",
     "scan-13:30",
-    "scan-14:00"
+    "scan-14:00",
+    "scan-14:30"
   ],
-  "aiCalls": 105,
+  "aiCalls": 114,
   "aiLimitHits": 0,
   "market": {
     "stance": "NEUTRAL",
-    "reason": "Intraday strength is real (SPY and QQQ above VWAP, EMA20 and the opening range, with 66% of stocks up and a 0.75% median gain on heavy relative volume), but both indexes remain below their 50- and 200-day SMAs (SPY -3.5%, QQQ -6.2% vs the 200-day) after a roughly 10% drawdown, so this looks like a bounce within a downtrend rather than a clean backdrop for new longs.",
-    "ts": 1797012056,
+    "reason": "Intraday tape is constructive (SPY and QQQ above the opening range, near VWAP/EMA20, 59-60% of stocks up, median +0.43%, very high relative volume), but both indexes sit below their 50-day and 200-day SMAs (SPY -3.7%, QQQ -6.4% versus the 200-day) after a sharp sell-off, so this looks like a bounce within a downtrend rather than a clear green light for new longs.",
+    "ts": 1797017448,
     "breadth": {
       "stocks": 503,
-      "upTodayPct": 66,
-      "upSinceOpenPct": 71,
-      "medianChangePct": 0.75,
-      "downMoreThan2Pct": 8,
-      "upMoreThan2Pct": 26
+      "upTodayPct": 59,
+      "upSinceOpenPct": 60,
+      "medianChangePct": 0.43,
+      "downMoreThan2Pct": 11,
+      "upMoreThan2Pct": 19
     }
   },
   "memory": {
@@ -492,12 +493,107 @@
           }
         }
       }
+    },
+    "AVGO": {
+      "ts": 1797017448,
+      "price": 350.7,
+      "decision": {
+        "action": "PASS",
+        "confidence": 6,
+        "entry": 350.7,
+        "stop": 340.83,
+        "target": 366.92,
+        "independent": 3,
+        "reason": "שני הקולות נשענים על אותן עובדות (פריצת טווח הפתיחה, נפח גבוה וכותרת Citi), ולכן יש רק כ-3 ראיות נפרדות; המהלך היומי כבר גדול מ-ATR, המחיר רחוק כ-10 נקודות מעל VWAP, ה-SMA200 קרוב מעל כהתנגדות, והשוק בתיקון בתוך מגמת ירידה, כך שיחס הסיכוי לסיכון עם סטופ סביר הוא כ-1.6 בלבד, והסטופ ההדוק ב-345 נמצא בתוך הרעש.",
+        "agents": [
+          "levels",
+          "volume"
+        ],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 7,
+              "why": "המחיר מתחת לממוצע 200 יום והמניה רחוקה מהשיא, לכן זה ריבאונד מחדשות ולא המשך מגמה עולה ברורה.",
+              "evidence": [
+                "Price 350.7 is below the 200-day SMA of 366.92 (-4.42%), so the long-term trend is not up",
+                "Price is above the 50-day SMA of 334.46 and above the opening-range high of 338, with relVol 2.55 an",
+                "Stock is 29% below the 52-week high of 495, which is a damaged base and not a Minervini/O'Neil stage"
+              ]
+            },
+            "levels": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 6,
+              "why": "פריצה מעל השיא הקודם אחרי טווח פתיחה צר, עם נפח גבוה ומעל VWAP ו-SMA50, והסטופ צמוד מתחת לרמה שנפרצה.",
+              "evidence": [
+                "Price 350.7 is above prevHigh 345.7 and the opening range high 338 (orBreak above)",
+                "Price is above sma50 334.46, VWAP 340.83 and ema20 350.38, with relVol 2.55",
+                "Gap up held and the opening range (329.5-338) was tight before the breakout"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 7,
+              "why": "הקטליזטור (דירוג סיטי על ביקוש גוגל) כבר תומחר בעליית מחיר של יותר מ-6%, ולכן אין יתרון כניסה כעת.",
+              "evidence": [
+                "The Citi 'Google demand is increasing' catalyst already moved the stock: movePct 6.22% and gapPct 2.",
+                "Price 350.7 is already well above VWAP 340.83 and sits on ema20 350.38, so the move is largely price",
+                "The next earnings report is 2027-03-03, too far out to act as a catalyst"
+              ]
+            },
+            "strength": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 7,
+              "why": "המניה חזקה מאוד מול SPY היום, אבל היא עדיין מתחת ל-SMA200 ולכן אין מגמת עלייה ברורה, ולכן לא נכנסים ללונג.",
+              "evidence": [
+                "vsSpyPct +5.44 and movePct +6.22 show strong relative strength today",
+                "aboveSma200Pct -4.42: price 350.7 is below the SMA200 of 366.92, so there is no long-term uptrend",
+                "The stock is far below its 52-week high of 495, and the rally is a one-day news bounce (Citi note)"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 7,
+              "why": "הפריצה קיימת, אבל המחיר רחוק מדי מעל orHigh ולכן סטופ סביר יהיה רחב יותר מטווח הפתיחה, ולכן אין כניסה.",
+              "evidence": [
+                "orBreak is above and barsSinceOpen is 61, so the setup is technically valid",
+                "Range is 8.5 (338 - 329.5), so a stop at orHigh 338 is 12.7 below price 350.7, wider than the range",
+                "Price is extended: 350.7 is 12.7 above orHigh, with a +6.22% move and an ATR of 19.36"
+              ]
+            },
+            "volume": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 6,
+              "why": "הנפח גבוה פי 2.55 והמחיר עלה 6% מהפתיחה מעל טווח הפתיחה ו-VWAP, כך שהנפח מאשר את התנועה, אבל המחיר מתחת ל-SMA200 ולכן הביטחון בינוני.",
+              "evidence": [
+                "relVol 2.55 with price up 6.22% since open, volume confirms the move",
+                "Gap up 2.32% and the gap extended; price above the opening range high (338)",
+                "Price 350.7 above VWAP 340.83 and EMA20 350.38, above SMA50 334.46"
+              ]
+            }
+          },
+          "support": 2,
+          "needed": 2,
+          "bear": "The long is chasing an exhausted move. AVGO is up 6.2% on the day, already ATR-sized (ATR is 19.36, about 5.5%), and entry at 350.7 sits roughly 10 above VWAP (340.83). The price is also stretched above the opening range (338 high), so reward-to-risk is poor and a VWAP retest costs about 3%.\n\nOverhead supply is heavy. The 200-day SMA at 366.92 is about 4.6% above, the stock is 4.4% below it, and the 52-week high of 495 shows a long downtrend. The catalyst is a single analyst note (Citi) reversing a recent Google order-cut scare. That kind of headline pop often fades if the scare returns.",
+          "judge": {
+            "action": "PASS",
+            "confidence": 6,
+            "reason": "שני הקולות נשענים על אותן עובדות (פריצת טווח הפתיחה, נפח גבוה וכותרת Citi), ולכן יש רק כ-3 ראיות נפרדות; המהלך היומי כבר גדול מ-ATR, המחיר רחוק כ-10 נקודות מעל VWAP, ה-SMA200 קרוב מעל כהתנגדות, והשוק בתיקון בתוך מגמת ירידה, כך שיחס הסיכוי לסיכון עם סטופ סביר הוא כ-1.6 בלבד, והסטופ ההדוק ב-345 נמצא בתוך הרעש."
+          }
+        }
+      }
     }
   },
   "dayStartEquity": 9990.9,
   "halted": false,
   "mark": {
-    "ts": 1797015653,
+    "ts": 1797017333,
     "equity": 9990.9,
     "dayPct": 0
   }
