@@ -1301,6 +1301,19 @@
         "target": 12.3,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-11",
+        "ts": 1797006041,
+        "symbol": "DAL",
+        "src": "morning",
+        "stage": "judge",
+        "check": "judge confidence 6 (needs 7)",
+        "entry": 85.87,
+        "stop": 84.83,
+        "target": 88.81,
+        "plan": "judge",
+        "status": "open"
       }
     ],
     "totals": {
