@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-11 12:01 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-11 12:30 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -50,6 +50,7 @@ Lessons:
 - LI 🌐 · below trend by 0.17% · plan 11.49/11.09/12.3 (standard) · open
 - DAL · judge confidence 6 (needs 7) · plan 85.87/84.83/88.81 (judge) · open
 - NCLH · screen score 4 (needs 5) · plan 19.43/18.81/20.68 (standard) · open
+- CEG · screen score 6 (needs 7) · plan 230.19/221.6/247.37 (standard) · open
 - all time, screen: 51 graded, 23 would have won, 27 lost, average -0.06R
 - all time, trend: 11 graded, 3 would have won, 8 lost, average -0.23R
 - all time, agents: 5 graded, 2 would have won, 3 lost, average -0.29R
@@ -280,7 +281,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (13 runs)
+## Today's reports (14 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -625,4 +626,31 @@ DAL: PASS
 כל ארבעת הקולות נשענים על אותה תנועת מומנטום אחת שמקורה בירידת הנפט, והמניה כבר עלתה כ-7.9% מהסגירה הקודמת (יותר מ-2 ATR) כשהשוק הרחב עדיין במגמת ירידה מתחת לממוצע 200, ולכן כניסה כאן היא רדיפה אחרי מהלך מתוח עם סיכון גבוה לחזרה ל-VWAP.
 
 Data: snapshot of 510 stocks OK + 69 market-wide movers · Yahoo requests this scan: 20 · newest price 12:01 NY
+```
+
+### 12:30 NY · scan (scan-12:30)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 12:30 NY 2026-12-11 (simulated, sp500)
+🔥 Hot movers: BIDU🌐 (volume x2.36, +3.55% from open, gap 4.34%), ALK🌐 (volume x2.25, +6.75% from open, gap 5.56%), HBAN (volume x5.19, +1.34% from open, gap -3.77%)
+
+Screen (midday: needs 7+): CORT🌐 10, UAL 8, DAL 8, RCL 8, LI🌐 8, AAL🌐 8, RYAAY🌐 8, BIDU🔥🌐 8, ALK🔥🌐 8, LUV 7, VST 7, NRG 7, HBAN🔥 7, CEG 6, APP 5, ABNB 5, NCLH 5, ACAD🌐 2
+
+CORT🌐: below trend (price 74.65, EMA20 74.8, VWAP 76.19)
+
+UAL: above trend (price 113.32, EMA20 112.8, VWAP 111.44)
+
+DAL: above trend (price 87, EMA20 86.31, VWAP 85.52)
+
+Market (view from 30 min ago): NEUTRAL. Intraday strength is real (both indices above the opening range, VWAP and EMA20, with 68% of S&P stocks up and 26% up more than 2%), but SPY and QQQ remain 3.6% and 6.4% below their 200-day averages and well under their 50-day averages, so the broader trend is still down and this looks like a bounce after Thursday's selloff.
+
+UAL: PASS (verdict from the last 30 min)
+שלושת הקולות נשענים על אותו קטליזטור, ירידת הנפט, ועל אותה פריצת טווח פתיחה בנפח גבוה; המניה כבר נמתחה כ-1.3 ATR מעל סגירת אתמול, והשוק הרחב נמצא במגמת ירידה ומציג כנראה רק תיקון, ולכן הכניסה כאן היא מרדף אחרי מהלך שתלוי בכותרת שעלולה להתהפך.
+
+DAL: PASS (verdict from the last 30 min)
+כל ארבעת הקולות נשענים על אותה תנועת מומנטום אחת שמקורה בירידת הנפט, והמניה כבר עלתה כ-7.9% מהסגירה הקודמת (יותר מ-2 ATR) כשהשוק הרחב עדיין במגמת ירידה מתחת לממוצע 200, ולכן כניסה כאן היא רדיפה אחרי מהלך מתוח עם סיכון גבוה לחזרה ל-VWAP.
+
+🎯 Near misses: CEG (screen score 6 (needs 7))
+
+Data: snapshot of 510 stocks OK + 68 market-wide movers · Yahoo requests this scan: 10 · newest price 12:30 NY
 ```
