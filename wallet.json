@@ -1262,6 +1262,19 @@
         "target": 45.25,
         "plan": "agent",
         "status": "open"
+      },
+      {
+        "date": "2026-12-11",
+        "ts": 1797000635,
+        "symbol": "ABNB",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 188.13,
+        "stop": 183.92,
+        "target": 196.55,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {
