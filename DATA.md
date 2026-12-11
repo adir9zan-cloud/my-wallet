@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-11 10:10 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-11 10:20 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -271,7 +271,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (5 runs)
+## Today's reports (6 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -402,4 +402,29 @@ LUV: PASS
 שני הקולות נשענים על אותן עובדות (פריצת טווח הפתיחה, נפח 2.14x ונפילת הנפט), כך שבפועל יש רק כשלוש ראיות נפרדות. המחיר עומד בדיוק על גבול הטווח אחרי גאפ של 5.3% שתלוי בקטליזטור מאקרו הפיך, ה-SMA200 היורד ב-13.33 קרוב, יחס הסיכוי-סיכון הוא כ-1.4 בלבד והמגמה הרחבה בשוק דובית, ולכן עדיף לוותר.
 
 Data: snapshot of 510 stocks OK + 61 market-wide movers · Yahoo requests this scan: 20 · newest price 10:10 NY
+```
+
+### 10:20 NY · scan (scan-10:20)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 10:20 NY 2026-12-11 (simulated, sp500)
+🔥 Hot movers: ALK🌐 (volume x3.42, +6.11% from open, gap 5.56%), BIDU🌐 (volume x4.73, +1.82% from open, gap 4.34%), DNTH🌐 (volume x3.29, +6.51% from open, gap 0.44%)
+
+Screen: VST 10, AAL🌐 10, LUV 9, CORT🌐 9, UAL 8, DAL 8, RCL 8, LI🌐 8, RYAAY🌐 8, ALK🔥🌐 8, BIDU🔥🌐 8, CEG 7, NRG 7, DNTH🔥🌐 7, APP 6, NCLH 6, ABNB 4, ACAD🌐 2
+
+VST: below trend (price 130.77, EMA20 131.03, VWAP 131.71)
+
+AAL🌐: above trend (price 12.77, EMA20 12.41, VWAP 12.64)
+
+LUV: above trend (price 44.4, EMA20 43.03, VWAP 43.79)
+
+Market (view from 10 min ago): NEUTRAL. Intraday breadth is decent (59% of stocks up, median +0.28%, more >2% gainers than losers) but SPY and QQQ remain 4-7% below their falling 200-day SMAs, sit inside the opening range near VWAP, and show only modest relative volume, so the longer-term trend is bearish while today's tape is merely mildly positive.
+
+🌐 AAL: PASS (verdict from the last 30 min)
+שני הקולות נשענים על אותן עובדות (פריצת טווח הפתיחה, נפח 2.14x ונפילת הנפט), כך שבפועל יש רק כשלוש ראיות נפרדות. המחיר עומד בדיוק על גבול הטווח אחרי גאפ של 5.3% שתלוי בקטליזטור מאקרו הפיך, ה-SMA200 היורד ב-13.33 קרוב, יחס הסיכוי-סיכון הוא כ-1.4 בלבד והמגמה הרחבה בשוק דובית, ולכן עדיף לוותר.
+
+LUV: PASS (verdict from the last 30 min)
+יש שלוש ראיות נפרדות בלבד: חוזק יחסי בנפח חריג, מגמה מעל הממוצעים וה-VWAP, וקטליזטור ירידת הנפט. הכניסה ב-44.16 היא ממש מתחת לגבול העליון של טווח הפתיחה (44.20), בלי פריצה, אחרי מהלך של כ-1.9 ATR מסגירת אתמול, בשוק ניטרלי עם מגמה ארוכה שלילית, ולכן עדיף להמתין לפריצה מאושרת מעל 44.20 במקום לרדוף אחרי המחיר.
+
+Data: snapshot of 510 stocks OK + 60 market-wide movers · Yahoo requests this scan: 10 · newest price 10:20 NY
 ```
