@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-11 15:50 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-12 02:11 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,13 +10,13 @@ Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1
 This week: +0% · SPY -3.12%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 114 AI calls
+Today: 0/8 trades · 1 AI calls
 
 ## Open positions (0)
 none
 
 ## Learning
-1 real closed trades · 32 agent calls graded · updated 2026-12-11
+1 real closed trades · 32 agent calls graded · updated 2026-12-12
 NOT STARTED: starts at 30 real closed trades. Everything below is suggested, not applied (1 of 30 trades): every vote weight is 1, no lessons or track records reach the prompts, no setting changes.
 Now: judge confidence 7 · screen score 5 · trend margin 0% · skipping nothing
 🔁 What-if, last 30 days (real + simulated trades; information only, no setting changes):
@@ -45,18 +45,6 @@ Lessons:
 - Exits (52 real + simulated trades): as planned average -0.26R, stop to entry at +1R average -0.25R
 
 ## Near misses (information only, they never change a threshold)
-- NRG · screen score 4 (needs 5) · plan 98.41/94.65/105.94 (standard) · flat -0.42R
-- LUV · agents for it 1 (needs 2) · plan 43.53/42.9/45.25 (agent) · flat +0.62R
-- ABNB · screen score 4 (needs 5) · plan 188.13/183.92/196.55 (standard) · flat +0.23R
-- AAL 🌐 · agents for it 1 (needs 2) · plan 12.97/12.7/13.33 (agent) · flat -0.17R
-- LI 🌐 · below trend by 0.17% · plan 11.49/11.09/12.3 (standard) · flat -0.01R
-- DAL · judge confidence 6 (needs 7) · plan 85.87/84.83/88.81 (judge) · flat -0.41R
-- NCLH · screen score 4 (needs 5) · plan 19.43/18.81/20.68 (standard) · flat -0.45R
-- CEG · screen score 6 (needs 7) · plan 230.19/221.6/247.37 (standard) · flat -0.34R
-- VST · screen score 6 (needs 7) · plan 129.22/124.8/138.06 (standard) · flat -0.76R
-- HBAN 🔥 · screen score 6 (needs 7) · plan 13.14/12.84/13.74 (standard) · stop -1R
-- UAL · below trend by 0.24% · plan 112.63/109.1/119.7 (standard) · flat -0.04R
-- APP · screen score 4 (needs 5) · plan 445.55/424.53/487.6 (standard) · flat -0.01R
 - all time, screen: 58 graded, 24 would have won, 33 lost, average -0.1R
 - all time, trend: 13 graded, 3 would have won, 10 lost, average -0.2R
 - all time, agents: 7 graded, 3 would have won, 4 lost, average -0.15R
@@ -281,573 +269,77 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (22 runs)
+## Today's reports (1 runs)
 
-### 09:00 NY · premarket (premarket)
+### 02:11 NY · weekly
 ```
 🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
-Morning 2026-12-11 (sp500 (503 loaded, 10 chosen by the agent))
-Today: APP, ABNB, UAL, DAL, LUV, RCL, NCLH, CEG, VST, NRG, CORT, ACAD, LI, AAL, RYAAY
+Weekly review 2026-12-12
+Trades this week: 0, net 0$, fees 0$
 
+📈 Since the start: -0.09% (-9.1$) · SPY -4.5% · 7 trading days (0 up, 1 down)
+This week: +0% · SPY -3.12%
+Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
+Streak: 1 losses in a row · longest: 0 wins, 1 losses
 
+📏 In R (1R = the money risked on a trade; price move only, before fees; compares fairly across risk settings):
+This week: no trades · 0$
+Since the start: -0.08R (average -0.08R per trade) · -9.1$
 
-ירידת מחירי הנפט בעקבות הרגעת המתיחות במזרח התיכון מרימה את מניות התעופה והשייט, ולכן נבחרו UAL, DAL, LUV, RCL ו-NCLH. מניות האנרגיה נחלשות ולכן לא נכללו. APP ו-ABNB נהנות משדרוגי JPMorgan. מניות החשמל CEG, VST ו-NRG מציגות גאפ חיובי. CCL הוחרגה כי כותרות מרמזות על דוחות קרובים. HBAN הוחרגה בגלל דיווח על פריצת סייבר. נתוני נפח טרום מסחר חסרים (0), לכן כדאי לאשר נפח אחרי הפתיחה לפני כניסה.
+🔁 What-if, last 30 days (real + simulated trades; information only, no setting changes):
+- Now: 1 trades, 0% wins, average -0.08R, total -0.08R (-6$)
+- Judge needs 6: 2 trades, 0% wins, average -0.25R, total -0.5R (-37.5$)
+- Judge needs 8: 1 trades, 0% wins, average -0.08R, total -0.08R (-6$)
+- Judge needs 9: 0 trades
+- Stop to entry at +1R: 1 trades, 0% wins, average -0.06R, total -0.06R (-4.5$)
+- Target 1.5R: 0 trades · 1 without data
+- Target 3R: 0 trades · 1 without data
+- No ⚡ against-market trades: 0 trades
 
-APP: גאפ של 4.3% אחרי שדרוג של JPMorgan ל-Overweight (יעד 525), הוספה לרשימת Best Ideas של Wedbush
-ABNB: גאפ של 3.5% אחרי שדרוגים כפולים של JPMorgan ו-Piper Sandler ל-Overweight
-UAL: הגאפ החזק ביותר ברשימה (5.1%), בגלל ירידת מחירי הנפט והרגעת המתיחות במזרח התיכון
-DAL: גאפ של 3.9% עם רוח גבית מנפט זול יותר ומהתחזקות מניות התעופה
-LUV: גאפ של 3.3% עם מגמה סקטוריאלית חיובית של התעופה, וגם הארכת חוזה זמנית עם ה-Teamsters
-RCL: גאפ של 3.7% ומומנטום חיובי בסקטור השייט, עם תמיכה מניתוח UBS על קרניבל
-NCLH: גאפ של 3.9% והמשך התאוששות בסקטור השייט, אחרי ירידות קודמות
-CEG: גאפ של 4.2% במניית כוח הקשורה לבינה מלאכותית, עם יעד מחיר גבוה של Goldman (313)
-VST: גאפ של 3.6% ויעד מחיר שהועלה ל-189 על ידי Goldman
-NRG: גאפ של 3.8% עם ביקוש גובר לחשמל ומכירת מפעל ב-4 מיליארד דולר. יש לשים לב לדיווח על דליפת מידע
+Only 1 closed trades so far. Fewer than 30 is not a conclusion.
 
-🌐 Market-wide premarket movers (+3% to +15%):
-CORT (Corcept Therapeutics Incorporat): premarket +12.96% · Corcept stock surges 30% following FDA review extension for Relacorilant
-ACAD (ACADIA Pharmaceuticals Inc.): premarket +5.56% · Acadia Pharmaceuticals And 2 Other Biotech Stocks To Watch
-LI (Li Auto Inc.): premarket +5.45% · Can NIO's New Product Pipeline Sustain Its Growth Momentum?
-AAL (American Airlines Group, Inc.): premarket +5.41% · US Airline Shares Rise as Brent and WTI Crude Prices Fall More Than 5% Amid Middle East De
-RYAAY (Ryanair Holdings plc): premarket +5.29% · Auto & Transport Roundup: Market Talk
-```
 
-### 09:40 NY · scan (scan-09:40)
-```
-🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
-Scan 09:40 NY 2026-12-11 (simulated, sp500)
-🔥 Hot movers: BIDU🌐 (volume x5.59, +1.88% from open, gap 4.34%), DNTH🌐 (volume x4.61, +3.44% from open, gap 0.44%), BILI🌐 (volume x4.09, +1.8% from open, gap 3.24%)
 
-Screen: LUV 10, CORT🌐 10, DAL 9, VST 9, LI🌐 9, UAL 8, AAL🌐 8, BIDU🔥🌐 8, BILI🔥🌐 8, APP 7, RCL 7, NCLH 7, CEG 6, RYAAY🌐 6, DNTH🔥🌐 6, NRG 4, ABNB 3, ACAD🌐 2
+סיכום ארנק הדמיה
 
-LUV: above trend (price 43.66, EMA20 41.62, VWAP 43.38)
+השבוע: אפס עסקאות, אין מה לנתח.
 
-CORT🌐: below trend (price 73.61, EMA20 71.01, VWAP 77.81)
+כל התקופה: עסקה אחת בלבד, ברוטו על S, והיא הסתיימה בהפסד של 9.1$. הקנייה ב-32.11 והמכירה ב-32.01, כלומר הפסד קטן מאוד במחיר, ‏R של -0.08 בלבד. הסטופ (30.9) לא נפגע והיעד (34.5) לא הושג; היציאה הייתה בסגירה אחרי 110 דקות. העמלות הסתכמו ב-5$.
 
-DAL: below trend (price 83.67, EMA20 81.37, VWAP 83.97)
+מה עבד: ניהול הסיכון. ההפסד היה זעיר יחסית לסיכון שהוגדר, והסטופ הגן עליך.
 
-VST: below trend (price 132.3, EMA20 132.16, VWAP 133.74)
+מה לא עבד: הפריצה לא התקדמה, והעסקה סומנה "against" (נגד), וייתכן שזה אות אזהרה. בנוסף, העמלות (5$) גדולות מההפסד במחיר עצמו, כך שהן חלק משמעותי מההפסד.
 
-Market: NEUTRAL. SPY and QQQ trade below both their 50- and 200-day SMAs (4-8% under the 200-day) in a downtrend after a prior sharp drop, but breadth is decent (63% of stocks up, median +0.33%, more +2% movers than -2%) and price sits near VWAP/EMA20 with flat action, so longs are selective rather than broadly supported or ruled out.
-Breadth: 63% of S&P stocks up today, 36% up since the open, median +0.33%
+סוכנים: momentum, strength, breakout ו-volume תמכו כולם באותה עסקה והפסידו יחד, כך שאי אפשר להבחין בין שלהם. אין מספיק נתונים לשפוט אף אחד מהם.
 
-LUV: PASS
-1 of 6 agents for it
+שינוי אחד לנסות: לדרוש יעד רווח שמכסה את העמלות בבירור, או להימנע מעסקאות שסומנו "against", ולצבור לפחות 20 עסקאות לפני מסקנות.
 
-🎯 Near misses: NRG (screen score 4 (needs 5)), LUV (agents for it 1 (needs 2))
+Next tuning review: 2026-12-03 + 13 days.
 
-Data: snapshot of 510 stocks OK + 55 market-wide movers · Yahoo requests this scan: 42 · newest price 09:40 NY
-```
+Results by source, this week:
+morning list: no trades
+🌐 market-wide: no trades
+🔥 hot movers: no trades
+All time:
+morning list: no trades
+🌐 market-wide: 1 trade, 0% wins, average -0.08R
+🔥 hot movers: no trades
+⚡ against the market (any source): 1 trade, 0% wins, average -0.08R
 
-### 09:50 NY · scan (scan-09:50)
-```
-🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
-Scan 09:50 NY 2026-12-11 (simulated, sp500)
-🔥 Hot movers: ALK🌐 (volume x4.43, +3.01% from open, gap 5.56%), BIDU🌐 (volume x8.22, +2.25% from open, gap 4.34%), DELL (volume x8.66, +1.99% from open, gap -8.41%)
+🧠 Learning (1 real closed trades, 32 agent votes graded)
+Not started: suggested, not applied (1 of 30 trades). Starts by itself at 30 real trades.
+Lessons, suggested, not applied (1 of 30 trades):
+All trades: 1 trade, 0% wins, average -0.08R
+Skipped ideas: 115, 18% rose more than 1% by the close (average -0.63%)
+Shadow trades (simulated: ideas not taken): 51 trades, 39% wins, average -0.27R
+Shadow, decision BELOW_TREND: 21 trades, 38% wins, average -0.2R
+Shadow, decision PASS: 25 trades, 44% wins, average -0.28R
+Shadow, source 🔥 hot movers: 22 trades, 32% wins, average -0.37R
+Exits (52 real + simulated trades): as planned average -0.26R, stop to entry at +1R average -0.25R
+Setting change, suggested, not applied (1 of 30 trades): none
+Now: judge confidence 7, screen score 5, trend margin 0%
+Agent weights, suggested, not applied (1 of 30 trades) (all count 1 now): momentum 0.8, strength 0.88, breakout 0.88, volume 0.93
 
-Screen: LUV 10, LI🌐 10, VST 9, NRG 9, ALK🔥🌐 9, UAL 8, CEG 8, CORT🌐 8, AAL🌐 8, RYAAY🌐 8, BIDU🔥🌐 8, APP 7, DAL 7, RCL 7, NCLH 7, DELL🔥 6, ABNB 4, ACAD🌐 2
-
-LUV: above trend (price 43.86, EMA20 42.03, VWAP 43.4)
-
-LI🌐: above trend (price 11.56, EMA20 11.01, VWAP 11.55)
-
-Market (view from 10 min ago): NEUTRAL. SPY and QQQ trade below both their 50- and 200-day SMAs (4-8% under the 200-day) in a downtrend after a prior sharp drop, but breadth is decent (63% of stocks up, median +0.33%, more +2% movers than -2%) and price sits near VWAP/EMA20 with flat action, so longs are selective rather than broadly supported or ruled out.
-
-LUV: PASS (verdict from the last 30 min)
-1 of 6 agents for it
-
-🌐 LI: PASS
-0 of 6 agents for it
-
-🎯 Near misses: ABNB (screen score 4 (needs 5))
-
-Data: snapshot of 510 stocks OK + 58 market-wide movers · Yahoo requests this scan: 14 · newest price 09:50 NY
-```
-
-### 10:01 NY · scan (scan-10:00)
-```
-🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
-Scan 10:01 NY 2026-12-11 (simulated, sp500)
-🔥 Hot movers: ALK🌐 (volume x3.73, +4.3% from open, gap 5.56%), BIRK🌐 (volume x5.24, +4.63% from open, gap -1.56%), BIDU🌐 (volume x6.12, +1.56% from open, gap 4.34%)
-
-Screen: LUV 10, VST 10, CORT🌐 10, LI🌐 9, AAL🌐 9, UAL 8, RCL 8, NCLH 8, CEG 8, NRG 8, RYAAY🌐 8, ALK🔥🌐 8, BIRK🔥🌐 8, BIDU🔥🌐 8, APP 7, DAL 7, ABNB 4, ACAD🌐 2
-
-LUV: above trend (price 44.03, EMA20 42.57, VWAP 43.63)
-
-VST: below trend (price 129.74, EMA20 131.08, VWAP 132.04)
-
-CORT🌐: below trend (price 74.53, EMA20 72.61, VWAP 77.05)
-
-LI🌐: below trend (price 11.5, EMA20 11.13, VWAP 11.55)
-
-Market (view from 20 min ago): NEUTRAL. SPY and QQQ trade below both their 50- and 200-day SMAs (4-8% under the 200-day) in a downtrend after a prior sharp drop, but breadth is decent (63% of stocks up, median +0.33%, more +2% movers than -2%) and price sits near VWAP/EMA20 with flat action, so longs are selective rather than broadly supported or ruled out.
-
-LUV: PASS (verdict from the last 30 min)
-1 of 6 agents for it
-
-Data: snapshot of 510 stocks OK + 55 market-wide movers · Yahoo requests this scan: 13 · newest price 10:01 NY
-```
-
-### 10:10 NY · scan (scan-10:10)
-```
-🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
-Scan 10:10 NY 2026-12-11 (simulated, sp500)
-🔥 Hot movers: ALK🌐 (volume x3.56, +5.18% from open, gap 5.56%), BIDU🌐 (volume x5.36, +2.44% from open, gap 4.34%), BIRK🌐 (volume x4.76, +5.22% from open, gap -1.56%)
-
-Screen: LUV 10, VST 10, AAL🌐 9, UAL 8, NCLH 8, NRG 8, LI🌐 8, RYAAY🌐 8, ALK🔥🌐 8, BIDU🔥🌐 8, BIRK🔥🌐 8, DAL 7, RCL 7, CEG 7, CORT🌐 6, APP 5, ABNB 4, ACAD🌐 2
-
-LUV: above trend (price 44.16, EMA20 42.73, VWAP 43.71)
-
-VST: below trend (price 130.22, EMA20 131.15, VWAP 131.85)
-
-AAL🌐: above trend (price 12.7, EMA20 12.33, VWAP 12.53)
-
-Market: NEUTRAL. Intraday breadth is decent (59% of stocks up, median +0.28%, more >2% gainers than losers) but SPY and QQQ remain 4-7% below their falling 200-day SMAs, sit inside the opening range near VWAP, and show only modest relative volume, so the longer-term trend is bearish while today's tape is merely mildly positive.
-Breadth: 59% of S&P stocks up today, 61% up since the open, median +0.28%
-
-LUV: PASS
-יש שלוש ראיות נפרדות בלבד: חוזק יחסי בנפח חריג, מגמה מעל הממוצעים וה-VWAP, וקטליזטור ירידת הנפט. הכניסה ב-44.16 היא ממש מתחת לגבול העליון של טווח הפתיחה (44.20), בלי פריצה, אחרי מהלך של כ-1.9 ATR מסגירת אתמול, בשוק ניטרלי עם מגמה ארוכה שלילית, ולכן עדיף להמתין לפריצה מאושרת מעל 44.20 במקום לרדוף אחרי המחיר.
-
-🌐 AAL: PASS
-שני הקולות נשענים על אותן עובדות (פריצת טווח הפתיחה, נפח 2.14x ונפילת הנפט), כך שבפועל יש רק כשלוש ראיות נפרדות. המחיר עומד בדיוק על גבול הטווח אחרי גאפ של 5.3% שתלוי בקטליזטור מאקרו הפיך, ה-SMA200 היורד ב-13.33 קרוב, יחס הסיכוי-סיכון הוא כ-1.4 בלבד והמגמה הרחבה בשוק דובית, ולכן עדיף לוותר.
-
-Data: snapshot of 510 stocks OK + 61 market-wide movers · Yahoo requests this scan: 20 · newest price 10:10 NY
-```
-
-### 10:20 NY · scan (scan-10:20)
-```
-🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
-Scan 10:20 NY 2026-12-11 (simulated, sp500)
-🔥 Hot movers: ALK🌐 (volume x3.42, +6.11% from open, gap 5.56%), BIDU🌐 (volume x4.73, +1.82% from open, gap 4.34%), DNTH🌐 (volume x3.29, +6.51% from open, gap 0.44%)
-
-Screen: VST 10, AAL🌐 10, LUV 9, CORT🌐 9, UAL 8, DAL 8, RCL 8, LI🌐 8, RYAAY🌐 8, ALK🔥🌐 8, BIDU🔥🌐 8, CEG 7, NRG 7, DNTH🔥🌐 7, APP 6, NCLH 6, ABNB 4, ACAD🌐 2
-
-VST: below trend (price 130.77, EMA20 131.03, VWAP 131.71)
-
-AAL🌐: above trend (price 12.77, EMA20 12.41, VWAP 12.64)
-
-LUV: above trend (price 44.4, EMA20 43.03, VWAP 43.79)
-
-Market (view from 10 min ago): NEUTRAL. Intraday breadth is decent (59% of stocks up, median +0.28%, more >2% gainers than losers) but SPY and QQQ remain 4-7% below their falling 200-day SMAs, sit inside the opening range near VWAP, and show only modest relative volume, so the longer-term trend is bearish while today's tape is merely mildly positive.
-
-🌐 AAL: PASS (verdict from the last 30 min)
-שני הקולות נשענים על אותן עובדות (פריצת טווח הפתיחה, נפח 2.14x ונפילת הנפט), כך שבפועל יש רק כשלוש ראיות נפרדות. המחיר עומד בדיוק על גבול הטווח אחרי גאפ של 5.3% שתלוי בקטליזטור מאקרו הפיך, ה-SMA200 היורד ב-13.33 קרוב, יחס הסיכוי-סיכון הוא כ-1.4 בלבד והמגמה הרחבה בשוק דובית, ולכן עדיף לוותר.
-
-LUV: PASS (verdict from the last 30 min)
-יש שלוש ראיות נפרדות בלבד: חוזק יחסי בנפח חריג, מגמה מעל הממוצעים וה-VWAP, וקטליזטור ירידת הנפט. הכניסה ב-44.16 היא ממש מתחת לגבול העליון של טווח הפתיחה (44.20), בלי פריצה, אחרי מהלך של כ-1.9 ATR מסגירת אתמול, בשוק ניטרלי עם מגמה ארוכה שלילית, ולכן עדיף להמתין לפריצה מאושרת מעל 44.20 במקום לרדוף אחרי המחיר.
-
-Data: snapshot of 510 stocks OK + 60 market-wide movers · Yahoo requests this scan: 10 · newest price 10:20 NY
-```
-
-### 10:30 NY · scan (scan-10:30)
-```
-🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
-Scan 10:30 NY 2026-12-11 (simulated, sp500)
-🔥 Hot movers: ALK🌐 (volume x3.59, +8.04% from open, gap 5.56%), BIDU🌐 (volume x4.12, +2.44% from open, gap 4.34%), BIRK🌐 (volume x3.92, +6.29% from open, gap -1.56%)
-
-Screen: CORT🌐 10, LI🌐 9, AAL🌐 9, UAL 8, DAL 8, LUV 8, CEG 8, VST 8, RYAAY🌐 8, ALK🔥🌐 8, BIDU🔥🌐 8, RCL 7, BIRK🔥🌐 7, NCLH 6, NRG 6, APP 5, ABNB 5, ACAD🌐 2
-
-CORT🌐: below trend (price 74.11, EMA20 73.49, VWAP 76.73)
-
-LI🌐: below trend (price 11.46, EMA20 11.23, VWAP 11.51)
-
-AAL🌐: above trend (price 12.98, EMA20 12.5, VWAP 12.59)
-
-UAL: above trend (price 112.88, EMA20 108.57, VWAP 109.76)
-
-Market (view from 20 min ago): NEUTRAL. Intraday breadth is decent (59% of stocks up, median +0.28%, more >2% gainers than losers) but SPY and QQQ remain 4-7% below their falling 200-day SMAs, sit inside the opening range near VWAP, and show only modest relative volume, so the longer-term trend is bearish while today's tape is merely mildly positive.
-
-🌐 AAL: PASS
-1 of 6 agents for it
-
-UAL: blocked, confidence 5
-שלושה דברים תומכים בלונג: פריצה של טווח הפתיחה מעל VWAP, נפח חריג פי 3 שמלווה את התנועה, וקטליזטור ענפי של ירידה בנפט עם חוזק ברור מול SPY, אבל המניה כבר מתוחה בכ-ATR מעל VWAP, השוק הרחב בטרנד יורד והקטליזטור הגאופוליטי עלול להתהפך, ולכן הביטחון בינוני והסטופ מתחת ל-VWAP.
-
-🎯 Near misses: AAL🌐 (agents for it 1 (needs 2))
-
-Data: snapshot of 510 stocks OK + 64 market-wide movers · Yahoo requests this scan: 15 · newest price 10:30 NY
-```
-
-### 10:40 NY · scan (scan-10:40)
-```
-🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
-Scan 10:40 NY 2026-12-11 (simulated, sp500)
-🔥 Hot movers: ALK🌐 (volume x3.64, +8.13% from open, gap 5.56%), BIDU🌐 (volume x3.9, +2.74% from open, gap 4.34%), BIRK🌐 (volume x3.86, +6.54% from open, gap -1.56%)
-
-Screen: VST 9, LI🌐 9, AAL🌐 9, UAL 8, DAL 8, LUV 8, RCL 8, RYAAY🌐 8, ALK🔥🌐 8, BIDU🔥🌐 8, CEG 7, NRG 7, CORT🌐 7, BIRK🔥🌐 7, NCLH 6, APP 5, ABNB 5, ACAD🌐 2
-
-VST: below trend (price 130.49, EMA20 131.1, VWAP 131.66)
-
-LI🌐: below trend (price 11.49, EMA20 11.28, VWAP 11.51)
-
-AAL🌐: above trend (price 12.93, EMA20 12.58, VWAP 12.68)
-
-UAL: above trend (price 112.81, EMA20 109.38, VWAP 110.49)
-
-Market (view from 30 min ago): NEUTRAL. Intraday breadth is decent (59% of stocks up, median +0.28%, more >2% gainers than losers) but SPY and QQQ remain 4-7% below their falling 200-day SMAs, sit inside the opening range near VWAP, and show only modest relative volume, so the longer-term trend is bearish while today's tape is merely mildly positive.
-
-🌐 AAL: PASS (verdict from the last 30 min)
-1 of 6 agents for it
-
-UAL: blocked, confidence 5 (verdict from the last 30 min)
-שלושה דברים תומכים בלונג: פריצה של טווח הפתיחה מעל VWAP, נפח חריג פי 3 שמלווה את התנועה, וקטליזטור ענפי של ירידה בנפט עם חוזק ברור מול SPY, אבל המניה כבר מתוחה בכ-ATR מעל VWAP, השוק הרחב בטרנד יורד והקטליזטור הגאופוליטי עלול להתהפך, ולכן הביטחון בינוני והסטופ מתחת ל-VWAP.
-
-🎯 Near misses: LI🌐 (below trend by 0.17%)
-
-Data: snapshot of 510 stocks OK + 67 market-wide movers · Yahoo requests this scan: 11 · newest price 10:40 NY
-```
-
-### 10:50 NY · scan (scan-10:50)
-```
-🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
-Scan 10:50 NY 2026-12-11 (simulated, sp500)
-🔥 Hot movers: ALK🌐 (volume x3.64, +8.11% from open, gap 5.56%), BIDU🌐 (volume x3.65, +2.85% from open, gap 4.34%), BIRK🌐 (volume x3.65, +6.21% from open, gap -1.56%)
-
-Screen: LUV 9, RCL 9, LI🌐 9, AAL🌐 9, UAL 8, DAL 8, VST 8, CORT🌐 8, RYAAY🌐 8, ALK🔥🌐 8, BIDU🔥🌐 8, CEG 7, NRG 7, BIRK🔥🌐 7, NCLH 6, APP 5, ABNB 4, ACAD🌐 2
-
-LUV: above trend (price 44.67, EMA20 43.82, VWAP 44.08)
-
-RCL: below trend (price 336.28, EMA20 335.71, VWAP 339.64)
-
-LI🌐: below trend (price 11.48, EMA20 11.31, VWAP 11.5)
-
-AAL🌐: above trend (price 12.97, EMA20 12.65, VWAP 12.7)
-
-Market: NEUTRAL. Intraday action is constructive (opening-range breakout above, price above VWAP and EMA20, strong breadth with 66% of S&P stocks up and median +0.67%, high relative volume), but both SPY and QQQ remain well below their 50- and 200-day SMAs after a big selloff the prior day, so the broader trend is still damaged.
-Breadth: 66% of S&P stocks up today, 72% up since the open, median +0.67%
-
-LUV: blocked, confidence 5
-פריצת טווח פתיחה מעל VWAP ו-SMA50 עם נפח חריג וזרז ענפי של ירידת נפט נותנת יחס סיכוי/סיכון של כ-2.9, אך ארבעת הקולות נשענים על אותן עובדות, המחיר כבר מתוח, השוק הרחב פגוע והזרז עלול להתהפך, ולכן הביטחון בינוני.
-
-🌐 AAL: PASS (verdict from the last 30 min)
-1 of 6 agents for it
-
-Data: snapshot of 510 stocks OK + 71 market-wide movers · Yahoo requests this scan: 19 · newest price 10:50 NY
-```
-
-### 11:00 NY · scan (scan-11:00)
-```
-🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
-Scan 11:00 NY 2026-12-11 (simulated, sp500)
-🔥 Hot movers: ALK🌐 (volume x3.33, +7.32% from open, gap 5.56%), BIDU🌐 (volume x3.58, +2.97% from open, gap 4.34%), BIRK🌐 (volume x3.42, +6.54% from open, gap -1.56%)
-
-Screen: LUV 9, RCL 9, VST 9, LI🌐 9, UAL 8, DAL 8, AAL🌐 8, RYAAY🌐 8, ALK🔥🌐 8, BIDU🔥🌐 8, CEG 7, NRG 7, CORT🌐 7, BIRK🔥🌐 7, APP 5, NCLH 5, ABNB 4, ACAD🌐 1
-
-LUV: above trend (price 44.62, EMA20 43.97, VWAP 44.12)
-
-RCL: below trend (price 335.41, EMA20 335.72, VWAP 339.43)
-
-VST: below trend (price 129.63, EMA20 130.5, VWAP 131.44)
-
-LI🌐: below trend (price 11.49, EMA20 11.34, VWAP 11.5)
-
-Market (view from 10 min ago): NEUTRAL. Intraday action is constructive (opening-range breakout above, price above VWAP and EMA20, strong breadth with 66% of S&P stocks up and median +0.67%, high relative volume), but both SPY and QQQ remain well below their 50- and 200-day SMAs after a big selloff the prior day, so the broader trend is still damaged.
-
-LUV: blocked, confidence 5 (verdict from the last 30 min)
-פריצת טווח פתיחה מעל VWAP ו-SMA50 עם נפח חריג וזרז ענפי של ירידת נפט נותנת יחס סיכוי/סיכון של כ-2.9, אך ארבעת הקולות נשענים על אותן עובדות, המחיר כבר מתוח, השוק הרחב פגוע והזרז עלול להתהפך, ולכן הביטחון בינוני.
-
-Data: snapshot of 510 stocks OK + 69 market-wide movers · Yahoo requests this scan: 11 · newest price 11:00 NY
-```
-
-### 11:20 NY · scan (scan-11:20)
-```
-🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
-Scan 11:20 NY 2026-12-11 (simulated, sp500)
-🔥 Hot movers: ALK🌐 (volume x3.18, +6.65% from open, gap 5.56%), BIRK🌐 (volume x3.12, +6.03% from open, gap -1.56%), BIDU🌐 (volume x3.1, +2.86% from open, gap 4.34%)
-
-Screen: LI🌐 9, UAL 8, DAL 8, LUV 8, RCL 8, VST 8, AAL🌐 8, RYAAY🌐 8, ALK🔥🌐 8, BIDU🔥🌐 8, NRG 7, CORT🌐 7, BIRK🔥🌐 7, NCLH 6, CEG 6, APP 5, ABNB 4, ACAD🌐 3
-
-LI🌐: below trend (price 11.48, EMA20 11.39, VWAP 11.5)
-
-UAL: above trend (price 112.38, EMA20 111.09, VWAP 111.04)
-
-DAL: above trend (price 85.89, EMA20 85.06, VWAP 85.11)
-
-Market: NEUTRAL. Intraday tape is constructive (SPY and QQQ above opening-range highs and EMA20, 69% of stocks up, 22% up more than 2% versus 6% down more than 2%, QQQ relVol 8.4), but both indices sit below their 50- and 200-day SMAs after a big Thursday selloff and SPY is still below VWAP, so the broader trend is down and longs should be selective.
-Breadth: 69% of S&P stocks up today, 72% up since the open, median +0.75%
-
-UAL: blocked, confidence 5
-שלוש ההצבעות נשענות על אותן ראיות (פריצת טווח פתיחה מעל VWAP, נפח חריג של פי 3.55, וזרז ירידת הנפט), כלומר שלוש ראיות נפרדות בלבד, ולכן עסקת לונג מוצדקת בביטחון מתון בלבד ועם יעד שמרני, כי המניה כבר עלתה כ-2.2 ATR מהסגירה הקודמת, השוק הרחב במגמת ירידה, והזרז הגאופוליטי שביר.
-
-DAL: blocked, confidence 6
-חמשת הקולות נשענים על אותן ארבע ראיות נפרדות: מגמה מעל SMA50 ו-SMA200, פריצת טווח הפתיחה מעל VWAP, נפח יחסי 2.78, וזרז ירידת הנפט שמסביר גם את החוזק מול SPY. המחיר רק 0.8% מעל VWAP ולכן אינו מתוח מדי, והסטופ מתחת ל-84.83 נותן יחס סיכוי/סיכון של כ-2.8. מנגד, השוק הרחב במגמת ירידה והזרז גיאופוליטי ועלול להתהפך, ולכן הביטחון בינוני.
-
-🎯 Near misses: DAL (judge confidence 6 (needs 7))
-
-Data: snapshot of 510 stocks OK + 69 market-wide movers · Yahoo requests this scan: 20 · newest price 11:20 NY
-```
-
-### 11:40 NY · scan (scan-11:40)
-```
-🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
-Scan 11:40 NY 2026-12-11 (simulated, sp500)
-🔥 Hot movers: ALK🌐 (volume x2.85, +6.65% from open, gap 5.56%), BIDU🌐 (volume x2.85, +3.6% from open, gap 4.34%), HBAN (volume x5.57, +1.27% from open, gap -3.77%)
-
-Screen: UAL 8, DAL 8, LUV 8, VST 8, CORT🌐 8, LI🌐 8, AAL🌐 8, RYAAY🌐 8, ALK🔥🌐 8, BIDU🔥🌐 8, HBAN🔥 7, RCL 6, CEG 6, NRG 6, APP 5, ABNB 5, NCLH 4, ACAD🌐 3
-
-UAL: above trend (price 112.83, EMA20 111.65, VWAP 111.14)
-
-DAL: above trend (price 86.24, EMA20 85.45, VWAP 85.18)
-
-Market (view from 20 min ago): NEUTRAL. Intraday tape is constructive (SPY and QQQ above opening-range highs and EMA20, 69% of stocks up, 22% up more than 2% versus 6% down more than 2%, QQQ relVol 8.4), but both indices sit below their 50- and 200-day SMAs after a big Thursday selloff and SPY is still below VWAP, so the broader trend is down and longs should be selective.
-
-UAL: blocked, confidence 5 (verdict from the last 30 min)
-שלוש ההצבעות נשענות על אותן ראיות (פריצת טווח פתיחה מעל VWAP, נפח חריג של פי 3.55, וזרז ירידת הנפט), כלומר שלוש ראיות נפרדות בלבד, ולכן עסקת לונג מוצדקת בביטחון מתון בלבד ועם יעד שמרני, כי המניה כבר עלתה כ-2.2 ATR מהסגירה הקודמת, השוק הרחב במגמת ירידה, והזרז הגאופוליטי שביר.
-
-DAL: blocked, confidence 6 (verdict from the last 30 min)
-חמשת הקולות נשענים על אותן ארבע ראיות נפרדות: מגמה מעל SMA50 ו-SMA200, פריצת טווח הפתיחה מעל VWAP, נפח יחסי 2.78, וזרז ירידת הנפט שמסביר גם את החוזק מול SPY. המחיר רק 0.8% מעל VWAP ולכן אינו מתוח מדי, והסטופ מתחת ל-84.83 נותן יחס סיכוי/סיכון של כ-2.8. מנגד, השוק הרחב במגמת ירידה והזרז גיאופוליטי ועלול להתהפך, ולכן הביטחון בינוני.
-
-🎯 Near misses: NCLH (screen score 4 (needs 5))
-
-Data: snapshot of 510 stocks OK + 68 market-wide movers · Yahoo requests this scan: 10 · newest price 11:40 NY
-```
-
-### 12:01 NY · scan (scan-12:00)
-```
-🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
-Scan 12:01 NY 2026-12-11 (simulated, sp500)
-🔥 Hot movers: BIDU🌐 (volume x2.65, +3.73% from open, gap 4.34%), ALK🌐 (volume x2.54, +6.73% from open, gap 5.56%), HBAN (volume x5.25, +1.19% from open, gap -3.77%)
-
-Screen: CORT🌐 10, UAL 8, DAL 8, VST 8, LI🌐 8, AAL🌐 8, RYAAY🌐 8, BIDU🔥🌐 8, ALK🔥🌐 8, LUV 7, RCL 7, CEG 7, HBAN🔥 7, NRG 6, APP 5, ABNB 5, NCLH 4, ACAD🌐 2
-
-CORT🌐: below trend (price 74.55, EMA20 74.92, VWAP 76.32)
-
-UAL: above trend (price 113.33, EMA20 112.34, VWAP 111.32)
-
-DAL: above trend (price 86.49, EMA20 85.89, VWAP 85.35)
-
-Market: NEUTRAL. Intraday strength is real (both indices above the opening range, VWAP and EMA20, with 68% of S&P stocks up and 26% up more than 2%), but SPY and QQQ remain 3.6% and 6.4% below their 200-day averages and well under their 50-day averages, so the broader trend is still down and this looks like a bounce after Thursday's selloff.
-Breadth: 68% of S&P stocks up today, 74% up since the open, median +0.83%
-
-UAL: PASS
-שלושת הקולות נשענים על אותו קטליזטור, ירידת הנפט, ועל אותה פריצת טווח פתיחה בנפח גבוה; המניה כבר נמתחה כ-1.3 ATR מעל סגירת אתמול, והשוק הרחב נמצא במגמת ירידה ומציג כנראה רק תיקון, ולכן הכניסה כאן היא מרדף אחרי מהלך שתלוי בכותרת שעלולה להתהפך.
-
-DAL: PASS
-כל ארבעת הקולות נשענים על אותה תנועת מומנטום אחת שמקורה בירידת הנפט, והמניה כבר עלתה כ-7.9% מהסגירה הקודמת (יותר מ-2 ATR) כשהשוק הרחב עדיין במגמת ירידה מתחת לממוצע 200, ולכן כניסה כאן היא רדיפה אחרי מהלך מתוח עם סיכון גבוה לחזרה ל-VWAP.
-
-Data: snapshot of 510 stocks OK + 69 market-wide movers · Yahoo requests this scan: 20 · newest price 12:01 NY
-```
-
-### 12:30 NY · scan (scan-12:30)
-```
-🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
-Scan 12:30 NY 2026-12-11 (simulated, sp500)
-🔥 Hot movers: BIDU🌐 (volume x2.36, +3.55% from open, gap 4.34%), ALK🌐 (volume x2.25, +6.75% from open, gap 5.56%), HBAN (volume x5.19, +1.34% from open, gap -3.77%)
-
-Screen (midday: needs 7+): CORT🌐 10, UAL 8, DAL 8, RCL 8, LI🌐 8, AAL🌐 8, RYAAY🌐 8, BIDU🔥🌐 8, ALK🔥🌐 8, LUV 7, VST 7, NRG 7, HBAN🔥 7, CEG 6, APP 5, ABNB 5, NCLH 5, ACAD🌐 2
-
-CORT🌐: below trend (price 74.65, EMA20 74.8, VWAP 76.19)
-
-UAL: above trend (price 113.32, EMA20 112.8, VWAP 111.44)
-
-DAL: above trend (price 87, EMA20 86.31, VWAP 85.52)
-
-Market (view from 30 min ago): NEUTRAL. Intraday strength is real (both indices above the opening range, VWAP and EMA20, with 68% of S&P stocks up and 26% up more than 2%), but SPY and QQQ remain 3.6% and 6.4% below their 200-day averages and well under their 50-day averages, so the broader trend is still down and this looks like a bounce after Thursday's selloff.
-
-UAL: PASS (verdict from the last 30 min)
-שלושת הקולות נשענים על אותו קטליזטור, ירידת הנפט, ועל אותה פריצת טווח פתיחה בנפח גבוה; המניה כבר נמתחה כ-1.3 ATR מעל סגירת אתמול, והשוק הרחב נמצא במגמת ירידה ומציג כנראה רק תיקון, ולכן הכניסה כאן היא מרדף אחרי מהלך שתלוי בכותרת שעלולה להתהפך.
-
-DAL: PASS (verdict from the last 30 min)
-כל ארבעת הקולות נשענים על אותה תנועת מומנטום אחת שמקורה בירידת הנפט, והמניה כבר עלתה כ-7.9% מהסגירה הקודמת (יותר מ-2 ATR) כשהשוק הרחב עדיין במגמת ירידה מתחת לממוצע 200, ולכן כניסה כאן היא רדיפה אחרי מהלך מתוח עם סיכון גבוה לחזרה ל-VWAP.
-
-🎯 Near misses: CEG (screen score 6 (needs 7))
-
-Data: snapshot of 510 stocks OK + 68 market-wide movers · Yahoo requests this scan: 10 · newest price 12:30 NY
-```
-
-### 13:00 NY · scan (scan-13:00)
-```
-🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
-Scan 13:00 NY 2026-12-11 (simulated, sp500)
-🔥 Hot movers: BIDU🌐 (volume x2.11, +3.27% from open, gap 4.34%), ALK🌐 (volume x2.01, +6.32% from open, gap 5.56%), BIRK🌐 (volume x2.25, +6.46% from open, gap -1.56%)
-
-Screen (midday: needs 7+): CORT🌐 9, UAL 8, DAL 8, RCL 8, LI🌐 8, AAL🌐 8, RYAAY🌐 8, BIDU🔥🌐 8, ALK🔥🌐 8, LUV 7, NRG 7, BIRK🔥🌐 7, VST 6, APP 5, ABNB 5, NCLH 5, CEG 5, ACAD🌐 2
-
-CORT🌐: below trend (price 74.18, EMA20 74.49, VWAP 76.08)
-
-UAL: above trend (price 113.13, EMA20 112.88, VWAP 111.53)
-
-DAL: above trend (price 86.79, EMA20 86.5, VWAP 85.67)
-
-Market: NEUTRAL. Intraday strength is real (SPY and QQQ above VWAP, EMA20 and the opening range, with 66% of stocks up and a 0.75% median gain on heavy relative volume), but both indexes remain below their 50- and 200-day SMAs (SPY -3.5%, QQQ -6.2% vs the 200-day) after a roughly 10% drawdown, so this looks like a bounce within a downtrend rather than a clean backdrop for new longs.
-Breadth: 66% of S&P stocks up today, 71% up since the open, median +0.75%
-
-UAL: blocked, confidence 5
-פריצת טווח הפתיחה מעל VWAP בנפח חריג וזרז ברור של ירידת הנפט תומכים בלונג, אך שלושת הקולות נשענים על אותן עובדות, המהלך כבר מתוח והשוק בירידה ארוכת טווח, ולכן הביטחון מתון.
-
-DAL: blocked, confidence 5
-ארבעת הקולות נשענים בעיקר על אותן שלוש ראיות: מבנה מגמה ופריצת טווח הפתיחה מעל VWAP, נפח חריג עם חוזק מול SPY, וירידת מחיר הנפט. לכן יש הצדקה ללונג בביטחון בינוני ועם סטופ הדוק מתחת לטווח הפתיחה, אבל השוק הוא תיקון בתוך מגמת ירידה והזרז הוא כותרת גאופוליטית שעלולה להתהפך, ולכן ההתלהבות מוגבלת.
-
-🎯 Near misses: VST (screen score 6 (needs 7))
-
-Data: snapshot of 510 stocks OK + 67 market-wide movers · Yahoo requests this scan: 20 · newest price 13:00 NY
-```
-
-### 13:30 NY · scan (scan-13:30)
-```
-🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
-Scan 13:30 NY 2026-12-11 (simulated, sp500)
-🔥 Hot movers: BIRK🌐 (volume x2.06, +5.85% from open, gap -1.56%), BIDU🌐 (volume x1.9, +3.07% from open, gap 4.34%), ALK🌐 (volume x1.86, +5.83% from open, gap 5.56%)
-
-Screen (midday: needs 7+): CORT🌐 9, UAL 8, RCL 8, RYAAY🌐 8, DAL 7, LUV 7, VST 7, NRG 7, LI🌐 7, AAL🌐 7, BIRK🔥🌐 7, BIDU🔥🌐 7, ALK🔥🌐 7, CEG 6, APP 5, NCLH 5, ABNB 4, ACAD🌐 2
-
-CORT🌐: below trend (price 74.46, EMA20 74.35, VWAP 76)
-
-UAL: above trend (price 113, EMA20 112.93, VWAP 111.64)
-
-RCL: below trend (price 331.97, EMA20 332.96, VWAP 334.53)
-
-RYAAY🌐: below trend (price 59.68, EMA20 60.14, VWAP 60.02)
-
-Market (view from 30 min ago): NEUTRAL. Intraday strength is real (SPY and QQQ above VWAP, EMA20 and the opening range, with 66% of stocks up and a 0.75% median gain on heavy relative volume), but both indexes remain below their 50- and 200-day SMAs (SPY -3.5%, QQQ -6.2% vs the 200-day) after a roughly 10% drawdown, so this looks like a bounce within a downtrend rather than a clean backdrop for new longs.
-
-UAL: blocked, confidence 5 (verdict from the last 30 min)
-פריצת טווח הפתיחה מעל VWAP בנפח חריג וזרז ברור של ירידת הנפט תומכים בלונג, אך שלושת הקולות נשענים על אותן עובדות, המהלך כבר מתוח והשוק בירידה ארוכת טווח, ולכן הביטחון מתון.
-
-Data: snapshot of 510 stocks OK + 67 market-wide movers · Yahoo requests this scan: 11 · newest price 13:30 NY
-```
-
-### 14:00 NY · scan (scan-14:00)
-```
-🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
-Scan 14:00 NY 2026-12-11 (simulated, sp500)
-🔥 Hot movers: BIDU🌐 (volume x1.78, +3% from open, gap 4.34%), ALK🌐 (volume x1.73, +5.7% from open, gap 5.56%), HBAN (volume x4.1, +0.81% from open, gap -3.77%)
-
-Screen (midday: needs 7+): CORT🌐 9, RYAAY🌐 8, UAL 7, DAL 7, LUV 7, RCL 7, NRG 7, LI🌐 7, AAL🌐 7, BIDU🔥🌐 7, ALK🔥🌐 7, CEG 6, VST 6, HBAN🔥 6, APP 5, NCLH 5, ABNB 4, ACAD🌐 2
-
-CORT🌐: below trend (price 73.54, EMA20 74.13, VWAP 75.93)
-
-RYAAY🌐: below trend (price 59.71, EMA20 59.92, VWAP 59.99)
-
-UAL: below trend (price 112.63, EMA20 112.9, VWAP 111.73)
-
-DAL: below trend (price 86.36, EMA20 86.58, VWAP 86.27)
-
-No stock above trend (EMA20 and VWAP). No agents were called.
-
-🎯 Near misses: HBAN🔥 (screen score 6 (needs 7)), UAL (below trend by 0.24%)
-
-Data: snapshot of 510 stocks OK + 70 market-wide movers · Yahoo requests this scan: 11 · newest price 14:00 NY
-```
-
-### 14:30 NY · scan (scan-14:30)
-```
-🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
-Scan 14:30 NY 2026-12-11 (simulated, sp500)
-🔥 Hot movers: ALK🌐 (volume x1.59, +5.51% from open, gap 5.56%), BIDU🌐 (volume x1.64, +2.79% from open, gap 4.34%), AVGO (volume x1.58, +6.22% from open, gap 2.32%)
-
-Screen (midday: needs 7+): AVGO🔥 9, UAL 7, DAL 7, LUV 7, RCL 7, NRG 7, CORT🌐 7, LI🌐 7, AAL🌐 7, RYAAY🌐 7, ALK🔥🌐 7, BIDU🔥🌐 7, CEG 6, VST 6, APP 5, NCLH 5, ABNB 4, ACAD🌐 2
-
-AVGO🔥: above trend (price 350.7, EMA20 350.38, VWAP 340.83)
-
-UAL: below trend (price 112.66, EMA20 112.81, VWAP 111.77)
-
-DAL: below trend (price 86, EMA20 86.39, VWAP 86.27)
-
-LUV: below trend (price 44.04, EMA20 44.17, VWAP 44.45)
-
-Market: NEUTRAL. Intraday tape is constructive (SPY and QQQ above the opening range, near VWAP/EMA20, 59-60% of stocks up, median +0.43%, very high relative volume), but both indexes sit below their 50-day and 200-day SMAs (SPY -3.7%, QQQ -6.4% versus the 200-day) after a sharp sell-off, so this looks like a bounce within a downtrend rather than a clear green light for new longs.
-Breadth: 59% of S&P stocks up today, 60% up since the open, median +0.43%
-
-🔥 AVGO: PASS
-שני הקולות נשענים על אותן עובדות (פריצת טווח הפתיחה, נפח גבוה וכותרת Citi), ולכן יש רק כ-3 ראיות נפרדות; המהלך היומי כבר גדול מ-ATR, המחיר רחוק כ-10 נקודות מעל VWAP, ה-SMA200 קרוב מעל כהתנגדות, והשוק בתיקון בתוך מגמת ירידה, כך שיחס הסיכוי לסיכון עם סטופ סביר הוא כ-1.6 בלבד, והסטופ ההדוק ב-345 נמצא בתוך הרעש.
-
-Data: snapshot of 510 stocks OK + 66 market-wide movers · Yahoo requests this scan: 20 · newest price 14:28 NY
-```
-
-### 14:45 NY · scan (scan-14:45)
-```
-🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
-Scan 14:45 NY 2026-12-11 (simulated, sp500)
-🔥 Hot movers: ALK🌐 (volume x1.55, +5.2% from open, gap 5.56%), BIDU🌐 (volume x1.59, +2.65% from open, gap 4.34%), AVGO (volume x1.54, +6.22% from open, gap 2.32%)
-
-Screen: AVGO🔥 9, CORT🌐 8, UAL 7, DAL 7, LUV 7, NRG 7, AAL🌐 7, RYAAY🌐 7, ALK🔥🌐 7, BIDU🔥🌐 7, RCL 6, CEG 6, VST 6, LI🌐 6, APP 5, NCLH 5, ABNB 4, ACAD🌐 2
-
-AVGO🔥: above trend (price 350.7, EMA20 350.51, VWAP 341.02)
-
-CORT🌐: below trend (price 73.49, EMA20 73.65, VWAP 75.74)
-
-UAL: below trend (price 112.32, EMA20 112.65, VWAP 111.79)
-
-DAL: below trend (price 85.82, EMA20 86.21, VWAP 86.26)
-
-Market (view from 15 min ago): NEUTRAL. Intraday tape is constructive (SPY and QQQ above the opening range, near VWAP/EMA20, 59-60% of stocks up, median +0.43%, very high relative volume), but both indexes sit below their 50-day and 200-day SMAs (SPY -3.7%, QQQ -6.4% versus the 200-day) after a sharp sell-off, so this looks like a bounce within a downtrend rather than a clear green light for new longs.
-
-🔥 AVGO: PASS (verdict from the last 30 min)
-שני הקולות נשענים על אותן עובדות (פריצת טווח הפתיחה, נפח גבוה וכותרת Citi), ולכן יש רק כ-3 ראיות נפרדות; המהלך היומי כבר גדול מ-ATR, המחיר רחוק כ-10 נקודות מעל VWAP, ה-SMA200 קרוב מעל כהתנגדות, והשוק בתיקון בתוך מגמת ירידה, כך שיחס הסיכוי לסיכון עם סטופ סביר הוא כ-1.6 בלבד, והסטופ ההדוק ב-345 נמצא בתוך הרעש.
-
-Data: snapshot of 510 stocks OK + 65 market-wide movers · Yahoo requests this scan: 11 · newest price 14:45 NY
-```
-
-### 15:00 NY · scan (scan-15:00)
-```
-🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
-Scan 15:00 NY 2026-12-11 (simulated, sp500)
-🔥 Hot movers: ALK🌐 (volume x1.5, +4.96% from open, gap 5.56%), BIDU🌐 (volume x1.54, +2.61% from open, gap 4.34%), AVGO (volume x1.5, +5.68% from open, gap 2.32%)
-
-Screen: AVGO🔥 9, CORT🌐 8, UAL 7, DAL 7, NRG 7, AAL🌐 7, RYAAY🌐 7, ALK🔥🌐 7, BIDU🔥🌐 7, LUV 6, RCL 6, LI🌐 6, NCLH 5, CEG 5, VST 5, APP 4, ABNB 4, ACAD🌐 2
-
-AVGO🔥: below trend (price 348.9, EMA20 350.26, VWAP 341.2)
-
-CORT🌐: below trend (price 73.32, EMA20 73.51, VWAP 75.68)
-
-UAL: below trend (price 111.68, EMA20 112.38, VWAP 111.8)
-
-DAL: below trend (price 85.45, EMA20 86.01, VWAP 86.24)
-
-No stock above trend (EMA20 and VWAP). No agents were called.
-
-🎯 Near misses: APP (screen score 4 (needs 5))
-
-Data: snapshot of 510 stocks OK + 69 market-wide movers · Yahoo requests this scan: 11 · newest price 15:00 NY
-```
-
-### 15:30 NY · manage (manage)
-```
-🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
-Management 15:30 NY 2026-12-11 (exits and stops only, no new positions)
-No open positions to manage.
-```
-
-### 15:50 NY · close (close)
-```
-🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
-Close 2026-12-11 (simulated)
-Nothing left to sell at the close.
-
-
-Today: 0 new trades, 0 closed, net 0$
-
-Equity: 9990.9$ (-0.09% since the start)
-
-SPY since the start: -4.50%
-
-AI calls today: 114
-
-🧠 Journal: 23 decisions today · 1 closed trades · 32 agent votes graded. Learning starts after 30 real trades (1 of 30).
-Vote weights, suggested, not applied (1 of 30 trades): momentum 0.8, strength 0.88, breakout 0.88, volume 0.93
-
-🎯 Near misses today: 12 · would have won 2, lost 10 · average -0.23R
-
-- NRG: screen score 4 (needs 5) → neither -0.42R
-
-- LUV: agents for it 1 (needs 2) → neither +0.62R
-
-- ABNB: screen score 4 (needs 5) → neither +0.23R
-
-- AAL🌐: agents for it 1 (needs 2) → neither -0.17R
-
-- LI🌐: below trend by 0.17% → neither -0.01R
-
-- DAL: judge confidence 6 (needs 7) → neither -0.41R
-
-- NCLH: screen score 4 (needs 5) → neither -0.45R
-
-- CEG: screen score 6 (needs 7) → neither -0.34R
-
-- +4 more in the app (Trades tab)
-
-All near misses so far: 79 · would have won 38% / lost 61% · average -0.13R (information only, thresholds unchanged)
-
-👥 Shadow trades (ideas not taken, simulated): 23 · would have won 5, lost 18 · average -0.21R (information for learning, not real)
+🔑 Keys:
+⚠️ cron-job.org GitHub token (the outside clock) expires in 21 days (2027-01-02). Renew it before then.
 ```
