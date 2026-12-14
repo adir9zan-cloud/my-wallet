@@ -6,9 +6,10 @@
     "scan-09:50",
     "scan-10:00",
     "scan-10:10",
-    "scan-10:20"
+    "scan-10:20",
+    "scan-10:30"
   ],
-  "aiCalls": 47,
+  "aiCalls": 55,
   "aiLimitHits": 0,
   "market": {
     "stance": "NEUTRAL",
@@ -534,12 +535,107 @@
           }
         }
       }
+    },
+    "LNC": {
+      "ts": 1797262251,
+      "price": 37.53,
+      "decision": {
+        "action": "PASS",
+        "confidence": 6,
+        "entry": 37.55,
+        "stop": 36.95,
+        "target": 39.08,
+        "independent": 2,
+        "reason": "שני הקולות נשענים על אותן עובדות: פריצת טווח הפתיחה, VWAP ונפח חריג סביב הגאפ. לכן יש רק שתי ראיות עצמאיות. המחיר כבר עבר כ-1.1 ATR מהפתיחה, הקטליזטור (מינוי סמנכ\"ל כספים) חלש, ה-SMA200 ב-39.08 חוסם קרוב מעל, והשוק מתחת לממוצעים ללא תמיכה במגמה. לכן היחס סיכון/סיכוי לא מצדיק כניסה במרדף.",
+        "agents": [
+          "breakout",
+          "volume"
+        ],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 7,
+              "why": "המחיר נמצא מתחת לממוצעים של 50 ו-200 יום, ולכן זה ריבאונד בתוך מגמת ירידה ולא המשך מגמה עולה, ואין כניסה לונג לפי הקריטריונים.",
+              "evidence": [
+                "Price 37.55 is below SMA50 40.59 and SMA200 39.08 (-3.92% under SMA200)",
+                "Strong intraday: gap +5.44%, above opening range high 37.4, relVol 4.66, above VWAP 36.95 and EMA20 ",
+                "Still far below 52-week high 47.67, so it is a bounce inside a downtrend rather than a Stage 2 uptre"
+              ]
+            },
+            "levels": {
+              "action": "LONG",
+              "vote": false,
+              "confidence": 5,
+              "why": "פריצה מעל טווח הפתיחה (37.4) עם נפח חריג ושמירה על רמת prevHigh 36 כתמיכה, הסטופ מתחתיה והיעד ב-SMA50, אבל המחיר מתחת ל-SMA200 והטווח לא היה הדוק ולכן הביטחון בינוני.",
+              "evidence": [
+                "Price 37.55 is above the opening-range high of 37.4 (orBreak above) and above VWAP 36.95 and EMA20 3",
+                "The gap cleared prevHigh 36, and the open at 36.08 sat right on that level and held as support",
+                "Relative volume is 4.66 and the stock is up 3.69% against SPY"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 7,
+              "why": "אין קטליזטור משמעותי בכותרות (מינוי סמנכ\"ל כספים הוא שגרתי), והמחיר כבר זינק בפער של 5.44% ובתנועה של 4.07%, ולכן לא כדאי להיכנס.",
+              "evidence": [
+                "The only catalyst is the CFO appointment of Max Brodén, which is routine and not important enough to",
+                "The price has already gapped up 5.44% and moved 4.07% with relVol 4.66, so the move has already happ",
+                "Price is 3.92% below the SMA200, and the next earnings report is 2027-02-18, too far away to matter"
+              ]
+            },
+            "strength": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "המניה חזקה מאוד מול SPY היום, אבל היא מתחת ל-SMA200 ול-SMA50 ולכן אינה במגמת עלייה ואין כאן סט-אפ לונג נקי.",
+              "evidence": [
+                "vsSpyPct 3.69 beats SPY clearly, movePct 4.07, orBreak above",
+                "aboveSma200Pct -3.92: price below SMA200 (39.08)",
+                "Price 37.55 below SMA50 40.59: downtrend, not uptrend"
+              ]
+            },
+            "breakout": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 6,
+              "why": "המחיר פרץ מעל גבול הטווח העליון אחרי 13 נרות, בנפח חריג ומעל VWAP, והסטופ הדוק מתחת לפריצה.",
+              "evidence": [
+                "orBreak is above: price 37.55 is over orHigh 37.4",
+                "barsSinceOpen 13, at least 8, so the range is complete",
+                "Price is above VWAP 36.95 and EMA20 36.57"
+              ]
+            },
+            "volume": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 6,
+              "why": "נפח חריג פי 4.66 עם תנועה באותו כיוון, פריצה מעל טווח הפתיחה ומעל VWAP תומכים בלונג, אם כי המחיר עדיין מתחת ל-SMA50 ולכן הביטחון בינוני.",
+              "evidence": [
+                "relVol 4.66 with price up 4.07% since open",
+                "Gap up 5.44%, held above open and above opening range high 37.4",
+                "Price 37.55 above VWAP 36.95 and EMA20 36.57"
+              ]
+            }
+          },
+          "support": 2,
+          "needed": 2,
+          "bear": "**Bear case: this is a chased gap into overhead resistance.**\n\nLNC is up 5.4% on a gap and 4.1% intraday on 4.7x relative volume. The entry at 37.55 is already above the opening range high (37.40), VWAP (36.95) and EMA20 (36.57), so the move is extended. The risk/reward is poor: stops sit well below, around 1 ATR (~1.36) or more, while price is trapped under the 50-day SMA (40.59) and the 200-day SMA (39.08), which is 3.9% above.\n\nThe catalyst is a CFO appointment, which is soft news. Headlines are mixed (\"Fell While Profit Rose\", \"Hold for Now\"). Gaps like this often fade back toward VWAP and",
+          "judge": {
+            "action": "PASS",
+            "confidence": 6,
+            "reason": "שני הקולות נשענים על אותן עובדות: פריצת טווח הפתיחה, VWAP ונפח חריג סביב הגאפ. לכן יש רק שתי ראיות עצמאיות. המחיר כבר עבר כ-1.1 ATR מהפתיחה, הקטליזטור (מינוי סמנכ\"ל כספים) חלש, ה-SMA200 ב-39.08 חוסם קרוב מעל, והשוק מתחת לממוצעים ללא תמיכה במגמה. לכן היחס סיכון/סיכוי לא מצדיק כניסה במרדף."
+          }
+        }
+      }
     }
   },
   "dayStartEquity": 9990.9,
   "halted": false,
   "mark": {
-    "ts": 1797261641,
+    "ts": 1797262250,
     "equity": 9990.9,
     "dayPct": 0
   }
