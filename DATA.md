@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-14 09:00 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-14 09:40 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1
 This week: +0% · SPY -3.12%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: 0/8 trades · 1 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 14 AI calls
 
 ## Open positions (0)
 none
@@ -45,12 +45,32 @@ Lessons:
 - Exits (52 real + simulated trades): as planned average -0.26R, stop to entry at +1R average -0.25R
 
 ## Near misses (information only, they never change a threshold)
+- CSGP · screen score 4 (needs 5) · plan 32.39/31.22/34.73 (standard) · open
 - all time, screen: 58 graded, 24 would have won, 33 lost, average -0.1R
 - all time, trend: 13 graded, 3 would have won, 10 lost, average -0.2R
 - all time, agents: 7 graded, 3 would have won, 4 lost, average -0.15R
 - all time, judge: 1 graded, 0 would have won, 1 lost, average -0.41R
 
 ## Last 40 decisions (newest first)
+- 2026-12-14 AAOI 🔥 PASS · screen 9 · open
+  agents: momentum NONE 8, levels NONE 3, news NONE 7, strength NONE 8, breakout NONE 9, volume NONE 7
+  - momentum: המניה במגמת ירידה חדה מתחת לממוצעים 50 ו-200 יום, והעלייה היומית היא רק קפיצה קצרה ולא המשך מגמה עולה, ולכן אין כניסה.
+  - levels: המחיר רק עבר מעט את השיא הקודם בלי בסיס צפוף או אישור נפח, והמגמה הכללית שלילית הרבה מתחת ל-SMA50, לכן אין setup ברור.
+  - news: אין קטליזטור חיובי חדש, הכותרות מדברות על עיכובים בהרחבת הייצור, והמחיר כבר עלה בכ-6% והמגמה הכללית שלילית.
+  - strength: המניה מכה את SPY היום, אך היא במגמת ירידה חזקה (68% מתחת ל-SMA200), ולכן אין תנאי לעסקת לונג.
+  - breakout: אין טווח פתיחה שהושלם, אין פריצה מעל הטווח, ורק 3 נרות עברו מהפתיחה, לכן אין כניסה.
+  - volume: נפח המסחר היחסי רגיל (1.13) ללא נפח חריג שתומך בתנועה, והמניה בירידה חדה מתחת לממוצעים הארוכים, ולכן אין סיגנל לקנייה.
+  gate: AAOI: PASS
+- 2026-12-14 COHR PASS · screen 9 · open
+  agents: momentum NONE 7, levels NONE 3, news NONE 3, strength NONE 7, breakout NONE 9, volume NONE 2
+  - momentum: המחיר מתחת לממוצע 200 יום, רחוק מאוד מהשיא השנתי ובלי נפח חריג, ולכן זו לא המשכיות מגמה עולה נקייה.
+  - levels: המחיר כבר רחוק מעל הרמה ללא נפח חריג וללא טווח הדוק, ולכן כניסה עכשיו היא רדיפה ולא פריצה או ריטסט נקיים.
+  - news: שדרוג של BofA כבר תומחר בעליית המחיר של כ-3.75% ללא נפח חריג, ושאר הכותרות לא חשובות, ולכן אין קטליזטור שעדיין לא מומש.
+  - strength: המניה חזקה מ-SPY היום, אבל היא נמצאת מתחת ל-SMA200 ב-8.8% ולכן אינה במגמת עלייה ברורה, ולכן אין כניסה ל-LONG.
+  - breakout: טווח הפתיחה עדיין לא הושלם ואין פריצה מאושרת מעל orHigh, ולכן אין כניסה ללונג.
+  - volume: אין נפח חריג (relVol 0.96) שמאשר את העלייה, והמחיר עדיין מתחת ל-SMA200, ולכן אין כאן איתות לעסקה.
+  gate: COHR: PASS
+- 2026-12-14 LEGN 🌐 BELOW_TREND · screen 9 · open
 - 2026-12-11 AVGO 🔥 BELOW_TREND · screen 9 · late · price by close -0.23% · shadow (simulated): flat -0.07R
 - 2026-12-11 AVGO 🔥 PASS · judge PASS 6 · screen 9 · midday · price by close -0.75% · shadow (simulated): flat -0.49R
   agents: momentum NONE 7, levels LONG 6, news NONE 7, strength NONE 7, breakout NONE 7, volume LONG 6
@@ -245,31 +265,12 @@ Lessons:
 - 2026-12-10 GKOS 🌐 MARKET_VETO · screen 8 · open · price by close -3.24% · shadow (simulated): stop -1R
   gate: market against longs, -0.46% vs SPY (needs +3%)
 - 2026-12-10 CAT BELOW_TREND · screen 8 · open · price by close -4.29% · shadow (simulated): stop -1R
-- 2026-12-10 ADBE 🔥 BELOW_TREND · screen 9 · open · price by close +0.11% · shadow (simulated): flat +0.03R
-- 2026-12-09 LULU 🔥 ⚡ PASS · screen 10 · late · price by close -0.09% · shadow (simulated): flat -0.01R
-  agents: momentum NONE 2, levels NONE 3, news NONE 2, strength NONE 3, breakout NONE 0, volume NONE 3
-  - momentum: המניה במגמת ירידה מתחת לממוצעים 50 ו-200 והעלייה היום היא קפיצה אחרי דוחות גרועים ולא המשך מגמה, ולכן אין כניסה.
-  - levels: אין פריצה ברורה מעל 98.54, המחיר מתחת ל-sma50, השוק נגד לונגים והסטאפ לא מגיע לרמת הביטחון הנדרשת, ולכן NONE.
-  - news: אין קטליזטור חדש: הדוחות כבר מתומחרים, הכותרות שליליות, השוק נגד לונגים והמניה מתחת לממוצעים, ולכן עדיף לא לסחור.
-  - strength: המניה חזקה מ-SPY היום, אבל היא רחוק מתחת ל-SMA200 ובמגמת ירידה, והשוק נגד לונגים, ולכן אין כניסה.
-  - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל orHigh, השוק נגד לונגים והמגמה שלילית, ולכן אין עסקה.
-  - volume: הנפח חריג והמחיר עולה, אבל המניה עדיין בתוך טווח הפתיחה, בטרנד ירידה חזק, השוק נגד לונגים והחדשות שליליות, ולכן אין ביטחון מספיק לעסקה.
-  gate: LULU: PASS
-- 2026-12-09 PL 🔥 ⚡ PASS · screen 7 · late · price by close -0.43% · shadow (simulated): flat -0.08R
-  agents: momentum NONE 2, levels NONE 3, news NONE 2, strength NONE 2, breakout NONE 0, volume NONE 3
-  - momentum: המניה במגמת ירידה חזקה מתחת לממוצעים 50 ו-200, זה רק ריבאונד ולא המשך מגמה, השוק נגד לונגים ודוחות מחר, ולכן אין עסקה.
-  - levels: אין בסיס הדוק לפריצה, המחיר מתוח מעל הפתיחה מתחת ל-sma50, השוק נגד לונג והדוחות מחר, ולכן אין כניסה.
-  - news: אין קטליזטור חדש וברור בכותרות, המחיר כבר זז חזק, והדוחות מחר אחרי הסגירה יוצרים סיכון בינארי בשוק לא תומך.
-  - strength: המניה חזקה מהשוק היום, אבל היא במגמת ירידה ברורה מתחת ל-SMA200, השוק נגד לונגים, ויש דוחות מחר, ולכן אין עסקה.
-  - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל orHigh, ולכן אין כניסה ללונג.
-  - volume: נפח חריג ותנועה חזקה, אבל המחיר עדיין בתוך טווח הפתיחה, השוק נגד לונגים, המניה במגמת ירידה ודוח רבעוני מחר – אין ביטחון מספיק לעסקה.
-  gate: PL: PASS
 
 ## Last trades
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (1 runs)
+## Today's reports (2 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -302,4 +303,36 @@ PRM (Perimeter Group Inc.): premarket +6.94% · Perimeter Group Set to Join S&P 
 
 
 VYLR: FAILED, VYLR: not enough history
+```
+
+### 09:40 NY · scan (scan-09:40)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 09:40 NY 2026-12-14 (simulated, sp500)
+📅 Earnings soon, skipped: ORCL🔥 (reports tonight after the close)
+
+🔥 Hot movers: TSLA (volume x4.26, +3.32% from open, gap 2.3%), AAOI🌐 (volume x3.49, +5.97% from open, gap -1.91%), ORCL (volume x3.53, +7.4% from open, gap -1.2%)
+
+Screen: COHR 9, LEGN🌐 9, AAOI🔥🌐 9, ORKA🌐 8, LNC🌐 8, PRM🌐 8, TSLA🔥 8, GEV 7, ACM🌐 6, FISV 5, ARES 5, CSGP 4, CLX 3, AMCR 3, WSM 2, AEP 2
+
+COHR: above trend (price 270.41, EMA20 257.36, VWAP 268.39)
+
+LEGN🌐: below trend (price 16.94, EMA20 16.96, VWAP 17.22)
+
+AAOI🔥🌐: above trend (price 36.37, EMA20 35.27, VWAP 35.54)
+
+Market: NEUTRAL. SPY and QQQ are up modestly today with breadth positive (56% of stocks up, 10% up more than 2% vs 2% down more than 2%), but both sit well below their 50-day averages and SPY is below its 200-day (-3.4%), relative volume is light at 0.6-0.7, and only 45% of stocks are up since the open, so the intraday trend is mixed and the broader trend is not supportive.
+Breadth: 56% of S&P stocks up today, 45% up since the open, median +0.19%
+
+COHR: PASS
+0 of 6 agents for it
+
+🔥🌐 AAOI: PASS
+0 of 6 agents for it
+
+🎯 Near misses: CSGP (screen score 4 (needs 5))
+
+Data: snapshot of 510 stocks OK + 67 market-wide movers · Yahoo requests this scan: 40 · newest price 09:40 NY
+
+VYLR: skipped, less than a year of price history
 ```

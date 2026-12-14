@@ -1433,6 +1433,19 @@
         "result": "flat",
         "r": -0.01,
         "at": 1797022239
+      },
+      {
+        "date": "2026-12-14",
+        "ts": 1797259231,
+        "symbol": "CSGP",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 32.39,
+        "stop": 31.22,
+        "target": 34.73,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {
