@@ -1589,6 +1589,19 @@
         "target": 160.37,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-14",
+        "ts": 1797271257,
+        "symbol": "ACAD",
+        "src": "hot",
+        "stage": "agents",
+        "check": "agents for it 1 (needs 2)",
+        "entry": 18.75,
+        "stop": 18.2,
+        "target": 19.8,
+        "plan": "agent",
+        "status": "open"
       }
     ],
     "totals": {
