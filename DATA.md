@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-14 13:00 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-14 13:30 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -350,7 +350,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (15 runs)
+## Today's reports (16 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -813,6 +813,29 @@ Market veto, except strong stocks: ACAD🔥🌐 +4.38% vs SPY (judge needs 8).
 🎯 Near misses: ACAD🔥🌐 (agents for it 1 (needs 2))
 
 Data: snapshot of 510 stocks OK + 62 market-wide movers · Yahoo requests this scan: 19 · newest price 13:00 NY
+
+VYLR: skipped, less than a year of price history
+```
+
+### 13:30 NY · scan (scan-13:30)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 13:30 NY 2026-12-14 (simulated, sp500)
+🔥 Hot movers: ACAD🌐 (volume x2.46, +3.06% from open, gap 1.17%), BMY (volume x3.35, -1.83% from open, gap -7.45%), VOD🌐 (volume x2.22, +1.22% from open, gap 2.5%)
+
+Screen (midday: needs 7+): LEGN🌐 10, VOD🔥🌐 9, ORKA🌐 8, PRM🌐 8, ACAD🔥🌐 8, BMY🔥 8, LNC🌐 7, WSM 6, COHR 5, GEV 5, CLX 5, CSGP 5, AMCR 5, FISV 5, ARES 5, ACM🌐 5, AEP 2
+
+LEGN🌐: below trend (price 16.14, EMA20 16, VWAP 16.39)
+
+VOD🔥🌐: below trend (price 15.34, EMA20 15.33, VWAP 15.37)
+
+ORKA🌐: below trend (price 111.02, EMA20 111.43, VWAP 112.01)
+
+PRM🌐: below trend (price 32.02, EMA20 32.1, VWAP 32.41)
+
+No stock above trend (EMA20 and VWAP). No agents were called.
+
+Data: snapshot of 510 stocks OK + 64 market-wide movers · Yahoo requests this scan: 11 · newest price 13:30 NY
 
 VYLR: skipped, less than a year of price history
 ```
