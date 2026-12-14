@@ -165,6 +165,11 @@
       "date": "2026-12-11",
       "equity": 9990.9,
       "spy": 706
+    },
+    {
+      "date": "2026-12-14",
+      "equity": 9990.9,
+      "spy": 699.82
     }
   ],
   "proposals": {},
@@ -1445,7 +1450,10 @@
         "stop": 31.22,
         "target": 34.73,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "stop",
+        "r": -1,
+        "at": 1797281444
       },
       {
         "date": "2026-12-14",
@@ -1458,7 +1466,10 @@
         "stop": 79.1,
         "target": 84.81,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": 1.01,
+        "at": 1797281441
       },
       {
         "date": "2026-12-14",
@@ -1471,7 +1482,10 @@
         "stop": 41.88,
         "target": 44.34,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": -0.46,
+        "at": 1797281445
       },
       {
         "date": "2026-12-14",
@@ -1484,7 +1498,10 @@
         "stop": 251.38,
         "target": 305.74,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": -0.78,
+        "at": 1797281446
       },
       {
         "date": "2026-12-14",
@@ -1497,7 +1514,10 @@
         "stop": 36,
         "target": 39.06,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": -0.02,
+        "at": 1797281446
       },
       {
         "date": "2026-12-14",
@@ -1510,7 +1530,10 @@
         "stop": 15.1,
         "target": 15.86,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": -0.26,
+        "at": 1797281445
       },
       {
         "date": "2026-12-14",
@@ -1523,7 +1546,10 @@
         "stop": 108.7,
         "target": 120.92,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": -0.45,
+        "at": 1797281444
       },
       {
         "date": "2026-12-14",
@@ -1536,7 +1562,10 @@
         "stop": 31.97,
         "target": 34.46,
         "plan": "agent",
-        "status": "open"
+        "status": "done",
+        "result": "stop",
+        "r": -1,
+        "at": 1797269400
       },
       {
         "date": "2026-12-14",
@@ -1549,7 +1578,10 @@
         "stop": 672.56,
         "target": 770.87,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": 0.07,
+        "at": 1797281443
       },
       {
         "date": "2026-12-14",
@@ -1562,7 +1594,10 @@
         "stop": 109.91,
         "target": 116.1,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": -0.15,
+        "at": 1797281434
       },
       {
         "date": "2026-12-14",
@@ -1575,7 +1610,10 @@
         "stop": 173.83,
         "target": 189.89,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": 0.15,
+        "at": 1797281444
       },
       {
         "date": "2026-12-14",
@@ -1588,7 +1626,10 @@
         "stop": 149.08,
         "target": 160.37,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": -0.24,
+        "at": 1797281446
       },
       {
         "date": "2026-12-14",
@@ -1601,7 +1642,10 @@
         "stop": 18.2,
         "target": 19.8,
         "plan": "agent",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": 0.24,
+        "at": 1797281442
       },
       {
         "date": "2026-12-14",
@@ -1614,27 +1658,30 @@
         "stop": 47.13,
         "target": 52.53,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": -0.09,
+        "at": 1797281447
       }
     ],
     "totals": {
       "screen": {
-        "n": 58,
-        "won": 24,
-        "lost": 33,
-        "sumR": -5.95
+        "n": 66,
+        "won": 27,
+        "lost": 38,
+        "sumR": -6.66
       },
       "trend": {
-        "n": 13,
+        "n": 17,
         "won": 3,
-        "lost": 10,
-        "sumR": -2.63
+        "lost": 14,
+        "sumR": -4.14
       },
       "agents": {
-        "n": 7,
-        "won": 3,
-        "lost": 4,
-        "sumR": -1.02
+        "n": 9,
+        "won": 4,
+        "lost": 5,
+        "sumR": -1.78
       },
       "judge": {
         "n": 1,
