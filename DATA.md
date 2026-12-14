@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-14 10:40 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-14 10:50 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1
 This week: +0% · SPY -3.12%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 55 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 64 AI calls
 
 ## Open positions (0)
 none
@@ -55,6 +55,16 @@ Lessons:
 - all time, judge: 1 graded, 0 would have won, 1 lost, average -0.41R
 
 ## Last 40 decisions (newest first)
+- 2026-12-14 ORKA 🌐 PASS · judge PASS 4 · screen 8 · open
+  agents: momentum LONG 6, levels NONE 3, news NONE 8, strength LONG 6, breakout NONE 8, volume LONG 6
+  - momentum: המניה פורצת לשיא חדש מעל ממוצעי 50 ו-200 עם מחזור חריג ומעל VWAP, ולכן זו המשכיות מגמה, אך היא מורחקת ועדיין בתוך טווח הפתיחה, ולכן הביטחון בינוני.
+  - levels: המחיר עדיין בתוך טווח הפתיחה ללא פריצה או ריטסט נקי של רמה, והרמות הטכניות רחוקות מדי כדי לקבוע סטוп הגיוני.
+  - news: החדשות החיוביות על הפסוריאזיס כבר תומחרו בעלייה של כ-12% עם מחזור חריג, ולכן אין יתרון נקי להיכנס עכשיו.
+  - strength: המניה חזקה בהרבה מ-SPY, במגמת עלייה ברורה ומעל כל הממוצעים עם נפח חריג וקטליזטור, לכן קנייה עם סטופ מתחת ל-EMA20.
+  - breakout: המחיר 116.4 עדיין בתוך טווח הפתיחה ומתחת ל-orHigh 118.64, ללא פריצה כלפי מעלה, ולכן אין כניסה ללונג.
+  - volume: נפח חריג עם תנועת מחיר באותו כיוון, פריצה מעל שיא 52 שבועות וחדשות חזקות תומכים בלונג, אך המחיר עדיין בתוך טווח הפתיחה ומתוח, לכן הביטחון בינוני.
+  judge: שלושת הקולות נשענים על אותן עובדות (פריצת שיא 52 שבועות ומגמה, נפח חריג מקטליזטור אחד, ומחיר מעל VWAP/EMA20), אבל המניה כבר עלתה כ-23.7% מהסגירה, מתוחה כ-4 ATR, עדיין בתוך טווח הפתיחה ונסוגה מהשיא 118.64, ולכן עדיף לחכות לפריצה מאושרת מעל 118.64 במקום לרדוף.
+  gate: ORKA: PASS
 - 2026-12-14 LNC 🌐 PASS · judge PASS 6 · screen 8 · open
   agents: momentum NONE 7, levels LONG 5, news NONE 7, strength NONE 3, breakout LONG 6, volume LONG 6
   - momentum: המחיר נמצא מתחת לממוצעים של 50 ו-200 יום, ולכן זה ריבאונד בתוך מגמת ירידה ולא המשך מגמה עולה, ואין כניסה לונג לפי הקריטריונים.
@@ -307,13 +317,12 @@ Lessons:
   judge: שני הקולות נשענים על אותן עובדות (מגמה, פריצת טווח פותח, נפח חריג וחוזק יחסי), כך שיש רק כארבע ראיות נפרדות. הכניסה מתוחה, ב-VWAP וכ-0.9 ATR מעל EMA20, והשוק חלש מאוד עם רוחב של 6% בלבד, ולכן העסקה לא עוברת את רף הביטחון 8.
   gate: LION: PASS
 - 2026-12-10 LION 🔥 BELOW_TREND · screen 9 · open · price by close -0.82% · shadow (simulated): flat -0.34R
-- 2026-12-10 MU 🔥 BELOW_TREND · screen 8 · open · price by close -3.78% · shadow (simulated): flat -0.55R
 
 ## Last trades
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (8 runs)
+## Today's reports (9 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -563,6 +572,38 @@ Market (view from 20 min ago): NEUTRAL. Breadth is decent (63% of stocks up, med
 שני הקולות נשענים על אותן עובדות: פריצת טווח הפתיחה, VWAP ונפח חריג סביב הגאפ. לכן יש רק שתי ראיות עצמאיות. המחיר כבר עבר כ-1.1 ATR מהפתיחה, הקטליזטור (מינוי סמנכ"ל כספים) חלש, ה-SMA200 ב-39.08 חוסם קרוב מעל, והשוק מתחת לממוצעים ללא תמיכה במגמה. לכן היחס סיכון/סיכוי לא מצדיק כניסה במרדף.
 
 Data: snapshot of 510 stocks OK + 59 market-wide movers · Yahoo requests this scan: 11 · newest price 10:40 NY
+
+VYLR: skipped, less than a year of price history
+
+ANT: skipped, less than a year of price history
+```
+
+### 10:50 NY · scan (scan-10:50)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 10:50 NY 2026-12-14 (simulated, sp500)
+📅 Earnings soon, skipped: ORCL🔥 (reports tonight after the close)
+
+🔥 Hot movers: ACAD🌐 (volume x4.29, +3.59% from open, gap 1.17%), ORCL (volume x2.12, +3.2% from open, gap 2.46%), ANT🌐 (volume x1.67, +8.04% from open, gap -3.36%)
+
+Screen: LEGN🌐 9, ORKA🌐 8, LNC🌐 8, PRM🌐 8, ACAD🔥🌐 8, COHR 7, GEV 7, CLX 6, WSM 5, FISV 5, CSGP 4, AMCR 4, ARES 3, ACM🌐 3, AEP 2
+
+LEGN🌐: below trend (price 16.01, EMA20 16.24, VWAP 16.61)
+
+ORKA🌐: above trend (price 116.4, EMA20 111.48, VWAP 112.64)
+
+LNC🌐: above trend (price 37.34, EMA20 36.81, VWAP 37.02)
+
+Market: NEUTRAL. SPY and QQQ trade below their 50- and 200-day SMAs (SPY -3.7% and QQQ -5.9% vs the 200-day) with price inside the opening range and under VWAP, but breadth is mixed (57% up today, 37% up since open, median +0.19%) and big gainers outnumber big losers 12% to 5%, so it neither supports nor argues against selective longs.
+Breadth: 57% of S&P stocks up today, 37% up since the open, median +0.19%
+
+🌐 ORKA: PASS
+שלושת הקולות נשענים על אותן עובדות (פריצת שיא 52 שבועות ומגמה, נפח חריג מקטליזטור אחד, ומחיר מעל VWAP/EMA20), אבל המניה כבר עלתה כ-23.7% מהסגירה, מתוחה כ-4 ATR, עדיין בתוך טווח הפתיחה ונסוגה מהשיא 118.64, ולכן עדיף לחכות לפריצה מאושרת מעל 118.64 במקום לרדוף.
+
+🌐 LNC: PASS (verdict from the last 30 min)
+שני הקולות נשענים על אותן עובדות: פריצת טווח הפתיחה, VWAP ונפח חריג סביב הגאפ. לכן יש רק שתי ראיות עצמאיות. המחיר כבר עבר כ-1.1 ATR מהפתיחה, הקטליזטור (מינוי סמנכ"ל כספים) חלש, ה-SMA200 ב-39.08 חוסם קרוב מעל, והשוק מתחת לממוצעים ללא תמיכה במגמה. לכן היחס סיכון/סיכוי לא מצדיק כניסה במרדף.
+
+Data: snapshot of 510 stocks OK + 59 market-wide movers · Yahoo requests this scan: 18 · newest price 10:50 NY
 
 VYLR: skipped, less than a year of price history
 

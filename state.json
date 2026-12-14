@@ -8,21 +8,22 @@
     "scan-10:10",
     "scan-10:20",
     "scan-10:30",
-    "scan-10:40"
+    "scan-10:40",
+    "scan-10:50"
   ],
-  "aiCalls": 55,
+  "aiCalls": 64,
   "aiLimitHits": 0,
   "market": {
     "stance": "NEUTRAL",
-    "reason": "Breadth is decent (63% of stocks up, median +0.35%, 14% up over 2% vs 3% down over 2%) and QQQ is up 1.04% on heavy volume, but SPY and QQQ are both below their 50-day and 200-day averages (SPY -3.4% and QQQ -5.5% vs the 200-day), both sit inside the opening range near VWAP, and SPY relative volume is light at 0.81, so the trend backdrop does not clearly support new longs.",
-    "ts": 1797261642,
+    "reason": "SPY and QQQ trade below their 50- and 200-day SMAs (SPY -3.7% and QQQ -5.9% vs the 200-day) with price inside the opening range and under VWAP, but breadth is mixed (57% up today, 37% up since open, median +0.19%) and big gainers outnumber big losers 12% to 5%, so it neither supports nor argues against selective longs.",
+    "ts": 1797263447,
     "breadth": {
       "stocks": 503,
-      "upTodayPct": 63,
-      "upSinceOpenPct": 41,
-      "medianChangePct": 0.35,
-      "downMoreThan2Pct": 3,
-      "upMoreThan2Pct": 14
+      "upTodayPct": 57,
+      "upSinceOpenPct": 37,
+      "medianChangePct": 0.19,
+      "downMoreThan2Pct": 5,
+      "upMoreThan2Pct": 12
     }
   },
   "memory": {
@@ -442,16 +443,16 @@
       }
     },
     "ORKA": {
-      "ts": 1797261642,
-      "price": 115.22,
+      "ts": 1797263447,
+      "price": 116.4,
       "decision": {
         "action": "PASS",
         "confidence": 4,
-        "entry": 115.21,
-        "stop": 111.9,
-        "target": 118.64,
-        "independent": 2,
-        "reason": "שלושת הקולות נשענים בעיקר על אותו קטליזטור (נתוני פסוריאזיס, גאפ ונפח חריג) ועל אותה מגמה מעל הממוצעים, כך שיש רק כשתי ראיות נפרדות; המחיר עדיין בתוך טווח הפתיחה ומתחת ל-118.64, שוק הרקע חלש, ויחס הסיכוי/סיכון עד גבול הטווח הוא כ-1:1 בלבד, לכן עדיף להמתין לפריצה מאושרת מעל 118.64 או לתיקון ל-VWAP.",
+        "entry": 116.4,
+        "stop": 111.48,
+        "target": 127.26,
+        "independent": 3,
+        "reason": "שלושת הקולות נשענים על אותן עובדות (פריצת שיא 52 שבועות ומגמה, נפח חריג מקטליזטור אחד, ומחיר מעל VWAP/EMA20), אבל המניה כבר עלתה כ-23.7% מהסגירה, מתוחה כ-4 ATR, עדיין בתוך טווח הפתיחה ונסוגה מהשיא 118.64, ולכן עדיף לחכות לפריצה מאושרת מעל 118.64 במקום לרדוף.",
         "agents": [
           "momentum",
           "strength",
@@ -463,76 +464,76 @@
               "action": "LONG",
               "vote": true,
               "confidence": 6,
-              "why": "המניה במגמת עלייה ברורה מעל ממוצעי 50 ו-200, מחזיקה מעל VWAP ליד שיא 52 שבועות עם נפח חריג, ולכן נכנסים להמשך מגמה עם סטיפ מתחת ל-EMA20.",
+              "why": "המניה פורצת לשיא חדש מעל ממוצעי 50 ו-200 עם מחזור חריג ומעל VWAP, ולכן זו המשכיות מגמה, אך היא מורחקת ועדיין בתוך טווח הפתיחה, ולכן הביטחון בינוני.",
               "evidence": [
-                "Price 115.21 is above the SMA50 (93.56) and SMA200 (79.05)",
-                "Up 10.72% from the open, holding above VWAP 112.16",
-                "Trading at the 52-week high (115.52) on relVol 13.09"
+                "Price 116.4 is above the 50-day (93.56) and 200-day (79.05) averages",
+                "Price 116.4 is above the prior 52-week high of 115.52, a new-high breakout",
+                "Up 11.86% since the open with relative volume 10.57"
               ]
             },
             "levels": {
               "action": "NONE",
               "vote": false,
               "confidence": 3,
-              "why": "המניה כבר נמתחה אחרי גאפ, היא בתוך טווח הפתיחה ללא פריצה ברורה וללא ריטסט של רמה, ולכן אין כניסה נקייה.",
+              "why": "המחיר עדיין בתוך טווח הפתיחה ללא פריצה או ריטסט נקי של רמה, והרמות הטכניות רחוקות מדי כדי לקבוע סטוп הגיוני.",
               "evidence": [
-                "Price 115.21 is inside the opening range (103.79–118.64), with no breakout above orHigh 118.64",
-                "Already extended: +10.7% vs prevHigh 95.71 and well above sma50 93.56, with no retest of a level tha",
-                "Price is below vwap 112.16? No, it is above, but only 3.05 above, near the 52w high 115.52 with a wi"
+                "Price 116.4 is inside the opening range (orLow 103.79 to orHigh 118.64), with no breakout",
+                "Price is below vwap 112.64? No, it is above vwap, but it is only 3.3% above vwap and below orHigh 11",
+                "Gap of 10.62% above prevHigh 95.71 is a news gap, not a tight range breakout or a retest of a held l"
               ]
             },
             "news": {
               "action": "NONE",
               "vote": false,
-              "confidence": 7,
-              "why": "הקטליסט (נתוני שלב 2a) כבר תומחר בקפיצה של כ-10.7% עם נפח חריג, ולכן אין יתרון נכנס מאוחר.",
+              "confidence": 8,
+              "why": "החדשות החיוביות על הפסוריאזיס כבר תומחרו בעלייה של כ-12% עם מחזור חריג, ולכן אין יתרון נקי להיכנס עכשיו.",
               "evidence": [
-                "The catalyst is one-year psoriasis Phase 2a data, and the headlines report the stock already up 16-2",
-                "movePct is 10.72% and gapPct is 10.62%, with relVol 13.09, so the move is already large",
-                "Price is 115.21, just under the 52-week high of 115.52 and below VWAP (112.16 is lower, so price sit"
+                "The catalyst is the one-year psoriasis Phase 2a data, and the price has already reacted to it: moveP",
+                "Price 116.4 is already above the prior 52-week high of 115.52 and about 2 ATR above the previous clo",
+                "Price is still inside the opening range (orBreak inside) and below the VWAP-to-high extension at 118"
               ]
             },
             "strength": {
               "action": "LONG",
               "vote": true,
               "confidence": 6,
-              "why": "המניה מכה את SPY בבירור (כ-10%), במגמת עלייה חזקה מעל SMA200, עם נפח חריג וקטליזטור חדשותי, ולכן LONG, אך הסיכוי/סיכון צנוע כי המחיר כבר מורחב ובתוך טווח הפתיחה.",
+              "why": "המניה חזקה בהרבה מ-SPY, במגמת עלייה ברורה ומעל כל הממוצעים עם נפח חריג וקטליזטור, לכן קנייה עם סטופ מתחת ל-EMA20.",
               "evidence": [
-                "vsSpyPct 10.32 means it clearly beats SPY today",
-                "aboveSma200Pct 45.75, and price is above sma50 (93.56) and sma200 (79.05)",
-                "movePct 10.72 on relVol 13.09, driven by the Phase 2a psoriasis data"
+                "vsSpyPct +11.74: far stronger than SPY today",
+                "Price 116.4 is above the 52-week high of 115.52, sma50 93.56 and sma200 79.05 (+47.25% above SMA200)",
+                "relVol 10.57 on a Phase 2a psoriasis data catalyst"
               ]
             },
             "breakout": {
               "action": "NONE",
               "vote": false,
               "confidence": 8,
-              "why": "המחיר 115.21 עדיין בתוך טווח הפתיחה ומתחת ל-orHigh 118.64, ולכן אין פריצה ואין כניסה.",
+              "why": "המחיר 116.4 עדיין בתוך טווח הפתיחה ומתחת ל-orHigh 118.64, ללא פריצה כלפי מעלה, ולכן אין כניסה ללונג.",
               "evidence": [
                 "orBreak is \"inside\", not \"above\"",
-                "price 115.21 is below orHigh 118.64",
-                "barsSinceOpen 11 meets the minimum of 8, but there is no breakout"
+                "price 116.4 is below orHigh 118.64",
+                "barsSinceOpen 17 meets the minimum of 8, but there is no breakout"
               ]
             },
             "volume": {
               "action": "LONG",
               "vote": true,
               "confidence": 6,
-              "why": "הנפח החריג (פי 13) מלווה בעלייה חדה ובמחיר מעל VWAP אחרי חדשות חיוביות, ולכן יש תמיכה בלונג, אך המחיר עדיין בתוך טווח הפתיחה ולכן הביטחון בינוני.",
+              "why": "נפח חריג עם תנועת מחיר באותו כיוון, פריצה מעל שיא 52 שבועות וחדשות חזקות תומכים בלונג, אך המחיר עדיין בתוך טווח הפתיחה ומתוח, לכן הביטחון בינוני.",
               "evidence": [
-                "relVol 13.09 with price +10.72% since the open, volume and price moving the same way",
-                "Gap +10.62% on Phase 2a psoriasis data, and the gap held and extended",
-                "Price 115.21 is above VWAP 112.16 and EMA20 107.88, near the 52-week high of 115.52"
+                "relVol 10.57 with price up 11.86% since the open, so volume and price agree",
+                "Gap +10.62%, held and extended; up about 23.7% from prevClose on Phase 2a psoriasis data",
+                "Price 116.4 is above VWAP 112.64 and EMA20 111.48, and above the 52-week high of 115.52"
               ]
             }
           },
           "support": 3,
           "needed": 2,
-          "bear": "The news is already priced in, and the tape is fading. ORKA gapped 10.6% on a catalyst, then ran into the 52-week high (115.52) and is stalling right at it. Price sits below VWAP (112.16 is below 115.21, so only slightly above, but the opening-range high of 118.64 was tested and rejected, leaving price \"inside\" the range, not breaking out). The stock is 45.75% above its SMA200, with 13x relative volume, which looks like blow-off, climactic buying. Entry is about 1.4 ATR above EMA20 (107.88), so a pullback to VWAP or the gap fill costs roughly 3 to 7 points, with no breakout confirmation for a ",
+          "bear": "Bear case: the news is already priced in and the entry is a chase. ORKA gapped 10.6% on 10.6x relative volume, and the stock is now ~25% above its 20-EMA's neighborhood of strength only if you count the spike (price 116.4 vs EMA20 111.48, VWAP 112.64). It sits inside the opening range (103.79-118.64) after 17 bars with no breakout, just below the OR high and prior 52-week high territory (~115.5-118.6). Price is 47% above the 200-day, a large extension. Headlines show the move fading from 23% to 16% to ~12%, a sign of sellers into the news. Risk/reward is poor: a 1-ATR stop (~5.4) sits near VWA",
           "judge": {
             "action": "PASS",
             "confidence": 4,
-            "reason": "שלושת הקולות נשענים בעיקר על אותו קטליזטור (נתוני פסוריאזיס, גאפ ונפח חריג) ועל אותה מגמה מעל הממוצעים, כך שיש רק כשתי ראיות נפרדות; המחיר עדיין בתוך טווח הפתיחה ומתחת ל-118.64, שוק הרקע חלש, ויחס הסיכוי/סיכון עד גבול הטווח הוא כ-1:1 בלבד, לכן עדיף להמתין לפריצה מאושרת מעל 118.64 או לתיקון ל-VWAP."
+            "reason": "שלושת הקולות נשענים על אותן עובדות (פריצת שיא 52 שבועות ומגמה, נפח חריג מקטליזטור אחד, ומחיר מעל VWAP/EMA20), אבל המניה כבר עלתה כ-23.7% מהסגירה, מתוחה כ-4 ATR, עדיין בתוך טווח הפתיחה ונסוגה מהשיא 118.64, ולכן עדיף לחכות לפריצה מאושרת מעל 118.64 במקום לרדוף."
           }
         }
       }
@@ -636,7 +637,7 @@
   "dayStartEquity": 9990.9,
   "halted": false,
   "mark": {
-    "ts": 1797262847,
+    "ts": 1797263447,
     "equity": 9990.9,
     "dayPct": 0
   }
