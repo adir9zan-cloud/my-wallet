@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-12 18:05 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-14 09:00 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1
 This week: +0% · SPY -3.12%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: 0/8 trades · 2 AI calls
+Today: 0/8 trades · 1 AI calls
 
 ## Open positions (0)
 none
@@ -269,146 +269,37 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (2 runs)
+## Today's reports (1 runs)
 
-### 02:11 NY · weekly
+### 09:00 NY · premarket (premarket)
 ```
 🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
-Weekly review 2026-12-12
-Trades this week: 0, net 0$, fees 0$
-
-📈 Since the start: -0.09% (-9.1$) · SPY -4.5% · 7 trading days (0 up, 1 down)
-This week: +0% · SPY -3.12%
-Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
-Streak: 1 losses in a row · longest: 0 wins, 1 losses
-
-📏 In R (1R = the money risked on a trade; price move only, before fees; compares fairly across risk settings):
-This week: no trades · 0$
-Since the start: -0.08R (average -0.08R per trade) · -9.1$
-
-🔁 What-if, last 30 days (real + simulated trades; information only, no setting changes):
-- Now: 1 trades, 0% wins, average -0.08R, total -0.08R (-6$)
-- Judge needs 6: 2 trades, 0% wins, average -0.25R, total -0.5R (-37.5$)
-- Judge needs 8: 1 trades, 0% wins, average -0.08R, total -0.08R (-6$)
-- Judge needs 9: 0 trades
-- Stop to entry at +1R: 1 trades, 0% wins, average -0.06R, total -0.06R (-4.5$)
-- Target 1.5R: 0 trades · 1 without data
-- Target 3R: 0 trades · 1 without data
-- No ⚡ against-market trades: 0 trades
-
-Only 1 closed trades so far. Fewer than 30 is not a conclusion.
+Morning 2026-12-14 (sp500 (503 loaded, 10 chosen by the agent))
+Today: COHR, GEV, CLX, WSM, VYLR, CSGP, AMCR, FISV, AEP, ARES, ORKA, LEGN, ACM, LNC, PRM
 
 
 
-סיכום ארנק הדמיה
+השוק נראה תנודתי. נבחרו מניות עם פער חיובי וקטליזטור ברור: COHR ו-GEV עם שדרוגי אנליסטים, CLX עם שדרוג ל-Outperform, ו-VYLR עם כיסויי Buy חדשים. נמנעתי ממניות עם פער שלילי חד כמו BMY ו-BA בשל חדשות שליליות. נפח טרום-מסחר אינו זמין, ולכן יש לאשר חוזק בפתיחה לפני כניסה. מגבלת המגזרים נשמרה, ובכל מקרה יש להקפיד על סטופ הדוק.
 
-השבוע: אפס עסקאות, אין מה לנתח.
+COHR: שדרוגי BofA, פער חיובי של 2.75% ומומנטום חזק במגזר השבבים/אופטיקה
+GEV: שדרוג של סיטיגרופ ל-Buy עם יעד 988, פער חיובי וביקוש חזק לחשמל למרכזי נתונים
+CLX: שדרוג של Evercore ל-Outperform עם יעד 130 ופער חיובי של 2%
+WSM: פער חיובי של 2.9%, חוזק יחסי מול RH שקרסה
+VYLR: שתי יוזמות כיסוי חדשות עם Buy (ג'פריז וברקליז) ופער חיובי
+CSGP: פער חיובי של 4.4%, הגבוה ברשימה, וחדשות עסקיות חיוביות
+AMCR: העלאת יעד מחיר של BofA ופער חיובי, מגמה תומכת
+FISV: פער חיובי של 2.4% והזדמנות לריבאונד אחרי ירידה ארוכה, סיכון גבוה יותר
+AEP: פער חיובי קל, מגזר שירותים יציב עם צמיחה מנתוני חשמל
+ARES: פער חיובי של 1%, שותפות אסטרטגית חדשה ויעד מחיר מועלה
 
-כל התקופה: עסקה אחת בלבד, ברוטו על S, והיא הסתיימה בהפסד של 9.1$. הקנייה ב-32.11 והמכירה ב-32.01, כלומר הפסד קטן מאוד במחיר, ‏R של -0.08 בלבד. הסטופ (30.9) לא נפגע והיעד (34.5) לא הושג; היציאה הייתה בסגירה אחרי 110 דקות. העמלות הסתכמו ב-5$.
-
-מה עבד: ניהול הסיכון. ההפסד היה זעיר יחסית לסיכון שהוגדר, והסטופ הגן עליך.
-
-מה לא עבד: הפריצה לא התקדמה, והעסקה סומנה "against" (נגד), וייתכן שזה אות אזהרה. בנוסף, העמלות (5$) גדולות מההפסד במחיר עצמו, כך שהן חלק משמעותי מההפסד.
-
-סוכנים: momentum, strength, breakout ו-volume תמכו כולם באותה עסקה והפסידו יחד, כך שאי אפשר להבחין בין שלהם. אין מספיק נתונים לשפוט אף אחד מהם.
-
-שינוי אחד לנסות: לדרוש יעד רווח שמכסה את העמלות בבירור, או להימנע מעסקאות שסומנו "against", ולצבור לפחות 20 עסקאות לפני מסקנות.
-
-Next tuning review: 2026-12-03 + 13 days.
-
-Results by source, this week:
-morning list: no trades
-🌐 market-wide: no trades
-🔥 hot movers: no trades
-All time:
-morning list: no trades
-🌐 market-wide: 1 trade, 0% wins, average -0.08R
-🔥 hot movers: no trades
-⚡ against the market (any source): 1 trade, 0% wins, average -0.08R
-
-🧠 Learning (1 real closed trades, 32 agent votes graded)
-Not started: suggested, not applied (1 of 30 trades). Starts by itself at 30 real trades.
-Lessons, suggested, not applied (1 of 30 trades):
-All trades: 1 trade, 0% wins, average -0.08R
-Skipped ideas: 115, 18% rose more than 1% by the close (average -0.63%)
-Shadow trades (simulated: ideas not taken): 51 trades, 39% wins, average -0.27R
-Shadow, decision BELOW_TREND: 21 trades, 38% wins, average -0.2R
-Shadow, decision PASS: 25 trades, 44% wins, average -0.28R
-Shadow, source 🔥 hot movers: 22 trades, 32% wins, average -0.37R
-Exits (52 real + simulated trades): as planned average -0.26R, stop to entry at +1R average -0.25R
-Setting change, suggested, not applied (1 of 30 trades): none
-Now: judge confidence 7, screen score 5, trend margin 0%
-Agent weights, suggested, not applied (1 of 30 trades) (all count 1 now): momentum 0.8, strength 0.88, breakout 0.88, volume 0.93
-
-🔑 Keys:
-⚠️ cron-job.org GitHub token (the outside clock) expires in 21 days (2027-01-02). Renew it before then.
-```
-
-### 18:05 NY · weekly (weekly)
-```
-🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
-Weekly review 2026-12-12
-Trades this week: 0, net 0$, fees 0$
-
-📈 Since the start: -0.09% (-9.1$) · SPY -4.5% · 7 trading days (0 up, 1 down)
-This week: +0% · SPY -3.12%
-Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
-Streak: 1 losses in a row · longest: 0 wins, 1 losses
-
-📏 In R (1R = the money risked on a trade; price move only, before fees; compares fairly across risk settings):
-This week: no trades · 0$
-Since the start: -0.08R (average -0.08R per trade) · -9.1$
-
-🔁 What-if, last 30 days (real + simulated trades; information only, no setting changes):
-- Now: 1 trades, 0% wins, average -0.08R, total -0.08R (-6$)
-- Judge needs 6: 2 trades, 0% wins, average -0.25R, total -0.5R (-37.5$)
-- Judge needs 8: 1 trades, 0% wins, average -0.08R, total -0.08R (-6$)
-- Judge needs 9: 0 trades
-- Stop to entry at +1R: 1 trades, 0% wins, average -0.06R, total -0.06R (-4.5$)
-- Target 1.5R: 0 trades · 1 without data
-- Target 3R: 0 trades · 1 without data
-- No ⚡ against-market trades: 0 trades
-
-Only 1 closed trades so far. Fewer than 30 is not a conclusion.
+🌐 Market-wide premarket movers (+3% to +15%):
+ORKA (Oruka Therapeutics, Inc.): premarket +11.62% · Oruka Therapeutics shares jump 16% on breakthrough one-year psoriasis data
+LEGN (Legend Biotech Corporation): premarket +8.99% · Legend Biotech Presents Expanded LB2501 Data at ASH 2026 Showing Early Clinical Activity o
+ACM (AECOM): premarket +8.27% · AECOM to provide strategic advisory services to support supply chain and procurement moder
+LNC (Lincoln National Corporation): premarket +7.25% · Lincoln National Appoints Max Broden as CFO
+PRM (Perimeter Group Inc.): premarket +6.94% · Perimeter Group Set to Join S&P SmallCap 600
 
 
 
-סיכום שבועי: השבוע לא בוצעו עסקאות, ולכן אין נתוני רווח, הפסד או עמלות להערכה.
-
-מה עבד: אין מספיק נתונים. העסקה היחידה עד כה (קנייה ומכירה של S ב-4.12) הסתיימה בהפסד של 9.1$ ו-0.08R בלבד. ההפסד קטן יחסית, והיציאה בסגירה קרובה מאוד למחיר הכניסה (32.11 מול 32.01), כלומר הסטופ ב-30.9 לא נפגע והניהול שמר על הפסד קטן.
-
-מה לא עבד: העמלות היו 5$, כמעט מחצית מגודל ההפסד הכולל, כך שבעסקה קטנה כזו הן משקלן כבד. העסקה נפתחה בסימן "against" ונשמרה 110 דקות בלי להגיע ליעד 34.5. הנימוק עצמו הודה שהעסקה עוברת "בקושי" את הרף.
-
-הסוכנים: momentum, strength, breakout ו-volume תמכו כולם באותה עסקה, ולכן כל אחד רשום עם -9.1$. אי אפשר להבדיל ביניהם, וחוסר ההבחנה מרמז שהם אולי מסתמכים על אותם נתונים. מדגם של עסקה אחת אינו מספיק למסקנה.
-
-שינוי אחד לניסוי: לדרוש רף מחמיר יותר לעסקאות שמסומנות "against" או שעוברות "בקושי", ולבדוק אם הפחתת מספר העסקאות הקטנות מורידה את משקל העמלות.
-
-Next tuning review: 2026-12-03 + 13 days.
-
-Results by source, this week:
-morning list: no trades
-🌐 market-wide: no trades
-🔥 hot movers: no trades
-All time:
-morning list: no trades
-🌐 market-wide: 1 trade, 0% wins, average -0.08R
-🔥 hot movers: no trades
-⚡ against the market (any source): 1 trade, 0% wins, average -0.08R
-
-🧠 Learning (1 real closed trades, 32 agent votes graded)
-Not started: suggested, not applied (1 of 30 trades). Starts by itself at 30 real trades.
-Lessons, suggested, not applied (1 of 30 trades):
-All trades: 1 trade, 0% wins, average -0.08R
-Skipped ideas: 115, 18% rose more than 1% by the close (average -0.63%)
-Shadow trades (simulated: ideas not taken): 51 trades, 39% wins, average -0.27R
-Shadow, decision BELOW_TREND: 21 trades, 38% wins, average -0.2R
-Shadow, decision PASS: 25 trades, 44% wins, average -0.28R
-Shadow, source 🔥 hot movers: 22 trades, 32% wins, average -0.37R
-Exits (52 real + simulated trades): as planned average -0.26R, stop to entry at +1R average -0.25R
-Setting change, suggested, not applied (1 of 30 trades): none
-Now: judge confidence 7, screen score 5, trend margin 0%
-Agent weights, suggested, not applied (1 of 30 trades) (all count 1 now): momentum 0.8, strength 0.88, breakout 0.88, volume 0.93
-
-🔑 Keys:
-⚠️ cron-job.org GitHub token (the outside clock) expires in 21 days (2027-01-02). Renew it before then.
+VYLR: FAILED, VYLR: not enough history
 ```

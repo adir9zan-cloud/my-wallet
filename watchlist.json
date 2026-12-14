@@ -1,89 +1,89 @@
 {
-  "date": "2026-12-11",
+  "date": "2026-12-14",
   "source": "sp500 (503 loaded, 10 chosen by the agent)",
   "symbols": [
-    "APP",
-    "ABNB",
-    "UAL",
-    "DAL",
-    "LUV",
-    "RCL",
-    "NCLH",
-    "CEG",
-    "VST",
-    "NRG",
-    "CORT",
-    "ACAD",
-    "LI",
-    "AAL",
-    "RYAAY"
+    "COHR",
+    "GEV",
+    "CLX",
+    "WSM",
+    "VYLR",
+    "CSGP",
+    "AMCR",
+    "FISV",
+    "AEP",
+    "ARES",
+    "ORKA",
+    "LEGN",
+    "ACM",
+    "LNC",
+    "PRM"
   ],
   "reasons": {
-    "APP": "גאפ של 4.3% אחרי שדרוג של JPMorgan ל-Overweight (יעד 525), הוספה לרשימת Best Ideas של Wedbush",
-    "ABNB": "גאפ של 3.5% אחרי שדרוגים כפולים של JPMorgan ו-Piper Sandler ל-Overweight",
-    "UAL": "הגאפ החזק ביותר ברשימה (5.1%), בגלל ירידת מחירי הנפט והרגעת המתיחות במזרח התיכון",
-    "DAL": "גאפ של 3.9% עם רוח גבית מנפט זול יותר ומהתחזקות מניות התעופה",
-    "LUV": "גאפ של 3.3% עם מגמה סקטוריאלית חיובית של התעופה, וגם הארכת חוזה זמנית עם ה-Teamsters",
-    "RCL": "גאפ של 3.7% ומומנטום חיובי בסקטור השייט, עם תמיכה מניתוח UBS על קרניבל",
-    "NCLH": "גאפ של 3.9% והמשך התאוששות בסקטור השייט, אחרי ירידות קודמות",
-    "CEG": "גאפ של 4.2% במניית כוח הקשורה לבינה מלאכותית, עם יעד מחיר גבוה של Goldman (313)",
-    "VST": "גאפ של 3.6% ויעד מחיר שהועלה ל-189 על ידי Goldman",
-    "NRG": "גאפ של 3.8% עם ביקוש גובר לחשמל ומכירת מפעל ב-4 מיליארד דולר. יש לשים לב לדיווח על דליפת מידע",
-    "CORT": "🌐 premarket +12.96% · Corcept stock surges 30% following FDA review extension for Relacorilant",
-    "ACAD": "🌐 premarket +5.56% · Acadia Pharmaceuticals And 2 Other Biotech Stocks To Watch",
-    "LI": "🌐 premarket +5.45% · Can NIO's New Product Pipeline Sustain Its Growth Momentum?",
-    "AAL": "🌐 premarket +5.41% · US Airline Shares Rise as Brent and WTI Crude Prices Fall More Than 5% Amid Middle East De",
-    "RYAAY": "🌐 premarket +5.29% · Auto & Transport Roundup: Market Talk"
+    "COHR": "שדרוגי BofA, פער חיובי של 2.75% ומומנטום חזק במגזר השבבים/אופטיקה",
+    "GEV": "שדרוג של סיטיגרופ ל-Buy עם יעד 988, פער חיובי וביקוש חזק לחשמל למרכזי נתונים",
+    "CLX": "שדרוג של Evercore ל-Outperform עם יעד 130 ופער חיובי של 2%",
+    "WSM": "פער חיובי של 2.9%, חוזק יחסי מול RH שקרסה",
+    "VYLR": "שתי יוזמות כיסוי חדשות עם Buy (ג'פריז וברקליז) ופער חיובי",
+    "CSGP": "פער חיובי של 4.4%, הגבוה ברשימה, וחדשות עסקיות חיוביות",
+    "AMCR": "העלאת יעד מחיר של BofA ופער חיובי, מגמה תומכת",
+    "FISV": "פער חיובי של 2.4% והזדמנות לריבאונד אחרי ירידה ארוכה, סיכון גבוה יותר",
+    "AEP": "פער חיובי קל, מגזר שירותים יציב עם צמיחה מנתוני חשמל",
+    "ARES": "פער חיובי של 1%, שותפות אסטרטגית חדשה ויעד מחיר מועלה",
+    "ORKA": "🌐 premarket +11.62% · Oruka Therapeutics shares jump 16% on breakthrough one-year psoriasis data",
+    "LEGN": "🌐 premarket +8.99% · Legend Biotech Presents Expanded LB2501 Data at ASH 2026 Showing Early Clinical Activity o",
+    "ACM": "🌐 premarket +8.27% · AECOM to provide strategic advisory services to support supply chain and procurement moder",
+    "LNC": "🌐 premarket +7.25% · Lincoln National Appoints Max Broden as CFO",
+    "PRM": "🌐 premarket +6.94% · Perimeter Group Set to Join S&P SmallCap 600"
   },
   "global": [
     {
-      "symbol": "CORT",
-      "gap": 12.96,
+      "symbol": "ORKA",
+      "gap": 11.62,
       "kept": false,
       "sector": "Health Care",
-      "name": "Corcept Therapeutics Incorporat",
-      "reason": "premarket +12.96% · Corcept stock surges 30% following FDA review extension for Relacorilant"
+      "name": "Oruka Therapeutics, Inc.",
+      "reason": "premarket +11.62% · Oruka Therapeutics shares jump 16% on breakthrough one-year psoriasis data"
     },
     {
-      "symbol": "ACAD",
-      "gap": 5.56,
+      "symbol": "LEGN",
+      "gap": 8.99,
       "kept": false,
       "sector": "Health Care",
-      "name": "ACADIA Pharmaceuticals Inc.",
-      "reason": "premarket +5.56% · Acadia Pharmaceuticals And 2 Other Biotech Stocks To Watch"
+      "name": "Legend Biotech Corporation",
+      "reason": "premarket +8.99% · Legend Biotech Presents Expanded LB2501 Data at ASH 2026 Showing Early Clinical Activity o"
     },
     {
-      "symbol": "LI",
-      "gap": 5.45,
-      "kept": false,
-      "sector": "Consumer Discretionary",
-      "name": "Li Auto Inc.",
-      "reason": "premarket +5.45% · Can NIO's New Product Pipeline Sustain Its Growth Momentum?"
-    },
-    {
-      "symbol": "AAL",
-      "gap": 5.41,
+      "symbol": "ACM",
+      "gap": 8.27,
       "kept": false,
       "sector": "Industrials",
-      "name": "American Airlines Group, Inc.",
-      "reason": "premarket +5.41% · US Airline Shares Rise as Brent and WTI Crude Prices Fall More Than 5% Amid Middle East De"
+      "name": "AECOM",
+      "reason": "premarket +8.27% · AECOM to provide strategic advisory services to support supply chain and procurement moder"
     },
     {
-      "symbol": "RYAAY",
-      "gap": 5.29,
+      "symbol": "LNC",
+      "gap": 7.25,
       "kept": false,
-      "sector": "Industrials",
-      "name": "Ryanair Holdings plc",
-      "reason": "premarket +5.29% · Auto & Transport Roundup: Market Talk"
+      "sector": "Financials",
+      "name": "Lincoln National Corporation",
+      "reason": "premarket +7.25% · Lincoln National Appoints Max Broden as CFO"
+    },
+    {
+      "symbol": "PRM",
+      "gap": 6.94,
+      "kept": false,
+      "sector": "Materials",
+      "name": "Perimeter Group Inc.",
+      "reason": "premarket +6.94% · Perimeter Group Set to Join S&P SmallCap 600"
     }
   ],
   "requested": [],
   "takenRequests": [],
   "sectors": {
-    "CORT": "Health Care",
-    "ACAD": "Health Care",
-    "LI": "Consumer Discretionary",
-    "AAL": "Industrials",
-    "RYAAY": "Industrials"
+    "ORKA": "Health Care",
+    "LEGN": "Health Care",
+    "ACM": "Industrials",
+    "LNC": "Financials",
+    "PRM": "Materials"
   }
 }
