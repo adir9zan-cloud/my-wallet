@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-14 14:30 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-14 14:45 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -351,7 +351,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (18 runs)
+## Today's reports (19 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -891,6 +891,36 @@ Market veto, except strong stocks: PFG🔥 +6.86% vs SPY (judge needs 8).
 0 of 6 agents for it
 
 Data: snapshot of 510 stocks OK + 67 market-wide movers · Yahoo requests this scan: 20 · newest price 14:30 NY
+
+VYLR: skipped, less than a year of price history
+
+ANT: skipped, less than a year of price history
+```
+
+### 14:45 NY · scan (scan-14:45)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 14:45 NY 2026-12-14 (simulated, sp500)
+🔥 Hot movers: PFG (volume x2.52, +5.59% from open, gap 0.96%), ACAD🌐 (volume x2.1, +3.01% from open, gap 1.17%), ANT🌐 (volume x0.89, +11.37% from open, gap -3.36%)
+
+Screen: LEGN🌐 9, ORKA🌐 8, PRM🌐 8, PFG🔥 8, ACAD🔥🌐 8, LNC🌐 7, WSM 6, FISV 6, COHR 5, GEV 5, CLX 5, CSGP 5, AMCR 5, ARES 5, ACM🌐 4, AEP 2
+
+LEGN🌐: below trend (price 16.16, EMA20 16.02, VWAP 16.35)
+
+ORKA🌐: below trend (price 111.08, EMA20 111.43, VWAP 112.46)
+
+PRM🌐: below trend (price 31.75, EMA20 31.9, VWAP 32.31)
+
+PFG🔥: above trend (price 95.56, EMA20 94.67, VWAP 94.14)
+
+Market (view from 15 min ago): AGAINST_LONG. SPY and QQQ are below both opening-range lows, VWAP, and the 20 EMA, trade well under their 50- and 200-day SMAs on heavy relative volume, and breadth is weak (only 26% of stocks up since open, median change -0.28%, more stocks down than up over 2%).
+
+Market veto, except strong stocks: PFG🔥 +6.35% vs SPY (judge needs 8).
+
+🔥 ⚡ PFG: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+Data: snapshot of 510 stocks OK + 65 market-wide movers · Yahoo requests this scan: 11 · newest price 14:45 NY
 
 VYLR: skipped, less than a year of price history
 
