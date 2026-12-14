@@ -3,9 +3,10 @@
   "slotsDone": [
     "premarket",
     "scan-09:40",
-    "scan-09:50"
+    "scan-09:50",
+    "scan-10:00"
   ],
-  "aiCalls": 20,
+  "aiCalls": 32,
   "aiLimitHits": 0,
   "market": {
     "stance": "NEUTRAL",
@@ -269,12 +270,178 @@
           "judge": null
         }
       }
+    },
+    "MU": {
+      "ts": 1797260469,
+      "price": 800.25,
+      "decision": {
+        "action": "PASS",
+        "reason": "0 of 6 agents for it",
+        "agents": [],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "המחיר מתחת לממוצע 50 יום, עדיין בתוך טווח הפתיחה, בלי אישור נפח ועם דוחות בעוד ימים ספורים, לכן אין מגמה נקייה להמשך.",
+              "evidence": [
+                "Price 800.4 is below the 50-day average (818.99), so the trend is not clean",
+                "Price is only 0.97% above the 200-day (792.68), a thin margin",
+                "Price is still inside the opening range (high 803.76), with no breakout"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "אין פריצה מאושרת או ריטסט נקי, המחיר מתחת ל-SMA50 עם נפח חלש ודוחות קרובים, ולכן עדיף לא להיכנס.",
+              "evidence": [
+                "Price 800.4 is just under the opening range high 803.76 and still inside the range (orBreak inside)",
+                "Price is below sma50 818.99, which is overhead resistance, and above prevHigh 764.42, which is not a",
+                "relVol 0.98 shows no volume confirmation, and earnings are due 2026-12-17 after the close"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "אין קטליזטור משמעותי בכותרות, המחיר כבר עלה כ-3.7% לפני הדוחות, והוא עדיין בתוך טווח הפתיחה ללא פריצה.",
+              "evidence": [
+                "Headlines are generic market commentary and opinion pieces, with no company-specific catalyst",
+                "Next earnings on 2026-12-17 after the close is 3 days out, but the price has already moved +3.74% (g",
+                "Price 800.4 is inside the opening range (orHigh 803.76, orLow 765.69), so there is no breakout confi"
+              ]
+            },
+            "strength": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "המניה חזקה מול SPY, אבל המגמה לא ברורה (מתחת ל-SMA50, רק מעט מעל SMA200), אין פריצת טווח פתיחה, ויש דוחות בעוד שלושה ימים, לכן אין כניסה.",
+              "evidence": [
+                "vsSpyPct 3.5 shows clear relative strength, but price 800.4 is still below sma50 818.99",
+                "aboveSma200Pct is only 0.97, so the uptrend is marginal",
+                "orBreak is inside: price 800.4 is under orHigh 803.76, with no breakout"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 8,
+              "why": "המחיר 800.4 עדיין בתוך טווח הפתיחה ומתחת ל-803.76, ולכן אין פריצה ואין כניסה.",
+              "evidence": [
+                "orBreak is \"inside\", not \"above\"",
+                "price 800.4 is below orHigh 803.76",
+                "barsSinceOpen is 8, but there is no breakout"
+              ]
+            },
+            "volume": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "אין נפח חריג (relVol 0.98), המחיר עדיין בתוך טווח הפתיחה ומתחת ל-SMA50, ודוחות קרובים, ולכן אין סיבה להיכנס.",
+              "evidence": [
+                "relVol 0.98 is average, not unusual volume",
+                "Price up 3.74% since open but without volume confirmation",
+                "Price 800.4 is below sma50 818.99 and inside the opening range (orBreak inside)"
+              ]
+            }
+          },
+          "support": 0,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
+    },
+    "CRWV": {
+      "ts": 1797260469,
+      "price": 43.47,
+      "decision": {
+        "action": "PASS",
+        "reason": "0 of 6 agents for it",
+        "agents": [],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 8,
+              "why": "המניה בטרנד ירידה ברור מתחת לממוצעים של 50 ו-200 יום, והעלייה היומית היא רק ריבאונד בתוך טווח הפתיחה ללא נפח חריג, ולכן אין המשך מגמה לונג.",
+              "evidence": [
+                "Price 43.48 is below the 50-day SMA (57.21) and the 200-day SMA (84.63)",
+                "Price is 48.6% below the 200-day and far from the 52-week high of 138.25",
+                "The stock is up 7.92% from the open, but it is inside the opening range (44.7 high), below the prior"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "המחיר עדיין בתוך הטווח הפותח מתחת לרמה 44.64, מתחת ל-sma50 במגמת ירידה, בלי נפח חזק, ויחס סיכוי-סיכון גרוע, ולכן אין כניסה.",
+              "evidence": [
+                "Price 43.48 is below prevHigh 44.64 and the opening range high 44.7, so there is no breakout yet (or",
+                "Price is below sma50 57.21, with sma200 at 84.63, so the trend is clearly down",
+                "The open at 40.29 was near prevLow 40.62, but the +7.92% move already extended price, and relVol 0.9"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "המימון של 4.3 מיליארד דולר כבר תומחר בעלייה של כמעט 8% היום, והמניה עדיין בטווח הפתיחה ומתחת לממוצעים הנעים, ולכן אין יתרון ברור.",
+              "evidence": [
+                "The $4.3B financing facility closing is the only CoreWeave-specific catalyst, and the price has alre",
+                "The other headlines (Cathie Wood, Nasdaq-100, Anthropic lockup) do not relate to CRWV in any actiona",
+                "The price is inside the opening range (orBreak inside), below sma50 57.21 and sma200 84.63; next ear"
+              ]
+            },
+            "strength": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 7,
+              "why": "המניה חזקה משמעותית מ-SPY היום, אבל היא במגמת ירידה ברורה (כ-49% מתחת ל-SMA200) ועדיין בתוך טווח הפתיחה, ולכן אין כניסה ל-LONG.",
+              "evidence": [
+                "vsSpyPct +7.68 and movePct +7.92 show strong relative strength today",
+                "aboveSma200Pct -48.62 and price 43.48 below sma50 57.21 and sma200 84.63, so the trend is down",
+                "Price 43.48 is below prevHigh 44.64 and orHigh 44.7, still inside the opening range"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 9,
+              "why": "המחיר 43.48 עדיין בתוך טווח הפתיחה ומתחת ל-orHigh של 44.7, ולכן אין פריצה ואין כניסה ללונג.",
+              "evidence": [
+                "orBreak is \"inside\", not \"above\"",
+                "price 43.48 is below orHigh 44.7",
+                "barsSinceOpen is 8, but there is no breakout above the range"
+              ]
+            },
+            "volume": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 7,
+              "why": "אין נפח חריג (relVol 0.96) כך שהעלייה של 7.9% אינה נתמכת בנפח, המחיר בתוך טווח הפתיחה ומתחת לממוצעים הנעים, ולכן אין עסקה.",
+              "evidence": [
+                "relVol 0.96 is below normal, so there is no unusual volume",
+                "Price is up 7.92% since the open, but without volume support",
+                "Price is inside the opening range (orBreak inside, high 44.7), with no breakout"
+              ]
+            }
+          },
+          "support": 0,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
     }
   },
   "dayStartEquity": 9990.9,
   "halted": false,
   "mark": {
-    "ts": 1797259841,
+    "ts": 1797260469,
     "equity": 9990.9,
     "dayPct": 0
   }

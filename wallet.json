@@ -1446,6 +1446,19 @@
         "target": 34.73,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-14",
+        "ts": 1797260464,
+        "symbol": "ACM",
+        "src": "global",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 81,
+        "stop": 79.1,
+        "target": 84.81,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {

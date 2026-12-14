@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-14 09:50 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-14 10:01 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1
 This week: +0% · SPY -3.12%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 20 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 32 AI calls
 
 ## Open positions (0)
 none
@@ -46,12 +46,31 @@ Lessons:
 
 ## Near misses (information only, they never change a threshold)
 - CSGP · screen score 4 (needs 5) · plan 32.39/31.22/34.73 (standard) · open
+- ACM 🌐 · screen score 4 (needs 5) · plan 81/79.1/84.81 (standard) · open
 - all time, screen: 58 graded, 24 would have won, 33 lost, average -0.1R
 - all time, trend: 13 graded, 3 would have won, 10 lost, average -0.2R
 - all time, agents: 7 graded, 3 would have won, 4 lost, average -0.15R
 - all time, judge: 1 graded, 0 would have won, 1 lost, average -0.41R
 
 ## Last 40 decisions (newest first)
+- 2026-12-14 CRWV 🔥 PASS · screen 9 · open
+  agents: momentum NONE 8, levels NONE 3, news NONE 2, strength NONE 7, breakout NONE 9, volume NONE 7
+  - momentum: המניה בטרנד ירידה ברור מתחת לממוצעים של 50 ו-200 יום, והעלייה היומית היא רק ריבאונד בתוך טווח הפתיחה ללא נפח חריג, ולכן אין המשך מגמה לונג.
+  - levels: המחיר עדיין בתוך הטווח הפותח מתחת לרמה 44.64, מתחת ל-sma50 במגמת ירידה, בלי נפח חזק, ויחס סיכוי-סיכון גרוע, ולכן אין כניסה.
+  - news: המימון של 4.3 מיליארד דולר כבר תומחר בעלייה של כמעט 8% היום, והמניה עדיין בטווח הפתיחה ומתחת לממוצעים הנעים, ולכן אין יתרון ברור.
+  - strength: המניה חזקה משמעותית מ-SPY היום, אבל היא במגמת ירידה ברורה (כ-49% מתחת ל-SMA200) ועדיין בתוך טווח הפתיחה, ולכן אין כניסה ל-LONG.
+  - breakout: המחיר 43.48 עדיין בתוך טווח הפתיחה ומתחת ל-orHigh של 44.7, ולכן אין פריצה ואין כניסה ללונג.
+  - volume: אין נפח חריג (relVol 0.96) כך שהעלייה של 7.9% אינה נתמכת בנפח, המחיר בתוך טווח הפתיחה ומתחת לממוצעים הנעים, ולכן אין עסקה.
+  gate: CRWV: PASS
+- 2026-12-14 MU 🔥 PASS · screen 9 · open
+  agents: momentum NONE 3, levels NONE 3, news NONE 3, strength NONE 3, breakout NONE 8, volume NONE 2
+  - momentum: המחיר מתחת לממוצע 50 יום, עדיין בתוך טווח הפתיחה, בלי אישור נפח ועם דוחות בעוד ימים ספורים, לכן אין מגמה נקייה להמשך.
+  - levels: אין פריצה מאושרת או ריטסט נקי, המחיר מתחת ל-SMA50 עם נפח חלש ודוחות קרובים, ולכן עדיף לא להיכנס.
+  - news: אין קטליזטור משמעותי בכותרות, המחיר כבר עלה כ-3.7% לפני הדוחות, והוא עדיין בתוך טווח הפתיחה ללא פריצה.
+  - strength: המניה חזקה מול SPY, אבל המגמה לא ברורה (מתחת ל-SMA50, רק מעט מעל SMA200), אין פריצת טווח פתיחה, ויש דוחות בעוד שלושה ימים, לכן אין כניסה.
+  - breakout: המחיר 800.4 עדיין בתוך טווח הפתיחה ומתחת ל-803.76, ולכן אין פריצה ואין כניסה.
+  - volume: אין נפח חריג (relVol 0.98), המחיר עדיין בתוך טווח הפתיחה ומתחת ל-SMA50, ודוחות קרובים, ולכן אין סיבה להיכנס.
+  gate: MU: PASS
 - 2026-12-14 GEV PASS · screen 9 · open
   agents: momentum NONE 8, levels NONE 3, news NONE 3, strength NONE 7, breakout NONE 9, volume NONE 3
   - momentum: המניה מתחת לממוצעים של 50 ו-200 יום, כלומר במגמת ירידה, והעלייה היום היא רק קפיצה ולא המשך מגמה עולה, ולכן אין כניסה.
@@ -262,23 +281,12 @@ Lessons:
 - 2026-12-10 AVGO 🔥 BELOW_TREND · screen 9 · open · price by close -1.45% · shadow (simulated): flat -0.35R
 - 2026-12-10 AMD MARKET_VETO · screen 8 · open · price by close -6.15% · shadow (simulated): stop -1R
   gate: market against longs, +2.11% vs SPY (needs +3%)
-- 2026-12-10 AVGO 🔥 ⚡ PASS · screen 10 · open · price by close -3.44% · shadow (simulated): stop -1R
-  agents: momentum NONE 2, levels NONE 4, news NONE 2, strength NONE 3, breakout NONE 0, volume NONE 6
-  - momentum: המניה מתחת לממוצע 200 יום והשוק נגד לונגים, ולכן אין המשך מגמה עולה ברור ולא נכנסים.
-  - levels: המחיר כבר זינק מעל הרמה אחרי גאפ, אין טווח הדוק או ריטסט נקי, השוק נגד לונגים והמחיר עדיין מתחת ל-SMA200, אז אין יתרון מספיק.
-  - news: אין קטליסט חדש וחשוב שטרם התומחר: הגאפ כבר מגלם את הדוחות, הכותרות מעורבות והשוק נגד פוזיציות לונג.
-  - strength: המניה חזקה יותר מ-SPY היום, אבל היא מתחת ל-SMA200 (מגמה לא עולה) והשוק מתנגד ללונגים, ולכן אין כניסה.
-  - breakout: טווח הפתיחה עדיין לא הושלם ואין פריצה מאושרת, ולכן אין כניסה.
-  - volume: הנפח גבוה והמחיר נע באותו כיוון, אבל השוק נגד לונגים, המניה מתחת ל-SMA200 ועברו רק 3 נרות, ולכן הביטחון לא מגיע ל-8 הנדרש.
-  gate: AVGO: PASS
-- 2026-12-10 GKOS 🌐 MARKET_VETO · screen 8 · open · price by close -3.24% · shadow (simulated): stop -1R
-  gate: market against longs, -0.46% vs SPY (needs +3%)
 
 ## Last trades
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (3 runs)
+## Today's reports (4 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -370,6 +378,37 @@ GEV: PASS
 0 of 6 agents for it
 
 Data: snapshot of 510 stocks OK + 67 market-wide movers · Yahoo requests this scan: 12 · newest price 09:50 NY
+
+VYLR: skipped, less than a year of price history
+```
+
+### 10:01 NY · scan (scan-10:00)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 10:01 NY 2026-12-14 (simulated, sp500)
+📅 Earnings soon, skipped: ORCL🔥 (reports tonight after the close)
+
+🔥 Hot movers: ORCL (volume x3.57, +3.05% from open, gap 2.46%), MU (volume x3.31, +4.57% from open, gap 1.13%), CRWV🌐 (volume x3.27, +7.89% from open, gap -1.13%)
+
+Screen: LEGN🌐 10, MU🔥 9, CRWV🔥🌐 9, COHR 8, GEV 8, ORKA🌐 8, LNC🌐 8, PRM🌐 8, CLX 6, WSM 6, FISV 5, CSGP 4, ACM🌐 4, AMCR 3, ARES 3, AEP 1
+
+LEGN🌐: below trend (price 16.43, EMA20 16.7, VWAP 16.92)
+
+MU🔥: above trend (price 800.25, EMA20 778.91, VWAP 788.58)
+
+CRWV🔥🌐: above trend (price 43.47, EMA20 42.51, VWAP 42.82)
+
+Market (view from 20 min ago): NEUTRAL. SPY and QQQ are up modestly today with breadth positive (56% of stocks up, 10% up more than 2% vs 2% down more than 2%), but both sit well below their 50-day averages and SPY is below its 200-day (-3.4%), relative volume is light at 0.6-0.7, and only 45% of stocks are up since the open, so the intraday trend is mixed and the broader trend is not supportive.
+
+🔥 MU: PASS
+0 of 6 agents for it
+
+🔥🌐 CRWV: PASS
+0 of 6 agents for it
+
+🎯 Near misses: ACM🌐 (screen score 4 (needs 5))
+
+Data: snapshot of 510 stocks OK + 64 market-wide movers · Yahoo requests this scan: 17 · newest price 10:01 NY
 
 VYLR: skipped, less than a year of price history
 ```
