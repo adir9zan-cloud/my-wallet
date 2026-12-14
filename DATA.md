@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-14 11:40 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-14 12:01 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1
 This week: +0% · SPY -3.12%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 88 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 95 AI calls
 
 ## Open positions (0)
 none
@@ -52,12 +52,22 @@ Lessons:
 - LNC 🌐 · below trend by 0.03% · plan 37.02/36/39.06 (standard) · open
 - VOD 🔥 · below trend by 0.2% · plan 15.35/15.1/15.86 (standard) · open
 - ORKA 🌐 · below trend by 0.11% · plan 112.77/108.7/120.92 (standard) · open
+- PRM 🌐 · agents for it 1 (needs 2) · plan 32.8/31.97/34.46 (agent) · open
 - all time, screen: 58 graded, 24 would have won, 33 lost, average -0.1R
 - all time, trend: 13 graded, 3 would have won, 10 lost, average -0.2R
 - all time, agents: 7 graded, 3 would have won, 4 lost, average -0.15R
 - all time, judge: 1 graded, 0 would have won, 1 lost, average -0.41R
 
 ## Last 40 decisions (newest first)
+- 2026-12-14 PRM 🌐 ⚡ PASS · screen 8 · midday
+  agents: momentum NONE 4, levels NONE 3, news NONE 3, strength NONE 5, breakout LONG 8, volume NONE 5
+  - momentum: המניה קפצה בגלל צירוף למדד ולא מגמת עלייה מבוססת, השוק נגד לונגים, והביטחון נמוך מהרף הנדרש של 8.
+  - levels: הפריצה כבר התרחשה והמחיר מתוח, בלי טווח הדוק או ריטסט, והעלייה נובעת מצירוף למדד בשוק שמתנגד ללונגים, ולכן אין כניסה נקייה עם סטOP קרוב.
+  - news: הקטליסט של הצטרפות למדד S&P SmallCap 600 כבר מתומחר בעליית מחיר חדה, והשוק נגד לונגים, ולכן אין יתרון מספיק לכניסה.
+  - strength: המניה חזקה מאוד מול SPY ובמגמת עלייה, אבל העלייה נובעת מחדשות צירוף למדד חד-פעמיות, היא כבר מתוחה והשוק נגד לונגים, ולכן אין ביטחון מספיק לכניסה.
+  - breakout: פריצה מעל טווח הפתיחה עם נפח חריג, חוזק יחסי חזק ומעל VWAP, והסיכון קטן מהטווח, למרות שהשוק חלש.
+  - volume: הנפח והמחיר תומכים זה בזה, אבל הזינוק נובע מצירוף למדד (ביקוש חד-פעמי שנוטה להתפוגג), המחיר מתוח ליד VWAP, והשוק נגד לונגים, ולכן אין ביטחון 8 הנדרש.
+  gate: PRM: PASS
 - 2026-12-14 ORKA 🌐 BELOW_TREND · screen 8 · late-morning
 - 2026-12-14 VOD 🔥 BELOW_TREND · screen 9 · late-morning
 - 2026-12-14 PRM 🌐 BLOCKED · judge BUY 5 · screen 8 · late-morning
@@ -322,13 +332,12 @@ Lessons:
   gate: LUV: PASS
 - 2026-12-11 VST BELOW_TREND · screen 9 · open · price by close -4.87% · shadow (simulated): stop -1R
 - 2026-12-11 DAL BELOW_TREND · screen 9 · open · price by close +2.12% · shadow (simulated): flat +0.8R
-- 2026-12-11 CORT 🌐 BELOW_TREND · screen 10 · open · price by close +0.62% · shadow (simulated): flat +0.17R
 
 ## Last trades
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (12 runs)
+## Today's reports (13 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -701,4 +710,35 @@ Data: snapshot of 510 stocks OK + 58 market-wide movers · Yahoo requests this s
 VYLR: skipped, less than a year of price history
 
 ANT: skipped, less than a year of price history
+```
+
+### 12:01 NY · scan (scan-12:00)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 12:01 NY 2026-12-14 (simulated, sp500)
+🔥 Hot movers: ACAD🌐 (volume x3.4, +3.53% from open, gap 1.17%), VOD🌐 (volume x3.08, +1.09% from open, gap 2.5%), BMY (volume x4.35, -0.22% from open, gap -7.45%)
+
+Screen: LEGN🌐 10, ORKA🌐 8, LNC🌐 8, PRM🌐 8, ACAD🔥🌐 8, VOD🔥🌐 8, COHR 7, FISV 7, GEV 6, CLX 6, WSM 6, BMY🔥 6, CSGP 5, ARES 5, AMCR 4, ACM🌐 2, AEP 1
+
+LEGN🌐: below trend (price 16.27, EMA20 16.2, VWAP 16.5)
+
+ORKA🌐: below trend (price 112.16, EMA20 112.11, VWAP 112.77)
+
+LNC🌐: below trend (price 36.74, EMA20 36.76, VWAP 36.97)
+
+PRM🌐: above trend (price 32.8, EMA20 32.63, VWAP 32.48)
+
+Market: AGAINST_LONG. SPY and QQQ are both below their 50- and 200-day SMAs, broke below the opening range, and trade under VWAP and the 20 EMA, while breadth is weak (only 28% of stocks up since the open, median change -0.12%), so there's no strength to support new longs.
+Breadth: 47% of S&P stocks up today, 28% up since the open, median -0.12%
+
+Market veto, except strong stocks: PRM🌐 +9.28% vs SPY (judge needs 8).
+
+🌐 ⚡ PRM: PASS
+1 of 6 agents for it
+
+🎯 Near misses: PRM🌐 (agents for it 1 (needs 2))
+
+Data: snapshot of 510 stocks OK + 60 market-wide movers · Yahoo requests this scan: 20 · newest price 12:01 NY
+
+VYLR: skipped, less than a year of price history
 ```

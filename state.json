@@ -12,21 +12,22 @@
     "scan-10:50",
     "scan-11:00",
     "scan-11:20",
-    "scan-11:40"
+    "scan-11:40",
+    "scan-12:00"
   ],
-  "aiCalls": 88,
+  "aiCalls": 95,
   "aiLimitHits": 0,
   "market": {
-    "stance": "NEUTRAL",
-    "reason": "SPY and QQQ trade below their 50- and 200-day SMAs (SPY -3.7% and QQQ -5.9% vs the 200-day) with price inside the opening range and under VWAP, but breadth is mixed (57% up today, 37% up since open, median +0.19%) and big gainers outnumber big losers 12% to 5%, so it neither supports nor argues against selective longs.",
-    "ts": 1797263447,
+    "stance": "AGAINST_LONG",
+    "reason": "SPY and QQQ are both below their 50- and 200-day SMAs, broke below the opening range, and trade under VWAP and the 20 EMA, while breadth is weak (only 28% of stocks up since the open, median change -0.12%), so there's no strength to support new longs.",
+    "ts": 1797267663,
     "breadth": {
       "stocks": 503,
-      "upTodayPct": 57,
-      "upSinceOpenPct": 37,
-      "medianChangePct": 0.19,
-      "downMoreThan2Pct": 5,
-      "upMoreThan2Pct": 12
+      "upTodayPct": 47,
+      "upSinceOpenPct": 28,
+      "medianChangePct": -0.12,
+      "downMoreThan2Pct": 10,
+      "upMoreThan2Pct": 9
     }
   },
   "memory": {
@@ -731,98 +732,87 @@
       }
     },
     "PRM": {
-      "ts": 1797265243,
-      "price": 33.21,
+      "ts": 1797267663,
+      "price": 32.8,
       "decision": {
-        "action": "BUY",
-        "confidence": 5,
-        "entry": 33.21,
-        "stop": 31.97,
-        "target": 36.25,
-        "independent": 2,
-        "reason": "שלושת הקולות נשענים בעיקר על אותו קטליזטור של הכללה ב-S&P SmallCap 600 ועל אותו נפח חריג. לכן יש רק שתי ראיות נפרדות: התנועה מונעת הקטליזטור עם נפח, ומגמה מעל SMA50/SMA200. המחיר מורחב רק כ-0.56 ATR מעל VWAP, ויחס הסיכון לסיכוי כ-1:2.45 עם סטופ מתחת לגבול טווח הפתיחה, אבל הסיכון לדעיכה של קפיצת הכללה ושוק כללי חלש מצדיקים ביטחון מתון בלבד.",
+        "action": "PASS",
+        "reason": "1 of 6 agents for it",
         "agents": [
-          "strength",
-          "breakout",
-          "volume"
+          "breakout"
         ],
         "votes": {
           "agents": {
             "momentum": {
               "action": "NONE",
               "vote": false,
-              "confidence": 6,
-              "why": "המניה קפצה מתחת לממוצעים בגלל אירוע חד-פעמי של הצטרפות למדד ולא מתוך מגמת עלייה מבוססת, והיא מתוחה, ולכן אין כאן המשך מגמה נקי.",
+              "confidence": 4,
+              "why": "המניה קפצה בגלל צירוף למדד ולא מגמת עלייה מבוססת, השוק נגד לונגים, והביטחון נמוך מהרף הנדרש של 8.",
               "evidence": [
-                "Prev close 28.25 was below both the SMA50 (28.65) and SMA200 (29.96), so there was no established up",
-                "The +10% move on relVol 24.66 comes from a one-off S&P 600 inclusion, which is forced index buying a",
-                "Price 33.21 is above VWAP 32.36, EMA20 32.22 and the opening-range high 31.97, but it is extended, a"
+                "Price 32.8 is above the 50-day (28.65) and 200-day (29.96) averages, VWAP 32.48 and EMA20 32.63",
+                "Yesterday's close of 28.25 was below both averages, so this is a one-day reclaim, not an established",
+                "Relative volume of 20.58 comes from the S&P SmallCap 600 inclusion, which is index-driven flow and o"
               ]
             },
             "levels": {
               "action": "NONE",
               "vote": false,
               "confidence": 3,
-              "why": "המחיר כבר רחוק מעל רמת הפריצה 31.97 אחרי זינוק של 10% על חדשות הכללה במדד, אז זו רדיפה ולא פריצה או ריטסט נקי.",
+              "why": "הפריצה כבר התרחשה והמחיר מתוח, בלי טווח הדוק או ריטסט, והעלייה נובעת מצירוף למדד בשוק שמתנגד ללונגים, ולכן אין כניסה נקייה עם סטOP קרוב.",
               "evidence": [
-                "Price 33.21 is already +10.15% on the day, with relVol 24.66 on S&P SmallCap 600 inclusion news",
-                "The opening range break above 31.97 has already happened; price is 1.24 (about 0.8 ATR) above it, no",
-                "prevHigh 28.41 and sma50 28.65 are far below, so there is no nearby level for a tight stop"
+                "Price 32.8 is already +8.79% from the open and 15% above prevHigh 28.41, so the breakout is extended",
+                "Price is only 0.32 above VWAP 32.48 and 0.17 above EMA20 32.63; the nearest level, the opening-range",
+                "relVol 20.58 on S&P SmallCap 600 inclusion news is a one-off index-flow event that often fades"
               ]
             },
             "news": {
               "action": "NONE",
               "vote": false,
-              "confidence": 7,
-              "why": "הקטליזטור, הצטרפות למדד S&P SmallCap 600, כבר התומחר בעלייה של יותר מ-10% ובמחזור חריג, ולכן אין יתרון בכניסה עכשיו.",
+              "confidence": 3,
+              "why": "הקטליסט של הצטרפות למדד S&P SmallCap 600 כבר מתומחר בעליית מחיר חדה, והשוק נגד לונגים, ולכן אין יתרון מספיק לכניסה.",
               "evidence": [
-                "The main catalyst is S&P SmallCap 600 inclusion, and it is already priced in: movePct 10.15%, gapPct",
-                "relVol is 24.66, so the index-inclusion buying has already hit the tape",
-                "Price 33.21 is more than 2 ATR (1.52) above prevClose 28.25, so a chase entry has poor risk/reward"
+                "The S&P SmallCap 600 inclusion is the main catalyst, and the price has already moved on it: movePct ",
+                "Price 32.8 is already above VWAP 32.48 and EMA20 32.63, about 0.2 ATR beyond the opening range high ",
+                "The market is against new longs today, which requires judge confidence 8, and relVol 20.58 suggests "
               ]
             },
             "strength": {
-              "action": "LONG",
-              "vote": true,
-              "confidence": 6,
-              "why": "המניה מנצחת בבירור את SPY (כמעט +10%) עם מחזורים חריגים, נמצאת מעל ממוצע 200 ו-50 ופרצה מעל טווח הפתיחה, ולכן LONG, אך הזינוק מונע מאירוע הכללה במדד ולכן הביטחון בינוני.",
+              "action": "NONE",
+              "vote": false,
+              "confidence": 5,
+              "why": "המניה חזקה מאוד מול SPY ובמגמת עלייה, אבל העלייה נובעת מחדשות צירוף למדד חד-פעמיות, היא כבר מתוחה והשוק נגד לונגים, ולכן אין ביטחון מספיק לכניסה.",
               "evidence": [
-                "vsSpyPct +9.97 – clearly beats SPY today",
-                "movePct +10.15 with relVol 24.66",
-                "Price 10.85% above SMA200 and above SMA50 (28.65)"
+                "vsSpyPct +9.28 and above SMA200 by 9.48%, so the relative strength setup is valid",
+                "Price 32.8 is above VWAP 32.48, EMA20 32.63 and the opening range high 31.97",
+                "The move comes from S&P SmallCap 600 inclusion news, a one-off catalyst that often fades"
               ]
             },
             "breakout": {
               "action": "LONG",
               "vote": true,
-              "confidence": 6,
-              "why": "המחיר פרץ מעל גבול הטווח העליון עם נפח חריג ומעל VWAP, והסטופ מתחת ל-orHigh קטן מהטווח, אבל הכניסה מורחבת ולכן הביטחון בינוני.",
+              "confidence": 8,
+              "why": "פריצה מעל טווח הפתיחה עם נפח חריג, חוזק יחסי חזק ומעל VWAP, והסיכון קטן מהטווח, למרות שהשוק חלש.",
               "evidence": [
-                "orBreak above, barsSinceOpen 23 (at least 8), range complete",
-                "Price 33.21 is above orHigh 31.97, VWAP 32.36 and EMA20 32.22",
-                "relVol 24.66 with S&P SmallCap 600 inclusion catalyst"
+                "orBreak above: price 32.8 is over orHigh 31.97, with 32 bars since open",
+                "relVol 20.58 on S&P SmallCap 600 inclusion news",
+                "Price is above VWAP 32.48 and EMA20 32.63, and above SMA50 and SMA200"
               ]
             },
             "volume": {
-              "action": "LONG",
-              "vote": true,
-              "confidence": 6,
-              "why": "נפח חריג עם תנועת מחיר באותו כיוון ושבירת טווח הפתיחה תומכים בלונג, אך הקטליזטור הוא קנייה חד-פעמית של הצטרפות למדד ולכן הביטחון מתון.",
+              "action": "NONE",
+              "vote": false,
+              "confidence": 5,
+              "why": "הנפח והמחיר תומכים זה בזה, אבל הזינוק נובע מצירוף למדד (ביקוש חד-פעמי שנוטה להתפוגג), המחיר מתוח ליד VWAP, והשוק נגד לונגים, ולכן אין ביטחון 8 הנדרש.",
               "evidence": [
-                "relVol 24.66 with price up 10.15% since the open, so volume and price agree",
-                "Gap of +6.73% held and extended; price 33.21 is above the opening range high 31.97",
-                "Price is above VWAP 32.36, EMA20 32.22, SMA50 28.65 and SMA200 29.96"
+                "relVol 20.58 with a +8.79% move since the open and a 6.73% gap: volume and price agree",
+                "Price 32.8 is above the opening range high 31.97, VWAP 32.48 and EMA20 32.63, but only just, so it i",
+                "The catalyst is S&P SmallCap 600 inclusion, which is index-fund demand and often fades after the pop"
               ]
             }
           },
-          "support": 3,
+          "support": 1,
           "needed": 2,
-          "bear": "The bear case: this is an index-inclusion pop, a forced-buying event, not a fundamental change, and the entry is chasing it.\n\n- The stock is up 10% on 24.7x relative volume, with price ~$33.21 already extended above VWAP (32.36) and EMA20 (32.22).\n- Index funds buy at the close, so demand is front-loaded and often fades afterward.\n- The move is about 1.7 ATR from the prior close, and ~$5 below the 52-week high of 38.17 sits overhead supply.\n- A fall back to VWAP or the opening range high (31.97) costs ~$1.25-$1.25+ against a stop, while headlines offer no new earnings catalyst.",
-          "judge": {
-            "action": "BUY",
-            "confidence": 5,
-            "reason": "שלושת הקולות נשענים בעיקר על אותו קטליזטור של הכללה ב-S&P SmallCap 600 ועל אותו נפח חריג. לכן יש רק שתי ראיות נפרדות: התנועה מונעת הקטליזטור עם נפח, ומגמה מעל SMA50/SMA200. המחיר מורחב רק כ-0.56 ATR מעל VWAP, ויחס הסיכון לסיכוי כ-1:2.45 עם סטופ מתחת לגבול טווח הפתיחה, אבל הסיכון לדעיכה של קפיצת הכללה ושוק כללי חלש מצדיקים ביטחון מתון בלבד."
-          }
+          "bear": null,
+          "judge": null
         }
       }
     }
@@ -830,7 +820,7 @@
   "dayStartEquity": 9990.9,
   "halted": false,
   "mark": {
-    "ts": 1797266451,
+    "ts": 1797267663,
     "equity": 9990.9,
     "dayPct": 0
   }

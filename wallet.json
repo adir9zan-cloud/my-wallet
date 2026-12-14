@@ -1524,6 +1524,19 @@
         "target": 120.92,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-14",
+        "ts": 1797267654,
+        "symbol": "PRM",
+        "src": "global",
+        "stage": "agents",
+        "check": "agents for it 1 (needs 2)",
+        "entry": 32.8,
+        "stop": 31.97,
+        "target": 34.46,
+        "plan": "agent",
+        "status": "open"
       }
     ],
     "totals": {
