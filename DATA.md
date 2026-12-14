@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-14 10:50 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-14 11:00 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1
 This week: +0% · SPY -3.12%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 64 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 72 AI calls
 
 ## Open positions (0)
 none
@@ -55,6 +55,16 @@ Lessons:
 - all time, judge: 1 graded, 0 would have won, 1 lost, average -0.41R
 
 ## Last 40 decisions (newest first)
+- 2026-12-14 ACAD 🔥 PASS · judge PASS 4 · screen 9 · open
+  agents: momentum NONE 8, levels NONE 3, news NONE 7, strength NONE 7, breakout LONG 6, volume LONG 6
+  - momentum: המניה מתחת לממוצעים של 50 ו-200 יום ובמגמת ירידה ארוכת טווח, ולכן החוזק התוך-יומי אינו המשך מגמה עולה ואין כניסה ל-LONG.
+  - levels: המחיר כבר רץ הרבה מעל הרמה ונמצא ממש מתחת להתנגדות SMA50, ולכן יחס הסיכון לתשואה גרוע ואין כניסה נקייה.
+  - news: אין קטליזטור חדש וחשוב בכותרות, המחיר כבר זז 4.2% עם נפח חריג, והדוח הבא רחוק, ולכן אין כניסה.
+  - strength: המניה מנצחת את SPY בבירור היום, אבל היא נמצאת 17% מתחת לממוצע 200 ומתחת לממוצע 50, כלומר במגמת ירידה ולא במגמת עלייה, ולכן אין כניסה ל-LONG.
+  - breakout: המחיר פרץ מעל טווח הפתיחה אחרי 19 נרות עם נפח חריג ומעל VWAP, והסטופ קרוב וקטן מהטווח, אבל SMA50 קרוב מעל ולכן הביטחון בינוני.
+  - volume: נפח חריג של פי 8.8 עם תנועה חזקה באותו כיוון ופריצה מעל טווח הפתיחה ו-VWAP תומכים בעסקת לונג, אך המחיר עדיין מתחת ל-SMA200 ולכן הביטחון בינוני.
+  judge: שני ההצבעות נשענות כמעט על אותן עובדות (פריצת טווח פתיחה, נפח חריג ומחיר מעל VWAP), ו-SMA50 ב-19.08 נמצא רק 0.19 מעל הכניסה מול סיכון של 0.32 עד הסטופ, בתוך מגמת ירידה מתחת ל-SMA200 ואחרי הורדת מחיר יעד, כך שיחס הסיכוי-סיכון בפועל עד ההתנגדות הראשונה חלש מדי.
+  gate: ACAD: PASS
 - 2026-12-14 ORKA 🌐 PASS · judge PASS 4 · screen 8 · open
   agents: momentum LONG 6, levels NONE 3, news NONE 8, strength LONG 6, breakout NONE 8, volume LONG 6
   - momentum: המניה פורצת לשיא חדש מעל ממוצעי 50 ו-200 עם מחזור חריג ומעל VWAP, ולכן זו המשכיות מגמה, אך היא מורחקת ועדיין בתוך טווח הפתיחה, ולכן הביטחון בינוני.
@@ -316,13 +326,12 @@ Lessons:
   - breakout: הפריצה אמיתית, אבל המחיר כבר רחוק מדי מעל orHigh, כך שסטופ ב-13.66 רחב מגודל הטווח, והשוק נגד לונגים, ולכן אין עסקה.
   judge: שני הקולות נשענים על אותן עובדות (מגמה, פריצת טווח פותח, נפח חריג וחוזק יחסי), כך שיש רק כארבע ראיות נפרדות. הכניסה מתוחה, ב-VWAP וכ-0.9 ATR מעל EMA20, והשוק חלש מאוד עם רוחב של 6% בלבד, ולכן העסקה לא עוברת את רף הביטחון 8.
   gate: LION: PASS
-- 2026-12-10 LION 🔥 BELOW_TREND · screen 9 · open · price by close -0.82% · shadow (simulated): flat -0.34R
 
 ## Last trades
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (9 runs)
+## Today's reports (10 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -604,6 +613,35 @@ Breadth: 57% of S&P stocks up today, 37% up since the open, median +0.19%
 שני הקולות נשענים על אותן עובדות: פריצת טווח הפתיחה, VWAP ונפח חריג סביב הגאפ. לכן יש רק שתי ראיות עצמאיות. המחיר כבר עבר כ-1.1 ATR מהפתיחה, הקטליזטור (מינוי סמנכ"ל כספים) חלש, ה-SMA200 ב-39.08 חוסם קרוב מעל, והשוק מתחת לממוצעים ללא תמיכה במגמה. לכן היחס סיכון/סיכוי לא מצדיק כניסה במרדף.
 
 Data: snapshot of 510 stocks OK + 59 market-wide movers · Yahoo requests this scan: 18 · newest price 10:50 NY
+
+VYLR: skipped, less than a year of price history
+
+ANT: skipped, less than a year of price history
+```
+
+### 11:00 NY · scan (scan-11:00)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 11:00 NY 2026-12-14 (simulated, sp500)
+🔥 Hot movers: ACAD🌐 (volume x4.83, +4.19% from open, gap 1.17%), ANT🌐 (volume x1.57, +8.27% from open, gap -3.36%), TSLA (volume x2.08, +2.08% from open, gap 2.3%)
+
+Screen: LEGN🌐 9, ACAD🔥🌐 9, ORKA🌐 8, LNC🌐 8, PRM🌐 8, TSLA🔥 8, GEV 7, COHR 6, CLX 6, FISV 6, WSM 5, CSGP 4, AMCR 3, ARES 3, ACM🌐 2, AEP 1
+
+LEGN🌐: below trend (price 15.99, EMA20 16.19, VWAP 16.58)
+
+ACAD🔥🌐: above trend (price 18.89, EMA20 18.53, VWAP 18.59)
+
+ORKA🌐: above trend (price 115.99, EMA20 112.25, VWAP 112.86)
+
+Market (view from 10 min ago): NEUTRAL. SPY and QQQ trade below their 50- and 200-day SMAs (SPY -3.7% and QQQ -5.9% vs the 200-day) with price inside the opening range and under VWAP, but breadth is mixed (57% up today, 37% up since open, median +0.19%) and big gainers outnumber big losers 12% to 5%, so it neither supports nor argues against selective longs.
+
+🔥🌐 ACAD: PASS
+שני ההצבעות נשענות כמעט על אותן עובדות (פריצת טווח פתיחה, נפח חריג ומחיר מעל VWAP), ו-SMA50 ב-19.08 נמצא רק 0.19 מעל הכניסה מול סיכון של 0.32 עד הסטופ, בתוך מגמת ירידה מתחת ל-SMA200 ואחרי הורדת מחיר יעד, כך שיחס הסיכוי-סיכון בפועל עד ההתנגדות הראשונה חלש מדי.
+
+🌐 ORKA: PASS (verdict from the last 30 min)
+שלושת הקולות נשענים על אותן עובדות (פריצת שיא 52 שבועות ומגמה, נפח חריג מקטליזטור אחד, ומחיר מעל VWAP/EMA20), אבל המניה כבר עלתה כ-23.7% מהסגירה, מתוחה כ-4 ATR, עדיין בתוך טווח הפתיחה ונסוגה מהשיא 118.64, ולכן עדיף לחכות לפריצה מאושרת מעל 118.64 במקום לרדוף.
+
+Data: snapshot of 510 stocks OK + 58 market-wide movers · Yahoo requests this scan: 12 · newest price 11:00 NY
 
 VYLR: skipped, less than a year of price history
 
