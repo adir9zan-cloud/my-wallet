@@ -1498,6 +1498,32 @@
         "target": 39.06,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-14",
+        "ts": 1797266404,
+        "symbol": "VOD",
+        "src": "hot",
+        "stage": "trend",
+        "check": "below trend by 0.2%",
+        "entry": 15.35,
+        "stop": 15.1,
+        "target": 15.86,
+        "plan": "standard",
+        "status": "open"
+      },
+      {
+        "date": "2026-12-14",
+        "ts": 1797266450,
+        "symbol": "ORKA",
+        "src": "global",
+        "stage": "trend",
+        "check": "below trend by 0.11%",
+        "entry": 112.77,
+        "stop": 108.7,
+        "target": 120.92,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {
