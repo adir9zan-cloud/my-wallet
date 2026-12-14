@@ -1485,6 +1485,19 @@
         "target": 305.74,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-14",
+        "ts": 1797265238,
+        "symbol": "LNC",
+        "src": "global",
+        "stage": "trend",
+        "check": "below trend by 0.03%",
+        "entry": 37.02,
+        "stop": 36,
+        "target": 39.06,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {

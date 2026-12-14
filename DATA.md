@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-14 11:00 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-14 11:20 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1
 This week: +0% · SPY -3.12%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 72 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 88 AI calls
 
 ## Open positions (0)
 none
@@ -49,12 +49,34 @@ Lessons:
 - ACM 🌐 · screen score 4 (needs 5) · plan 81/79.1/84.81 (standard) · open
 - AMCR · screen score 4 (needs 5) · plan 42.7/41.88/44.34 (standard) · open
 - COHR · below trend by 0.24% · plan 269.5/251.38/305.74 (standard) · open
+- LNC 🌐 · below trend by 0.03% · plan 37.02/36/39.06 (standard) · open
 - all time, screen: 58 graded, 24 would have won, 33 lost, average -0.1R
 - all time, trend: 13 graded, 3 would have won, 10 lost, average -0.2R
 - all time, agents: 7 graded, 3 would have won, 4 lost, average -0.15R
 - all time, judge: 1 graded, 0 would have won, 1 lost, average -0.41R
 
 ## Last 40 decisions (newest first)
+- 2026-12-14 PRM 🌐 BLOCKED · judge BUY 5 · screen 8 · late-morning
+  agents: momentum NONE 6, levels NONE 3, news NONE 7, strength LONG 6, breakout LONG 6, volume LONG 6
+  - momentum: המניה קפצה מתחת לממוצעים בגלל אירוע חד-פעמי של הצטרפות למדד ולא מתוך מגמת עלייה מבוססת, והיא מתוחה, ולכן אין כאן המשך מגמה נקי.
+  - levels: המחיר כבר רחוק מעל רמת הפריצה 31.97 אחרי זינוק של 10% על חדשות הכללה במדד, אז זו רדיפה ולא פריצה או ריטסט נקי.
+  - news: הקטליזטור, הצטרפות למדד S&P SmallCap 600, כבר התומחר בעלייה של יותר מ-10% ובמחזור חריג, ולכן אין יתרון בכניסה עכשיו.
+  - strength: המניה מנצחת בבירור את SPY (כמעט +10%) עם מחזורים חריגים, נמצאת מעל ממוצע 200 ו-50 ופרצה מעל טווח הפתיחה, ולכן LONG, אך הזינוק מונע מאירוע הכללה במדד ולכן הביטחון בינוני.
+  - breakout: המחיר פרץ מעל גבול הטווח העליון עם נפח חריג ומעל VWAP, והסטופ מתחת ל-orHigh קטן מהטווח, אבל הכניסה מורחבת ולכן הביטחון בינוני.
+  - volume: נפח חריג עם תנועת מחיר באותו כיוון ושבירת טווח הפתיחה תומכים בלונג, אך הקטליזטור הוא קנייה חד-פעמית של הצטרפות למדד ולכן הביטחון מתון.
+  judge: שלושת הקולות נשענים בעיקר על אותו קטליזטור של הכללה ב-S&P SmallCap 600 ועל אותו נפח חריג. לכן יש רק שתי ראיות נפרדות: התנועה מונעת הקטליזטור עם נפח, ומגמה מעל SMA50/SMA200. המחיר מורחב רק כ-0.56 ATR מעל VWAP, ויחס הסיכון לסיכוי כ-1:2.45 עם סטופ מתחת לגבול טווח הפתיחה, אבל הסיכון לדעיכה של קפיצת הכללה ושוק כללי חלש מצדיקים ביטחון מתון בלבד.
+  gate: PRM: blocked, confidence 5
+- 2026-12-14 ORKA 🌐 PASS · judge PASS 4 · screen 8 · late-morning
+  agents: momentum NONE 4, levels NONE 3, news NONE 7, strength LONG 6, breakout NONE 9, volume LONG 6
+  - momentum: המגמה חזקה, אבל המחיר נסוג מהגבוה של טווח הפתיחה וצמוד ל-VWAP בלי פריצה ברורה, ולכן אין כרגע כניסה נקייה להמשך מגמה.
+  - levels: המחיר באמצע טווח הפתיחה, צמוד ל-VWAP, ואין רמה קרובה לסטופ הגיוני, לכן אין כניסה ברורה אחרי הזינוק של 8.7%.
+  - news: הקטליזטור אמיתי אבל המחיר כבר זינק חזק (גאפ 10.6%, תנועה 8.7%, מחזור פי 9.6), ואין כניסה נקייה בתוך טווח הפתיחה ליד שיא שנתי.
+  - strength: המניה חזקה בהרבה מ-SPY היום, במגמת עלייה ברורה מעל ממוצעי 50 ו-200 ובנפח חריג בעקבות חדשות, אבל היא עדיין בתוך טווח הפתיחה ולכן הביטחון בינוני.
+  - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל orHigh, ולכן אין כניסה.
+  - volume: הנפח החריג (פי 9.6) מלווה בגאפ ובעלייה באותו כיוון עם חדשות חזקות והמחיר מעל VWAP, ולכן יש תמיכה בלונג, אך המחיר עדיין בתוך טווח הפתיחה וצמוד לשיא השנתי, ולכן הביטחון בינוני.
+  judge: שני הקולות נשענים בעיקר על אותו קטליזטור, נתוני פסוריאזיס עם נפח חריג וגאפ, ועל מגמה מעל הממוצעים, אך המחיר נדחה מ-118.64, נמצא בתוך טווח הפתיחה וצמוד ל-VWAP בלי יתרון, ושיא 52 השבועות ב-115.52 חוסם את הדרך ליעד, כך שיחס הסיכוי לסיכון לא מצדיק כניסה כעת.
+  gate: ORKA: PASS
+- 2026-12-14 LNC 🌐 BELOW_TREND · screen 8 · late-morning
 - 2026-12-14 ACAD 🔥 PASS · judge PASS 4 · screen 9 · open
   agents: momentum NONE 8, levels NONE 3, news NONE 7, strength NONE 7, breakout LONG 6, volume LONG 6
   - momentum: המניה מתחת לממוצעים של 50 ו-200 יום ובמגמת ירידה ארוכת טווח, ולכן החוזק התוך-יומי אינו המשך מגמה עולה ואין כניסה ל-LONG.
@@ -307,31 +329,12 @@ Lessons:
   - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל orHigh, השוק נגד לונגים, ולכן אין כניסה.
   - volume: הנפח גבוה אבל המחיר עדיין בתוך טווח הפתיחה, יש הנפקת מניות מדללת, המגמה שלילית והשוק נגד לונגים, ולכן אין מספיק ביטחון לעסקה.
   gate: CLDX: PASS
-- 2026-12-10 AMAT BELOW_TREND · screen 6 · late-morning · price by close -2.04% · shadow (simulated): flat -0.34R
-- 2026-12-10 CLDX 🌐 ⚡ PASS · screen 7 · open · price by close -2.8% · shadow (simulated): stop -1R
-  agents: momentum NONE 2, levels NONE 3, news NONE 2, strength NONE 2, breakout NONE 0, volume NONE 3
-  - momentum: המניה מתחת לממוצעים של 50 ו-200 יום, אין מגמת עלייה, יש הנפקה מדללת והשוק נגד לונגים, ולכן אין כניסה.
-  - levels: אין פריצה נקייה: המחיר בתוך טווח הפתיחה ומתחת ל-sma50, השוק נגד לונגים, וההנפקה של 250 מיליון דולר יוצרת לחץ מכירה, ולכן עדיף לא להיכנס.
-  - news: הכותרות המרכזיות שליליות (הנפקת מניות מדללת וכישלון בתרופה לאקזמה), אין קטליזטור חיובי ברור, המניה מתחת לממוצעים והשוק נגד לונגים, ולכן אין עסקה.
-  - strength: המניה אמנם חזקה מ-SPY היום, אבל היא במגמת ירידה מתחת ל-SMA200, יש הנפקה מדללת והשוק נגד לונגים, ולכן אין עסקה.
-  - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל 29.76, ולכן אין כניסה ללונג.
-  - volume: אין כניסה: נפח חריג אך המחיר עדיין בתוך טווח הפתיחה, מתחת לממוצעים הנעים, השוק נגד לונגים, והנפקת המניות מהווה לחץ מכירה.
-  gate: CLDX: PASS
-- 2026-12-10 LION 🔥 ⚡ PASS · judge PASS 6 · screen 9 · open · price by close -1.53% · shadow (simulated): flat -0.48R
-  agents: momentum LONG 8, levels NONE 4, news NONE 3, strength LONG 8, breakout NONE 3, volume failed
-  - momentum: מגמת עלייה נקייה מעל ממוצעי 50 ו-200, פריצה מעל הטווח הפותח והגבוה של אתמול בנפח חריג וחוזק יחסי חזק מול השוק, לכן לונג על המשך מגמה.
-  - levels: הפריצה מעל 13.98 דקה ומאוחרת אחרי עלייה של 4.38%, הסטופ הטבעי קרוב מדי ביחס ל-ATR והשוק נגד לונגים, ולכן עדיף לא להיכנס.
-  - news: אין קטליזטור חדש ומשמעותי בכותרות, המחיר כבר עלה כמעט 4.4% והשוק נגד פוזיציות לונג, ולכן עדיף לא לסחור.
-  - strength: המניה חזקה בבירור מ-SPY (‎+5.21%‎), במגמת עלייה ובפריצה בנפח חריג, ולכן יש יתרון ללונג גם אם השוק חלש.
-  - breakout: הפריצה אמיתית, אבל המחיר כבר רחוק מדי מעל orHigh, כך שסטופ ב-13.66 רחב מגודל הטווח, והשוק נגד לונגים, ולכן אין עסקה.
-  judge: שני הקולות נשענים על אותן עובדות (מגמה, פריצת טווח פותח, נפח חריג וחוזק יחסי), כך שיש רק כארבע ראיות נפרדות. הכניסה מתוחה, ב-VWAP וכ-0.9 ATR מעל EMA20, והשוק חלש מאוד עם רוחב של 6% בלבד, ולכן העסקה לא עוברת את רף הביטחון 8.
-  gate: LION: PASS
 
 ## Last trades
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (10 runs)
+## Today's reports (11 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -646,4 +649,35 @@ Data: snapshot of 510 stocks OK + 58 market-wide movers · Yahoo requests this s
 VYLR: skipped, less than a year of price history
 
 ANT: skipped, less than a year of price history
+```
+
+### 11:20 NY · scan (scan-11:20)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 11:20 NY 2026-12-14 (simulated, sp500)
+🔥 Hot movers: ACAD🌐 (volume x4.47, +3.25% from open, gap 1.17%), VOD🌐 (volume x3.2, +2.11% from open, gap 2.5%), CIEN (volume x1.57, +7.74% from open, gap -2.06%)
+
+Screen: LEGN🌐 10, ORKA🌐 8, LNC🌐 8, PRM🌐 8, ACAD🔥🌐 8, VOD🔥🌐 8, CIEN🔥 8, COHR 7, FISV 7, GEV 6, CLX 6, WSM 6, CSGP 5, AMCR 3, ARES 2, ACM🌐 2, AEP 1
+
+LEGN🌐: below trend (price 16.39, EMA20 16.22, VWAP 16.54)
+
+ORKA🌐: above trend (price 113.15, EMA20 112.78, VWAP 113.04)
+
+LNC🌐: below trend (price 37.02, EMA20 36.9, VWAP 37.03)
+
+PRM🌐: above trend (price 33.21, EMA20 32.22, VWAP 32.36)
+
+Market (view from 30 min ago): NEUTRAL. SPY and QQQ trade below their 50- and 200-day SMAs (SPY -3.7% and QQQ -5.9% vs the 200-day) with price inside the opening range and under VWAP, but breadth is mixed (57% up today, 37% up since open, median +0.19%) and big gainers outnumber big losers 12% to 5%, so it neither supports nor argues against selective longs.
+
+🌐 ORKA: PASS
+שני הקולות נשענים בעיקר על אותו קטליזטור, נתוני פסוריאזיס עם נפח חריג וגאפ, ועל מגמה מעל הממוצעים, אך המחיר נדחה מ-118.64, נמצא בתוך טווח הפתיחה וצמוד ל-VWAP בלי יתרון, ושיא 52 השבועות ב-115.52 חוסם את הדרך ליעד, כך שיחס הסיכוי לסיכון לא מצדיק כניסה כעת.
+
+🌐 PRM: blocked, confidence 5
+שלושת הקולות נשענים בעיקר על אותו קטליזטור של הכללה ב-S&P SmallCap 600 ועל אותו נפח חריג. לכן יש רק שתי ראיות נפרדות: התנועה מונעת הקטליזטור עם נפח, ומגמה מעל SMA50/SMA200. המחיר מורחב רק כ-0.56 ATR מעל VWAP, ויחס הסיכון לסיכוי כ-1:2.45 עם סטופ מתחת לגבול טווח הפתיחה, אבל הסיכון לדעיכה של קפיצת הכללה ושוק כללי חלש מצדיקים ביטחון מתון בלבד.
+
+🎯 Near misses: LNC🌐 (below trend by 0.03%)
+
+Data: snapshot of 510 stocks OK + 59 market-wide movers · Yahoo requests this scan: 18 · newest price 11:20 NY
+
+VYLR: skipped, less than a year of price history
 ```

@@ -10,9 +10,10 @@
     "scan-10:30",
     "scan-10:40",
     "scan-10:50",
-    "scan-11:00"
+    "scan-11:00",
+    "scan-11:20"
   ],
-  "aiCalls": 72,
+  "aiCalls": 88,
   "aiLimitHits": 0,
   "market": {
     "stance": "NEUTRAL",
@@ -444,97 +445,96 @@
       }
     },
     "ORKA": {
-      "ts": 1797263447,
-      "price": 116.4,
+      "ts": 1797265243,
+      "price": 113.15,
       "decision": {
         "action": "PASS",
         "confidence": 4,
-        "entry": 116.4,
-        "stop": 111.48,
-        "target": 127.26,
-        "independent": 3,
-        "reason": "שלושת הקולות נשענים על אותן עובדות (פריצת שיא 52 שבועות ומגמה, נפח חריג מקטליזטור אחד, ומחיר מעל VWAP/EMA20), אבל המניה כבר עלתה כ-23.7% מהסגירה, מתוחה כ-4 ATR, עדיין בתוך טווח הפתיחה ונסוגה מהשיא 118.64, ולכן עדיף לחכות לפריצה מאושרת מעל 118.64 במקום לרדוף.",
+        "entry": 113.15,
+        "stop": 107.7,
+        "target": 121.3,
+        "independent": 2,
+        "reason": "שני הקולות נשענים בעיקר על אותו קטליזטור, נתוני פסוריאזיס עם נפח חריג וגאפ, ועל מגמה מעל הממוצעים, אך המחיר נדחה מ-118.64, נמצא בתוך טווח הפתיחה וצמוד ל-VWAP בלי יתרון, ושיא 52 השבועות ב-115.52 חוסם את הדרך ליעד, כך שיחס הסיכוי לסיכון לא מצדיק כניסה כעת.",
         "agents": [
-          "momentum",
           "strength",
           "volume"
         ],
         "votes": {
           "agents": {
             "momentum": {
-              "action": "LONG",
-              "vote": true,
-              "confidence": 6,
-              "why": "המניה פורצת לשיא חדש מעל ממוצעי 50 ו-200 עם מחזור חריג ומעל VWAP, ולכן זו המשכיות מגמה, אך היא מורחקת ועדיין בתוך טווח הפתיחה, ולכן הביטחון בינוני.",
+              "action": "NONE",
+              "vote": false,
+              "confidence": 4,
+              "why": "המגמה חזקה, אבל המחיר נסוג מהגבוה של טווח הפתיחה וצמוד ל-VWAP בלי פריצה ברורה, ולכן אין כרגע כניסה נקייה להמשך מגמה.",
               "evidence": [
-                "Price 116.4 is above the 50-day (93.56) and 200-day (79.05) averages",
-                "Price 116.4 is above the prior 52-week high of 115.52, a new-high breakout",
-                "Up 11.86% since the open with relative volume 10.57"
+                "Price 113.15 is above the 50-day (93.56) and 200-day (79.05) averages",
+                "Gap up 10.62% with relVol 9.61 and a 8.74% move since the open",
+                "Price is only just above VWAP 113.04 and EMA20 112.78"
               ]
             },
             "levels": {
               "action": "NONE",
               "vote": false,
               "confidence": 3,
-              "why": "המחיר עדיין בתוך טווח הפתיחה ללא פריצה או ריטסט נקי של רמה, והרמות הטכניות רחוקות מדי כדי לקבוע סטוп הגיוני.",
+              "why": "המחיר באמצע טווח הפתיחה, צמוד ל-VWAP, ואין רמה קרובה לסטופ הגיוני, לכן אין כניסה ברורה אחרי הזינוק של 8.7%.",
               "evidence": [
-                "Price 116.4 is inside the opening range (orLow 103.79 to orHigh 118.64), with no breakout",
-                "Price is below vwap 112.64? No, it is above vwap, but it is only 3.3% above vwap and below orHigh 11",
-                "Gap of 10.62% above prevHigh 95.71 is a news gap, not a tight range breakout or a retest of a held l"
+                "Price 113.15 is inside the opening range (orHigh 118.64, orLow 103.79), with no breakout",
+                "Price is at VWAP 113.04 and EMA20 112.78, with no clean level to define a stop",
+                "Price is 2.4 below the 52-week high of 115.52, and the nearby resistance is unclear"
               ]
             },
             "news": {
               "action": "NONE",
               "vote": false,
-              "confidence": 8,
-              "why": "החדשות החיוביות על הפסוריאזיס כבר תומחרו בעלייה של כ-12% עם מחזור חריג, ולכן אין יתרון נקי להיכנס עכשיו.",
+              "confidence": 7,
+              "why": "הקטליזטור אמיתי אבל המחיר כבר זינק חזק (גאפ 10.6%, תנועה 8.7%, מחזור פי 9.6), ואין כניסה נקייה בתוך טווח הפתיחה ליד שיא שנתי.",
               "evidence": [
-                "The catalyst is the one-year psoriasis Phase 2a data, and the price has already reacted to it: moveP",
-                "Price 116.4 is already above the prior 52-week high of 115.52 and about 2 ATR above the previous clo",
-                "Price is still inside the opening range (orBreak inside) and below the VWAP-to-high extension at 118"
+                "The catalyst is real: one-year psoriasis Phase 2a data, but headlines already show a 16-23% surge",
+                "Price is up 8.74% on the day with a 10.62% gap and 9.61x relative volume, so the move is already pri",
+                "Price is 113.15, inside the opening range (103.79-118.64) and close to the 52-week high of 115.52, w"
               ]
             },
             "strength": {
               "action": "LONG",
               "vote": true,
               "confidence": 6,
-              "why": "המניה חזקה בהרבה מ-SPY, במגמת עלייה ברורה ומעל כל הממוצעים עם נפח חריג וקטליזטור, לכן קנייה עם סטופ מתחת ל-EMA20.",
+              "why": "המניה חזקה בהרבה מ-SPY היום, במגמת עלייה ברורה מעל ממוצעי 50 ו-200 ובנפח חריג בעקבות חדשות, אבל היא עדיין בתוך טווח הפתיחה ולכן הביטחון בינוני.",
               "evidence": [
-                "vsSpyPct +11.74: far stronger than SPY today",
-                "Price 116.4 is above the 52-week high of 115.52, sma50 93.56 and sma200 79.05 (+47.25% above SMA200)",
-                "relVol 10.57 on a Phase 2a psoriasis data catalyst"
+                "vsSpyPct 8.56 – far stronger than SPY today",
+                "movePct 8.74 with relVol 9.61 on Phase 2a psoriasis data",
+                "Price 113.15 is 43% above SMA200 (79.05) and above SMA50 (93.56)"
               ]
             },
             "breakout": {
               "action": "NONE",
               "vote": false,
-              "confidence": 8,
-              "why": "המחיר 116.4 עדיין בתוך טווח הפתיחה ומתחת ל-orHigh 118.64, ללא פריצה כלפי מעלה, ולכן אין כניסה ללונג.",
+              "confidence": 9,
+              "why": "המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל orHigh, ולכן אין כניסה.",
               "evidence": [
                 "orBreak is \"inside\", not \"above\"",
-                "price 116.4 is below orHigh 118.64",
-                "barsSinceOpen 17 meets the minimum of 8, but there is no breakout"
+                "price 113.15 is below orHigh 118.64 and above orLow 103.79",
+                "barsSinceOpen 23 meets the 8-bar minimum, but the breakout condition is not met"
               ]
             },
             "volume": {
               "action": "LONG",
               "vote": true,
               "confidence": 6,
-              "why": "נפח חריג עם תנועת מחיר באותו כיוון, פריצה מעל שיא 52 שבועות וחדשות חזקות תומכים בלונג, אך המחיר עדיין בתוך טווח הפתיחה ומתוח, לכן הביטחון בינוני.",
+              "why": "הנפח החריג (פי 9.6) מלווה בגאפ ובעלייה באותו כיוון עם חדשות חזקות והמחיר מעל VWAP, ולכן יש תמיכה בלונג, אך המחיר עדיין בתוך טווח הפתיחה וצמוד לשיא השנתי, ולכן הביטחון בינוני.",
               "evidence": [
-                "relVol 10.57 with price up 11.86% since the open, so volume and price agree",
-                "Gap +10.62%, held and extended; up about 23.7% from prevClose on Phase 2a psoriasis data",
-                "Price 116.4 is above VWAP 112.64 and EMA20 111.48, and above the 52-week high of 115.52"
+                "relVol 9.61 with a catalyst (positive Phase 2a psoriasis data)",
+                "Gap +10.62% and move since open +8.74%, in the same direction as the volume",
+                "Price 113.15 is above VWAP 113.04 and EMA20 112.78, and above SMA50 and SMA200"
               ]
             }
           },
-          "support": 3,
+          "support": 2,
           "needed": 2,
-          "bear": "Bear case: the news is already priced in and the entry is a chase. ORKA gapped 10.6% on 10.6x relative volume, and the stock is now ~25% above its 20-EMA's neighborhood of strength only if you count the spike (price 116.4 vs EMA20 111.48, VWAP 112.64). It sits inside the opening range (103.79-118.64) after 17 bars with no breakout, just below the OR high and prior 52-week high territory (~115.5-118.6). Price is 47% above the 200-day, a large extension. Headlines show the move fading from 23% to 16% to ~12%, a sign of sellers into the news. Risk/reward is poor: a 1-ATR stop (~5.4) sits near VWA",
+          "bear": "The long is chasing a news-driven spike that has already stalled. Price is 113.15, up 8.74% on a 10.6% gap, and sits 43% above the 200-day SMA, so it is extended. The opening range ran 103.79 to 118.64, meaning buyers pushed to 118.64 and gave back about 5 points. Price is now only at VWAP (113.04) and EMA20 (112.78), so there's no intraday edge. The 52-week high of 115.52 is overhead, just 2% away, with 5.43 ATR of noise around it. After a 9.6x relative-volume catalyst pop, fading and gap-fill risk is high. A stop would be tight, and upside is thin.",
           "judge": {
             "action": "PASS",
             "confidence": 4,
-            "reason": "שלושת הקולות נשענים על אותן עובדות (פריצת שיא 52 שבועות ומגמה, נפח חריג מקטליזטור אחד, ומחיר מעל VWAP/EMA20), אבל המניה כבר עלתה כ-23.7% מהסגירה, מתוחה כ-4 ATR, עדיין בתוך טווח הפתיחה ונסוגה מהשיא 118.64, ולכן עדיף לחכות לפריצה מאושרת מעל 118.64 במקום לרדוף."
+            "reason": "שני הקולות נשענים בעיקר על אותו קטליזטור, נתוני פסוריאזיס עם נפח חריג וגאפ, ועל מגמה מעל הממוצעים, אך המחיר נדחה מ-118.64, נמצא בתוך טווח הפתיחה וצמוד ל-VWAP בלי יתרון, ושיא 52 השבועות ב-115.52 חוסם את הדרך ליעד, כך שיחס הסיכוי לסיכון לא מצדיק כניסה כעת."
           }
         }
       }
@@ -728,12 +728,108 @@
           }
         }
       }
+    },
+    "PRM": {
+      "ts": 1797265243,
+      "price": 33.21,
+      "decision": {
+        "action": "BUY",
+        "confidence": 5,
+        "entry": 33.21,
+        "stop": 31.97,
+        "target": 36.25,
+        "independent": 2,
+        "reason": "שלושת הקולות נשענים בעיקר על אותו קטליזטור של הכללה ב-S&P SmallCap 600 ועל אותו נפח חריג. לכן יש רק שתי ראיות נפרדות: התנועה מונעת הקטליזטור עם נפח, ומגמה מעל SMA50/SMA200. המחיר מורחב רק כ-0.56 ATR מעל VWAP, ויחס הסיכון לסיכוי כ-1:2.45 עם סטופ מתחת לגבול טווח הפתיחה, אבל הסיכון לדעיכה של קפיצת הכללה ושוק כללי חלש מצדיקים ביטחון מתון בלבד.",
+        "agents": [
+          "strength",
+          "breakout",
+          "volume"
+        ],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 6,
+              "why": "המניה קפצה מתחת לממוצעים בגלל אירוע חד-פעמי של הצטרפות למדד ולא מתוך מגמת עלייה מבוססת, והיא מתוחה, ולכן אין כאן המשך מגמה נקי.",
+              "evidence": [
+                "Prev close 28.25 was below both the SMA50 (28.65) and SMA200 (29.96), so there was no established up",
+                "The +10% move on relVol 24.66 comes from a one-off S&P 600 inclusion, which is forced index buying a",
+                "Price 33.21 is above VWAP 32.36, EMA20 32.22 and the opening-range high 31.97, but it is extended, a"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "המחיר כבר רחוק מעל רמת הפריצה 31.97 אחרי זינוק של 10% על חדשות הכללה במדד, אז זו רדיפה ולא פריצה או ריטסט נקי.",
+              "evidence": [
+                "Price 33.21 is already +10.15% on the day, with relVol 24.66 on S&P SmallCap 600 inclusion news",
+                "The opening range break above 31.97 has already happened; price is 1.24 (about 0.8 ATR) above it, no",
+                "prevHigh 28.41 and sma50 28.65 are far below, so there is no nearby level for a tight stop"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 7,
+              "why": "הקטליזטור, הצטרפות למדד S&P SmallCap 600, כבר התומחר בעלייה של יותר מ-10% ובמחזור חריג, ולכן אין יתרון בכניסה עכשיו.",
+              "evidence": [
+                "The main catalyst is S&P SmallCap 600 inclusion, and it is already priced in: movePct 10.15%, gapPct",
+                "relVol is 24.66, so the index-inclusion buying has already hit the tape",
+                "Price 33.21 is more than 2 ATR (1.52) above prevClose 28.25, so a chase entry has poor risk/reward"
+              ]
+            },
+            "strength": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 6,
+              "why": "המניה מנצחת בבירור את SPY (כמעט +10%) עם מחזורים חריגים, נמצאת מעל ממוצע 200 ו-50 ופרצה מעל טווח הפתיחה, ולכן LONG, אך הזינוק מונע מאירוע הכללה במדד ולכן הביטחון בינוני.",
+              "evidence": [
+                "vsSpyPct +9.97 – clearly beats SPY today",
+                "movePct +10.15 with relVol 24.66",
+                "Price 10.85% above SMA200 and above SMA50 (28.65)"
+              ]
+            },
+            "breakout": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 6,
+              "why": "המחיר פרץ מעל גבול הטווח העליון עם נפח חריג ומעל VWAP, והסטופ מתחת ל-orHigh קטן מהטווח, אבל הכניסה מורחבת ולכן הביטחון בינוני.",
+              "evidence": [
+                "orBreak above, barsSinceOpen 23 (at least 8), range complete",
+                "Price 33.21 is above orHigh 31.97, VWAP 32.36 and EMA20 32.22",
+                "relVol 24.66 with S&P SmallCap 600 inclusion catalyst"
+              ]
+            },
+            "volume": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 6,
+              "why": "נפח חריג עם תנועת מחיר באותו כיוון ושבירת טווח הפתיחה תומכים בלונג, אך הקטליזטור הוא קנייה חד-פעמית של הצטרפות למדד ולכן הביטחון מתון.",
+              "evidence": [
+                "relVol 24.66 with price up 10.15% since the open, so volume and price agree",
+                "Gap of +6.73% held and extended; price 33.21 is above the opening range high 31.97",
+                "Price is above VWAP 32.36, EMA20 32.22, SMA50 28.65 and SMA200 29.96"
+              ]
+            }
+          },
+          "support": 3,
+          "needed": 2,
+          "bear": "The bear case: this is an index-inclusion pop, a forced-buying event, not a fundamental change, and the entry is chasing it.\n\n- The stock is up 10% on 24.7x relative volume, with price ~$33.21 already extended above VWAP (32.36) and EMA20 (32.22).\n- Index funds buy at the close, so demand is front-loaded and often fades afterward.\n- The move is about 1.7 ATR from the prior close, and ~$5 below the 52-week high of 38.17 sits overhead supply.\n- A fall back to VWAP or the opening range high (31.97) costs ~$1.25-$1.25+ against a stop, while headlines offer no new earnings catalyst.",
+          "judge": {
+            "action": "BUY",
+            "confidence": 5,
+            "reason": "שלושת הקולות נשענים בעיקר על אותו קטליזטור של הכללה ב-S&P SmallCap 600 ועל אותו נפח חריג. לכן יש רק שתי ראיות נפרדות: התנועה מונעת הקטליזטור עם נפח, ומגמה מעל SMA50/SMA200. המחיר מורחב רק כ-0.56 ATR מעל VWAP, ויחס הסיכון לסיכוי כ-1:2.45 עם סטופ מתחת לגבול טווח הפתיחה, אבל הסיכון לדעיכה של קפיצת הכללה ושוק כללי חלש מצדיקים ביטחון מתון בלבד."
+          }
+        }
+      }
     }
   },
   "dayStartEquity": 9990.9,
   "halted": false,
   "mark": {
-    "ts": 1797264052,
+    "ts": 1797265241,
     "equity": 9990.9,
     "dayPct": 0
   }
