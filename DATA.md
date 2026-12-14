@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-14 14:00 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-14 14:30 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1
 This week: +0% · SPY -3.12%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 108 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 115 AI calls
 
 ## Open positions (0)
 none
@@ -65,6 +65,15 @@ Lessons:
 - all time, judge: 1 graded, 0 would have won, 1 lost, average -0.41R
 
 ## Last 40 decisions (newest first)
+- 2026-12-14 PFG 🔥 ⚡ PASS · screen 8 · midday
+  agents: momentum NONE 2, levels NONE 4, news NONE 2, strength NONE 3, breakout NONE 3, volume NONE 5
+  - momentum: המניה מתחת לממוצעים של 50 ו-200 יום, ולכן זה ריבאונד חד־יומי בתוך מגמת ירידה ולא המשך מגמה עולה, והשוק נגד לונגים.
+  - levels: אין כאן פריצה נקייה אחרי טווח צר אלא מהלך מתוח מתחת ל-sma50, השוק נגד לונגים והחדשות שליליות, ולכן עדיף לא להיכנס.
+  - news: אין קטליזטור חיובי: החדשות שליליות (תקלה, הורדת מחיר יעד), המניה כבר זזה 6% והשוק נגד לונגים, ולכן אין עסקה.
+  - strength: המניה מכה את SPY בבירור, אבל היא מתחת ל-SMA200 ול-SMA50 (אין מגמת עלייה), השוק נגד לונגים וחדשות שליליות, ולכן אין עסקה.
+  - breakout: הפריצה מעל טווח הפתיחה תקפה, אבל המחיר כבר מורחק מדי מ-orHigh (סטופ רחב מהטווח), השוק נגד לונגים, המניה מתחת לממוצעים הארוכים והחדשות שליליות, ולכן אין כאן יתרון מספיק.
+  - volume: הנפח והתנועה תומכים, אבל המגמה הארוכה שלילית, השוק נגד לונגים, והחדשות שליליות, ולכן אין ביטחון מספיק (8) לעסקה.
+  gate: PFG: PASS
 - 2026-12-14 ACAD 🔥 ⚡ PASS · screen 8 · midday
   agents: momentum NONE 2, levels NONE 4, news NONE 0, strength NONE 3, breakout NONE 6, volume LONG 6
   - momentum: המניה מתחת לממוצעים של 50 ו-200 יום והשוק נגד לונגים, ולכן זה ריבאונד בתוך מגמת ירידה ולא המשך מגמה עולה.
@@ -337,21 +346,12 @@ Lessons:
   judge: יש שלוש ראיות נפרדות בלבד: חוזק יחסי בנפח חריג, מגמה מעל הממוצעים וה-VWAP, וקטליזטור ירידת הנפט. הכניסה ב-44.16 היא ממש מתחת לגבול העליון של טווח הפתיחה (44.20), בלי פריצה, אחרי מהלך של כ-1.9 ATR מסגירת אתמול, בשוק ניטרלי עם מגמה ארוכה שלילית, ולכן עדיף להמתין לפריצה מאושרת מעל 44.20 במקום לרדוף אחרי המחיר.
   gate: LUV: PASS
 - 2026-12-11 LI 🌐 BELOW_TREND · screen 9 · open · price by close -0.13% · shadow (simulated): flat -0.04R
-- 2026-12-11 LI 🌐 PASS · screen 10 · open · price by close -0.65% · shadow (simulated): flat -0.28R
-  agents: momentum NONE 8, levels NONE 3, news NONE 2, strength NONE 7, breakout NONE 9, volume LONG 5
-  - momentum: המניה נמצאת הרבה מתחת לממוצע 200 יום ובמגמת ירידה כללית, ולכן הקפיצה היא רק ריבאונד ולא המשך מגמה עולה.
-  - levels: המחיר כבר זינק 6% מעל prevHigh ונמצא צמוד ל-sma50 בלי טווח הדוק או ריטסט נקי, ובמגמה כללית יורדת מתחת ל-sma200, אז אין כאן סטאפ ברור.
-  - news: אין קטליזטור חשוב באמת, ההשקעה בהונג קונג קטנה והמחיר כבר זינק בפער של 6%, ולכן עדיף לא להיכנס.
-  - strength: המניה אמנם חזקה יותר מ-SPY היום, אבל היא במגמת ירידה ברורה (17% מתחת ל-SMA200) ולכן אין כניסה ל-LONG.
-  - breakout: אין עסקה: טווח הפתיחה עדיין לא הושלם, אין פריצה מעליו ועברו רק 5 נרות מתוך 8 הנדרשים.
-  - volume: נפח חריג עם מחיר שעולה באותו כיוון ופער שנשמר תומכים בלונג זהיר, אך המגמה הכללית עדיין חלשה מתחת ל-SMA200.
-  gate: LI: PASS
 
 ## Last trades
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (17 runs)
+## Today's reports (18 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -864,4 +864,35 @@ No stock above trend (EMA20 and VWAP). No agents were called.
 Data: snapshot of 510 stocks OK + 63 market-wide movers · Yahoo requests this scan: 11 · newest price 14:00 NY
 
 VYLR: skipped, less than a year of price history
+```
+
+### 14:30 NY · scan (scan-14:30)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 14:30 NY 2026-12-14 (simulated, sp500)
+🔥 Hot movers: PFG (volume x2.39, +6.01% from open, gap 0.96%), ACAD🌐 (volume x2.14, +3.64% from open, gap 1.17%), ANT🌐 (volume x0.89, +9.5% from open, gap -3.36%)
+
+Screen (midday: needs 7+): LEGN🌐 9, ORKA🌐 8, PRM🌐 8, PFG🔥 8, ACAD🔥🌐 8, FISV 7, LNC🌐 7, WSM 6, COHR 5, GEV 5, CLX 5, CSGP 5, AMCR 5, ARES 5, ACM🌐 5, AEP 2
+
+LEGN🌐: below trend (price 15.98, EMA20 16, VWAP 16.36)
+
+ORKA🌐: below trend (price 111.29, EMA20 111.65, VWAP 112.5)
+
+PRM🌐: below trend (price 31.8, EMA20 31.94, VWAP 32.32)
+
+PFG🔥: above trend (price 95.94, EMA20 94.25, VWAP 93.91)
+
+Market: AGAINST_LONG. SPY and QQQ are below both opening-range lows, VWAP, and the 20 EMA, trade well under their 50- and 200-day SMAs on heavy relative volume, and breadth is weak (only 26% of stocks up since open, median change -0.28%, more stocks down than up over 2%).
+Breadth: 43% of S&P stocks up today, 26% up since the open, median -0.28%
+
+Market veto, except strong stocks: PFG🔥 +6.86% vs SPY (judge needs 8).
+
+🔥 ⚡ PFG: PASS
+0 of 6 agents for it
+
+Data: snapshot of 510 stocks OK + 67 market-wide movers · Yahoo requests this scan: 20 · newest price 14:30 NY
+
+VYLR: skipped, less than a year of price history
+
+ANT: skipped, less than a year of price history
 ```
