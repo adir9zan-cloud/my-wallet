@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-14 12:01 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-14 12:30 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1
 This week: +0% · SPY -3.12%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 95 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 101 AI calls
 
 ## Open positions (0)
 none
@@ -53,12 +53,26 @@ Lessons:
 - VOD 🔥 · below trend by 0.2% · plan 15.35/15.1/15.86 (standard) · open
 - ORKA 🌐 · below trend by 0.11% · plan 112.77/108.7/120.92 (standard) · open
 - PRM 🌐 · agents for it 1 (needs 2) · plan 32.8/31.97/34.46 (agent) · open
+- GEV · screen score 6 (needs 7) · plan 705.33/672.56/770.87 (standard) · open
+- CLX · screen score 6 (needs 7) · plan 111.97/109.91/116.1 (standard) · open
+- WSM · screen score 6 (needs 7) · plan 179.18/173.83/189.89 (standard) · open
+- BA 🔥 · screen score 6 (needs 7) · plan 152.84/149.08/160.37 (standard) · open
 - all time, screen: 58 graded, 24 would have won, 33 lost, average -0.1R
 - all time, trend: 13 graded, 3 would have won, 10 lost, average -0.2R
 - all time, agents: 7 graded, 3 would have won, 4 lost, average -0.15R
 - all time, judge: 1 graded, 0 would have won, 1 lost, average -0.41R
 
 ## Last 40 decisions (newest first)
+- 2026-12-14 ACAD 🔥 ⚡ PASS · screen 8 · midday
+  agents: momentum NONE 2, levels NONE 3, news NONE 2, strength NONE 3, breakout NONE 6, volume NONE 4
+  - momentum: המניה בתוך מגמת ירידה (מתחת ל-50 ול-200 יום) והשוק נגד לונגים, ולכן זה לא המשך מגמה עולה אלא רק ריבאונד יומי.
+  - levels: הפריצה כבר התרחשה והמחיר רחוק מהרמה, ההתנגדות ב-SMA50 קרובה מדי ויחס סיכון-סיכוי גרוע, והשוק נגד לונגים, ולכן אין עסקה.
+  - news: אין קטליזטור חשוב בכותרות (מינוי מנהל מדעי והורדת מחיר יעד), הדוחות רחוקים, והשוק נגד לונגים, ולכן אין עסקה.
+  - strength: המניה חזקה מ-SPY היום, אבל היא נמצאת במגמת ירידה ברורה (17.65% מתחת ל-SMA200) והשוק נגד לונגים, ולכן אין כניסה.
+  - breakout: הפריצה תקינה טכנית, אבל השוק נגד לונגים, המניה מתחת ל-SMA50 ול-SMA200 והיעד קרוב להתנגדות, ולכן הביטחון נמוך מ-8 ואין כניסה.
+  - volume: הנפח החריג והמומנטום חיוביים, אבל השוק נגד לונגים, המניה מתחת לממוצעים הנעים ב-50 וב-200 ואין קטליזטור ברור, ולכן הביטחון נמוך מהסף הנדרש של 8.
+  gate: ACAD: PASS
+- 2026-12-14 PRM 🌐 BELOW_TREND · screen 8 · midday
 - 2026-12-14 PRM 🌐 ⚡ PASS · screen 8 · midday
   agents: momentum NONE 4, levels NONE 3, news NONE 3, strength NONE 5, breakout LONG 8, volume NONE 5
   - momentum: המניה קפצה בגלל צירוף למדד ולא מגמת עלייה מבוססת, השוק נגד לונגים, והביטחון נמוך מהרף הנדרש של 8.
@@ -330,14 +344,12 @@ Lessons:
   - breakout: טווח הפתיחה עדיין לא הושלם ואין פריצה מאושרת, ולכן אין עסקה.
   - volume: נפח חריג פי 4 עם עלייה במחיר מעל הפתיחה וה-VWAP ופער חיובי תומכים בלונג, אך ממוצע 50 קרוב מעל ולכן הביטחון בינוני.
   gate: LUV: PASS
-- 2026-12-11 VST BELOW_TREND · screen 9 · open · price by close -4.87% · shadow (simulated): stop -1R
-- 2026-12-11 DAL BELOW_TREND · screen 9 · open · price by close +2.12% · shadow (simulated): flat +0.8R
 
 ## Last trades
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (13 runs)
+## Today's reports (14 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -739,6 +751,36 @@ Market veto, except strong stocks: PRM🌐 +9.28% vs SPY (judge needs 8).
 🎯 Near misses: PRM🌐 (agents for it 1 (needs 2))
 
 Data: snapshot of 510 stocks OK + 60 market-wide movers · Yahoo requests this scan: 20 · newest price 12:01 NY
+
+VYLR: skipped, less than a year of price history
+```
+
+### 12:30 NY · scan (scan-12:30)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 12:30 NY 2026-12-14 (simulated, sp500)
+🔥 Hot movers: ACAD🌐 (volume x3.01, +3.47% from open, gap 1.17%), BMY (volume x3.95, -1.56% from open, gap -7.45%), BA (volume x3.46, -0.63% from open, gap -3.79%)
+
+Screen (midday: needs 7+): LEGN🌐 10, ORKA🌐 8, PRM🌐 8, ACAD🔥🌐 8, BMY🔥 8, FISV 7, LNC🌐 7, COHR 6, GEV 6, CLX 6, WSM 6, BA🔥 6, CSGP 5, AMCR 5, ARES 5, ACM🌐 2, AEP 1
+
+LEGN🌐: below trend (price 16.12, EMA20 16.23, VWAP 16.49)
+
+ORKA🌐: below trend (price 111.22, EMA20 111.77, VWAP 112.7)
+
+PRM🌐: below trend (price 32.07, EMA20 32.45, VWAP 32.49)
+
+ACAD🔥🌐: above trend (price 18.76, EMA20 18.72, VWAP 18.63)
+
+Market (view from 30 min ago): AGAINST_LONG. SPY and QQQ are both below their 50- and 200-day SMAs, broke below the opening range, and trade under VWAP and the 20 EMA, while breadth is weak (only 28% of stocks up since the open, median change -0.12%), so there's no strength to support new longs.
+
+Market veto, except strong stocks: ACAD🔥🌐 +4.59% vs SPY (judge needs 8).
+
+🔥🌐 ⚡ ACAD: PASS
+0 of 6 agents for it
+
+🎯 Near misses: GEV (screen score 6 (needs 7)), CLX (screen score 6 (needs 7)), WSM (screen score 6 (needs 7)), BA🔥 (screen score 6 (needs 7))
+
+Data: snapshot of 510 stocks OK + 61 market-wide movers · Yahoo requests this scan: 14 · newest price 12:30 NY
 
 VYLR: skipped, less than a year of price history
 ```

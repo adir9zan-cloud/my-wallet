@@ -1537,6 +1537,58 @@
         "target": 34.46,
         "plan": "agent",
         "status": "open"
+      },
+      {
+        "date": "2026-12-14",
+        "ts": 1797269445,
+        "symbol": "GEV",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 6 (needs 7)",
+        "entry": 705.33,
+        "stop": 672.56,
+        "target": 770.87,
+        "plan": "standard",
+        "status": "open"
+      },
+      {
+        "date": "2026-12-14",
+        "ts": 1797269437,
+        "symbol": "CLX",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 6 (needs 7)",
+        "entry": 111.97,
+        "stop": 109.91,
+        "target": 116.1,
+        "plan": "standard",
+        "status": "open"
+      },
+      {
+        "date": "2026-12-14",
+        "ts": 1797269438,
+        "symbol": "WSM",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 6 (needs 7)",
+        "entry": 179.18,
+        "stop": 173.83,
+        "target": 189.89,
+        "plan": "standard",
+        "status": "open"
+      },
+      {
+        "date": "2026-12-14",
+        "ts": 1797269446,
+        "symbol": "BA",
+        "src": "hot",
+        "stage": "screen",
+        "check": "screen score 6 (needs 7)",
+        "entry": 152.84,
+        "stop": 149.08,
+        "target": 160.37,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {
