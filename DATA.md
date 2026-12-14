@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-14 13:30 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-14 14:00 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -58,6 +58,7 @@ Lessons:
 - WSM · screen score 6 (needs 7) · plan 179.18/173.83/189.89 (standard) · open
 - BA 🔥 · screen score 6 (needs 7) · plan 152.84/149.08/160.37 (standard) · open
 - ACAD 🔥 · agents for it 1 (needs 2) · plan 18.75/18.2/19.8 (agent) · open
+- FISV · screen score 6 (needs 7) · plan 48.93/47.13/52.53 (standard) · open
 - all time, screen: 58 graded, 24 would have won, 33 lost, average -0.1R
 - all time, trend: 13 graded, 3 would have won, 10 lost, average -0.2R
 - all time, agents: 7 graded, 3 would have won, 4 lost, average -0.15R
@@ -350,7 +351,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (16 runs)
+## Today's reports (17 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -836,6 +837,31 @@ PRM🌐: below trend (price 32.02, EMA20 32.1, VWAP 32.41)
 No stock above trend (EMA20 and VWAP). No agents were called.
 
 Data: snapshot of 510 stocks OK + 64 market-wide movers · Yahoo requests this scan: 11 · newest price 13:30 NY
+
+VYLR: skipped, less than a year of price history
+```
+
+### 14:00 NY · scan (scan-14:00)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 14:00 NY 2026-12-14 (simulated, sp500)
+🔥 Hot movers: BMY (volume x3.13, -1.89% from open, gap -7.45%), ACAD🌐 (volume x2.27, +2.87% from open, gap 1.17%), VOD🌐 (volume x2.09, +1.15% from open, gap 2.5%)
+
+Screen (midday: needs 7+): LEGN🌐 9, VOD🔥🌐 9, ORKA🌐 8, PRM🌐 8, BMY🔥 8, ACAD🔥🌐 8, LNC🌐 7, CLX 6, WSM 6, FISV 6, COHR 5, GEV 5, CSGP 5, ARES 5, ACM🌐 5, AMCR 4, AEP 2
+
+LEGN🌐: below trend (price 15.93, EMA20 15.97, VWAP 16.37)
+
+VOD🔥🌐: below trend (price 15.34, EMA20 15.33, VWAP 15.37)
+
+ORKA🌐: below trend (price 112.36, EMA20 111.26, VWAP 112.49)
+
+PRM🌐: below trend (price 31.88, EMA20 32.02, VWAP 32.36)
+
+No stock above trend (EMA20 and VWAP). No agents were called.
+
+🎯 Near misses: FISV (screen score 6 (needs 7))
+
+Data: snapshot of 510 stocks OK + 63 market-wide movers · Yahoo requests this scan: 11 · newest price 14:00 NY
 
 VYLR: skipped, less than a year of price history
 ```

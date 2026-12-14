@@ -1602,6 +1602,19 @@
         "target": 19.8,
         "plan": "agent",
         "status": "open"
+      },
+      {
+        "date": "2026-12-14",
+        "ts": 1797274841,
+        "symbol": "FISV",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 6 (needs 7)",
+        "entry": 48.93,
+        "stop": 47.13,
+        "target": 52.53,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {
