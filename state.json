@@ -2,9 +2,10 @@
   "date": "2026-12-14",
   "slotsDone": [
     "premarket",
-    "scan-09:40"
+    "scan-09:40",
+    "scan-09:50"
   ],
-  "aiCalls": 14,
+  "aiCalls": 20,
   "aiLimitHits": 0,
   "market": {
     "stance": "NEUTRAL",
@@ -185,12 +186,95 @@
           "judge": null
         }
       }
+    },
+    "GEV": {
+      "ts": 1797259842,
+      "price": 723.77,
+      "decision": {
+        "action": "PASS",
+        "reason": "0 of 6 agents for it",
+        "agents": [],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 8,
+              "why": "המניה מתחת לממוצעים של 50 ו-200 יום, כלומר במגמת ירידה, והעלייה היום היא רק קפיצה ולא המשך מגמה עולה, ולכן אין כניסה.",
+              "evidence": [
+                "Price 723.23 is below the 50-day SMA (841.35) and the 200-day SMA (946.73)",
+                "Price is 23.6% below the 200-day SMA and about 40% below the 52-week high of 1195.94",
+                "The intraday move is strong (+3.17%, gap +2.35%, above VWAP only slightly at 715.56 vs price 723.23)"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "אין טווח הדוק לפני הפריצה, המגמה עדיין שוב מתחת ל-sma50 ול-sma200, ואין ריטסט שנשמר, לכן עדיף לא להיכנס.",
+              "evidence": [
+                "Price 723.23 is above prevHigh 700.88, but the gap and move came on a news upgrade (Citi), not after",
+                "Price is 723.23 versus sma50 841.35 and sma200 946.73, so the trend is still down and overhead resis",
+                "relVol 1.31 is only modest confirmation, and price is 715.56 VWAP-adjacent, already extended 3.17% f"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "האפגרייד של סיטי כבר גרם לגאפ ולעלייה של יותר מ-3%, והמגמה הכללית עדיין שלילית, ולכן אין יתרון ברור לכניסה כעת.",
+              "evidence": [
+                "Citigroup upgrade to Buy (PT $988) is a real catalyst, but price is already up movePct 3.17% and gap",
+                "Price 723.23 is below sma50 841.35 and sma200 946.73, so the trend is still down",
+                "Next earnings 2027-01-27 is far off and the other headlines are generic"
+              ]
+            },
+            "strength": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 7,
+              "why": "המניה חזקה היום ביחס ל-SPY, אבל היא נמצאת במגמת ירידה ברורה (כ-24% מתחת ל-SMA200 ומתחת ל-SMA50), ולכן אין תנאי ל-LONG.",
+              "evidence": [
+                "vsSpyPct +2.69 and movePct +3.17 beat SPY clearly",
+                "aboveSma200Pct -23.61: price far below the SMA200 (946.73)",
+                "Price 723.23 is below the SMA50 (841.35), a downtrend"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 9,
+              "why": "טווח הפתיחה עדיין לא הושלם ואין פריצה מאושרת מעל orHigh, ולכן אין כניסה ל-LONG.",
+              "evidence": [
+                "orBreak is null",
+                "orHigh and orLow are null",
+                "barsSinceOpen is 5, below the 8 required, so the opening range is not complete"
+              ]
+            },
+            "volume": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "הנפח היחסי נמוך (1.31) ולא חריג, המגמה הכללית שלילית מתחת ל-SMA50 ו-SMA200, ולכן אין אות כניסה ברור.",
+              "evidence": [
+                "relVol 1.31 is only modestly above average, not unusual volume",
+                "Gap +2.35% and move +3.17% agree, but the volume does not confirm them",
+                "Price 723.23 is below sma50 841.35 and sma200 946.73 (-23.6% under sma200), a downtrend"
+              ]
+            }
+          },
+          "support": 0,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
     }
   },
   "dayStartEquity": 9990.9,
   "halted": false,
   "mark": {
-    "ts": 1797259242,
+    "ts": 1797259841,
     "equity": 9990.9,
     "dayPct": 0
   }

@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-14 09:40 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-14 09:50 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1
 This week: +0% · SPY -3.12%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 14 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 20 AI calls
 
 ## Open positions (0)
 none
@@ -52,6 +52,15 @@ Lessons:
 - all time, judge: 1 graded, 0 would have won, 1 lost, average -0.41R
 
 ## Last 40 decisions (newest first)
+- 2026-12-14 GEV PASS · screen 9 · open
+  agents: momentum NONE 8, levels NONE 3, news NONE 3, strength NONE 7, breakout NONE 9, volume NONE 3
+  - momentum: המניה מתחת לממוצעים של 50 ו-200 יום, כלומר במגמת ירידה, והעלייה היום היא רק קפיצה ולא המשך מגמה עולה, ולכן אין כניסה.
+  - levels: אין טווח הדוק לפני הפריצה, המגמה עדיין שוב מתחת ל-sma50 ול-sma200, ואין ריטסט שנשמר, לכן עדיף לא להיכנס.
+  - news: האפגרייד של סיטי כבר גרם לגאפ ולעלייה של יותר מ-3%, והמגמה הכללית עדיין שלילית, ולכן אין יתרון ברור לכניסה כעת.
+  - strength: המניה חזקה היום ביחס ל-SPY, אבל היא נמצאת במגמת ירידה ברורה (כ-24% מתחת ל-SMA200 ומתחת ל-SMA50), ולכן אין תנאי ל-LONG.
+  - breakout: טווח הפתיחה עדיין לא הושלם ואין פריצה מאושרת מעל orHigh, ולכן אין כניסה ל-LONG.
+  - volume: הנפח היחסי נמוך (1.31) ולא חריג, המגמה הכללית שלילית מתחת ל-SMA50 ו-SMA200, ולכן אין אות כניסה ברור.
+  gate: GEV: PASS
 - 2026-12-14 AAOI 🔥 PASS · screen 9 · open
   agents: momentum NONE 8, levels NONE 3, news NONE 7, strength NONE 8, breakout NONE 9, volume NONE 7
   - momentum: המניה במגמת ירידה חדה מתחת לממוצעים 50 ו-200 יום, והעלייה היומית היא רק קפיצה קצרה ולא המשך מגמה עולה, ולכן אין כניסה.
@@ -264,13 +273,12 @@ Lessons:
   gate: AVGO: PASS
 - 2026-12-10 GKOS 🌐 MARKET_VETO · screen 8 · open · price by close -3.24% · shadow (simulated): stop -1R
   gate: market against longs, -0.46% vs SPY (needs +3%)
-- 2026-12-10 CAT BELOW_TREND · screen 8 · open · price by close -4.29% · shadow (simulated): stop -1R
 
 ## Last trades
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (2 runs)
+## Today's reports (3 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -333,6 +341,35 @@ COHR: PASS
 🎯 Near misses: CSGP (screen score 4 (needs 5))
 
 Data: snapshot of 510 stocks OK + 67 market-wide movers · Yahoo requests this scan: 40 · newest price 09:40 NY
+
+VYLR: skipped, less than a year of price history
+```
+
+### 09:50 NY · scan (scan-09:50)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 09:50 NY 2026-12-14 (simulated, sp500)
+📅 Earnings soon, skipped: ORCL🔥 (reports tonight after the close)
+
+🔥 Hot movers: TSLA (volume x5.35, +3.3% from open, gap 2.3%), ORCL (volume x4.69, +3.7% from open, gap 2.46%), AAOI🌐 (volume x4.11, +5.73% from open, gap -1.91%)
+
+Screen: LEGN🌐 10, COHR 9, GEV 9, ORKA🌐 8, LNC🌐 8, PRM🌐 8, TSLA🔥 8, AAOI🔥🌐 8, CLX 6, WSM 5, FISV 5, CSGP 3, AMCR 3, ARES 3, ACM🌐 3, AEP 2
+
+LEGN🌐: below trend (price 16.32, EMA20 16.78, VWAP 16.99)
+
+COHR: above trend (price 272.85, EMA20 260.13, VWAP 268.75)
+
+GEV: above trend (price 723.77, EMA20 701.48, VWAP 715.56)
+
+Market (view from 10 min ago): NEUTRAL. SPY and QQQ are up modestly today with breadth positive (56% of stocks up, 10% up more than 2% vs 2% down more than 2%), but both sit well below their 50-day averages and SPY is below its 200-day (-3.4%), relative volume is light at 0.6-0.7, and only 45% of stocks are up since the open, so the intraday trend is mixed and the broader trend is not supportive.
+
+COHR: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+GEV: PASS
+0 of 6 agents for it
+
+Data: snapshot of 510 stocks OK + 67 market-wide movers · Yahoo requests this scan: 12 · newest price 09:50 NY
 
 VYLR: skipped, less than a year of price history
 ```
