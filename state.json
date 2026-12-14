@@ -19,21 +19,22 @@
     "scan-13:30",
     "scan-14:00",
     "scan-14:30",
-    "scan-14:45"
+    "scan-14:45",
+    "scan-15:00"
   ],
-  "aiCalls": 115,
+  "aiCalls": 122,
   "aiLimitHits": 0,
   "market": {
     "stance": "AGAINST_LONG",
-    "reason": "SPY and QQQ are below both opening-range lows, VWAP, and the 20 EMA, trade well under their 50- and 200-day SMAs on heavy relative volume, and breadth is weak (only 26% of stocks up since open, median change -0.28%, more stocks down than up over 2%).",
-    "ts": 1797276649,
+    "reason": "SPY and QQQ trade below both the 50- and 200-day SMAs, broke below the opening range, and sit under VWAP with heavy relative volume, while breadth is weak (only 28% of stocks up since open, median -0.22%, more stocks down than up more than 2%).",
+    "ts": 1797278454,
     "breadth": {
       "stocks": 503,
-      "upTodayPct": 43,
-      "upSinceOpenPct": 26,
-      "medianChangePct": -0.28,
-      "downMoreThan2Pct": 12,
-      "upMoreThan2Pct": 9
+      "upTodayPct": 42,
+      "upSinceOpenPct": 28,
+      "medianChangePct": -0.22,
+      "downMoreThan2Pct": 13,
+      "upMoreThan2Pct": 10
     }
   },
   "memory": {
@@ -813,8 +814,8 @@
       }
     },
     "PFG": {
-      "ts": 1797276649,
-      "price": 95.94,
+      "ts": 1797278454,
+      "price": 95.23,
       "decision": {
         "action": "PASS",
         "reason": "0 of 6 agents for it",
@@ -825,66 +826,66 @@
               "action": "NONE",
               "vote": false,
               "confidence": 2,
-              "why": "המניה מתחת לממוצעים של 50 ו-200 יום, ולכן זה ריבאונד חד־יומי בתוך מגמת ירידה ולא המשך מגמה עולה, והשוק נגד לונגים.",
+              "why": "המניה מתחת לממוצעים של 50 ו-200 יום והעלייה היא ריבאונד מחדשות, לא המשך מגמה עולה, והשוק נגד לונגים, לכן אין עסקה.",
               "evidence": [
-                "Price 95.95 is below the 50-day average (109.6) and the 200-day average (105.94), so there is no upt",
-                "Price is 9.43% below the 200-day average and well under the 52-week high of 121.18",
-                "The move is a one-day bounce of 6.02% on 4.59x relative volume, driven by an outage and hack headlin"
+                "Price 95.23 is below the 50-day SMA (109.6) and the 200-day SMA (105.94), so there is no uptrend",
+                "Price is 10.11% below the 200-day SMA, and 52-week high is 121.18, so it is in a downtrend",
+                "The +5.23% move on 4.64x relative volume looks like a rebound from an outage-news selloff, not trend"
               ]
             },
             "levels": {
               "action": "NONE",
               "vote": false,
               "confidence": 4,
-              "why": "אין כאן פריצה נקייה אחרי טווח צר אלא מהלך מתוח מתחת ל-sma50, השוק נגד לונגים והחדשות שליליות, ולכן עדיף לא להיכנס.",
+              "why": "המחיר עדיין מתחת לרמת prevHigh ללא פריצה מאושרת, המניה מתחת ל-sma50 והשוק נגד לונגים, ולכן אין סיבה להיכנס בביטחון נמוך מ-8.",
               "evidence": [
-                "Price 95.95 just above prevHigh 95.52 (only 0.43 above, ~0.12 ATR) after a 6% run, so the move is ex",
-                "Price is far below sma50 109.6 and sma200 105.94, so the trend is down and overhead supply is heavy",
-                "Market is against longs, so confidence 8 is required, and the news (outage, cyber worries, price tar"
+                "Price 95.23 is just below prevHigh 95.52, so there is no confirmed breakout above the level",
+                "Price is 5.23% above the open on 4.64x relative volume, and the move is driven by news (the outage h",
+                "The market is against longs and the stock is below sma50 109.6 and sma200 105.94, which is a downtre"
               ]
             },
             "news": {
               "action": "NONE",
               "vote": false,
               "confidence": 2,
-              "why": "אין קטליזטור חיובי: החדשות שליליות (תקלה, הורדת מחיר יעד), המניה כבר זזה 6% והשוק נגד לונגים, ולכן אין עסקה.",
+              "why": "אין קטליזטור חיובי ברור: הכותרות עוסקות בתקלה שכבר נפתרה, המחיר כבר זינק 5.23%, והשוק נגד פוזיציות לונג.",
               "evidence": [
-                "Headlines are negative: outage, 401(k) lockouts, cybersecurity worries",
-                "Morgan Stanley cut price target to $102 from $112",
-                "Price already moved +6.02% from open with relVol 4.59"
+                "The headlines are about a login outage at Principal Financial and general cybersecurity worries, and",
+                "The price is already up 5.23% on the day, on relVol 4.64, so the move has largely happened",
+                "The market is against new longs, and the stock is 10.11% below its SMA200"
               ]
             },
             "strength": {
               "action": "NONE",
               "vote": false,
               "confidence": 3,
-              "why": "המניה מכה את SPY בבירור, אבל היא מתחת ל-SMA200 ול-SMA50 (אין מגמת עלייה), השוק נגד לונגים וחדשות שליליות, ולכן אין עסקה.",
+              "why": "המניה חזקה מאוד מול SPY, אבל היא נמצאת מתחת ל-SMA200 ול-SMA50, כלומר לא במגמת עלייה, והשוק נגד לונגים, ולכן אין כניסה.",
               "evidence": [
-                "vsSpyPct +6.87 beats SPY clearly, relVol 4.59",
-                "aboveSma200Pct -9.43: price below SMA200 (105.94) and SMA50 (109.6), so no uptrend",
-                "Market is against new longs; the rule requires judge confidence 8"
+                "vsSpyPct +5.97 and movePct +5.23 with relVol 4.64 show strong relative strength",
+                "aboveSma200Pct -10.11: price below SMA200 (105.94) and SMA50 (109.6), so not an uptrend",
+                "Market is against new longs; the move is news-driven (outage headlines) and a rebound from a dip"
               ]
             },
             "breakout": {
               "action": "NONE",
               "vote": false,
               "confidence": 3,
-              "why": "הפריצה מעל טווח הפתיחה תקפה, אבל המחיר כבר מורחק מדי מ-orHigh (סטופ רחב מהטווח), השוק נגד לונגים, המניה מתחת לממוצעים הארוכים והחדשות שליליות, ולכן אין כאן יתרון מספיק.",
+              "why": "הפריצה תקפה טכנית, אבל המחיר כבר מתוח הרבה מעל orHigh, ההתנגדות של prevHigh קרובה, המניה מתחת לממוצעים הנעים והשוק נגד לונגים, ולכן אין יחס סיכוי-סיכון מספק.",
               "evidence": [
-                "orBreak is above and barsSinceOpen is 61, so the technical setup is valid",
-                "Price 95.95 is 3.27 above orHigh 92.68, wider than the 2.63 range, so a stop at orHigh breaks the ma",
-                "The market is against longs today and a trade needs confidence 8"
+                "orBreak is above and barsSinceOpen is 67, so the technical setup is valid",
+                "Price 95.23 is already 2.55 above orHigh 92.68, so a stop at orHigh is a wide 2.7% risk and the entr",
+                "prevHigh 95.52 is just above price, so there is almost no room before resistance"
               ]
             },
             "volume": {
               "action": "NONE",
               "vote": false,
-              "confidence": 5,
-              "why": "הנפח והתנועה תומכים, אבל המגמה הארוכה שלילית, השוק נגד לונגים, והחדשות שליליות, ולכן אין ביטחון מספיק (8) לעסקה.",
+              "confidence": 4,
+              "why": "הנפח והמהלך תומכים, אבל השוק נגד לונגים, המניה מתחת ל-SMA200, קרובה להתנגדות של 95.52 וכבר נמתחה, ולכן אין ביטחון מספיק לעסקה.",
               "evidence": [
-                "relVol 4.59 with a 6.02% move since the open and a break above the opening range (92.68) supports th",
-                "Price is above VWAP (93.91) and EMA20 (94.25), and just above the prior high (95.52)",
-                "Price is below SMA50 (109.6) and SMA200 (105.94), so the longer trend is down"
+                "relVol 4.64 with a move of +5.23% since the open supports the move",
+                "Price is above the opening range high (92.68), VWAP (94.20) and EMA20 (94.76)",
+                "The market is against longs today, so a trade needs confidence 8"
               ]
             }
           },
@@ -899,7 +900,7 @@
   "dayStartEquity": 9990.9,
   "halted": false,
   "mark": {
-    "ts": 1797277551,
+    "ts": 1797278453,
     "equity": 9990.9,
     "dayPct": 0
   }
