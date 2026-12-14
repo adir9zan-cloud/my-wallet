@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-14 10:01 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-14 10:10 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -286,7 +286,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (4 runs)
+## Today's reports (5 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -411,4 +411,35 @@ Market (view from 20 min ago): NEUTRAL. SPY and QQQ are up modestly today with b
 Data: snapshot of 510 stocks OK + 64 market-wide movers · Yahoo requests this scan: 17 · newest price 10:01 NY
 
 VYLR: skipped, less than a year of price history
+```
+
+### 10:10 NY · scan (scan-10:10)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 10:10 NY 2026-12-14 (simulated, sp500)
+📅 Earnings soon, skipped: ORCL🔥 (reports tonight after the close)
+
+🔥 Hot movers: ORCL (volume x3.1, +3.04% from open, gap 2.46%), ANT🌐 (volume x2.25, +7.71% from open, gap -3.36%), TSLA (volume x3.54, +2.36% from open, gap 2.3%)
+
+Screen: LEGN🌐 9, COHR 8, GEV 8, ORKA🌐 8, LNC🌐 8, PRM🌐 8, TSLA🔥 7, CLX 5, WSM 5, FISV 5, CSGP 3, AMCR 3, ACM🌐 3, ARES 2, AEP 1
+
+LEGN🌐: below trend (price 16.04, EMA20 16.59, VWAP 16.85)
+
+COHR: above trend (price 270.78, EMA20 263.97, VWAP 270.27)
+
+GEV: above trend (price 717.24, EMA20 706.83, VWAP 716.5)
+
+Market (view from 30 min ago): NEUTRAL. SPY and QQQ are up modestly today with breadth positive (56% of stocks up, 10% up more than 2% vs 2% down more than 2%), but both sit well below their 50-day averages and SPY is below its 200-day (-3.4%), relative volume is light at 0.6-0.7, and only 45% of stocks are up since the open, so the intraday trend is mixed and the broader trend is not supportive.
+
+COHR: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+GEV: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+Data: snapshot of 510 stocks OK + 60 market-wide movers · Yahoo requests this scan: 11 · newest price 10:10 NY
+
+VYLR: skipped, less than a year of price history
+
+ANT: skipped, less than a year of price history
 ```
