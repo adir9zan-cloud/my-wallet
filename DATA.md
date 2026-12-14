@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-14 10:10 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-14 10:20 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1
 This week: +0% · SPY -3.12%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 32 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 47 AI calls
 
 ## Open positions (0)
 none
@@ -47,12 +47,34 @@ Lessons:
 ## Near misses (information only, they never change a threshold)
 - CSGP · screen score 4 (needs 5) · plan 32.39/31.22/34.73 (standard) · open
 - ACM 🌐 · screen score 4 (needs 5) · plan 81/79.1/84.81 (standard) · open
+- AMCR · screen score 4 (needs 5) · plan 42.7/41.88/44.34 (standard) · open
+- COHR · below trend by 0.24% · plan 269.5/251.38/305.74 (standard) · open
 - all time, screen: 58 graded, 24 would have won, 33 lost, average -0.1R
 - all time, trend: 13 graded, 3 would have won, 10 lost, average -0.2R
 - all time, agents: 7 graded, 3 would have won, 4 lost, average -0.15R
 - all time, judge: 1 graded, 0 would have won, 1 lost, average -0.41R
 
 ## Last 40 decisions (newest first)
+- 2026-12-14 ORKA 🌐 PASS · judge PASS 4 · screen 8 · open
+  agents: momentum LONG 6, levels NONE 3, news NONE 7, strength LONG 6, breakout NONE 8, volume LONG 6
+  - momentum: המניה במגמת עלייה ברורה מעל ממוצעי 50 ו-200, מחזיקה מעל VWAP ליד שיא 52 שבועות עם נפח חריג, ולכן נכנסים להמשך מגמה עם סטיפ מתחת ל-EMA20.
+  - levels: המניה כבר נמתחה אחרי גאפ, היא בתוך טווח הפתיחה ללא פריצה ברורה וללא ריטסט של רמה, ולכן אין כניסה נקייה.
+  - news: הקטליסט (נתוני שלב 2a) כבר תומחר בקפיצה של כ-10.7% עם נפח חריג, ולכן אין יתרון נכנס מאוחר.
+  - strength: המניה מכה את SPY בבירור (כ-10%), במגמת עלייה חזקה מעל SMA200, עם נפח חריג וקטליזטור חדשותי, ולכן LONG, אך הסיכוי/סיכון צנוע כי המחיר כבר מורחב ובתוך טווח הפתיחה.
+  - breakout: המחיר 115.21 עדיין בתוך טווח הפתיחה ומתחת ל-orHigh 118.64, ולכן אין פריצה ואין כניסה.
+  - volume: הנפח החריג (פי 13) מלווה בעלייה חדה ובמחיר מעל VWAP אחרי חדשות חיוביות, ולכן יש תמיכה בלונג, אך המחיר עדיין בתוך טווח הפתיחה ולכן הביטחון בינוני.
+  judge: שלושת הקולות נשענים בעיקר על אותו קטליזטור (נתוני פסוריאזיס, גאפ ונפח חריג) ועל אותה מגמה מעל הממוצעים, כך שיש רק כשתי ראיות נפרדות; המחיר עדיין בתוך טווח הפתיחה ומתחת ל-118.64, שוק הרקע חלש, ויחס הסיכוי/סיכון עד גבול הטווח הוא כ-1:1 בלבד, לכן עדיף להמתין לפריצה מאושרת מעל 118.64 או לתיקון ל-VWAP.
+  gate: ORKA: PASS
+- 2026-12-14 GEV PASS · screen 8 · open
+  agents: momentum NONE 8, levels NONE 3, news LONG 5, strength NONE 7, breakout NONE 9, volume NONE 3
+  - momentum: המניה מתחת לממוצעים של 50 ו-200 יום במגמת ירידה, והעלייה של היום היא רק קפיצה בתוך מגמה שלילית ולא המשך מגמה עולה, ולכן אין כניסה ל-LONG.
+  - levels: המחיר בתוך טווח הפתיחה, מתחת ל-SMA50 ול-SMA200, ואין פריצה נקייה או ריטסט מאושר, ולכן אין עסקה.
+  - news: שדרוג של סיטי ל-Buy עם יעד 988 הוא קטליסט אמיתי, והמחיר זז רק כחצי ATR ונשאר מעל VWAP, אבל המגמה הגדולה עדיין שלילית ולכן הביטחון בינוני.
+  - strength: המניה חזקה מהשוק היום, אבל היא במגמת ירידה ברורה (מתחת ל-SMA50 ו-SMA200 ב-24%) ועדיין בתוך טווח הפתיחה, ולכן אין כניסה ל-LONG.
+  - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל 726.59, ולכן אין כניסה ללונג.
+  - volume: אין כאן סיגנל: הווליום היחסי 1.23 חלש מדי, המחיר עדיין בתוך טווח הפתיחה ובמגמת ירידה מתחת לממוצעים הארוכים.
+  gate: GEV: PASS
+- 2026-12-14 COHR BELOW_TREND · screen 8 · open
 - 2026-12-14 CRWV 🔥 PASS · screen 9 · open
   agents: momentum NONE 8, levels NONE 3, news NONE 2, strength NONE 7, breakout NONE 9, volume NONE 7
   - momentum: המניה בטרנד ירידה ברור מתחת לממוצעים של 50 ו-200 יום, והעלייה היומית היא רק ריבאונד בתוך טווח הפתיחה ללא נפח חריג, ולכן אין המשך מגמה לונג.
@@ -277,16 +299,12 @@ Lessons:
 - 2026-12-10 LION 🔥 BELOW_TREND · screen 9 · open · price by close -0.82% · shadow (simulated): flat -0.34R
 - 2026-12-10 MU 🔥 BELOW_TREND · screen 8 · open · price by close -3.78% · shadow (simulated): flat -0.55R
 - 2026-12-10 GLW BELOW_TREND · screen 7 · open · price by close -1.36% · shadow (simulated): flat -0.23R
-- 2026-12-10 GEV BELOW_TREND · screen 8 · open · price by close -2.66% · shadow (simulated): flat -0.54R
-- 2026-12-10 AVGO 🔥 BELOW_TREND · screen 9 · open · price by close -1.45% · shadow (simulated): flat -0.35R
-- 2026-12-10 AMD MARKET_VETO · screen 8 · open · price by close -6.15% · shadow (simulated): stop -1R
-  gate: market against longs, +2.11% vs SPY (needs +3%)
 
 ## Last trades
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (5 runs)
+## Today's reports (6 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -438,6 +456,40 @@ GEV: PASS (verdict from the last 30 min)
 0 of 6 agents for it
 
 Data: snapshot of 510 stocks OK + 60 market-wide movers · Yahoo requests this scan: 11 · newest price 10:10 NY
+
+VYLR: skipped, less than a year of price history
+
+ANT: skipped, less than a year of price history
+```
+
+### 10:20 NY · scan (scan-10:20)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 10:20 NY 2026-12-14 (simulated, sp500)
+🔥 Hot movers: ANT🌐 (volume x2.05, +8.23% from open, gap -3.36%), AGLT🌐 (volume x3.06, +3.24% from open, gap 0.82%), TSLA (volume x3.05, +2.24% from open, gap 2.3%)
+
+Screen: LEGN🌐 9, COHR 8, GEV 8, ORKA🌐 8, LNC🌐 8, PRM🌐 8, TSLA🔥 8, CLX 6, WSM 6, AGLT🔥🌐 6, FISV 5, CSGP 4, AMCR 4, ACM🌐 3, ARES 2, AEP 1
+
+LEGN🌐: below trend (price 16.01, EMA20 16.48, VWAP 16.76)
+
+COHR: below trend (price 269.5, EMA20 264.85, VWAP 270.14)
+
+GEV: above trend (price 719.26, EMA20 708.85, VWAP 716.51)
+
+ORKA🌐: above trend (price 115.22, EMA20 107.88, VWAP 112.16)
+
+Market: NEUTRAL. Breadth is decent (63% of stocks up, median +0.35%, 14% up over 2% vs 3% down over 2%) and QQQ is up 1.04% on heavy volume, but SPY and QQQ are both below their 50-day and 200-day averages (SPY -3.4% and QQQ -5.5% vs the 200-day), both sit inside the opening range near VWAP, and SPY relative volume is light at 0.81, so the trend backdrop does not clearly support new longs.
+Breadth: 63% of S&P stocks up today, 41% up since the open, median +0.35%
+
+GEV: PASS
+0 of 6 agents for it
+
+🌐 ORKA: PASS
+שלושת הקולות נשענים בעיקר על אותו קטליזטור (נתוני פסוריאזיס, גאפ ונפח חריג) ועל אותה מגמה מעל הממוצעים, כך שיש רק כשתי ראיות נפרדות; המחיר עדיין בתוך טווח הפתיחה ומתחת ל-118.64, שוק הרקע חלש, ויחס הסיכוי/סיכון עד גבול הטווח הוא כ-1:1 בלבד, לכן עדיף להמתין לפריצה מאושרת מעל 118.64 או לתיקון ל-VWAP.
+
+🎯 Near misses: AMCR (screen score 4 (needs 5)), COHR (below trend by 0.24%)
+
+Data: snapshot of 510 stocks OK + 62 market-wide movers · Yahoo requests this scan: 23 · newest price 10:20 NY
 
 VYLR: skipped, less than a year of price history
 

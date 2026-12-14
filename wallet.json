@@ -1459,6 +1459,32 @@
         "target": 84.81,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-14",
+        "ts": 1797261612,
+        "symbol": "AMCR",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 42.7,
+        "stop": 41.88,
+        "target": 44.34,
+        "plan": "standard",
+        "status": "open"
+      },
+      {
+        "date": "2026-12-14",
+        "ts": 1797261639,
+        "symbol": "COHR",
+        "src": "morning",
+        "stage": "trend",
+        "check": "below trend by 0.24%",
+        "entry": 269.5,
+        "stop": 251.38,
+        "target": 305.74,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {
