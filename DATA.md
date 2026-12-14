@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-14 10:30 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-14 10:40 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -313,7 +313,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (7 runs)
+## Today's reports (8 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -530,6 +530,39 @@ Market (view from 10 min ago): NEUTRAL. Breadth is decent (63% of stocks up, med
 שני הקולות נשענים על אותן עובדות: פריצת טווח הפתיחה, VWAP ונפח חריג סביב הגאפ. לכן יש רק שתי ראיות עצמאיות. המחיר כבר עבר כ-1.1 ATR מהפתיחה, הקטליזטור (מינוי סמנכ"ל כספים) חלש, ה-SMA200 ב-39.08 חוסם קרוב מעל, והשוק מתחת לממוצעים ללא תמיכה במגמה. לכן היחס סיכון/סיכוי לא מצדיק כניסה במרדף.
 
 Data: snapshot of 510 stocks OK + 58 market-wide movers · Yahoo requests this scan: 14 · newest price 10:30 NY
+
+VYLR: skipped, less than a year of price history
+
+ANT: skipped, less than a year of price history
+```
+
+### 10:40 NY · scan (scan-10:40)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 10:40 NY 2026-12-14 (simulated, sp500)
+📅 Earnings soon, skipped: ORCL🔥 (reports tonight after the close)
+
+🔥 Hot movers: ORCL (volume x2.27, +3.26% from open, gap 2.46%), ANT🌐 (volume x1.8, +7.81% from open, gap -3.36%), ACAD🌐 (volume x3.74, +2.37% from open, gap 1.17%)
+
+Screen: LEGN🌐 9, COHR 8, ORKA🌐 8, LNC🌐 8, PRM🌐 8, ACAD🔥🌐 8, GEV 7, CLX 6, WSM 5, FISV 5, CSGP 4, AMCR 3, ARES 3, ACM🌐 3, AEP 1
+
+LEGN🌐: below trend (price 15.86, EMA20 16.28, VWAP 16.64)
+
+COHR: below trend (price 265.87, EMA20 265.4, VWAP 269.73)
+
+ORKA🌐: above trend (price 115.36, EMA20 110.4, VWAP 112.51)
+
+LNC🌐: above trend (price 37.32, EMA20 36.69, VWAP 36.99)
+
+Market (view from 20 min ago): NEUTRAL. Breadth is decent (63% of stocks up, median +0.35%, 14% up over 2% vs 3% down over 2%) and QQQ is up 1.04% on heavy volume, but SPY and QQQ are both below their 50-day and 200-day averages (SPY -3.4% and QQQ -5.5% vs the 200-day), both sit inside the opening range near VWAP, and SPY relative volume is light at 0.81, so the trend backdrop does not clearly support new longs.
+
+🌐 ORKA: PASS (verdict from the last 30 min)
+שלושת הקולות נשענים בעיקר על אותו קטליזטור (נתוני פסוריאזיס, גאפ ונפח חריג) ועל אותה מגמה מעל הממוצעים, כך שיש רק כשתי ראיות נפרדות; המחיר עדיין בתוך טווח הפתיחה ומתחת ל-118.64, שוק הרקע חלש, ויחס הסיכוי/סיכון עד גבול הטווח הוא כ-1:1 בלבד, לכן עדיף להמתין לפריצה מאושרת מעל 118.64 או לתיקון ל-VWAP.
+
+🌐 LNC: PASS (verdict from the last 30 min)
+שני הקולות נשענים על אותן עובדות: פריצת טווח הפתיחה, VWAP ונפח חריג סביב הגאפ. לכן יש רק שתי ראיות עצמאיות. המחיר כבר עבר כ-1.1 ATR מהפתיחה, הקטליזטור (מינוי סמנכ"ל כספים) חלש, ה-SMA200 ב-39.08 חוסם קרוב מעל, והשוק מתחת לממוצעים ללא תמיכה במגמה. לכן היחס סיכון/סיכוי לא מצדיק כניסה במרדף.
+
+Data: snapshot of 510 stocks OK + 59 market-wide movers · Yahoo requests this scan: 11 · newest price 10:40 NY
 
 VYLR: skipped, less than a year of price history
 
