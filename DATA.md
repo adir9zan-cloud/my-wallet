@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-15 10:10 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-15 10:20 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1
 This week: +0% · SPY -2.85%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 29 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 37 AI calls
 
 ## Open positions (0)
 none
@@ -54,6 +54,16 @@ Lessons:
 - all time, judge: 1 graded, 0 would have won, 1 lost, average -0.41R
 
 ## Last 40 decisions (newest first)
+- 2026-12-15 RLAY 🌐 ⚡ PASS · judge PASS 7 · screen 8 · open
+  agents: momentum LONG 8, levels NONE 5, news NONE 3, strength LONG 8, breakout LONG 8, volume LONG 8
+  - momentum: המניה פורצת לשיא חדש של 52 שבועות מעל כל הממוצעים, עם נפח חריג וחוזק יחסי חזק מול השוק, ולכן המשך מגמה הוא תרחיש סביר.
+  - levels: הפריצה אמיתית עם נפח גבוה, אבל המניה כבר מתוחה אחרי גאפ, הטווח לא היה צר, השוק נגד לונגים, ואין כניסה נקייה עם סטOP קרוב מעל רמה שנבחנה מחדש.
+  - news: הקטליזטורים (נתוני ASH ומסלול FDA) כבר תומחרו בגאפ של כ-10% ובעלייה של 7%, השוק נגד לונגים, ואין קטליזטור קרוב נוסף, לכן אין עסקה.
+  - strength: המניה חזקה בהרבה מ-SPY (+8.15%), במגמת עלייה ברורה, פורצת מעל טווח הפתיחה ו-VWAP בנפח חריג, ולכן מצדיק לונג למרות שוק חלש, עם סטופ הדוק.
+  - breakout: הפריצה מעל טווח הפתיחה מאושרת, עם נפח חריג, מחיר מעל VWAP ושיא 52 שבועות, והחוזק היחסי מצדיק כניסה גם בשוק חלש, עם סטופ צמוד ב-orHigh.
+  - volume: נפח חריג פי 8 יחד עם תנועת מחיר חזקה באותו כיוון ופריצה מעל טווח הפתיחה, VWAP ושיא 52 שבועות, ולכן יש יתרון ללונג, אך השוק נגדנו והמניה מתוחה, ולכן הביטחון רק 8.
+  judge: שבע ההצבעות נשענות בעצם על שלוש ראיות בלבד: הקטליזטור עם הנפח החריג, הפריצה מעל טווח הפתיחה, ה-VWAP ושיא 52 השבועות, והחוזק היחסי מול SPY. בשוק שפועל נגד לונגים, עם מניית ביוטק שכבר עלתה כ-18% מסגירת אתמול, הסיכון לדעיכת הגאפ גבוה מדי ואין כאן את הביטחון 8 שנדרש.
+  gate: RLAY: PASS
 - 2026-12-15 RLAY 🌐 BLOCKED · judge BUY 5 · screen 8 · open
   agents: momentum LONG 6, levels NONE 6, news NONE 7, strength LONG 6, breakout NONE 8, volume LONG 6
   - momentum: המניה פורצת לשיא חדש על נפח חריג, מעל כל הממוצעים ו-VWAP, ולכן זו המשכיות מגמה, אם כי עדיין בתוך טווח הפתיחה ולכן הביטחון בינוני.
@@ -304,22 +314,12 @@ Lessons:
   - volume: נפח חריג פי 2.7 עם תנועה מעלה, פריצה מעל טווח הפתיחה ומעל VWAP, ולכן יש תמיכה בלונג עם סטופ צמוד מתחת לפריצה.
   judge: כל ארבעת הקולות נשענים על אותה תנועת מומנטום אחת שמקורה בירידת הנפט, והמניה כבר עלתה כ-7.9% מהסגירה הקודמת (יותר מ-2 ATR) כשהשוק הרחב עדיין במגמת ירידה מתחת לממוצע 200, ולכן כניסה כאן היא רדיפה אחרי מהלך מתוח עם סיכון גבוה לחזרה ל-VWAP.
   gate: DAL: PASS
-- 2026-12-11 UAL PASS · judge PASS 4 · screen 8 · midday · price by close -0.75% · shadow (simulated): flat -0.28R
-  agents: momentum NONE 4, levels NONE 3, news NONE 7, strength LONG 6, breakout LONG 6, volume LONG 6
-  - momentum: המגמה לא בנויה: ממוצע 50 מתחת ל-200, והעלייה היום נובעת מגאפ חד-פעמי בעקבות ירידת הנפט ולא מהמשך מגמה קיימת, ולכן אין כאן המשך מגמה נקי.
-  - levels: המחיר כבר רחוק מרמת הפריצה 110.23 אחרי גאפ שנובע מחדשות מאקרו, ואין ריטסט או טווח הדוק, ולכן סטופ צמוד ללא רדיפה אחרי המחיר אינו אפשרי.
-  - news: הקטליזטור (ירידת הנפט) כבר תומחר במלואו – המניה זינקה כ-5.6% עם גאפ של 5%, ולכן אין יתרון בכניסה מאוחרת.
-  - strength: המניה מתחזקת בבירור מול SPY, מעל ממוצע 200 ועם פריצת טווח פתיחה בנפח גבוה, ולכן יש יתרון ללונג.
-  - breakout: הפריצה מעל טווח הפתיחה מאושרת (32 נרות, מחיר מעל VWAP וממוצעים, נפח גבוה), והסטופ בגובה orHigh צר מהטווח; אבל המחיר כבר מורחב אחרי עלייה של 5.65%, ולכן הביטחון בינוני.
-  - volume: נפח חריג פי 3.26 עם תנועה חזקה באותו כיוון, פריצה מעל טווח הפתיחה ו-VWAP וקטליזטור ברור של ירידת מחירי הנפט תומכים בלונג.
-  judge: שלושת הקולות נשענים על אותו קטליזטור, ירידת הנפט, ועל אותה פריצת טווח פתיחה בנפח גבוה; המניה כבר נמתחה כ-1.3 ATR מעל סגירת אתמול, והשוק הרחב נמצא במגמת ירידה ומציג כנראה רק תיקון, ולכן הכניסה כאן היא מרדף אחרי מהלך שתלוי בכותרת שעלולה להתהפך.
-  gate: UAL: PASS
 
 ## Last trades
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (5 runs)
+## Today's reports (6 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -472,6 +472,37 @@ Market veto, except strong stocks: ORCL +5.33% vs SPY, RLAY🌐 +6.6% vs SPY (ju
 שלוש ראיות נפרדות תומכות בלונג: פריצה לשיא 52 שבועות מעל כל הממוצעים, נפח חריג פי 8 על רקע חדשות FDA ו-ASH, וחוזק יחסי מול SPY; יחס הסיכוי לסיכון הוא כ-1.9, אך המחיר עדיין בתוך טווח הפתיחה וצמוד ל-VWAP והשוק ללא מגמה, ולכן הביטחון בינוני בלבד.
 
 Data: snapshot of 510 stocks OK + 68 market-wide movers · Yahoo requests this scan: 19 · newest price 10:10 NY
+
+ANT: skipped, less than a year of price history
+```
+
+### 10:20 NY · scan (scan-10:20)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 10:20 NY 2026-12-15 (simulated, sp500)
+🔥 Hot movers: ANT🌐 (volume x3.34, +3.89% from open, gap 1.96%), NET🌐 (volume x3.98, +0.96% from open, gap 6.02%), WDC (volume x2.76, +2.85% from open, gap 0.6%)
+
+Screen: ORCL 8, TSLA 8, SYM🌐 8, RLAY🌐 8, NET🔥🌐 8, CMCSA 7, MU 7, ABVX🌐 7, SMTC🌐 7, WDC🔥 7, COHR 6, META 6, AMZN 6, KOD🌐 6, ABNB 5, WELL 3, CSGP 2
+
+ORCL: above trend (price 107.52, EMA20 104.62, VWAP 107.37)
+
+TSLA: below trend (price 372.18, EMA20 371.04, VWAP 373.39)
+
+SYM🌐: below trend (price 32.3, EMA20 31.92, VWAP 32.56)
+
+RLAY🌐: above trend (price 23.1, EMA20 21.7, VWAP 22.57)
+
+Market (view from 10 min ago): AGAINST_LONG. SPY and QQQ trade below their opening range, VWAP and EMA20 and sit 5-8% under their 200-day SMAs (with the 50-day above the 200-day on SPY but price below both), while breadth is weak (only 34% of stocks up today, 27% since open, median change -0.34%), so both index and breadth confirm weakness.
+
+Market veto, except strong stocks: ORCL +5.07% vs SPY, RLAY🌐 +8.15% vs SPY (judge needs 8).
+
+⚡ ORCL: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+🌐 ⚡ RLAY: PASS
+שבע ההצבעות נשענות בעצם על שלוש ראיות בלבד: הקטליזטור עם הנפח החריג, הפריצה מעל טווח הפתיחה, ה-VWAP ושיא 52 השבועות, והחוזק היחסי מול SPY. בשוק שפועל נגד לונגים, עם מניית ביוטק שכבר עלתה כ-18% מסגירת אתמול, הסיכון לדעיכת הגאפ גבוה מדי ואין כאן את הביטחון 8 שנדרש.
+
+Data: snapshot of 510 stocks OK + 68 market-wide movers · Yahoo requests this scan: 15 · newest price 10:20 NY
 
 ANT: skipped, less than a year of price history
 ```
