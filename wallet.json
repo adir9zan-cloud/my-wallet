@@ -15,10 +15,10 @@
         "volume"
       ],
       "buyFee": 2.5,
-      "checkedTs": 1797352845,
+      "checkedTs": 1797354051,
       "sector": "Information Technology",
-      "last": 341.02,
-      "lastTs": 1797352845,
+      "last": 342.85,
+      "lastTs": 1797354051,
       "openTs": 1797351644,
       "src": "hot",
       "votes": {
@@ -101,7 +101,7 @@
       },
       "against": true,
       "wide": true,
-      "hi": 341.79998779296875,
+      "hi": 343.46661376953125,
       "lo": 338.8
     }
   },
@@ -1955,6 +1955,19 @@
         "stop": 248.19,
         "target": 265.78,
         "plan": "standard",
+        "status": "open"
+      },
+      {
+        "date": "2026-12-15",
+        "ts": 1797354056,
+        "symbol": "ORCL",
+        "src": "morning",
+        "stage": "agents",
+        "check": "agents for it 1 (needs 2)",
+        "entry": 109.48,
+        "stop": 107.34,
+        "target": 115.24,
+        "plan": "agent",
         "status": "open"
       }
     ],
