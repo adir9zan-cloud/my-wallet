@@ -7,9 +7,10 @@
     "scan-10:00",
     "scan-10:10",
     "scan-10:20",
-    "scan-10:30"
+    "scan-10:30",
+    "scan-10:40"
   ],
-  "aiCalls": 37,
+  "aiCalls": 43,
   "aiLimitHits": 0,
   "market": {
     "stance": "AGAINST_LONG",
@@ -192,8 +193,8 @@
       }
     },
     "ORCL": {
-      "ts": 1797346856,
-      "price": 107.21,
+      "ts": 1797349243,
+      "price": 107.71,
       "decision": {
         "action": "PASS",
         "reason": "0 of 6 agents for it",
@@ -203,67 +204,67 @@
             "momentum": {
               "action": "NONE",
               "vote": false,
-              "confidence": 8,
-              "why": "אין מגמת עלייה: המחיר מתחת לממוצעים של 50 ו-200 יום, וזו רק קפיצה אחרי דוחות בתוך מגמת ירידה, ולכן אין כניסה ל-LONG.",
+              "confidence": 2,
+              "why": "המניה במגמת ירידה מתחת לממוצעים 50 ו-200, והעלייה היא רק קפיצה אחרי דוחות בתוך טווח הפתיחה, בשוק שמתנגד ללונג, ולכן אין המשך מגמה.",
               "evidence": [
-                "Price 107.21 is below the 50-day SMA (120.47) and the 200-day SMA (149.46)",
-                "Price is 28% below the 200-day SMA and about 57% below the 52-week high of 250.25",
-                "Up 4.05% on the day, but this is a post-earnings gap bounce inside a long downtrend"
+                "Price 107.71 is below SMA50 120.47 and SMA200 149.46 (27.9% below SMA200): no uptrend",
+                "Gap-up bounce of +4.54% on 4x relative volume after earnings, still inside the opening range (109.42",
+                "Market is against new longs; the stock is only 5.38% ahead of SPY, and strict confidence 8 is requir"
               ]
             },
             "levels": {
               "action": "NONE",
               "vote": false,
               "confidence": 3,
-              "why": "אין פריצה ברורה: המחיר בתוך טווח הפתיחה, מתחת ל-SMA50 במגמת ירידה, ורמת הסטופ הקרובה רחוקה מדי ביחס לפוטנציאל הרווח.",
+              "why": "המחיר עדיין בתוך טווח הפתיחה, מתחת ל-SMA50, והשוק נגד לונגים, ולכן אין סטאפ נקי ברמה.",
               "evidence": [
-                "Price 107.21 is above prevHigh 103.5 but inside the opening range (orHigh 109.42, orLow 101.58); no ",
-                "Price 107.21 is far below sma50 120.47 and sma200 149.46, so the trend is down and the sma50 is over",
-                "Gap of 4.49% with relVol 4.34 is a news-driven move, not a breakout from a tight range"
+                "Price 107.71 is above prevHigh 103.5, but it is still inside the opening range (101.58–109.42), so t",
+                "Price is far below sma50 120.47 and sma200 149.46, so the trend is down and the 4.5% gap is only a b",
+                "The market is against new longs, which requires confidence 8, and there is no tight range or clean r"
               ]
             },
             "news": {
               "action": "NONE",
               "vote": false,
-              "confidence": 7,
-              "why": "הדוחות של אורקל כבר פורסמו והמחיר כבר זז חזק עליהם, המחיר בתוך טווח הפתיחה ובמגמת ירידה, ולכן אין יתרון ברור לכניסה.",
+              "confidence": 3,
+              "why": "הקטליזטור (דוחות) כבר מתומחר בגאפ ובתנועה של כ-4.5%, אין חדשות חדשות מהותיות, והשוק נגד לונגים, ולכן אין כניסה.",
               "evidence": [
-                "Oracle earnings beat was reported 12-14 after close; the catalyst is already priced in (gapPct 4.49,",
-                "Price 107.21 is inside the opening range (orHigh 109.42, orLow 101.58) with no breakout",
-                "Price is far below sma50 (120.47) and sma200 (149.46), a downtrend, and UBS cut its target from 250 "
+                "Price already moved +4.54% with a +4.49% gap on 4.02x relative volume, so the earnings reaction is l",
+                "Earnings were reported 12-14, the next report is 2027-03-11, so there is no upcoming catalyst",
+                "Headlines are general market and sector commentary or a transcript, with no new specific catalyst"
               ]
             },
             "strength": {
               "action": "NONE",
               "vote": false,
-              "confidence": 8,
-              "why": "המניה חזקה מאוד מול SPY היום, אבל היא נמצאת במגמת ירידה ברורה (28% מתחת ל-SMA200) ועדיין בתוך טווח הפתיחה, ולכן אין כאן כניסה ל-LONG.",
+              "confidence": 3,
+              "why": "המניה חזקה מאוד מול SPY היום, אבל היא במגמת ירידה ברורה (28% מתחת ל-SMA200), השוק נגד לונגים ואין פריצה, ולכן אין עסקה.",
               "evidence": [
-                "vsSpyPct +4.46 clearly beats SPY, but aboveSma200Pct is -28.27 (long-term downtrend)",
-                "Price 107.21 is below sma50 120.47 and sma200 149.46",
-                "Price is inside the opening range (orHigh 109.42, orLow 101.58), no breakout"
+                "vsSpyPct +5.38 and movePct +4.54 show clear strength vs SPY today",
+                "aboveSma200Pct -27.93 and price 107.71 below sma50 120.47 and sma200 149.46: downtrend, not an uptre",
+                "Market is against new longs; strict confidence of 8 required"
               ]
             },
             "breakout": {
               "action": "NONE",
               "vote": false,
-              "confidence": 8,
-              "why": "אין כניסה כי המחיר עדיין בתוך טווח הפתיחה (לא פרץ מעל 109.42) ועברו רק 7 נרות, פחות מהנדרש 8.",
+              "confidence": 0,
+              "why": "המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל orHigh, ולכן אין תנאי כניסה ללונג.",
               "evidence": [
-                "orBreak is \"inside\" (price 107.21 between orLow 101.58 and orHigh 109.42)",
-                "barsSinceOpen is 7, below the required 8",
-                "Price is below orHigh 109.42, so no breakout has occurred"
+                "orBreak is inside: price 107.71 is below orHigh 109.42",
+                "barsSinceOpen 15 (OR complete) but no breakout above",
+                "Market is against new longs; the stock is far below sma50 120.47 and sma200 149.46"
               ]
             },
             "volume": {
-              "action": "LONG",
+              "action": "NONE",
               "vote": false,
               "confidence": 5,
-              "why": "נפח חריג של פי 4.3 יחד עם עלייה של 4% מהפתיחה אחרי דוחות טובים תומכים בלונג, אך המחיר עדיין בתוך טווח הפתיחה והמניה מתחת ל-SMA50 ו-SMA200, ולכן הביטחון בינוני.",
+              "why": "הנפח והמהלך תומכים, אבל המחיר עדיין בתוך טווח הפתיחה, השוק נגד לונגים והמניה מתחת לממוצעים הארוכים, ולכן אין ביטחון 8 הנדרש.",
               "evidence": [
-                "relVol 4.34 with price up 4.05% since open, volume and price agree",
-                "Gap up 4.49% held after earnings beat, price above open and VWAP 106.81",
-                "Price 107.21 above EMA20 103.22, vsSpy +4.46%"
+                "relVol 4.02 with gap +4.49% and move since open +4.54% in the same direction, which supports a trade",
+                "Price 107.71 is above VWAP 107 and EMA20 105.67, and beats SPY by 5.38%",
+                "Price is still inside the opening range (orHigh 109.42) with no breakout"
               ]
             }
           },
@@ -375,7 +376,7 @@
   "dayStartEquity": 9990.9,
   "halted": false,
   "mark": {
-    "ts": 1797348646,
+    "ts": 1797349242,
     "equity": 9990.9,
     "dayPct": 0
   }
