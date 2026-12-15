@@ -8,21 +8,22 @@
     "scan-10:10",
     "scan-10:20",
     "scan-10:30",
-    "scan-10:40"
+    "scan-10:40",
+    "scan-10:50"
   ],
-  "aiCalls": 43,
+  "aiCalls": 50,
   "aiLimitHits": 0,
   "market": {
     "stance": "AGAINST_LONG",
-    "reason": "SPY and QQQ trade below their opening range, VWAP and EMA20 and sit 5-8% under their 200-day SMAs (with the 50-day above the 200-day on SPY but price below both), while breadth is weak (only 34% of stocks up today, 27% since open, median change -0.34%), so both index and breadth confirm weakness.",
-    "ts": 1797347453,
+    "reason": "SPY and QQQ are both trading below their opening ranges, VWAP, and EMA20 with elevated relative volume, and sit below their 50- and 200-day SMAs (SPY -5.5% and QQQ -7.7% vs the 200-day). Breadth is weak, with only 28% of stocks up on the day and a median change of -0.6%.",
+    "ts": 1797349843,
     "breadth": {
       "stocks": 503,
-      "upTodayPct": 34,
-      "upSinceOpenPct": 27,
-      "medianChangePct": -0.34,
-      "downMoreThan2Pct": 5,
-      "upMoreThan2Pct": 4
+      "upTodayPct": 28,
+      "upSinceOpenPct": 24,
+      "medianChangePct": -0.6,
+      "downMoreThan2Pct": 9,
+      "upMoreThan2Pct": 5
     }
   },
   "memory": {
@@ -371,12 +372,95 @@
           }
         }
       }
+    },
+    "RDDT": {
+      "ts": 1797349843,
+      "price": 94.29,
+      "decision": {
+        "action": "PASS",
+        "reason": "0 of 6 agents for it",
+        "agents": [],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "המניה מתחת לממוצעים של 50 ו-200 יום במגמת ירידה ברורה, והשוק נגד לונגים, ולכן אין המשך מגמה עולה ואין עסקה.",
+              "evidence": [
+                "Price 94.29 is below the 50-day average (115.96) and the 200-day average (148.15)",
+                "Price is 36% below the 200-day average and far below the 52-week high of 263.5, so this is a downtre",
+                "The intraday bounce is only a rebound inside that downtrend: it opened with a gap of -2.24% and is a"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "אין פריצה נקייה או רטסט מחזיק, המניה מתחת ל-sma50 ול-sma200 והשוק נגד לונגים, ולכן עדיף לא להיכנס.",
+              "evidence": [
+                "Price 94.29 is below prevHigh 96.42 and only just above prevLow 93.07, so no clean breakout",
+                "Price is far below sma50 115.96 and sma200 148.15, a downtrend",
+                "Market is against new longs; the stock is only up 3.33% vs SPY since the open, which requires confid"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "אין קטליזטור חשוב באמת לריטיט, רק דעות אנליסטים, השוק נגד לונגים והמניה מתחת לממוצעים הנעים, לכן אין עסקה.",
+              "evidence": [
+                "The only RDDT-relevant headlines are analyst-opinion pieces (Jefferies 31% upside, free cash flow), ",
+                "The Chipotle headlines are unrelated to RDDT",
+                "The next earnings report is 2027-02-04, too far away to act as a catalyst"
+              ]
+            },
+            "strength": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "המניה חזקה מהשוק היום אבל נמצאת במגמת ירידה חדה מתחת ל-SMA200 והשוק נגד לונגים, ולכן אין כניסה.",
+              "evidence": [
+                "vsSpyPct +3.33 beats SPY, but aboveSma200Pct -36.36 (deep downtrend)",
+                "price 94.29 below sma50 115.96 and sma200 148.15",
+                "market is against new longs; requires confidence 8"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 5,
+              "why": "הפריצה מעל טווח הפתיחה תקינה, אבל השוק נגד לונגים והמניה במגמת ירידה חזקה מתחת ל-SMA50 ו-SMA200, ולכן הביטחון נמוך מ-8 ואין כניסה.",
+              "evidence": [
+                "orBreak above, barsSinceOpen 17 (setup technically valid)",
+                "Price 94.29 is only 1.19 above orHigh 93.1, above VWAP 91.3 and EMA20 92.9",
+                "Market is against new longs; a trade needs confidence 8"
+              ]
+            },
+            "volume": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 4,
+              "why": "הנפח גבוה והמחיר עולה, אבל המניה במגמת ירידה חזקה מתחת לממוצעים והשוק נגד לונג, ולכן הביטחון נמוך מדי לעסקה.",
+              "evidence": [
+                "relVol 2.12 and price up 2.49% since open, moving together",
+                "Opening range break above 93.1, price 94.29 above VWAP 91.3 and EMA20 92.9",
+                "Gap down -2.24%, price still under prevClose 94.11 only marginally and far below SMA50 115.96 and SM"
+              ]
+            }
+          },
+          "support": 0,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
     }
   },
   "dayStartEquity": 9990.9,
   "halted": false,
   "mark": {
-    "ts": 1797349242,
+    "ts": 1797349844,
     "equity": 9990.9,
     "dayPct": 0
   }
