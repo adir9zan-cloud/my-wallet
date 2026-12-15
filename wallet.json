@@ -15,10 +15,10 @@
         "volume"
       ],
       "buyFee": 2.5,
-      "checkedTs": 1797351644,
+      "checkedTs": 1797352845,
       "sector": "Information Technology",
-      "last": 338.8,
-      "lastTs": 1797351644,
+      "last": 341.02,
+      "lastTs": 1797352845,
       "openTs": 1797351644,
       "src": "hot",
       "votes": {
@@ -100,7 +100,9 @@
         }
       },
       "against": true,
-      "wide": true
+      "wide": true,
+      "hi": 341.79998779296875,
+      "lo": 338.8
     }
   },
   "pending": {},

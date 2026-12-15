@@ -1,19 +1,19 @@
 # Paper wallet: all data
-Updated 2026-12-15 11:20 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-15 11:40 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
 
 ## Wallet
-Value $9988.40 (-0.12% since the start) · cash $8294.40 · realized $-9.10 · 1 closed trades, 0 wins
+Value $9999.50 (+0% since the start) · cash $8294.40 · realized $-9.10 · 1 closed trades, 0 wins
 📈 Since the start: -0.09% (-9.1$) · SPY -5.34% · 8 trading days (0 up, 1 down)
 This week: +0% · SPY -2.85%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: +0% (limit -3%) · 1/8 trades · 71 AI calls
+Today: +0.09% (limit -3%) · 1/8 trades · 77 AI calls
 
 ## Open positions (1)
-- NET: 5 @ 338.8 · now 338.8 (11:20 NY) · open $-2.50 +0R · stop 326.06 · target 365.01 · agents momentum, strength, volume
+- NET: 5 @ 338.8 · now 341.02 (11:40 NY) · open $8.60 +0.17R · stop 326.06 · target 365.01 · agents momentum, strength, volume
 
 ## Learning
 1 real closed trades · 40 agent calls graded · updated 2026-12-14
@@ -59,6 +59,15 @@ Lessons:
 - all time, judge: 1 graded, 0 would have won, 1 lost, average -0.41R
 
 ## Last 40 decisions (newest first)
+- 2026-12-15 ABVX 🌐 ⚡ PASS · screen 8 · late-morning
+  agents: momentum NONE 2, levels NONE 4, news NONE 3, strength NONE 3, breakout NONE 5, volume NONE 6
+  - momentum: המניה מתחת לממוצעים של 50 ו-200 יום במגמת ירידה כללית, ולכן החוזק היום הוא רק ריבאונד ולא המשך מגמה, והשוק נגד לונגים.
+  - levels: אין טווח הדוק או ריטסט נקי, המניה מתחת ל-sma50 והשוק נגד לונגים, ולכן לא נכנסים.
+  - news: אין קטליזטור חדש, הכותרות שגרתיות והמחיר כבר זז חזק, והשוק נגד פוזיציות לונג, ולכן עדיף לא להיכנס.
+  - strength: המניה חזקה היום מול SPY, אך היא נמצאת במגמת ירידה ברורה (26% מתחת ל-SMA200 ומתחת ל-SMA50) והשוק נגד לונג, ולכן אין כניסה.
+  - breakout: הפריצה תקינה, אבל השוק נגד לונגים, המניה מתחת ל-SMA50 ול-SMA200 והסטופ צפוף ביחס ל-ATR, ולכן אין ביטחון 8 הנדרש.
+  - volume: הווליום והמהלך תומכים, אבל המניה מתחת לממוצעים הארוכים, השוק נגד לונגים ואין קטליזטור חדש, ולכן הביטחון נמוך מהנדרש (8) ועדיף לא להיכנס.
+  gate: ABVX: PASS
 - 2026-12-15 ORCL ⚡ PASS · screen 8 · late-morning
   agents: momentum NONE 2, levels NONE 4, news NONE 3, strength NONE 4, breakout NONE 0, volume NONE 5
   - momentum: המניה מתחת לממוצעים של 50 ו-200 יום, כלומר במגמת ירידה, והעלייה היא רק גאפ אחרי דוחות בזמן שהשוק נגד לונגים, ולכן אין כאן המשך מגמה.
@@ -322,23 +331,13 @@ Lessons:
   gate: COHR: PASS
 - 2026-12-14 LEGN 🌐 BELOW_TREND · screen 9 · open · price by close -5.31% · shadow (simulated): stop -1R
 - 2026-12-11 AVGO 🔥 BELOW_TREND · screen 9 · late · price by close -0.23% · shadow (simulated): flat -0.07R
-- 2026-12-11 AVGO 🔥 PASS · judge PASS 6 · screen 9 · midday · price by close -0.75% · shadow (simulated): flat -0.49R
-  agents: momentum NONE 7, levels LONG 6, news NONE 7, strength NONE 7, breakout NONE 7, volume LONG 6
-  - momentum: המחיר מתחת לממוצע 200 יום והמניה רחוקה מהשיא, לכן זה ריבאונד מחדשות ולא המשך מגמה עולה ברורה.
-  - levels: פריצה מעל השיא הקודם אחרי טווח פתיחה צר, עם נפח גבוה ומעל VWAP ו-SMA50, והסטופ צמוד מתחת לרמה שנפרצה.
-  - news: הקטליזטור (דירוג סיטי על ביקוש גוגל) כבר תומחר בעליית מחיר של יותר מ-6%, ולכן אין יתרון כניסה כעת.
-  - strength: המניה חזקה מאוד מול SPY היום, אבל היא עדיין מתחת ל-SMA200 ולכן אין מגמת עלייה ברורה, ולכן לא נכנסים ללונג.
-  - breakout: הפריצה קיימת, אבל המחיר רחוק מדי מעל orHigh ולכן סטופ סביר יהיה רחב יותר מטווח הפתיחה, ולכן אין כניסה.
-  - volume: הנפח גבוה פי 2.55 והמחיר עלה 6% מהפתיחה מעל טווח הפתיחה ו-VWAP, כך שהנפח מאשר את התנועה, אבל המחיר מתחת ל-SMA200 ולכן הביטחון בינוני.
-  judge: שני הקולות נשענים על אותן עובדות (פריצת טווח הפתיחה, נפח גבוה וכותרת Citi), ולכן יש רק כ-3 ראיות נפרדות; המהלך היומי כבר גדול מ-ATR, המחיר רחוק כ-10 נקודות מעל VWAP, ה-SMA200 קרוב מעל כהתנגדות, והשוק בתיקון בתוך מגמת ירידה, כך שיחס הסיכוי לסיכון עם סטופ סביר הוא כ-1.6 בלבד, והסטופ ההדוק ב-345 נמצא בתוך הרעש.
-  gate: AVGO: PASS
 
 ## Last trades
 - 2026-12-15 BUY NET 5 @ 338.8 🔥 ⚡ against the market
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (11 runs)
+## Today's reports (12 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -683,4 +682,35 @@ ANT: skipped, less than a year of price history
 🔥🌐 ⚡ BOUGHT 5 NET at 338.8, fee 2.5
 Stop 326.06 · Target 365.01
 Why: אף שכל שלושת הקולות נשענים על אותן עובדות, יש חמש ראיות נפרדות (מגמה מעל ממוצעי 50 ו-200, פריצת טווח הפתיחה וה-VWAP והשיא הקודם, נפח יחסי 2.38, חוזק של 3.3% מול SPY חלש וקטליזטור אמיתי של עסקה בהיקף 8.6 מיליארד דולר), המניה ירדה בבוקר לאזור 313 וחזרה מעל רמת הפתיחה בלי לסגור את הפער, ויחס הסיכון לסיכוי הוא כ-2.1 ולא מתחת ל-1 כפי שטוען הדוב, ולכן העסקה עומדת בסף המחמיר של 8 למרות השוק החלש.
+```
+
+### 11:40 NY · scan (scan-11:40)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 1/8
+Scan 11:40 NY 2026-12-15 (simulated, sp500)
+🔥 Hot movers: NET🌐 (volume x2.26, +3.25% from open, gap 6.02%), ANT🌐 (volume x2.13, +2.85% from open, gap 1.96%), BB🌐 (volume x1.75, +2.12% from open, gap 4.13%)
+
+Screen: ORCL 8, KOD🌐 8, ABVX🌐 8, RLAY🌐 8, CMCSA 7, TSLA 7, BB🔥🌐 7, SYM🌐 6, COHR 5, MU 5, AMZN 5, SMTC🌐 5, META 4, ABNB 3, WELL 2, CSGP 2
+
+ORCL: above trend (price 108.04, EMA20 107.34, VWAP 107.18)
+
+KOD🌐: below trend (price 126.39, EMA20 125.86, VWAP 127.72)
+
+ABVX🌐: above trend (price 79.58, EMA20 78.14, VWAP 77.8)
+
+Market (view from 20 min ago): AGAINST_LONG. SPY is below its opening range, VWAP, and EMA20, sits 5.4% under a falling 200-day SMA (50-day also above the 200-day price), and breadth is weak with only 28% of S&P stocks up and a median change of -0.67%, so the market does not support new longs.
+
+Market veto, except strong stocks: ORCL +5.8% vs SPY, ABVX🌐 +6% vs SPY (judge needs 8).
+
+⚡ ORCL: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+🌐 ⚡ ABVX: PASS
+0 of 6 agents for it
+
+Open: NET +8.6$ (+0.17R)
+
+Data: snapshot of 510 stocks OK + 69 market-wide movers · Yahoo requests this scan: 15 · newest price 11:40 NY
+
+ANT: skipped, less than a year of price history
 ```
