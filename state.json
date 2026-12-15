@@ -9,9 +9,10 @@
     "scan-10:20",
     "scan-10:30",
     "scan-10:40",
-    "scan-10:50"
+    "scan-10:50",
+    "scan-11:00"
   ],
-  "aiCalls": 50,
+  "aiCalls": 56,
   "aiLimitHits": 0,
   "market": {
     "stance": "AGAINST_LONG",
@@ -455,12 +456,95 @@
           "judge": null
         }
       }
+    },
+    "ABVX": {
+      "ts": 1797350455,
+      "price": 78.63,
+      "decision": {
+        "action": "PASS",
+        "reason": "0 of 6 agents for it",
+        "agents": [],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "המניה מתחת לממוצעים של 50 ו-200 יום ובמגמת ירידה, ולכן העלייה היום היא רק קפיצה ולא המשך מגמה, ובנוסף השוק נגד קניות.",
+              "evidence": [
+                "Price 78.63 is below SMA50 (84.51) and SMA200 (108.28), so there is no uptrend",
+                "Trades 27% below SMA200 and about 47% below the 52-week high of 148.83, a downtrend structure",
+                "The intraday move is strong (+3.8% since the open, above the opening range, relVol 3.89), but it loo"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 4,
+              "why": "אין כאן פריצה נקייה אחרי טווח צר, המחיר כבר נמתח אחרי גאפ, מתחת ל-sma50, והשוק נגד לונגים, ולכן עדיף לא להיכנס.",
+              "evidence": [
+                "Price 78.63 is above prevHigh 73.3 and above the opening-range high 78.16, but the breakout is alrea",
+                "Price is below sma50 84.51 (overhead resistance) and 27% below sma200",
+                "The market is against new longs, so this needs confidence 8 and the setup does not reach it"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "החדשות הן עדכון שגרתי של דוחות Q3 ללא חדש מהותי, המחיר כבר זז בעקבותיהן, והשוק נגד פוזיציות לונג, ולכן אין עסקה.",
+              "evidence": [
+                "The headlines are routine Q3 results: the NDA timeline is unchanged and cash is €1.04B, with no new ",
+                "The stock already gapped up 6.29% and moved 3.8% with relVol 3.89, so the news looks priced in",
+                "The market is against new longs, and the stock is below its sma50 (84.51) and sma200 (108.28)"
+              ]
+            },
+            "strength": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 4,
+              "why": "המניה חזקה מ-SPY היום, אך היא במגמת ירידה ברורה (27% מתחת ל-SMA200 ומתחת ל-SMA50) והשוק נגד לונגים, ולכן אין כניסה.",
+              "evidence": [
+                "vsSpyPct +4.87 beats SPY clearly, movePct +3.8, opening range break above",
+                "aboveSma200Pct -27.38 and price below sma50 (84.51): downtrend, not an uptrend",
+                "Market is against new longs; strict threshold of confidence 8 not met"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 6,
+              "why": "הפריצה תקינה, אבל השוק נגד לונגים והמניה מתחת ל-SMA50 ול-SMA200, ולכן הביטחון נמוך מ-8 ואין כניסה.",
+              "evidence": [
+                "orBreak above, barsSinceOpen 19, so the setup is technically valid",
+                "Price 78.63 is above orHigh 78.16, VWAP 77.18 and EMA20 76.71",
+                "relVol 3.89 and vsSpy +4.87%"
+              ]
+            },
+            "volume": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 5,
+              "why": "הווליום והמחיר תומכים, אבל המניה במגמת ירידה מתחת ל-SMA50 ו-SMA200, השוק נגד לונגים, והפריצה שולית, ולכן אין ביטחון מספיק לעסקה.",
+              "evidence": [
+                "relVol 3.89 with a +3.8% move since the open and a 6.29% gap: volume and price agree",
+                "Price 78.63 is above the opening-range high 78.16, VWAP 77.18 and EMA20 76.71",
+                "Price is below SMA50 84.51 and SMA200 108.28, 27% under SMA200, in a long-term downtrend"
+              ]
+            }
+          },
+          "support": 0,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
     }
   },
   "dayStartEquity": 9990.9,
   "halted": false,
   "mark": {
-    "ts": 1797349844,
+    "ts": 1797350456,
     "equity": 9990.9,
     "dayPct": 0
   }

@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-15 10:50 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-15 11:00 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1
 This week: +0% · SPY -2.85%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 50 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 56 AI calls
 
 ## Open positions (0)
 none
@@ -50,12 +50,24 @@ Lessons:
 - TSLA · below trend by 0.05% · plan 374.95/360.66/403.53 (standard) · open
 - ABNB · screen score 4 (needs 5) · plan 183.49/179.31/191.86 (standard) · open
 - RLAY 🌐 · below trend by 0.18% · plan 22.6/21.82/24.16 (standard) · open
+- COHR · screen score 4 (needs 5) · plan 251.23/234.39/284.92 (standard) · open
+- META · screen score 4 (needs 5) · plan 668.39/648.3/708.58 (standard) · open
+- AMZN · screen score 4 (needs 5) · plan 254.05/248.19/265.78 (standard) · open
 - all time, screen: 66 graded, 27 would have won, 38 lost, average -0.1R
 - all time, trend: 17 graded, 3 would have won, 14 lost, average -0.24R
 - all time, agents: 9 graded, 4 would have won, 5 lost, average -0.2R
 - all time, judge: 1 graded, 0 would have won, 1 lost, average -0.41R
 
 ## Last 40 decisions (newest first)
+- 2026-12-15 ABVX 🌐 ⚡ PASS · screen 8 · open
+  agents: momentum NONE 2, levels NONE 4, news NONE 2, strength NONE 4, breakout NONE 6, volume NONE 5
+  - momentum: המניה מתחת לממוצעים של 50 ו-200 יום ובמגמת ירידה, ולכן העלייה היום היא רק קפיצה ולא המשך מגמה, ובנוסף השוק נגד קניות.
+  - levels: אין כאן פריצה נקייה אחרי טווח צר, המחיר כבר נמתח אחרי גאפ, מתחת ל-sma50, והשוק נגד לונגים, ולכן עדיף לא להיכנס.
+  - news: החדשות הן עדכון שגרתי של דוחות Q3 ללא חדש מהותי, המחיר כבר זז בעקבותיהן, והשוק נגד פוזיציות לונג, ולכן אין עסקה.
+  - strength: המניה חזקה מ-SPY היום, אך היא במגמת ירידה ברורה (27% מתחת ל-SMA200 ומתחת ל-SMA50) והשוק נגד לונגים, ולכן אין כניסה.
+  - breakout: הפריצה תקינה, אבל השוק נגד לונגים והמניה מתחת ל-SMA50 ול-SMA200, ולכן הביטחון נמוך מ-8 ואין כניסה.
+  - volume: הווליום והמחיר תומכים, אבל המניה במגמת ירידה מתחת ל-SMA50 ו-SMA200, השוק נגד לונגים, והפריצה שולית, ולכן אין ביטחון מספיק לעסקה.
+  gate: ABVX: PASS
 - 2026-12-15 RDDT 🔥 ⚡ PASS · screen 10 · open
   agents: momentum NONE 2, levels NONE 3, news NONE 2, strength NONE 3, breakout NONE 5, volume NONE 4
   - momentum: המניה מתחת לממוצעים של 50 ו-200 יום במגמת ירידה ברורה, והשוק נגד לונגים, ולכן אין המשך מגמה עולה ואין עסקה.
@@ -304,13 +316,12 @@ Lessons:
   gate: AVGO: PASS
 - 2026-12-11 LUV BELOW_TREND · screen 7 · midday · price by close -0.27% · shadow (simulated): flat -0.09R
 - 2026-12-11 UAL BELOW_TREND · screen 7 · midday · price by close -0.14% · shadow (simulated): flat -0.04R
-- 2026-12-11 RYAAY 🌐 BELOW_TREND · screen 8 · midday · price by close -0.08% · shadow (simulated): flat -0.04R
 
 ## Last trades
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (9 runs)
+## Today's reports (10 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -585,6 +596,39 @@ Market veto, except strong stocks: RDDT🔥 +3.33% vs SPY, ORCL +5.78% vs SPY (j
 0 of 6 agents for it
 
 Data: snapshot of 510 stocks OK + 69 market-wide movers · Yahoo requests this scan: 18 · newest price 10:50 NY
+
+ANT: skipped, less than a year of price history
+```
+
+### 11:00 NY · scan (scan-11:00)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 11:00 NY 2026-12-15 (simulated, sp500)
+🔥 Hot movers: ANT🌐 (volume x2.49, +2.13% from open, gap 1.96%), WDC (volume x2.15, +3.23% from open, gap 0.6%), RKLB🌐 (volume x2.07, +5.1% from open, gap 0.14%)
+
+Screen: ORCL 8, TSLA 8, KOD🌐 8, ABVX🌐 8, RLAY🌐 8, CMCSA 7, SYM🌐 7, WDC🔥 7, RKLB🔥🌐 7, MU 6, SMTC🌐 6, COHR 4, META 4, AMZN 4, ABNB 4, WELL 2, CSGP 2
+
+ORCL: above trend (price 107.26, EMA20 106.25, VWAP 107.05)
+
+TSLA: below trend (price 367.33, EMA20 369.98, VWAP 370.89)
+
+KOD🌐: below trend (price 125.19, EMA20 125.76, VWAP 127.95)
+
+ABVX🌐: above trend (price 78.63, EMA20 76.71, VWAP 77.18)
+
+Market (view from 10 min ago): AGAINST_LONG. SPY and QQQ are both trading below their opening ranges, VWAP, and EMA20 with elevated relative volume, and sit below their 50- and 200-day SMAs (SPY -5.5% and QQQ -7.7% vs the 200-day). Breadth is weak, with only 28% of stocks up on the day and a median change of -0.6%.
+
+Market veto, except strong stocks: ORCL +5.18% vs SPY, ABVX🌐 +4.87% vs SPY (judge needs 8).
+
+⚡ ORCL: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+🌐 ⚡ ABVX: PASS
+0 of 6 agents for it
+
+🎯 Near misses: COHR (screen score 4 (needs 5)), META (screen score 4 (needs 5)), AMZN (screen score 4 (needs 5))
+
+Data: snapshot of 510 stocks OK + 70 market-wide movers · Yahoo requests this scan: 15 · newest price 11:00 NY
 
 ANT: skipped, less than a year of price history
 ```

@@ -1714,6 +1714,45 @@
         "target": 24.16,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-15",
+        "ts": 1797350454,
+        "symbol": "COHR",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 251.23,
+        "stop": 234.39,
+        "target": 284.92,
+        "plan": "standard",
+        "status": "open"
+      },
+      {
+        "date": "2026-12-15",
+        "ts": 1797350454,
+        "symbol": "META",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 668.39,
+        "stop": 648.3,
+        "target": 708.58,
+        "plan": "standard",
+        "status": "open"
+      },
+      {
+        "date": "2026-12-15",
+        "ts": 1797350455,
+        "symbol": "AMZN",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 254.05,
+        "stop": 248.19,
+        "target": 265.78,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {
