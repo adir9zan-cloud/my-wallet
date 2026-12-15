@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-15 10:20 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-15 10:30 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -48,6 +48,7 @@ Lessons:
 ## Near misses (information only, they never change a threshold)
 - WELL · screen score 4 (needs 5) · plan 257.28/253.55/264.73 (standard) · open
 - TSLA · below trend by 0.05% · plan 374.95/360.66/403.53 (standard) · open
+- ABNB · screen score 4 (needs 5) · plan 183.49/179.31/191.86 (standard) · open
 - all time, screen: 66 graded, 27 would have won, 38 lost, average -0.1R
 - all time, trend: 17 graded, 3 would have won, 14 lost, average -0.24R
 - all time, agents: 9 graded, 4 would have won, 5 lost, average -0.2R
@@ -319,7 +320,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (6 runs)
+## Today's reports (7 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -503,6 +504,39 @@ Market veto, except strong stocks: ORCL +5.07% vs SPY, RLAY🌐 +8.15% vs SPY (j
 שבע ההצבעות נשענות בעצם על שלוש ראיות בלבד: הקטליזטור עם הנפח החריג, הפריצה מעל טווח הפתיחה, ה-VWAP ושיא 52 השבועות, והחוזק היחסי מול SPY. בשוק שפועל נגד לונגים, עם מניית ביוטק שכבר עלתה כ-18% מסגירת אתמול, הסיכון לדעיכת הגאפ גבוה מדי ואין כאן את הביטחון 8 שנדרש.
 
 Data: snapshot of 510 stocks OK + 68 market-wide movers · Yahoo requests this scan: 15 · newest price 10:20 NY
+
+ANT: skipped, less than a year of price history
+```
+
+### 10:30 NY · scan (scan-10:30)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 10:30 NY 2026-12-15 (simulated, sp500)
+🔥 Hot movers: ANT🌐 (volume x3.1, +3.3% from open, gap 1.96%), NET🌐 (volume x3.56, +1.53% from open, gap 6.02%), WDC (volume x2.63, +3.54% from open, gap 0.6%)
+
+Screen: ORCL 8, TSLA 8, SYM🌐 8, RLAY🌐 8, NET🔥🌐 8, WDC🔥 8, CMCSA 7, MU 7, ABVX🌐 7, AMZN 6, KOD🌐 6, SMTC🌐 6, COHR 5, META 5, ABNB 4, WELL 3, CSGP 2
+
+ORCL: above trend (price 107.7, EMA20 105.23, VWAP 106.98)
+
+TSLA: below trend (price 370.66, EMA20 370.99, VWAP 372.76)
+
+SYM🌐: below trend (price 32.2, EMA20 31.98, VWAP 32.55)
+
+RLAY🌐: above trend (price 22.94, EMA20 21.9, VWAP 22.62)
+
+Market (view from 20 min ago): AGAINST_LONG. SPY and QQQ trade below their opening range, VWAP and EMA20 and sit 5-8% under their 200-day SMAs (with the 50-day above the 200-day on SPY but price below both), while breadth is weak (only 34% of stocks up today, 27% since open, median change -0.34%), so both index and breadth confirm weakness.
+
+Market veto, except strong stocks: ORCL +5.36% vs SPY, RLAY🌐 +7.53% vs SPY (judge needs 8).
+
+⚡ ORCL: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+🌐 ⚡ RLAY: PASS (verdict from the last 30 min)
+שבע ההצבעות נשענות בעצם על שלוש ראיות בלבד: הקטליזטור עם הנפח החריג, הפריצה מעל טווח הפתיחה, ה-VWAP ושיא 52 השבועות, והחוזק היחסי מול SPY. בשוק שפועל נגד לונגים, עם מניית ביוטק שכבר עלתה כ-18% מסגירת אתמול, הסיכון לדעיכת הגאפ גבוה מדי ואין כאן את הביטחון 8 שנדרש.
+
+🎯 Near misses: ABNB (screen score 4 (needs 5))
+
+Data: snapshot of 510 stocks OK + 69 market-wide movers · Yahoo requests this scan: 11 · newest price 10:30 NY
 
 ANT: skipped, less than a year of price history
 ```

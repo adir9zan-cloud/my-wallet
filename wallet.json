@@ -1688,6 +1688,19 @@
         "target": 403.53,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-15",
+        "ts": 1797348645,
+        "symbol": "ABNB",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 183.49,
+        "stop": 179.31,
+        "target": 191.86,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {
