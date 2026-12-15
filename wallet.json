@@ -15,10 +15,10 @@
         "volume"
       ],
       "buyFee": 2.5,
-      "checkedTs": 1797363050,
+      "checkedTs": 1797363948,
       "sector": "Information Technology",
-      "last": 348.38,
-      "lastTs": 1797363050,
+      "last": 347.3,
+      "lastTs": 1797363948,
       "openTs": 1797351644,
       "src": "hot",
       "votes": {
@@ -101,7 +101,7 @@
       },
       "against": true,
       "wide": true,
-      "hi": 349.6099853515625,
+      "hi": 349.760009765625,
       "lo": 338.8
     }
   },
@@ -1993,6 +1993,32 @@
         "entry": 11.37,
         "stop": 10.92,
         "target": 12.27,
+        "plan": "standard",
+        "status": "open"
+      },
+      {
+        "date": "2026-12-15",
+        "ts": 1797363949,
+        "symbol": "MU",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 762.93,
+        "stop": 716.87,
+        "target": 855.05,
+        "plan": "standard",
+        "status": "open"
+      },
+      {
+        "date": "2026-12-15",
+        "ts": 1797363945,
+        "symbol": "SMTC",
+        "src": "global",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 109.88,
+        "stop": 103.24,
+        "target": 123.16,
         "plan": "standard",
         "status": "open"
       }

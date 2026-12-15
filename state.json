@@ -18,21 +18,22 @@
     "scan-13:00",
     "scan-13:30",
     "scan-14:00",
-    "scan-14:30"
+    "scan-14:30",
+    "scan-14:45"
   ],
-  "aiCalls": 116,
+  "aiCalls": 123,
   "aiLimitHits": 0,
   "market": {
     "stance": "AGAINST_LONG",
-    "reason": "SPY and QQQ are both below their 50- and 200-day SMAs, below VWAP and the opening range, and down on the day, and breadth is weak (only 25% of S&P 500 stocks up, median change -1.01%, 19% down more than 2% against 8% up more than 2%), so there is no strength to support new longs.",
-    "ts": 1797359461,
+    "reason": "SPY and QQQ trade below VWAP and a broken opening range, sit 5.7% and 7.8% below their falling 200-day averages (QQQ also showing a death cross), and breadth is weak with only 24% of S&P 500 stocks up, a -0.86% median change, and 20% down more than 2%.",
+    "ts": 1797363948,
     "breadth": {
       "stocks": 503,
-      "upTodayPct": 25,
-      "upSinceOpenPct": 21,
-      "medianChangePct": -1.01,
-      "downMoreThan2Pct": 19,
-      "upMoreThan2Pct": 8
+      "upTodayPct": 24,
+      "upSinceOpenPct": 20,
+      "medianChangePct": -0.86,
+      "downMoreThan2Pct": 20,
+      "upMoreThan2Pct": 7
     }
   },
   "memory": {
@@ -286,99 +287,87 @@
       }
     },
     "RLAY": {
-      "ts": 1797348052,
-      "price": 23.1,
+      "ts": 1797363948,
+      "price": 22.77,
       "decision": {
         "action": "PASS",
-        "confidence": 7,
-        "entry": 23.1,
-        "stop": 22.4,
-        "target": 24.66,
-        "independent": 3,
-        "reason": "שבע ההצבעות נשענות בעצם על שלוש ראיות בלבד: הקטליזטור עם הנפח החריג, הפריצה מעל טווח הפתיחה, ה-VWAP ושיא 52 השבועות, והחוזק היחסי מול SPY. בשוק שפועל נגד לונגים, עם מניית ביוטק שכבר עלתה כ-18% מסגירת אתמול, הסיכון לדעיכת הגאפ גבוה מדי ואין כאן את הביטחון 8 שנדרש.",
+        "reason": "1 of 6 agents for it",
         "agents": [
-          "momentum",
-          "strength",
-          "breakout",
-          "volume"
+          "strength"
         ],
         "votes": {
           "agents": {
             "momentum": {
-              "action": "LONG",
-              "vote": true,
-              "confidence": 8,
-              "why": "המניה פורצת לשיא חדש של 52 שבועות מעל כל הממוצעים, עם נפח חריג וחוזק יחסי חזק מול השוק, ולכן המשך מגמה הוא תרחיש סביר.",
+              "action": "NONE",
+              "vote": false,
+              "confidence": 6,
+              "why": "המגמה חזקה ויש פריצה לשיאים, אבל המחיר עדיין בתוך טווח הפתיחה, צמוד ל-VWAP, מורחב אחרי גאפ, והשוק נגד לונגים, ולכן אין ביטחון 8 הנדרש.",
               "evidence": [
-                "Price 23.10 is above the SMA50 (18.26) and SMA200 (16.48), a stacked uptrend",
-                "Breakout to a new 52-week high: 23.10 vs the prior high52 of 21.27",
-                "Gapped up 9.81% and kept rising, +7.44% since the open"
+                "Price 22.76 is above the 50-day (18.26) and 200-day (16.48) averages, and above the 52-week high of ",
+                "Up 5.88% since the open and 6.95% ahead of SPY, on 5.18x relative volume",
+                "Price is still inside the opening range (21.43-22.92), with no break above the 22.92 high"
               ]
             },
             "levels": {
               "action": "NONE",
               "vote": false,
-              "confidence": 5,
-              "why": "הפריצה אמיתית עם נפח גבוה, אבל המניה כבר מתוחה אחרי גאפ, הטווח לא היה צר, השוק נגד לונגים, ואין כניסה נקייה עם סטOP קרוב מעל רמה שנבחנה מחדש.",
+              "confidence": 3,
+              "why": "המחיר כבר מרוחק מהרמות (prevHigh ו-open), נמצא בתוך טווח הפתיחה ללא פריצה או ריטסט נקי, והשוק נגד לונגים, ולכן אין כניסה עם סטופ הגיוני.",
               "evidence": [
-                "Price 23.1 is above the opening range high 22.92 and the 52-week high 21.27, with relVol 8.05",
-                "The range was not tight: the opening range was 21.43-22.92, about 1.5 wide, which is more than 1 ATR",
-                "Price is already up 7.44% from the open and 9.81% on the gap, so it is extended from prevHigh 20.17 "
+                "Price 22.76 is inside the opening range (orHigh 22.92, orLow 21.43), so there is no breakout yet",
+                "Price is 2.59 above prevHigh 20.17, so a stop just beyond that level would be about 2.5 ATR away; th",
+                "Price sits on vwap 22.63 and ema20 22.61, with no tight range or retest to buy"
               ]
             },
             "news": {
               "action": "NONE",
               "vote": false,
               "confidence": 3,
-              "why": "הקטליזטורים (נתוני ASH ומסלול FDA) כבר תומחרו בגאפ של כ-10% ובעלייה של 7%, השוק נגד לונגים, ואין קטליזטור קרוב נוסף, לכן אין עסקה.",
+              "why": "הקטליזטור כבר תומחר במלואו (גאפ של כמעט 10% ומחזור גבוה), המניה מתוחה, והשוק נגד לונגים, ולכן עדיף לא להיכנס.",
               "evidence": [
-                "The stock is up 7.44% since the open and gapped up 9.81%, so the ASH data and FDA news are largely p",
-                "relVol is 8.05 and the price is above the 52-week high of 21.27, so the move is extended",
-                "The market is against new longs, and the next earnings report is not until 2027-02-25, so there is n"
+                "The catalyst (Phase 2 data, 75% response rate, accelerated FDA path) is already priced in: gap +9.81",
+                "Price is 22.76, above the 52-week high of 21.27 and extended 38% above SMA200, so the entry is chase",
+                "The market is against new longs and the price is inside the opening range (orBreak inside), with no "
               ]
             },
             "strength": {
               "action": "LONG",
               "vote": true,
               "confidence": 8,
-              "why": "המניה חזקה בהרבה מ-SPY (+8.15%), במגמת עלייה ברורה, פורצת מעל טווח הפתיחה ו-VWAP בנפח חריג, ולכן מצדיק לונג למרות שוק חלש, עם סטופ הדוק.",
+              "why": "המניה מנצחת את SPY בכ-7% עם פריצה לשיא ומעל SMA200 וקטליזטור חזק, לכן LONG זהיר למרות שהשוק נגד.",
               "evidence": [
-                "vsSpyPct +8.15 (strongly beats SPY), movePct +7.44",
-                "Uptrend: price 40.17% above SMA200, above SMA50 (18.26) and EMA20 (21.7)",
-                "Broke above the opening range high (22.92), price above VWAP (22.57)"
+                "vsSpyPct +6.95: clearly beats SPY since the open",
+                "Price 22.76 is 38.14% above SMA200 (16.48) and above SMA50 (18.26): uptrend",
+                "Price is above the 52-week high of 21.27, a breakout on a Phase 2 catalyst"
               ]
             },
             "breakout": {
-              "action": "LONG",
-              "vote": true,
-              "confidence": 8,
-              "why": "הפריצה מעל טווח הפתיחה מאושרת, עם נפח חריג, מחיר מעל VWAP ושיא 52 שבועות, והחוזק היחסי מצדיק כניסה גם בשוק חלש, עם סטופ צמוד ב-orHigh.",
+              "action": "NONE",
+              "vote": false,
+              "confidence": 0,
+              "why": "המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל orHigh, והשוק נגד לונגים, ולכן אין כניסה.",
               "evidence": [
-                "orBreak is above and barsSinceOpen is 11 (at least 8), so the range is complete",
-                "Price 23.1 is above orHigh 22.92, VWAP 22.57 and EMA20 21.7",
-                "relVol 8.05 and a 9.81% gap on FDA-path and clinical-data news"
+                "orBreak is inside, not above",
+                "price 22.76 is below orHigh 22.92",
+                "market is against new longs; strict confidence 8 needed"
               ]
             },
             "volume": {
-              "action": "LONG",
-              "vote": true,
-              "confidence": 8,
-              "why": "נפח חריג פי 8 יחד עם תנועת מחיר חזקה באותו כיוון ופריצה מעל טווח הפתיחה, VWAP ושיא 52 שבועות, ולכן יש יתרון ללונג, אך השוק נגדנו והמניה מתוחה, ולכן הביטחון רק 8.",
+              "action": "NONE",
+              "vote": false,
+              "confidence": 4,
+              "why": "הנפח גבוה והמחיר נע איתו, אבל המניה עדיין בתוך טווח הפתיחה, השוק נגד לונגים והמחיר מתוח אחרי גאפ של חדשות, ולכן אין ביטחון מספיק (8) לעסקה.",
               "evidence": [
-                "relVol 8.05 with the price moving the same way: gap +9.81%, move since open +7.44%",
-                "Price 23.1 is above the opening range high 22.92 (orBreak above), above VWAP 22.57 and above EMA20 2",
-                "Breakout above the 52-week high of 21.27 on a clinical and FDA-path catalyst"
+                "relVol 5.18 with gap +9.81% and move since open +5.88% (volume and price agree)",
+                "Price 22.76 is above VWAP 22.63 and EMA20 22.61, but only marginally",
+                "Price is still inside the opening range (high 22.92), with no breakout"
               ]
             }
           },
-          "support": 4,
+          "support": 1,
           "needed": 2,
-          "bear": "Entry at 23.1 is chasing an already-extended, news-driven spike. The stock has gapped 9.8%, is up 7.4% intraday, trades 40% above its SMA200 and far above its 52-week high of 21.27 (the prior high is now just support). It's 2.5 ATR above EMA20 and 0.53 above VWAP, and it sits right at the opening-range high (22.92) with little room for a stop. The market is against longs, so strength is relative only. Clinical-stage biotech with a \"fully valued\" headline invites gap-fade and profit-taking. Risk/reward is poor at this price.",
-          "judge": {
-            "action": "PASS",
-            "confidence": 7,
-            "reason": "שבע ההצבעות נשענות בעצם על שלוש ראיות בלבד: הקטליזטור עם הנפח החריג, הפריצה מעל טווח הפתיחה, ה-VWAP ושיא 52 השבועות, והחוזק היחסי מול SPY. בשוק שפועל נגד לונגים, עם מניית ביוטק שכבר עלתה כ-18% מסגירת אתמול, הסיכון לדעיכת הגאפ גבוה מדי ואין כאן את הביטחון 8 שנדרש."
-          }
+          "bear": null,
+          "judge": null
         }
       }
     },
@@ -648,8 +637,8 @@
   "dayStartEquity": 9990.9,
   "halted": false,
   "mark": {
-    "ts": 1797363048,
-    "equity": 10036.3,
-    "dayPct": 0.45
+    "ts": 1797363947,
+    "equity": 10030.9,
+    "dayPct": 0.4
   }
 }
