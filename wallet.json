@@ -1675,6 +1675,19 @@
         "target": 264.73,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-15",
+        "ts": 1797346856,
+        "symbol": "TSLA",
+        "src": "morning",
+        "stage": "trend",
+        "check": "below trend by 0.05%",
+        "entry": 374.95,
+        "stop": 360.66,
+        "target": 403.53,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {

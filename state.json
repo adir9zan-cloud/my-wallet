@@ -3,9 +3,10 @@
   "slotsDone": [
     "premarket",
     "scan-09:40",
-    "scan-09:50"
+    "scan-09:50",
+    "scan-10:00"
   ],
-  "aiCalls": 14,
+  "aiCalls": 28,
   "aiLimitHits": 0,
   "market": {
     "stance": "NEUTRAL",
@@ -186,12 +187,191 @@
           "judge": null
         }
       }
+    },
+    "ORCL": {
+      "ts": 1797346856,
+      "price": 107.21,
+      "decision": {
+        "action": "PASS",
+        "reason": "0 of 6 agents for it",
+        "agents": [],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 8,
+              "why": "אין מגמת עלייה: המחיר מתחת לממוצעים של 50 ו-200 יום, וזו רק קפיצה אחרי דוחות בתוך מגמת ירידה, ולכן אין כניסה ל-LONG.",
+              "evidence": [
+                "Price 107.21 is below the 50-day SMA (120.47) and the 200-day SMA (149.46)",
+                "Price is 28% below the 200-day SMA and about 57% below the 52-week high of 250.25",
+                "Up 4.05% on the day, but this is a post-earnings gap bounce inside a long downtrend"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "אין פריצה ברורה: המחיר בתוך טווח הפתיחה, מתחת ל-SMA50 במגמת ירידה, ורמת הסטופ הקרובה רחוקה מדי ביחס לפוטנציאל הרווח.",
+              "evidence": [
+                "Price 107.21 is above prevHigh 103.5 but inside the opening range (orHigh 109.42, orLow 101.58); no ",
+                "Price 107.21 is far below sma50 120.47 and sma200 149.46, so the trend is down and the sma50 is over",
+                "Gap of 4.49% with relVol 4.34 is a news-driven move, not a breakout from a tight range"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 7,
+              "why": "הדוחות של אורקל כבר פורסמו והמחיר כבר זז חזק עליהם, המחיר בתוך טווח הפתיחה ובמגמת ירידה, ולכן אין יתרון ברור לכניסה.",
+              "evidence": [
+                "Oracle earnings beat was reported 12-14 after close; the catalyst is already priced in (gapPct 4.49,",
+                "Price 107.21 is inside the opening range (orHigh 109.42, orLow 101.58) with no breakout",
+                "Price is far below sma50 (120.47) and sma200 (149.46), a downtrend, and UBS cut its target from 250 "
+              ]
+            },
+            "strength": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 8,
+              "why": "המניה חזקה מאוד מול SPY היום, אבל היא נמצאת במגמת ירידה ברורה (28% מתחת ל-SMA200) ועדיין בתוך טווח הפתיחה, ולכן אין כאן כניסה ל-LONG.",
+              "evidence": [
+                "vsSpyPct +4.46 clearly beats SPY, but aboveSma200Pct is -28.27 (long-term downtrend)",
+                "Price 107.21 is below sma50 120.47 and sma200 149.46",
+                "Price is inside the opening range (orHigh 109.42, orLow 101.58), no breakout"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 8,
+              "why": "אין כניסה כי המחיר עדיין בתוך טווח הפתיחה (לא פרץ מעל 109.42) ועברו רק 7 נרות, פחות מהנדרש 8.",
+              "evidence": [
+                "orBreak is \"inside\" (price 107.21 between orLow 101.58 and orHigh 109.42)",
+                "barsSinceOpen is 7, below the required 8",
+                "Price is below orHigh 109.42, so no breakout has occurred"
+              ]
+            },
+            "volume": {
+              "action": "LONG",
+              "vote": false,
+              "confidence": 5,
+              "why": "נפח חריג של פי 4.3 יחד עם עלייה של 4% מהפתיחה אחרי דוחות טובים תומכים בלונג, אך המחיר עדיין בתוך טווח הפתיחה והמניה מתחת ל-SMA50 ו-SMA200, ולכן הביטחון בינוני.",
+              "evidence": [
+                "relVol 4.34 with price up 4.05% since open, volume and price agree",
+                "Gap up 4.49% held after earnings beat, price above open and VWAP 106.81",
+                "Price 107.21 above EMA20 103.22, vsSpy +4.46%"
+              ]
+            }
+          },
+          "support": 0,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
+    },
+    "RLAY": {
+      "ts": 1797346856,
+      "price": 22.54,
+      "decision": {
+        "action": "BUY",
+        "confidence": 5,
+        "entry": 22.54,
+        "stop": 21.43,
+        "target": 24.62,
+        "independent": 3,
+        "reason": "שלוש ראיות נפרדות תומכות בלונג: פריצה לשיא 52 שבועות מעל כל הממוצעים, נפח חריג פי 8 על רקע חדשות FDA ו-ASH, וחוזק יחסי מול SPY; יחס הסיכוי לסיכון הוא כ-1.9, אך המחיר עדיין בתוך טווח הפתיחה וצמוד ל-VWAP והשוק ללא מגמה, ולכן הביטחון בינוני בלבד.",
+        "agents": [
+          "momentum",
+          "strength",
+          "volume"
+        ],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 6,
+              "why": "המניה פורצת לשיא חדש על נפח חריג, מעל כל הממוצעים ו-VWAP, ולכן זו המשכיות מגמה, אם כי עדיין בתוך טווח הפתיחה ולכן הביטחון בינוני.",
+              "evidence": [
+                "Price 22.54 above SMA50 18.26 and SMA200 16.48",
+                "Gap up 9.81% and up 4.84% since open, above VWAP 22.45",
+                "Breaking out above 52-week high 21.27 on relVol 8"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 6,
+              "why": "המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל 22.92, ואין ריטסט של רמה שנשמרה, והסטופ הלוגי רחוק מול התנגדות קרובה, ולכן עדיף לחכות.",
+              "evidence": [
+                "Price 22.54 is inside the opening range 21.43-22.92 (orBreak inside), so there is no breakout yet",
+                "The break above prevHigh 20.17 came with the gap, not after a tight range, and there has been no ret",
+                "Price is 22.54 vs VWAP 22.45, with no edge over VWAP"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 7,
+              "why": "החדשות על FDA ונתוני ASH כבר תומחרו בגאפ של כ-10% ובמחיר שנע מעל השיא השנתי, ולכן אין כאן קטליזטור שטרם תומחר.",
+              "evidence": [
+                "Price already gapped up 9.81% and moved 4.84% on the day, with relVol 8, so the ASH data and FDA new",
+                "Price 22.54 is above the 52-week high of 21.27 and extended about 8% over ema20 21.04, which makes c",
+                "Price is inside the opening range (orHigh 22.92, orLow 21.43) with no breakout, and the next earning"
+              ]
+            },
+            "strength": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 6,
+              "why": "המניה מובילה בבירור על פני SPY (כ-5.25%), במגמת עלייה ברורה מעל ממוצעים נעים ובמחזור חריג, ולכן יש יתרון ללונג עם סטופ מתחת לתחתית טווח הפתיחה.",
+              "evidence": [
+                "vsSpyPct 5.25 – clearly beats SPY since the open",
+                "movePct 4.84 with relVol 8 – strong volume participation",
+                "aboveSma200Pct 36.77, price 22.54 above sma50 18.26 and sma200 16.48 – uptrend"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 8,
+              "why": "המחיר עדיין בתוך טווח הפתיחה ועברו רק 7 נרות, ולכן אין אות כניסה ל-LONG.",
+              "evidence": [
+                "orBreak is \"inside\", not \"above\"",
+                "barsSinceOpen is 7, below the required 8",
+                "price 22.54 is below orHigh 22.92"
+              ]
+            },
+            "volume": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 6,
+              "why": "נפח חריג פי 8 עם גאפ ותנועה חיובית באותו כיוון, מחיר מעל VWAP ושיא 52 שבועות, ולכן יש תמיכה בלונג, אך עדיין בתוך טווח הפתיחה ולכן הביטחון בינוני.",
+              "evidence": [
+                "relVol 8 with a 9.81% gap up on FDA path and ASH data news",
+                "Price up 4.84% since the open, so volume and price move together",
+                "Price 22.54 is above VWAP 22.45, EMA20 21.04 and the 52-week high 21.27"
+              ]
+            }
+          },
+          "support": 3,
+          "needed": 2,
+          "bear": "**Bear case: this is a chase into exhaustion.**\n\nRLAY gapped up 9.8% and now sits at 22.54, already above the prior 52-week high (21.27) and 37% over its SMA200. At 22.54 it's about 1.5 ATR above EMA20 (21.04) and 4.6 ATR above SMA50. The stock is inside the opening range (high 22.92) and has failed to break out after 7 bars, with VWAP (22.45) barely under price. Relative volume of 8x suggests news-driven spikes that often fade. The headlines are mostly old pipeline updates, and one calls it \"fully valued.\" Stop room is thin: a drop back to VWAP costs little, while gap-fill risk is large.",
+          "judge": {
+            "action": "BUY",
+            "confidence": 5,
+            "reason": "שלוש ראיות נפרדות תומכות בלונג: פריצה לשיא 52 שבועות מעל כל הממוצעים, נפח חריג פי 8 על רקע חדשות FDA ו-ASH, וחוזק יחסי מול SPY; יחס הסיכוי לסיכון הוא כ-1.9, אך המחיר עדיין בתוך טווח הפתיחה וצמוד ל-VWAP והשוק ללא מגמה, ולכן הביטחון בינוני בלבד."
+          }
+        }
+      }
     }
   },
   "dayStartEquity": 9990.9,
   "halted": false,
   "mark": {
-    "ts": 1797346245,
+    "ts": 1797346856,
     "equity": 9990.9,
     "dayPct": 0
   }
