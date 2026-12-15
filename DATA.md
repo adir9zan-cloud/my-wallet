@@ -1,19 +1,19 @@
 # Paper wallet: all data
-Updated 2026-12-15 13:00 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-15 13:31 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
 
 ## Wallet
-Value $10022.10 (+0.22% since the start) · cash $8294.40 · realized $-9.10 · 1 closed trades, 0 wins
+Value $10022.80 (+0.23% since the start) · cash $8294.40 · realized $-9.10 · 1 closed trades, 0 wins
 📈 Since the start: -0.09% (-9.1$) · SPY -5.34% · 8 trading days (0 up, 1 down)
 This week: +0% · SPY -2.85%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: +0.31% (limit -3%) · 1/8 trades · 103 AI calls
+Today: +0.32% (limit -3%) · 1/8 trades · 116 AI calls
 
 ## Open positions (1)
-- NET: 5 @ 338.8 · now 345.54 (13:00 NY) · open $31.20 +0.53R · stop 326.06 · target 365.01 · agents momentum, strength, volume
+- NET: 5 @ 338.8 · now 345.68 (13:30 NY) · open $31.90 +0.54R · stop 326.06 · target 365.01 · agents momentum, strength, volume
 
 ## Learning
 1 real closed trades · 40 agent calls graded · updated 2026-12-14
@@ -55,12 +55,31 @@ Lessons:
 - AMZN · screen score 4 (needs 5) · plan 254.05/248.19/265.78 (standard) · open
 - ORCL · agents for it 1 (needs 2) · plan 109.48/107.34/115.24 (agent) · open
 - KOD 🌐 · screen score 6 (needs 7) · plan 128.07/123.65/136.91 (standard) · open
+- BB 🔥 · screen score 6 (needs 7) · plan 11.37/10.92/12.27 (standard) · open
 - all time, screen: 66 graded, 27 would have won, 38 lost, average -0.1R
 - all time, trend: 17 graded, 3 would have won, 14 lost, average -0.24R
 - all time, agents: 9 graded, 4 would have won, 5 lost, average -0.2R
 - all time, judge: 1 graded, 0 would have won, 1 lost, average -0.41R
 
 ## Last 40 decisions (newest first)
+- 2026-12-15 ABVX 🌐 ⚡ PASS · screen 8 · midday
+  agents: momentum NONE 2, levels NONE 3, news NONE 3, strength NONE 3, breakout NONE 4, volume NONE 5
+  - momentum: המניה מתחת לממוצעים של 50 ו-200 יום במגמת ירידה ראשית, והשוק נגד לונגים, ולכן זה ריבאונד ולא המשך מגמה.
+  - levels: אין כאן פריצה טרייה או רטסט נקי של רמה, המחיר קרוב להתנגדות ב-sma50 והשוק נגד לונגים, ולכן עדיף לא להיכנס.
+  - news: אין קטליזטור חדש, המחיר כבר זינק חזק על החדשות, והשוק נגד פוזיציות לונג, לכן עדיף לא לסחור.
+  - strength: המניה חזקה מאוד מול SPY היום, אבל היא במגמת ירידה (25% מתחת ל-SMA200 ומתחת ל-SMA50) והשוק נגד לונגים, ולכן אין כניסה.
+  - breakout: הפריצה אמיתית, אבל השוק נגד לונגים, המניה מתחת ל-SMA50 ו-SMA200, ויחס סיכוי/סיכון עד ההתנגדות נמוך, ולכן אין מספיק ביטחון לכניסה.
+  - volume: הנפח והמהלך תומכים זה בזה, אך השוק נגד לונגים, המניה מתחת ל-SMA50 ו-SMA200, ויחס הסיכון/סיכוי חלש (כ-1.2), ולכן אין עסקה.
+  gate: ABVX: PASS
+- 2026-12-15 ORCL ⚡ PASS · screen 8 · midday
+  agents: momentum NONE 2, levels NONE 4, news NONE 3, strength NONE 3, breakout NONE 6, volume NONE 6
+  - momentum: המניה מתחת לממוצעים של 50 ו-200 יום והעלייה היא קפיצה חד-פעמית אחרי דוחות בשוק שמתנגד ללונג, ולכן זו לא המשכיות של מגמת עלייה.
+  - levels: המחיר כבר התרחק מהרמות (פריצת OR קטנה בלבד, רחוק מ-prevHigh), ה-sma50 מעל כהתנגדות, והשוק נגד לונגים, לכן אין כניסה נקייה עם סטופ הדוק.
+  - news: הדוח של אורקל כבר תומחר בגאפ של כמעט 8%, השוק נגד לונגים והמניה מתחת לממוצעים הארוכים, ולכן אין יתרון מספיק לכניסה.
+  - strength: המניה חזקה מ-SPY היום, אבל היא במגמת ירידה ברורה (26% מתחת ל-SMA200) והשוק נגד לונגים, ולכן אין כניסה.
+  - breakout: הפריצה מעל הטווח קיימת, אבל היא זעירה, המניה מתחת לממוצעים 50 ו-200, והשוק נגד לונגים, ולכן הביטחון לא מגיע ל-8 ועדיף לא להיכנס.
+  - volume: הנפח והמחיר מאשרים זה את זה, אבל השוק נגד לונגים, המניה מתחת לממוצעים ארוכים והכניסה מאוחרת אחרי גאפ גדול, ולכן אין מספיק ביטחון (8) לעסקה.
+  gate: ORCL: PASS
 - 2026-12-15 ABVX 🌐 ⚡ PASS · screen 8 · midday
   agents: momentum NONE 2, levels NONE 4, news NONE 3, strength NONE 3, breakout NONE 5, volume NONE 6
   - momentum: המניה מתחת לממוצעים של 50 ו-200 יום בטרנד ירידה ארוך, והחוזק היומי הוא רק קפיצה בתוך מגמה שלילית בשוק לא תומך, ולכן אין המשך מגמה ללונג.
@@ -331,31 +350,13 @@ Lessons:
   - breakout: המחיר 43.48 עדיין בתוך טווח הפתיחה ומתחת ל-orHigh של 44.7, ולכן אין פריצה ואין כניסה ללונג.
   - volume: אין נפח חריג (relVol 0.96) כך שהעלייה של 7.9% אינה נתמכת בנפח, המחיר בתוך טווח הפתיחה ומתחת לממוצעים הנעים, ולכן אין עסקה.
   gate: CRWV: PASS
-- 2026-12-14 MU 🔥 PASS · screen 9 · open · price by close -4.64% · shadow (simulated): flat -0.76R
-  agents: momentum NONE 3, levels NONE 3, news NONE 3, strength NONE 3, breakout NONE 8, volume NONE 2
-  - momentum: המחיר מתחת לממוצע 50 יום, עדיין בתוך טווח הפתיחה, בלי אישור נפח ועם דוחות בעוד ימים ספורים, לכן אין מגמה נקייה להמשך.
-  - levels: אין פריצה מאושרת או ריטסט נקי, המחיר מתחת ל-SMA50 עם נפח חלש ודוחות קרובים, ולכן עדיף לא להיכנס.
-  - news: אין קטליזטור משמעותי בכותרות, המחיר כבר עלה כ-3.7% לפני הדוחות, והוא עדיין בתוך טווח הפתיחה ללא פריצה.
-  - strength: המניה חזקה מול SPY, אבל המגמה לא ברורה (מתחת ל-SMA50, רק מעט מעל SMA200), אין פריצת טווח פתיחה, ויש דוחות בעוד שלושה ימים, לכן אין כניסה.
-  - breakout: המחיר 800.4 עדיין בתוך טווח הפתיחה ומתחת ל-803.76, ולכן אין פריצה ואין כניסה.
-  - volume: אין נפח חריג (relVol 0.98), המחיר עדיין בתוך טווח הפתיחה ומתחת ל-SMA50, ודוחות קרובים, ולכן אין סיבה להיכנס.
-  gate: MU: PASS
-- 2026-12-14 GEV PASS · screen 9 · open · price by close -2.24% · shadow (simulated): flat -0.49R
-  agents: momentum NONE 8, levels NONE 3, news NONE 3, strength NONE 7, breakout NONE 9, volume NONE 3
-  - momentum: המניה מתחת לממוצעים של 50 ו-200 יום, כלומר במגמת ירידה, והעלייה היום היא רק קפיצה ולא המשך מגמה עולה, ולכן אין כניסה.
-  - levels: אין טווח הדוק לפני הפריצה, המגמה עדיין שוב מתחת ל-sma50 ול-sma200, ואין ריטסט שנשמר, לכן עדיף לא להיכנס.
-  - news: האפגרייד של סיטי כבר גרם לגאפ ולעלייה של יותר מ-3%, והמגמה הכללית עדיין שלילית, ולכן אין יתרון ברור לכניסה כעת.
-  - strength: המניה חזקה היום ביחס ל-SPY, אבל היא נמצאת במגמת ירידה ברורה (כ-24% מתחת ל-SMA200 ומתחת ל-SMA50), ולכן אין תנאי ל-LONG.
-  - breakout: טווח הפתיחה עדיין לא הושלם ואין פריצה מאושרת מעל orHigh, ולכן אין כניסה ל-LONG.
-  - volume: הנפח היחסי נמוך (1.31) ולא חריג, המגמה הכללית שלילית מתחת ל-SMA50 ו-SMA200, ולכן אין אות כניסה ברור.
-  gate: GEV: PASS
 
 ## Last trades
 - 2026-12-15 BUY NET 5 @ 338.8 🔥 ⚡ against the market
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (15 runs)
+## Today's reports (16 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -822,4 +823,34 @@ Open: NET +31.2$ (+0.53R)
 Data: snapshot of 510 stocks OK + 72 market-wide movers · Yahoo requests this scan: 22 · newest price 13:00 NY
 
 ANT: skipped, less than a year of price history
+```
+
+### 13:31 NY · scan (scan-13:30)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 1/8
+Scan 13:31 NY 2026-12-15 (simulated, sp500)
+🔥 Hot movers: NET🌐 (volume x1.65, +4.66% from open, gap 6.02%), BB🌐 (volume x1.45, +2.43% from open, gap 4.13%), PFE (volume x3.13, -1.65% from open, gap -2.4%)
+
+Screen (midday: needs 7+): ORCL 8, ABVX🌐 8, RLAY🌐 8, PFE🔥 8, CMCSA 7, TSLA 6, KOD🌐 6, BB🔥🌐 6, AMZN 5, SYM🌐 5, SMTC🌐 5, COHR 4, MU 4, META 4, ABNB 3, WELL 2, CSGP 2
+
+ORCL: above trend (price 109.83, EMA20 109.24, VWAP 107.93)
+
+ABVX🌐: above trend (price 81.03, EMA20 80.41, VWAP 78.24)
+
+Market: AGAINST_LONG. SPY and QQQ are both below their 50- and 200-day SMAs, below VWAP and the opening range, and down on the day, and breadth is weak (only 25% of S&P 500 stocks up, median change -1.01%, 19% down more than 2% against 8% up more than 2%), so there is no strength to support new longs.
+Breadth: 25% of S&P stocks up today, 21% up since the open, median -1.01%
+
+Market veto, except strong stocks: ORCL +7.8% vs SPY, ABVX🌐 +8.16% vs SPY (judge needs 8).
+
+⚡ ORCL: PASS
+0 of 6 agents for it
+
+🌐 ⚡ ABVX: PASS
+0 of 6 agents for it
+
+🎯 Near misses: BB🔥🌐 (screen score 6 (needs 7))
+
+Open: NET +31.9$ (+0.54R)
+
+Data: snapshot of 510 stocks OK + 71 market-wide movers · Yahoo requests this scan: 21 · newest price 13:31 NY
 ```

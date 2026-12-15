@@ -15,10 +15,10 @@
         "volume"
       ],
       "buyFee": 2.5,
-      "checkedTs": 1797357655,
+      "checkedTs": 1797359459,
       "sector": "Information Technology",
-      "last": 345.54,
-      "lastTs": 1797357655,
+      "last": 345.68,
+      "lastTs": 1797359459,
       "openTs": 1797351644,
       "src": "hot",
       "votes": {
@@ -101,7 +101,7 @@
       },
       "against": true,
       "wide": true,
-      "hi": 347.2699890136719,
+      "hi": 347.7900085449219,
       "lo": 338.8
     }
   },
@@ -1980,6 +1980,19 @@
         "entry": 128.07,
         "stop": 123.65,
         "target": 136.91,
+        "plan": "standard",
+        "status": "open"
+      },
+      {
+        "date": "2026-12-15",
+        "ts": 1797359458,
+        "symbol": "BB",
+        "src": "hot",
+        "stage": "screen",
+        "check": "screen score 6 (needs 7)",
+        "entry": 11.37,
+        "stop": 10.92,
+        "target": 12.27,
         "plan": "standard",
         "status": "open"
       }
