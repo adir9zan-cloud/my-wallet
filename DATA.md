@@ -1,19 +1,19 @@
 # Paper wallet: all data
-Updated 2026-12-15 14:00 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-15 14:30 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
 
 ## Wallet
-Value $10020.05 (+0.2% since the start) · cash $8294.40 · realized $-9.10 · 1 closed trades, 0 wins
+Value $10036.30 (+0.36% since the start) · cash $8294.40 · realized $-9.10 · 1 closed trades, 0 wins
 📈 Since the start: -0.09% (-9.1$) · SPY -5.34% · 8 trading days (0 up, 1 down)
 This week: +0% · SPY -2.85%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: +0.29% (limit -3%) · 1/8 trades · 116 AI calls
+Today: +0.45% (limit -3%) · 1/8 trades · 116 AI calls
 
 ## Open positions (1)
-- NET: 5 @ 338.8 · now 345.13 (14:00 NY) · open $29.15 +0.5R · stop 326.06 · target 365.01 · agents momentum, strength, volume
+- NET: 5 @ 338.8 · now 348.38 (14:30 NY) · open $45.40 +0.75R · stop 326.06 · target 365.01 · agents momentum, strength, volume
 
 ## Learning
 1 real closed trades · 40 agent calls graded · updated 2026-12-14
@@ -62,6 +62,7 @@ Lessons:
 - all time, judge: 1 graded, 0 would have won, 1 lost, average -0.41R
 
 ## Last 40 decisions (newest first)
+- 2026-12-15 ABVX 🌐 BELOW_TREND · screen 8 · midday
 - 2026-12-15 CMCSA BELOW_TREND · screen 7 · midday
 - 2026-12-15 ABVX 🌐 ⚡ PASS · screen 8 · midday
   agents: momentum NONE 2, levels NONE 3, news NONE 3, strength NONE 3, breakout NONE 4, volume NONE 5
@@ -341,14 +342,13 @@ Lessons:
   - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל 726.59, ולכן אין כניסה ללונג.
   - volume: אין כאן סיגנל: הווליום היחסי 1.23 חלש מדי, המחיר עדיין בתוך טווח הפתיחה ובמגמת ירידה מתחת לממוצעים הארוכים.
   gate: GEV: PASS
-- 2026-12-14 COHR BELOW_TREND · screen 8 · open · price by close -5.23% · shadow (simulated): flat -0.78R
 
 ## Last trades
 - 2026-12-15 BUY NET 5 @ 338.8 🔥 ⚡ against the market
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (17 runs)
+## Today's reports (18 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -873,4 +873,29 @@ Market veto, except strong stocks: ABVX🌐 +7.83% vs SPY (judge needs 8).
 Open: NET +29.15$ (+0.5R)
 
 Data: snapshot of 510 stocks OK + 69 market-wide movers · Yahoo requests this scan: 12 · newest price 14:00 NY
+```
+
+### 14:30 NY · scan (scan-14:30)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 1/8
+Scan 14:30 NY 2026-12-15 (simulated, sp500)
+🔥 Hot movers: NET🌐 (volume x1.59, +5.47% from open, gap 6.02%), ANT🌐 (volume x1.26, +3.28% from open, gap 1.96%), BB🌐 (volume x1.34, +1.92% from open, gap 4.13%)
+
+Screen (midday: needs 7+): ORCL 8, ABVX🌐 8, RLAY🌐 8, CMCSA 7, KOD🌐 7, TSLA 6, BB🔥🌐 6, AMZN 5, SYM🌐 5, SMTC🌐 5, COHR 4, MU 4, META 4, ABNB 3, WELL 2, CSGP 2
+
+ORCL: below trend (price 108.95, EMA20 109.21, VWAP 107.83)
+
+ABVX🌐: below trend (price 79.33, EMA20 80.01, VWAP 78.47)
+
+RLAY🌐: below trend (price 22.61, EMA20 22.54, VWAP 22.62)
+
+CMCSA: below trend (price 25.81, EMA20 25.82, VWAP 26.06)
+
+No stock above trend (EMA20 and VWAP). No agents were called.
+
+Open: NET +45.4$ (+0.75R)
+
+Data: snapshot of 510 stocks OK + 71 market-wide movers · Yahoo requests this scan: 12 · newest price 14:30 NY
+
+ANT: skipped, less than a year of price history
 ```
