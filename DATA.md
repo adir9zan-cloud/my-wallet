@@ -1,19 +1,19 @@
 # Paper wallet: all data
-Updated 2026-12-15 13:31 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-15 14:00 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
 
 ## Wallet
-Value $10022.80 (+0.23% since the start) · cash $8294.40 · realized $-9.10 · 1 closed trades, 0 wins
+Value $10020.05 (+0.2% since the start) · cash $8294.40 · realized $-9.10 · 1 closed trades, 0 wins
 📈 Since the start: -0.09% (-9.1$) · SPY -5.34% · 8 trading days (0 up, 1 down)
 This week: +0% · SPY -2.85%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: +0.32% (limit -3%) · 1/8 trades · 116 AI calls
+Today: +0.29% (limit -3%) · 1/8 trades · 116 AI calls
 
 ## Open positions (1)
-- NET: 5 @ 338.8 · now 345.68 (13:30 NY) · open $31.90 +0.54R · stop 326.06 · target 365.01 · agents momentum, strength, volume
+- NET: 5 @ 338.8 · now 345.13 (14:00 NY) · open $29.15 +0.5R · stop 326.06 · target 365.01 · agents momentum, strength, volume
 
 ## Learning
 1 real closed trades · 40 agent calls graded · updated 2026-12-14
@@ -62,6 +62,7 @@ Lessons:
 - all time, judge: 1 graded, 0 would have won, 1 lost, average -0.41R
 
 ## Last 40 decisions (newest first)
+- 2026-12-15 CMCSA BELOW_TREND · screen 7 · midday
 - 2026-12-15 ABVX 🌐 ⚡ PASS · screen 8 · midday
   agents: momentum NONE 2, levels NONE 3, news NONE 3, strength NONE 3, breakout NONE 4, volume NONE 5
   - momentum: המניה מתחת לממוצעים של 50 ו-200 יום במגמת ירידה ראשית, והשוק נגד לונגים, ולכן זה ריבאונד ולא המשך מגמה.
@@ -341,22 +342,13 @@ Lessons:
   - volume: אין כאן סיגנל: הווליום היחסי 1.23 חלש מדי, המחיר עדיין בתוך טווח הפתיחה ובמגמת ירידה מתחת לממוצעים הארוכים.
   gate: GEV: PASS
 - 2026-12-14 COHR BELOW_TREND · screen 8 · open · price by close -5.23% · shadow (simulated): flat -0.78R
-- 2026-12-14 CRWV 🔥 PASS · screen 9 · open · price by close -8.59% · shadow (simulated): flat -0.96R
-  agents: momentum NONE 8, levels NONE 3, news NONE 2, strength NONE 7, breakout NONE 9, volume NONE 7
-  - momentum: המניה בטרנד ירידה ברור מתחת לממוצעים של 50 ו-200 יום, והעלייה היומית היא רק ריבאונד בתוך טווח הפתיחה ללא נפח חריג, ולכן אין המשך מגמה לונג.
-  - levels: המחיר עדיין בתוך הטווח הפותח מתחת לרמה 44.64, מתחת ל-sma50 במגמת ירידה, בלי נפח חזק, ויחס סיכוי-סיכון גרוע, ולכן אין כניסה.
-  - news: המימון של 4.3 מיליארד דולר כבר תומחר בעלייה של כמעט 8% היום, והמניה עדיין בטווח הפתיחה ומתחת לממוצעים הנעים, ולכן אין יתרון ברור.
-  - strength: המניה חזקה משמעותית מ-SPY היום, אבל היא במגמת ירידה ברורה (כ-49% מתחת ל-SMA200) ועדיין בתוך טווח הפתיחה, ולכן אין כניסה ל-LONG.
-  - breakout: המחיר 43.48 עדיין בתוך טווח הפתיחה ומתחת ל-orHigh של 44.7, ולכן אין פריצה ואין כניסה ללונג.
-  - volume: אין נפח חריג (relVol 0.96) כך שהעלייה של 7.9% אינה נתמכת בנפח, המחיר בתוך טווח הפתיחה ומתחת לממוצעים הנעים, ולכן אין עסקה.
-  gate: CRWV: PASS
 
 ## Last trades
 - 2026-12-15 BUY NET 5 @ 338.8 🔥 ⚡ against the market
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (16 runs)
+## Today's reports (17 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -853,4 +845,32 @@ Market veto, except strong stocks: ORCL +7.8% vs SPY, ABVX🌐 +8.16% vs SPY (ju
 Open: NET +31.9$ (+0.54R)
 
 Data: snapshot of 510 stocks OK + 71 market-wide movers · Yahoo requests this scan: 21 · newest price 13:31 NY
+```
+
+### 14:00 NY · scan (scan-14:00)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 1/8
+Scan 14:00 NY 2026-12-15 (simulated, sp500)
+🔥 Hot movers: NET🌐 (volume x1.58, +4.49% from open, gap 6.02%), BB🌐 (volume x1.39, +1.31% from open, gap 4.13%), DOX🌐 (volume x1.38, +3.78% from open, gap 0.37%)
+
+Screen (midday: needs 7+): ORCL 8, ABVX🌐 8, RLAY🌐 8, CMCSA 7, KOD🌐 7, TSLA 6, AMZN 5, SYM🌐 5, BB🔥🌐 5, COHR 4, MU 4, META 4, SMTC🌐 4, ABNB 3, DOX🔥🌐 3, WELL 2, CSGP 2
+
+ORCL: below trend (price 109.26, EMA20 109.26, VWAP 107.76)
+
+ABVX🌐: above trend (price 80.7, EMA20 80.52, VWAP 78.36)
+
+RLAY🌐: below trend (price 22.38, EMA20 22.51, VWAP 22.63)
+
+CMCSA: below trend (price 25.79, EMA20 25.81, VWAP 26.08)
+
+Market (view from 30 min ago): AGAINST_LONG. SPY and QQQ are both below their 50- and 200-day SMAs, below VWAP and the opening range, and down on the day, and breadth is weak (only 25% of S&P 500 stocks up, median change -1.01%, 19% down more than 2% against 8% up more than 2%), so there is no strength to support new longs.
+
+Market veto, except strong stocks: ABVX🌐 +7.83% vs SPY (judge needs 8).
+
+🌐 ⚡ ABVX: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+Open: NET +29.15$ (+0.5R)
+
+Data: snapshot of 510 stocks OK + 69 market-wide movers · Yahoo requests this scan: 12 · newest price 14:00 NY
 ```
