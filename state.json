@@ -4,21 +4,22 @@
     "premarket",
     "scan-09:40",
     "scan-09:50",
-    "scan-10:00"
+    "scan-10:00",
+    "scan-10:10"
   ],
-  "aiCalls": 28,
+  "aiCalls": 29,
   "aiLimitHits": 0,
   "market": {
-    "stance": "NEUTRAL",
-    "reason": "SPY and QQQ sit below their 200-day averages (-4.7% and -7.1%) with QQQ at a death-cross setup and relative volume low (0.88 and 0.67), but breadth is mildly positive (56% up today, median +0.13%, few big losers) and the indexes are flat near VWAP after a gap up, so longs are not ruled out but lack trend support.",
-    "ts": 1797345645,
+    "stance": "AGAINST_LONG",
+    "reason": "SPY and QQQ trade below their opening range, VWAP and EMA20 and sit 5-8% under their 200-day SMAs (with the 50-day above the 200-day on SPY but price below both), while breadth is weak (only 34% of stocks up today, 27% since open, median change -0.34%), so both index and breadth confirm weakness.",
+    "ts": 1797347453,
     "breadth": {
       "stocks": 503,
-      "upTodayPct": 56,
-      "upSinceOpenPct": 28,
-      "medianChangePct": 0.13,
-      "downMoreThan2Pct": 1,
-      "upMoreThan2Pct": 6
+      "upTodayPct": 34,
+      "upSinceOpenPct": 27,
+      "medianChangePct": -0.34,
+      "downMoreThan2Pct": 5,
+      "upMoreThan2Pct": 4
     }
   },
   "memory": {
@@ -371,7 +372,7 @@
   "dayStartEquity": 9990.9,
   "halted": false,
   "mark": {
-    "ts": 1797346856,
+    "ts": 1797347452,
     "equity": 9990.9,
     "dayPct": 0
   }

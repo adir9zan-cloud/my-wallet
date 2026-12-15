@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-15 10:00 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-15 10:10 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1
 This week: +0% · SPY -2.85%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 28 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 29 AI calls
 
 ## Open positions (0)
 none
@@ -319,7 +319,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (4 runs)
+## Today's reports (5 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -440,6 +440,38 @@ ORCL: PASS
 Data: snapshot of 510 stocks OK + 62 market-wide movers · Yahoo requests this scan: 17 · newest price 10:00 NY
 
 CBRS: skipped, less than a year of price history
+
+ANT: skipped, less than a year of price history
+```
+
+### 10:10 NY · scan (scan-10:10)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 10:10 NY 2026-12-15 (simulated, sp500)
+🔥 Hot movers: ANT🌐 (volume x3.67, +3.24% from open, gap 1.96%), WDC (volume x2.89, +3.01% from open, gap 0.6%), GME🌐 (volume x2.27, +4.1% from open, gap -0.1%)
+
+Screen: ORCL 8, TSLA 8, SYM🌐 8, RLAY🌐 8, CMCSA 7, MU 7, AMZN 7, WDC🔥 7, GME🔥🌐 7, COHR 6, META 6, ABNB 6, KOD🌐 6, ABVX🌐 6, SMTC🌐 6, WELL 4, CSGP 2
+
+ORCL: above trend (price 107.85, EMA20 104.12, VWAP 107.39)
+
+TSLA: below trend (price 374.06, EMA20 371, VWAP 375.34)
+
+SYM🌐: below trend (price 32.22, EMA20 31.83, VWAP 32.58)
+
+RLAY🌐: above trend (price 22.78, EMA20 21.39, VWAP 22.51)
+
+Market: AGAINST_LONG. SPY and QQQ trade below their opening range, VWAP and EMA20 and sit 5-8% under their 200-day SMAs (with the 50-day above the 200-day on SPY but price below both), while breadth is weak (only 34% of stocks up today, 27% since open, median change -0.34%), so both index and breadth confirm weakness.
+Breadth: 34% of S&P stocks up today, 27% up since the open, median -0.34%
+
+Market veto, except strong stocks: ORCL +5.33% vs SPY, RLAY🌐 +6.6% vs SPY (judge needs 8).
+
+⚡ ORCL: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+🌐 ⚡ RLAY: blocked, confidence 5 (market against, needs 8) (verdict from the last 30 min)
+שלוש ראיות נפרדות תומכות בלונג: פריצה לשיא 52 שבועות מעל כל הממוצעים, נפח חריג פי 8 על רקע חדשות FDA ו-ASH, וחוזק יחסי מול SPY; יחס הסיכוי לסיכון הוא כ-1.9, אך המחיר עדיין בתוך טווח הפתיחה וצמוד ל-VWAP והשוק ללא מגמה, ולכן הביטחון בינוני בלבד.
+
+Data: snapshot of 510 stocks OK + 68 market-wide movers · Yahoo requests this scan: 19 · newest price 10:10 NY
 
 ANT: skipped, less than a year of price history
 ```
