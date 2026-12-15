@@ -1,12 +1,197 @@
 {
   "date": "2026-12-15",
   "slotsDone": [
-    "premarket"
+    "premarket",
+    "scan-09:40"
   ],
-  "aiCalls": 1,
+  "aiCalls": 14,
   "aiLimitHits": 0,
-  "market": null,
-  "memory": {},
+  "market": {
+    "stance": "NEUTRAL",
+    "reason": "SPY and QQQ sit below their 200-day averages (-4.7% and -7.1%) with QQQ at a death-cross setup and relative volume low (0.88 and 0.67), but breadth is mildly positive (56% up today, median +0.13%, few big losers) and the indexes are flat near VWAP after a gap up, so longs are not ruled out but lack trend support.",
+    "ts": 1797345645,
+    "breadth": {
+      "stocks": 503,
+      "upTodayPct": 56,
+      "upSinceOpenPct": 28,
+      "medianChangePct": 0.13,
+      "downMoreThan2Pct": 1,
+      "upMoreThan2Pct": 6
+    }
+  },
+  "memory": {
+    "TSLA": {
+      "ts": 1797345645,
+      "price": 376.22,
+      "decision": {
+        "action": "PASS",
+        "reason": "0 of 6 agents for it",
+        "agents": [],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "המחיר מתחת לממוצעים של 50 ו-200 יום, אין המשכיות מהפתיחה והמומנטום חלש, ולכן אין מגמת עלייה ברורה ללונג.",
+              "evidence": [
+                "Price 376.31 is below the SMA50 (381.87) and the SMA200 (379.61), so there is no confirmed uptrend",
+                "Move since the open is only +0.16% and relVol is 0.94, so there is no momentum follow-through",
+                "The 3.63% gap up is fading: price sits above VWAP (374.08) but barely above the open (375.72)"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "אין פריצה נקייה אחרי טווח צר, המחיר מתחת לממוצעים 50 ו-200 והמחזור חלש, ולכן עדיף לא להיכנס.",
+              "evidence": [
+                "Price 376.31 is above prevHigh 370.58 after a 3.63% gap, but it is an extended gap, not a breakout f",
+                "Price is below sma50 381.87 and sma200 379.61, so overhead resistance sits just above",
+                "relVol 0.94 shows no volume confirmation, and the move since the open is only 0.16%"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "אישור הנהיגה האוטונומית באיחוד האירופי הוא קטליזטור אמיתי, אבל המחיר כבר זינק בגאפ של 3.63% ואין המשך או אישור מהנפח, ולכן אין כניסה.",
+              "evidence": [
+                "The EU assisted-driving approval is a real TSLA catalyst, but the stock gapped up 3.63% and has alre",
+                "movePct is only 0.16% since the open, so there is no clear continuation",
+                "The price of 376.31 is below sma50 (381.87) and sma200 (379.61), and relVol is 0.94 so volume is not"
+              ]
+            },
+            "strength": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 7,
+              "why": "המניה חזקה מ-SPY היום אך נמצאת מתחת ל-SMA200 ול-SMA50, ללא מגמת עלייה ברורה וללא נפח חריג, ולכן אין כניסה ל-LONG.",
+              "evidence": [
+                "vsSpyPct +1.15 beats SPY, but movePct is only 0.16%",
+                "price 376.31 is below sma200 379.61 (-0.87%) and below sma50 381.87, so no uptrend",
+                "price is above vwap 374.08 and ema20 367.16, but the gap of +3.63% has mostly faded into a flat sess"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 9,
+              "why": "טווח הפתיחה עדיין לא הושלם (רק 3 נרות) ואין פריצה מאושרת, ולכן אין עסקה.",
+              "evidence": [
+                "barsSinceOpen is 3, below the required 8, so the 30-minute opening range is not complete",
+                "orHigh, orLow and orBreak are null",
+                "No confirmed breakout above the range"
+              ]
+            },
+            "volume": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 8,
+              "why": "אין נפח חריג (relVol 0.94), המחיר כמעט לא זז מהפתיחה והוא נמצא מתחת לממוצעים הנעים הארוכים, ולכן אין סיגנל לקנייה.",
+              "evidence": [
+                "relVol 0.94 is below average, so there is no unusual volume",
+                "Gap of +3.63% but only +0.16% move since the open",
+                "Price 376.31 is below sma50 381.87 and sma200 379.61"
+              ]
+            }
+          },
+          "support": 0,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
+    },
+    "SYM": {
+      "ts": 1797345645,
+      "price": 32.91,
+      "decision": {
+        "action": "PASS",
+        "reason": "0 of 6 agents for it",
+        "agents": [],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 8,
+              "why": "המניה מתחת לממוצעים של 50 ו-200 יום וקרובה לשפל של 52 שבועות, ולכן זה ריבאונד בתוך מגמת ירידה ולא המשך מגמה עולה.",
+              "evidence": [
+                "Price 32.86 is below the 50-day SMA (37.86) and the 200-day SMA (44.84)",
+                "Price is 26.73% below the 200-day SMA and near the 52-week low of 30.33 (high 73.97)",
+                "Intraday strength only: +2.78% from the open, a 4.02% gap up, relVol 2.08, above VWAP 32.58 and EMA2"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "אין טווח הדוק או ריטסט ברור, המניה בטרנד ירידה מתחת ל-sma50 ול-sma200 והפריצה כבר מתוחה, ולכן עדיף לא להיכנס.",
+              "evidence": [
+                "Price 32.86 is above prevHigh 31.88 and open 31.97, but the gap-up move is already extended (gap 4.0",
+                "No tight range or clean retest: orHigh/orLow are null and only 3 bars since open",
+                "Price is 26.73% below sma200 and well below sma50 37.86, so the trend is down and sma50 is overhead "
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 7,
+              "why": "אין קטליסט חשוב שהמחיר עוד לא הגיב אליו: השדרוג של UBS כבר תומחר בגאפ, מכירת סופטבנק מעיקה, והמגמה עדיין יורדת.",
+              "evidence": [
+                "UBS upgrade to Neutral from Sell is a modest catalyst, and price already gapped +4.02% and moved +2.",
+                "SoftBank stake sale ($284M) is a negative overhang, offset by the insider purchase",
+                "Price 32.86 is below sma50 37.86 and sma200 44.84, a downtrend with no clean catalyst"
+              ]
+            },
+            "strength": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 7,
+              "why": "המניה מנצחת את SPY היום, אבל היא במגמת ירידה ברורה (26.7% מתחת ל-SMA200), ולכן אין כאן תנאי לונג.",
+              "evidence": [
+                "vsSpyPct +3.77 beats SPY clearly, but the stock is 26.73% below SMA200",
+                "Price 32.86 is below SMA50 (37.86) and SMA200 (44.84), so this is a downtrend",
+                "Today's move is a gap-up bounce near the 52-week low (30.33) amid SoftBank stake-sale news"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 9,
+              "why": "טווח הפתיחה עדיין לא הושלם ואין פריצה מאושרת, ולכן אין כניסה ל-LONG.",
+              "evidence": [
+                "orBreak is null and orHigh/orLow are null",
+                "barsSinceOpen is 3, below the required 8, so the opening range is not complete",
+                "Price 32.86 is below sma50 37.86 and sma200 44.84"
+              ]
+            },
+            "volume": {
+              "action": "LONG",
+              "vote": false,
+              "confidence": 5,
+              "why": "הנפח היחסי גבוה והמחיר עולה באותו כיוון מעל VWAP והגאפ, אבל המגמה הכללית שלילית ולכן הביטחון בינוני בלבד.",
+              "evidence": [
+                "relVol 2.08 with the price up 2.78% since the open, so volume and price agree",
+                "Gap of +4.02% held and extended; price 32.86 is above VWAP 32.58, the open 31.97 and prevHigh 31.88",
+                "vsSpy +3.77%, insider buying and a UBS upgrade; the SoftBank sale looks already priced in"
+              ]
+            }
+          },
+          "support": 0,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
+    }
+  },
   "dayStartEquity": 9990.9,
-  "halted": false
+  "halted": false,
+  "mark": {
+    "ts": 1797345645,
+    "equity": 9990.9,
+    "dayPct": 0
+  }
 }

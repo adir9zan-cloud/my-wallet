@@ -1662,6 +1662,19 @@
         "result": "flat",
         "r": -0.09,
         "at": 1797281447
+      },
+      {
+        "date": "2026-12-15",
+        "ts": 1797345637,
+        "symbol": "WELL",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 257.28,
+        "stop": 253.55,
+        "target": 264.73,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {
