@@ -15,10 +15,10 @@
         "volume"
       ],
       "buyFee": 2.5,
-      "checkedTs": 1797354051,
+      "checkedTs": 1797355844,
       "sector": "Information Technology",
-      "last": 342.85,
-      "lastTs": 1797354051,
+      "last": 341.98,
+      "lastTs": 1797355844,
       "openTs": 1797351644,
       "src": "hot",
       "votes": {
@@ -101,7 +101,7 @@
       },
       "against": true,
       "wide": true,
-      "hi": 343.46661376953125,
+      "hi": 344.1099853515625,
       "lo": 338.8
     }
   },
@@ -1968,6 +1968,19 @@
         "stop": 107.34,
         "target": 115.24,
         "plan": "agent",
+        "status": "open"
+      },
+      {
+        "date": "2026-12-15",
+        "ts": 1797355847,
+        "symbol": "KOD",
+        "src": "global",
+        "stage": "screen",
+        "check": "screen score 6 (needs 7)",
+        "entry": 128.07,
+        "stop": 123.65,
+        "target": 136.91,
+        "plan": "standard",
         "status": "open"
       }
     ],
