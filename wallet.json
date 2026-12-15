@@ -1,110 +1,6 @@
 {
-  "cash": 8294.4,
-  "positions": {
-    "NET": {
-      "qty": 5,
-      "entry": 338.8,
-      "stop": 326.06,
-      "initStop": 326.06,
-      "jid": "2026-12-15~NET~tq3hej",
-      "target": 365.01,
-      "date": "2026-12-15",
-      "agents": [
-        "momentum",
-        "strength",
-        "volume"
-      ],
-      "buyFee": 2.5,
-      "checkedTs": 1797366653,
-      "sector": "Information Technology",
-      "last": 342.79,
-      "lastTs": 1797366655,
-      "openTs": 1797351644,
-      "src": "hot",
-      "votes": {
-        "agents": {
-          "momentum": {
-            "action": "LONG",
-            "vote": true,
-            "confidence": 8,
-            "why": "המניה במגמת עלייה ברורה מעל ממוצעי 50 ו-200, פורצת מעל טווח הפתיחה ו-VWAP בנפח גבוה וחזקה משמעותית מהשוק, ולכן המשך מגמה ארוך הוא סביר.",
-            "evidence": [
-              "Price 338.66 is above the 50-day (315.13) and 200-day (267.53) averages",
-              "Price is above VWAP 326.06 and EMA20 330.46, and has broken above the opening range high 331.86",
-              "Price is above prior day high 335.59 on relative volume 2.38"
-            ]
-          },
-          "levels": {
-            "action": "NONE",
-            "vote": false,
-            "confidence": 4,
-            "why": "אין טווח הדוק לפני הפריצה והמסחר נגד השוק, ולכן אין ביטחון מספיק לעסקה. עדיף לחכות לריטסט של 335.59 שמחזיק.",
-            "evidence": [
-              "Price 338.66 is above prevHigh 335.59, but it got there on a 6.02% gap, not after a tight range",
-              "It is not a retest of a level that held; price is only about 3 points above the level, with vwap 326",
-              "The market is against new longs, so a trade needs confidence 8; this setup does not reach that"
-            ]
-          },
-          "news": {
-            "action": "NONE",
-            "vote": false,
-            "confidence": 4,
-            "why": "העסקה של 8.6 מיליארד דולר היא קטליזטור אמיתי, אבל המחיר כבר קפץ בכ-6% בפער ועלה עוד, והשוק נגד לונגים, ולכן אין יתרון ברור כעת.",
-            "evidence": [
-              "The $8.6B AI compute deal is a real catalyst, but the price already gapped 6.02% and is up 2.53% sin",
-              "The market is against new longs, which requires judge confidence 8; this setup does not reach that",
-              "The price is 338.66, above the VWAP of 326.06 and the opening-range high of 331.86, but it is extend"
-            ]
-          },
-          "strength": {
-            "action": "LONG",
-            "vote": true,
-            "confidence": 8,
-            "why": "המניה חזקה בבירור מול SPY (+3.3%), במגמת עלייה ברורה מעל ממוצע 200, עם פריצה מעל VWAP וטווח הפתיחה, נפח גבוה וקטליסטור אמיתי, ולכן LONG למרות השוק החלש.",
-            "evidence": [
-              "vsSpyPct +3.31%: clearly beats SPY since the open",
-              "Price 338.66 is 26.6% above SMA200 (267.53) and above SMA50 (315.13)",
-              "Price is above VWAP 326.06 and EMA20 330.46, with an opening-range breakout above 331.86"
-            ]
-          },
-          "breakout": {
-            "action": "NONE",
-            "vote": false,
-            "confidence": 6,
-            "why": "הפריצה תקפה והקטליזטור חזק, אבל המחיר כבר רחוק מעל נקודת הפריצה וה-VWAP והשוק נגד לונגים, ולכן הביטחון נמוך מ-8 ואין כניסה.",
-            "evidence": [
-              "orBreak is above and barsSinceOpen is 23, so the basic long conditions are met",
-              "Price 338.66 is 6.80 above orHigh 331.86, so the entry is already extended and the stop at 331.86 is",
-              "Price is 12.60 above VWAP 326.06"
-            ]
-          },
-          "volume": {
-            "action": "LONG",
-            "vote": true,
-            "confidence": 8,
-            "why": "יש נפח חריג עם תנועה באותו כיוון, פריצה מעל טווח הפתיחה וה-VWAP וקטליזטור חזק, ולכן זה עומד בסף המחמיר למרות שהשוק חלש.",
-            "evidence": [
-              "relVol 2.38 with price up 2.53% since the open, so volume confirms the move",
-              "Gap of +6.02% on the $8.6B AI deal, and price held above the gap area",
-              "Price 338.66 is above the opening-range high 331.86 and prevHigh 335.59"
-            ]
-          }
-        },
-        "support": 3,
-        "needed": 2,
-        "bear": "**Bear case: the news is already priced in, and the entry is a chase.**\n\nNET gapped 6% on the $8.6B deal headline and is now at 338.66, above the prior high (335.59) and 8.5% above the 50-day SMA. That is roughly 1 ATR (26) of extension in a single session. The price sits 12.6% below the 52-week high of 389, so supply overhead is plausible.\n\nRelative volume is only 2.38 against a 6% gap, and the +2.5% move since the open gives a thin edge. The market is against longs, and the setup requires confidence 8. Gap-fills toward VWAP (326) are the likelier path, putting the stop distance at about 12 p",
-        "judge": {
-          "action": "BUY",
-          "confidence": 8,
-          "reason": "אף שכל שלושת הקולות נשענים על אותן עובדות, יש חמש ראיות נפרדות (מגמה מעל ממוצעי 50 ו-200, פריצת טווח הפתיחה וה-VWAP והשיא הקודם, נפח יחסי 2.38, חוזק של 3.3% מול SPY חלש וקטליזטור אמיתי של עסקה בהיקף 8.6 מיליארד דולר), המניה ירדה בבוקר לאזור 313 וחזרה מעל רמת הפתיחה בלי לסגור את הפער, ויחס הסיכון לסיכוי הוא כ-2.1 ולא מתחת ל-1 כפי שטוען הדוב, ולכן העסקה עומדת בסף המחמיר של 8 למרות השוק החלש."
-        }
-      },
-      "against": true,
-      "wide": true,
-      "hi": 349.760009765625,
-      "lo": 338.8
-    }
-  },
+  "cash": 10002.85,
+  "positions": {},
   "pending": {},
   "log": [
     {
@@ -331,6 +227,33 @@
       },
       "against": true,
       "wide": true
+    },
+    {
+      "date": "2026-12-15",
+      "type": "sell",
+      "symbol": "NET",
+      "qty": 5,
+      "price": 342.19,
+      "fee": 2.5,
+      "pnl": 11.95,
+      "why": "close",
+      "agents": [
+        "momentum",
+        "strength",
+        "volume"
+      ],
+      "exit": "close",
+      "entry": 338.8,
+      "initStop": 326.06,
+      "target": 365.01,
+      "r": 0.27,
+      "ts": 1797367840,
+      "openTs": 1797351644,
+      "heldMin": 270,
+      "src": "hot",
+      "jid": "2026-12-15~NET~tq3hej",
+      "against": true,
+      "wide": true
     }
   ],
   "equityLog": [
@@ -373,6 +296,11 @@
       "date": "2026-12-14",
       "equity": 9990.9,
       "spy": 699.82
+    },
+    {
+      "date": "2026-12-15",
+      "equity": 10002.85,
+      "spy": 691.04
     }
   ],
   "proposals": {},
@@ -1877,7 +1805,10 @@
         "stop": 253.55,
         "target": 264.73,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "stop",
+        "r": -1,
+        "at": 1797352500
       },
       {
         "date": "2026-12-15",
@@ -1890,7 +1821,10 @@
         "stop": 360.66,
         "target": 403.53,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": -0.58,
+        "at": 1797367840
       },
       {
         "date": "2026-12-15",
@@ -1903,7 +1837,10 @@
         "stop": 179.31,
         "target": 191.86,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": -0.75,
+        "at": 1797367841
       },
       {
         "date": "2026-12-15",
@@ -1916,7 +1853,10 @@
         "stop": 21.82,
         "target": 24.16,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": 0.36,
+        "at": 1797367840
       },
       {
         "date": "2026-12-15",
@@ -1929,7 +1869,10 @@
         "stop": 234.39,
         "target": 284.92,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": 0.08,
+        "at": 1797367842
       },
       {
         "date": "2026-12-15",
@@ -1942,7 +1885,10 @@
         "stop": 648.3,
         "target": 708.58,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": -0.33,
+        "at": 1797367842
       },
       {
         "date": "2026-12-15",
@@ -1955,7 +1901,10 @@
         "stop": 248.19,
         "target": 265.78,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": -0.42,
+        "at": 1797367842
       },
       {
         "date": "2026-12-15",
@@ -1968,7 +1917,10 @@
         "stop": 107.34,
         "target": 115.24,
         "plan": "agent",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": -0.36,
+        "at": 1797367842
       },
       {
         "date": "2026-12-15",
@@ -1981,7 +1933,10 @@
         "stop": 123.65,
         "target": 136.91,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "stop",
+        "r": -1,
+        "at": 1797365700
       },
       {
         "date": "2026-12-15",
@@ -1994,7 +1949,10 @@
         "stop": 10.92,
         "target": 12.27,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": -0.4,
+        "at": 1797367840
       },
       {
         "date": "2026-12-15",
@@ -2007,7 +1965,10 @@
         "stop": 716.87,
         "target": 855.05,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": -0.24,
+        "at": 1797367842
       },
       {
         "date": "2026-12-15",
@@ -2020,7 +1981,10 @@
         "stop": 103.24,
         "target": 123.16,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": -0.23,
+        "at": 1797367840
       },
       {
         "date": "2026-12-15",
@@ -2033,27 +1997,30 @@
         "stop": 76.17,
         "target": 86.28,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": -0.34,
+        "at": 1797367832
       }
     ],
     "totals": {
       "screen": {
-        "n": 66,
-        "won": 27,
-        "lost": 38,
-        "sumR": -6.66
+        "n": 75,
+        "won": 28,
+        "lost": 46,
+        "sumR": -10.95
       },
       "trend": {
-        "n": 17,
-        "won": 3,
-        "lost": 14,
-        "sumR": -4.14
+        "n": 20,
+        "won": 4,
+        "lost": 16,
+        "sumR": -4.7
       },
       "agents": {
-        "n": 9,
+        "n": 10,
         "won": 4,
-        "lost": 5,
-        "sumR": -1.78
+        "lost": 6,
+        "sumR": -2.14
       },
       "judge": {
         "n": 1,
