@@ -1,19 +1,19 @@
 # Paper wallet: all data
-Updated 2026-12-15 11:00 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-15 11:20 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
 
 ## Wallet
-Value $9990.90 (-0.09% since the start) · cash $9990.90 · realized $-9.10 · 1 closed trades, 0 wins
+Value $9988.40 (-0.12% since the start) · cash $8294.40 · realized $-9.10 · 1 closed trades, 0 wins
 📈 Since the start: -0.09% (-9.1$) · SPY -5.34% · 8 trading days (0 up, 1 down)
 This week: +0% · SPY -2.85%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 56 AI calls
+Today: +0% (limit -3%) · 1/8 trades · 71 AI calls
 
-## Open positions (0)
-none
+## Open positions (1)
+- NET: 5 @ 338.8 · now 338.8 (11:20 NY) · open $-2.50 +0R · stop 326.06 · target 365.01 · agents momentum, strength, volume
 
 ## Learning
 1 real closed trades · 40 agent calls graded · updated 2026-12-14
@@ -59,6 +59,24 @@ Lessons:
 - all time, judge: 1 graded, 0 would have won, 1 lost, average -0.41R
 
 ## Last 40 decisions (newest first)
+- 2026-12-15 ORCL ⚡ PASS · screen 8 · late-morning
+  agents: momentum NONE 2, levels NONE 4, news NONE 3, strength NONE 4, breakout NONE 0, volume NONE 5
+  - momentum: המניה מתחת לממוצעים של 50 ו-200 יום, כלומר במגמת ירידה, והעלייה היא רק גאפ אחרי דוחות בזמן שהשוק נגד לונגים, ולכן אין כאן המשך מגמה.
+  - levels: אין כאן פריצה נקייה או ריטסט מובהק, המחיר בתוך טווח הפתיחה מתחת ל-SMA50, והשוק נגד לונגים, לכן עדיף לא להיכנס.
+  - news: הרווח כבר מתומחר בתנועה של יותר מ-5%, המניה עדיין בטווח הפתיחה ומתחת לממוצעים, והשוק נגד לונגים, ולכן אין כאן יתרון ברור.
+  - strength: המניה חזקה מאוד מול SPY, אבל היא במגמת ירידה ברורה (27% מתחת ל-SMA200), השוק נגד לונגים ואין פריצת טווח פתיחה, ולכן לא עומדת בתנאי האפטרנד הנדרש.
+  - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל orHigh, והשוק נגד לונגים, ולכן אין עסקה.
+  - volume: הווליום והתנועה מסכימים אחרי דוח, אבל המחיר עדיין בתוך טווח הפתיחה, מתחת לממוצעים הארוכים והשוק נגד לונגים, ולכן אין ביטחון 8 הנדרש.
+  gate: ORCL: PASS
+- 2026-12-15 NET 🔥 ⚡ TRADE · judge BUY 8 · screen 9 · late-morning
+  agents: momentum LONG 8, levels NONE 4, news NONE 4, strength LONG 8, breakout NONE 6, volume LONG 8
+  - momentum: המניה במגמת עלייה ברורה מעל ממוצעי 50 ו-200, פורצת מעל טווח הפתיחה ו-VWAP בנפח גבוה וחזקה משמעותית מהשוק, ולכן המשך מגמה ארוך הוא סביר.
+  - levels: אין טווח הדוק לפני הפריצה והמסחר נגד השוק, ולכן אין ביטחון מספיק לעסקה. עדיף לחכות לריטסט של 335.59 שמחזיק.
+  - news: העסקה של 8.6 מיליארד דולר היא קטליזטור אמיתי, אבל המחיר כבר קפץ בכ-6% בפער ועלה עוד, והשוק נגד לונגים, ולכן אין יתרון ברור כעת.
+  - strength: המניה חזקה בבירור מול SPY (+3.3%), במגמת עלייה ברורה מעל ממוצע 200, עם פריצה מעל VWAP וטווח הפתיחה, נפח גבוה וקטליסטור אמיתי, ולכן LONG למרות השוק החלש.
+  - breakout: הפריצה תקפה והקטליזטור חזק, אבל המחיר כבר רחוק מעל נקודת הפריצה וה-VWAP והשוק נגד לונגים, ולכן הביטחון נמוך מ-8 ואין כניסה.
+  - volume: יש נפח חריג עם תנועה באותו כיוון, פריצה מעל טווח הפתיחה וה-VWAP וקטליזטור חזק, ולכן זה עומד בסף המחמיר למרות שהשוק חלש.
+  judge: אף שכל שלושת הקולות נשענים על אותן עובדות, יש חמש ראיות נפרדות (מגמה מעל ממוצעי 50 ו-200, פריצת טווח הפתיחה וה-VWAP והשיא הקודם, נפח יחסי 2.38, חוזק של 3.3% מול SPY חלש וקטליזטור אמיתי של עסקה בהיקף 8.6 מיליארד דולר), המניה ירדה בבוקר לאזור 313 וחזרה מעל רמת הפתיחה בלי לסגור את הפער, ויחס הסיכון לסיכוי הוא כ-2.1 ולא מתחת ל-1 כפי שטוען הדוב, ולכן העסקה עומדת בסף המחמיר של 8 למרות השוק החלש.
 - 2026-12-15 ABVX 🌐 ⚡ PASS · screen 8 · open
   agents: momentum NONE 2, levels NONE 4, news NONE 2, strength NONE 4, breakout NONE 6, volume NONE 5
   - momentum: המניה מתחת לממוצעים של 50 ו-200 יום ובמגמת ירידה, ולכן העלייה היום היא רק קפיצה ולא המשך מגמה, ובנוסף השוק נגד קניות.
@@ -314,14 +332,13 @@ Lessons:
   - volume: הנפח גבוה פי 2.55 והמחיר עלה 6% מהפתיחה מעל טווח הפתיחה ו-VWAP, כך שהנפח מאשר את התנועה, אבל המחיר מתחת ל-SMA200 ולכן הביטחון בינוני.
   judge: שני הקולות נשענים על אותן עובדות (פריצת טווח הפתיחה, נפח גבוה וכותרת Citi), ולכן יש רק כ-3 ראיות נפרדות; המהלך היומי כבר גדול מ-ATR, המחיר רחוק כ-10 נקודות מעל VWAP, ה-SMA200 קרוב מעל כהתנגדות, והשוק בתיקון בתוך מגמת ירידה, כך שיחס הסיכוי לסיכון עם סטופ סביר הוא כ-1.6 בלבד, והסטופ ההדוק ב-345 נמצא בתוך הרעש.
   gate: AVGO: PASS
-- 2026-12-11 LUV BELOW_TREND · screen 7 · midday · price by close -0.27% · shadow (simulated): flat -0.09R
-- 2026-12-11 UAL BELOW_TREND · screen 7 · midday · price by close -0.14% · shadow (simulated): flat -0.04R
 
 ## Last trades
+- 2026-12-15 BUY NET 5 @ 338.8 🔥 ⚡ against the market
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (10 runs)
+## Today's reports (11 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -631,4 +648,39 @@ Market veto, except strong stocks: ORCL +5.18% vs SPY, ABVX🌐 +4.87% vs SPY (j
 Data: snapshot of 510 stocks OK + 70 market-wide movers · Yahoo requests this scan: 15 · newest price 11:00 NY
 
 ANT: skipped, less than a year of price history
+```
+
+### 11:20 NY · scan (scan-11:20)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 1/8
+Scan 11:20 NY 2026-12-15 (simulated, sp500)
+🔥 Hot movers: NET🌐 (volume x2.42, +2.52% from open, gap 6.02%), ANT🌐 (volume x2.24, +3.18% from open, gap 1.96%), WDC (volume x2.03, +3.51% from open, gap 0.6%)
+
+Screen: NET🔥🌐 9, ORCL 8, TSLA 8, KOD🌐 8, ABVX🌐 8, RLAY🌐 8, CMCSA 7, WDC🔥 7, MU 6, SYM🌐 6, AMZN 5, SMTC🌐 5, COHR 4, ABNB 4, META 3, WELL 2, CSGP 2
+
+NET🔥🌐: above trend (price 338.63, EMA20 330.46, VWAP 326.06)
+
+ORCL: above trend (price 108.54, EMA20 106.96, VWAP 107.11)
+
+Market: AGAINST_LONG. SPY is below its opening range, VWAP, and EMA20, sits 5.4% under a falling 200-day SMA (50-day also above the 200-day price), and breadth is weak with only 28% of S&P stocks up and a median change of -0.67%, so the market does not support new longs.
+Breadth: 28% of S&P stocks up today, 24% up since the open, median -0.67%
+
+Market veto, except strong stocks: NET🔥🌐 +3.3% vs SPY, ORCL +6.12% vs SPY (judge needs 8).
+
+🔥🌐 ⚡ BOUGHT 5 NET at 338.8, fee 2.5
+אף שכל שלושת הקולות נשענים על אותן עובדות, יש חמש ראיות נפרדות (מגמה מעל ממוצעי 50 ו-200, פריצת טווח הפתיחה וה-VWAP והשיא הקודם, נפח יחסי 2.38, חוזק של 3.3% מול SPY חלש וקטליזטור אמיתי של עסקה בהיקף 8.6 מיליארד דולר), המניה ירדה בבוקר לאזור 313 וחזרה מעל רמת הפתיחה בלי לסגור את הפער, ויחס הסיכון לסיכוי הוא כ-2.1 ולא מתחת ל-1 כפי שטוען הדוב, ולכן העסקה עומדת בסף המחמיר של 8 למרות השוק החלש.
+
+⚡ ORCL: PASS
+0 of 6 agents for it
+
+Open: NET -2.5$ (+0R)
+
+Data: snapshot of 510 stocks OK + 69 market-wide movers · Yahoo requests this scan: 19 · newest price 11:20 NY
+
+ANT: skipped, less than a year of price history
+---
+🟢 AUTO order placed
+🔥🌐 ⚡ BOUGHT 5 NET at 338.8, fee 2.5
+Stop 326.06 · Target 365.01
+Why: אף שכל שלושת הקולות נשענים על אותן עובדות, יש חמש ראיות נפרדות (מגמה מעל ממוצעי 50 ו-200, פריצת טווח הפתיחה וה-VWAP והשיא הקודם, נפח יחסי 2.38, חוזק של 3.3% מול SPY חלש וקטליזטור אמיתי של עסקה בהיקף 8.6 מיליארד דולר), המניה ירדה בבוקר לאזור 313 וחזרה מעל רמת הפתיחה בלי לסגור את הפער, ויחס הסיכון לסיכוי הוא כ-2.1 ולא מתחת ל-1 כפי שטוען הדוב, ולכן העסקה עומדת בסף המחמיר של 8 למרות השוק החלש.
 ```
