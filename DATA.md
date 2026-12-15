@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-15 09:40 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-15 09:50 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -53,6 +53,7 @@ Lessons:
 - all time, judge: 1 graded, 0 would have won, 1 lost, average -0.41R
 
 ## Last 40 decisions (newest first)
+- 2026-12-15 ORCL BELOW_TREND · screen 9 · open
 - 2026-12-15 SYM 🌐 PASS · screen 8 · open
   agents: momentum NONE 8, levels NONE 3, news NONE 7, strength NONE 7, breakout NONE 9, volume LONG 5
   - momentum: המניה מתחת לממוצעים של 50 ו-200 יום וקרובה לשפל של 52 שבועות, ולכן זה ריבאונד בתוך מגמת ירידה ולא המשך מגמה עולה.
@@ -322,22 +323,12 @@ Lessons:
   judge: פריצת טווח פתיחה מעל VWAP ו-SMA50 עם נפח חריג וזרז ענפי של ירידת נפט נותנת יחס סיכוי/סיכון של כ-2.9, אך ארבעת הקולות נשענים על אותן עובדות, המחיר כבר מתוח, השוק הרחב פגוע והזרז עלול להתהפך, ולכן הביטחון בינוני.
   gate: LUV: blocked, confidence 5
 - 2026-12-11 RCL BELOW_TREND · screen 9 · open · price by close -1.66% · shadow (simulated): stop -1R
-- 2026-12-11 UAL BLOCKED · judge BUY 5 · screen 8 · open · price by close -0.36% · shadow (simulated): flat -0.12R
-  agents: momentum NONE 3, levels LONG 6, news NONE 7, strength LONG 6, breakout LONG 6, volume LONG 6
-  - momentum: המניה בפריצה מרווחת אחרי גאפ שנגרם מחדשות על נפט, אבל המגמה הארוכה עדיין לא ברורה והממוצע ל-50 יום מתחת ל-200, ולכן אין המשך מגמה נקי.
-  - levels: פריצה מעל טווח הפתיחה ומעל הרמות הקודמות בנפח גבוה, והסטופ ממוקם מתחת לרמה שנפרצה, אך המחיר כבר מעט מתוח.
-  - news: הקטליזטור, ירידת מחירי הנפט, כבר תומחר בעלייה של יותר מ-5% בפער ובמהלך היום, ולכן אין יתרון בכניסה כעת.
-  - strength: המניה מובילה בבירור מעל SPY, נמצאת מעל ה-SMA200 ופרצה את טווח הפתיחה בנפח גבוה, לכן LONG.
-  - breakout: הפריצה מעל טווח הפתיחה מאושרת עם נפח גבוה ומעל VWAP, אך המחיר כבר מורחב מעל הפריצה ולכן הביטחון בינוני.
-  - volume: הנפח החריג מלווה בתנועת מחיר חזקה מעל פריצת טווח הפתיחה ו-VWAP, ולכן יש תמיכה בלונג, אבל המניה כבר מורחבת אחרי גאפ ותנועה גדולה, ולכן הביטחון בינוני.
-  judge: שלושה דברים תומכים בלונג: פריצה של טווח הפתיחה מעל VWAP, נפח חריג פי 3 שמלווה את התנועה, וקטליזטור ענפי של ירידה בנפט עם חוזק ברור מול SPY, אבל המניה כבר מתוחה בכ-ATR מעל VWAP, השוק הרחב בטרנד יורד והקטליזטור הגאופוליטי עלול להתהפך, ולכן הביטחון בינוני והסטופ מתחת ל-VWAP.
-  gate: UAL: blocked, confidence 5
 
 ## Last trades
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (2 runs)
+## Today's reports (3 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -396,4 +387,35 @@ TSLA: PASS
 Data: snapshot of 510 stocks OK + 67 market-wide movers · Yahoo requests this scan: 42 · newest price 09:40 NY
 
 CBRS: skipped, less than a year of price history
+```
+
+### 09:50 NY · scan (scan-09:50)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 09:50 NY 2026-12-15 (simulated, sp500)
+🔥 Hot movers: CBRS🌐 (volume x3.51, +2.67% from open, gap 1.79%), LFTO🌐 (volume x3.37, +3.59% from open, gap 0.14%), ARM🌐 (volume x2.23, +3.3% from open, gap 1.52%)
+
+Screen: ORCL 9, TSLA 8, KOD🌐 8, SYM🌐 8, RLAY🌐 8, ARM🔥🌐 8, COHR 7, CMCSA 7, MU 7, META 7, SMTC🌐 7, AMZN 6, ABVX🌐 6, ABNB 5, WELL 3, CSGP 2
+
+ORCL: below trend (price 106.35, EMA20 102.39, VWAP 107.44)
+
+TSLA: above trend (price 375.97, EMA20 368.93, VWAP 375.21)
+
+KOD🌐: below trend (price 125.26, EMA20 121.52, VWAP 127.31)
+
+SYM🌐: above trend (price 32.7, EMA20 31.61, VWAP 32.61)
+
+Market (view from 10 min ago): NEUTRAL. SPY and QQQ sit below their 200-day averages (-4.7% and -7.1%) with QQQ at a death-cross setup and relative volume low (0.88 and 0.67), but breadth is mildly positive (56% up today, median +0.13%, few big losers) and the indexes are flat near VWAP after a gap up, so longs are not ruled out but lack trend support.
+
+TSLA: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+🌐 SYM: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+Data: snapshot of 510 stocks OK + 64 market-wide movers · Yahoo requests this scan: 14 · newest price 09:50 NY
+
+CBRS: skipped, less than a year of price history
+
+LFTO: skipped, less than a year of price history
 ```
