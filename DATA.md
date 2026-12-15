@@ -1,19 +1,19 @@
 # Paper wallet: all data
-Updated 2026-12-15 15:00 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-15 15:30 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
 
 ## Wallet
-Value $10035.30 (+0.35% since the start) · cash $8294.40 · realized $-9.10 · 1 closed trades, 0 wins
+Value $10008.35 (+0.08% since the start) · cash $8294.40 · realized $-9.10 · 1 closed trades, 0 wins
 📈 Since the start: -0.09% (-9.1$) · SPY -5.34% · 8 trading days (0 up, 1 down)
 This week: +0% · SPY -2.85%
 Max drawdown: -0.09% (to 2026-12-04) · best day +0$ (2026-12-03) · worst day -9.1$ (2026-12-04)
 Streak: 1 losses in a row · longest: 0 wins, 1 losses
-Today: +0.44% (limit -3%) · 1/8 trades · 129 AI calls
+Today: +0.17% (limit -3%) · 1/8 trades · 129 AI calls
 
 ## Open positions (1)
-- NET: 5 @ 338.8 · now 348.18 (15:00 NY) · open $44.40 +0.74R · stop 326.06 · target 365.01 · agents momentum, strength, volume
+- NET: 5 @ 338.8 · now 342.79 (15:30 NY) · open $17.45 +0.31R · stop 326.06 · target 365.01 · agents momentum, strength, volume
 
 ## Learning
 1 real closed trades · 40 agent calls graded · updated 2026-12-14
@@ -350,7 +350,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (20 runs)
+## Today's reports (21 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -966,4 +966,15 @@ Open: NET +44.4$ (+0.74R)
 Data: snapshot of 510 stocks OK + 73 market-wide movers · Yahoo requests this scan: 13 · newest price 15:00 NY
 
 ANT: skipped, less than a year of price history
+```
+
+### 15:30 NY · manage (manage)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 1/8
+Management 15:30 NY 2026-12-15 (exits and stops only, no new positions)
+Holding: NET. No exits, no stop changes.
+
+Open: NET +17.45$ (+0.31R)
+
+Data: snapshot of 2 stocks OK · Yahoo requests: 4
 ```
