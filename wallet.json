@@ -2040,6 +2040,19 @@
         "target": 46.29,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-16",
+        "ts": 1797433246,
+        "symbol": "SMTC",
+        "src": "global",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 113.02,
+        "stop": 106.95,
+        "target": 125.17,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {

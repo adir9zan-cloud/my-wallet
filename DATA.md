@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-16 09:50 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-16 10:00 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -51,6 +51,7 @@ Lessons:
 - ETN · screen score 4 (needs 5) · plan 312.23/302.59/331.51 (standard) · open
 - AMD · screen score 4 (needs 5) · plan 438.22/415.76/483.15 (standard) · open
 - STM 🌐 · below trend by 0.21% · plan 43.44/42.02/46.29 (standard) · open
+- SMTC 🌐 · screen score 4 (needs 5) · plan 113.02/106.95/125.17 (standard) · open
 - all time, screen: 75 graded, 28 would have won, 46 lost, average -0.15R
 - all time, trend: 20 graded, 4 would have won, 16 lost, average -0.23R
 - all time, agents: 10 graded, 4 would have won, 6 lost, average -0.21R
@@ -299,7 +300,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (3 runs)
+## Today's reports (4 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -369,6 +370,31 @@ ETN: below trend (price 306.67, EMA20 308.36, VWAP 311.44)
 No stock above trend (EMA20 and VWAP). No agents were called.
 
 Data: snapshot of 509 stocks OK + 57 market-wide movers · Yahoo requests this scan: 29 · newest price 09:50 NY
+
+FRVO: skipped, less than a year of price history
+```
+
+### 10:00 NY · scan (scan-10:00)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 10:00 NY 2026-12-16 (simulated, sp500)
+🔥 Hot movers: FRVO🌐 (volume x6.32, +5.21% from open, gap 9.56%), ALKS🌐 (volume x13.3, +2.75% from open, gap 14.25%), TRMB (volume x4.19, +2.26% from open, gap 3.06%)
+
+Screen: AMD 9, APP 8, CAT 8, ETN 8, BE 8, ONTO🌐 8, ALKS🔥🌐 8, TRMB🔥 8, FLEX🌐 7, CLS🌐 7, CIEN 6, KLAC 6, STM🌐 6, SMTC🌐 4
+
+AMD: below trend (price 433.09, EMA20 428.47, VWAP 438.73)
+
+APP: below trend (price 448.88, EMA20 441.85, VWAP 454.07)
+
+CAT: below trend (price 544.86, EMA20 538.15, VWAP 547.45)
+
+ETN: below trend (price 307.65, EMA20 308.18, VWAP 309.92)
+
+No stock above trend (EMA20 and VWAP). No agents were called.
+
+🎯 Near misses: SMTC🌐 (screen score 4 (needs 5))
+
+Data: snapshot of 509 stocks OK + 57 market-wide movers · Yahoo requests this scan: 12 · newest price 10:00 NY
 
 FRVO: skipped, less than a year of price history
 ```
