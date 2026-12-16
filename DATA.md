@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-16 10:20 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-16 10:30 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -307,7 +307,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (6 runs)
+## Today's reports (7 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -453,6 +453,35 @@ Market veto, except strong stocks: ALKS🔥🌐 +3.64% vs SPY (judge needs 8).
 0 of 6 agents for it
 
 Data: snapshot of 509 stocks OK + 56 market-wide movers · Yahoo requests this scan: 18 · newest price 10:20 NY
+
+FRVO: skipped, less than a year of price history
+```
+
+### 10:30 NY · scan (scan-10:30)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 10:30 NY 2026-12-16 (simulated, sp500)
+🔥 Hot movers: ALKS🌐 (volume x9.25, +4.25% from open, gap 14.25%), FRVO🌐 (volume x4.47, +5.65% from open, gap 9.56%), TRMB (volume x3.83, +5.06% from open, gap 3.06%)
+
+Screen: CAT 8, ALKS🔥🌐 8, TRMB🔥 8, APP 7, ETN 7, BE 7, AMD 7, FLEX🌐 7, ONTO🌐 7, STM🌐 6, CLS🌐 6, CIEN 5, KLAC 5, SMTC🌐 5
+
+CAT: below trend (price 545.21, EMA20 541.82, VWAP 547.2)
+
+ALKS🔥🌐: above trend (price 63.59, EMA20 60.53, VWAP 62.67)
+
+TRMB🔥: above trend (price 55.87, EMA20 54.38, VWAP 54.93)
+
+Market (view from 10 min ago): AGAINST_LONG. SPY and QQQ both trade below their 200-day SMAs (-5.8% and -7.3%) and SPY is below its 50-day, after a roughly 9% monthly drop, and breadth is weak (only 38% of S&P stocks up today, median change -0.27%, more stocks down than up by 2%), so the small gap-up bounce on modest volume lacks broad support.
+
+Market veto, except strong stocks: ALKS🔥🌐 +4.42% vs SPY, TRMB🔥 +5.23% vs SPY (judge needs 8).
+
+🔥🌐 ⚡ ALKS: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+🔥 ⚡ TRMB: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+Data: snapshot of 509 stocks OK + 60 market-wide movers · Yahoo requests this scan: 10 · newest price 10:30 NY
 
 FRVO: skipped, less than a year of price history
 ```
