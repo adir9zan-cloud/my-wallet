@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-16 10:10 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-16 10:20 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $10002.85 (+0.03% since the start) · cash $10002.85 · realized $2.85 · 
 This week: +0.12% · SPY -4.63%
 Max drawdown: -0.09% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 8 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 15 AI calls
 
 ## Open positions (0)
 none
@@ -58,6 +58,14 @@ Lessons:
 - all time, judge: 1 graded, 0 would have won, 1 lost, average -0.41R
 
 ## Last 40 decisions (newest first)
+- 2026-12-16 ALKS 🔥 ⚡ PASS · screen 8 · open
+  agents: momentum NONE 6, levels NONE 4, news NONE 3, strength failed, breakout NONE 0, volume NONE 4
+  - momentum: המגמה חזקה, אבל המחיר עדיין בתוך טווח הפתיחה, רחוק ומתוח מהממוצעים, והשוק נגד לונגים, ולכן אין אישור להמשך מגמה בביטחון 8.
+  - levels: המניה קפצה בגאפ גדול, נמצאת בתוך טווח הפתיחה ללא פריצה או ריטסט ברור, והשוק נגד לונגים, ולכן אין כניסה בטוחה.
+  - news: הקטליזטור (תוצאות ניסוי חיוביות) כבר תומחר בגאפ של 14% ועוד 3.7% מאז הפתיחה, המחיר בתוך טווח הפתיחה והשוק נגד לונגים, ולכן אין כניסה.
+  - breakout: המחיר נמצא בתוך טווח הפתיחה ולא פרץ מעל 64.44, ולכן אין תנאי כניסה ללונג.
+  - volume: הנפח גבוה מאוד והגאפ חזק, אבל המחיר עדיין בתוך טווח הפתיחה, השוק נגד לונגים, והדרישה לביטחון 8 לא מתקיימת, ולכן אין עסקה.
+  gate: ALKS: PASS
 - 2026-12-16 TRMB 🔥 ⚡ PASS · screen 8 · open
   agents: momentum NONE 2, levels NONE 4, news NONE 3, strength NONE 3, breakout NONE 6, volume NONE 6
   - momentum: המניה מתחת לממוצעים של 50 ו-200 יום, והעלייה היא פער חדשותי ולא המשך מגמה, והשוק נגד פוזיציות לונג, ולכן אין עסקה.
@@ -292,7 +300,6 @@ Lessons:
   - breakout: הפריצה תקינה טכנית, אבל השוק נגד לונגים, המניה מתחת ל-SMA50 ול-SMA200 והיעד קרוב להתנגדות, ולכן הביטחון נמוך מ-8 ואין כניסה.
   - volume: הנפח החריג והמומנטום חיוביים, אבל השוק נגד לונגים, המניה מתחת לממוצעים הנעים ב-50 וב-200 ואין קטליזטור ברור, ולכן הביטחון נמוך מהסף הנדרש של 8.
   gate: ACAD: PASS
-- 2026-12-14 PRM 🌐 BELOW_TREND · screen 8 · midday · price by close -1.33% · shadow (simulated): flat -0.37R
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -300,7 +307,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (5 runs)
+## Today's reports (6 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -419,6 +426,33 @@ Market veto, except strong stocks: TRMB🔥 +4.16% vs SPY (judge needs 8).
 0 of 6 agents for it
 
 Data: snapshot of 509 stocks OK + 56 market-wide movers · Yahoo requests this scan: 13 · newest price 10:10 NY
+
+FRVO: skipped, less than a year of price history
+```
+
+### 10:20 NY · scan (scan-10:20)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 10:20 NY 2026-12-16 (simulated, sp500)
+🔥 Hot movers: ALKS🌐 (volume x10.03, +3.74% from open, gap 14.25%), FRVO🌐 (volume x5.06, +6.46% from open, gap 9.56%), TRMB (volume x3.67, +4.7% from open, gap 3.06%)
+
+Screen: CAT 8, FLEX🌐 8, ALKS🔥🌐 8, TRMB🔥 8, APP 7, ETN 7, AMD 7, BE 6, STM🌐 6, ONTO🌐 6, CLS🌐 6, CIEN 5, KLAC 5, SMTC🌐 5
+
+CAT: above trend (price 548.44, EMA20 541.25, VWAP 547.24)
+
+FLEX🌐: below trend (price 79.84, EMA20 78.54, VWAP 81.1)
+
+ALKS🔥🌐: above trend (price 63.28, EMA20 59.78, VWAP 62.57)
+
+Market: AGAINST_LONG. SPY and QQQ both trade below their 200-day SMAs (-5.8% and -7.3%) and SPY is below its 50-day, after a roughly 9% monthly drop, and breadth is weak (only 38% of S&P stocks up today, median change -0.27%, more stocks down than up by 2%), so the small gap-up bounce on modest volume lacks broad support.
+Breadth: 38% of S&P stocks up today, 56% up since the open, median -0.27%
+
+Market veto, except strong stocks: ALKS🔥🌐 +3.64% vs SPY (judge needs 8).
+
+🔥🌐 ⚡ ALKS: PASS
+0 of 6 agents for it
+
+Data: snapshot of 509 stocks OK + 56 market-wide movers · Yahoo requests this scan: 18 · newest price 10:20 NY
 
 FRVO: skipped, less than a year of price history
 ```

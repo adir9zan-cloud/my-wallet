@@ -5,15 +5,23 @@
     "scan-09:40",
     "scan-09:50",
     "scan-10:00",
-    "scan-10:10"
+    "scan-10:10",
+    "scan-10:20"
   ],
-  "aiCalls": 8,
+  "aiCalls": 15,
   "aiLimitHits": 0,
   "market": {
     "stance": "AGAINST_LONG",
-    "reason": "Both SPY and QQQ trade well below their 200-day SMAs (-5.9% and -7.5%), QQQ has a death cross (50-day below 200-day), SPY's 50-day is above its 200-day only by a wide gap while price sits far below both, relative volume is light on SPY (0.89), and intraday action is flat and sitting at VWAP after a gap-up that is fading, so the trend backdrop does not favor new longs.",
-    "ts": 1797432065,
-    "breadth": null
+    "reason": "SPY and QQQ both trade below their 200-day SMAs (-5.8% and -7.3%) and SPY is below its 50-day, after a roughly 9% monthly drop, and breadth is weak (only 38% of S&P stocks up today, median change -0.27%, more stocks down than up by 2%), so the small gap-up bounce on modest volume lacks broad support.",
+    "ts": 1797434451,
+    "breadth": {
+      "stocks": 503,
+      "upTodayPct": 38,
+      "upSinceOpenPct": 56,
+      "medianChangePct": -0.27,
+      "downMoreThan2Pct": 7,
+      "upMoreThan2Pct": 12
+    }
   },
   "memory": {
     "TRMB": {
@@ -98,12 +106,87 @@
           "judge": null
         }
       }
+    },
+    "ALKS": {
+      "ts": 1797434451,
+      "price": 63.28,
+      "decision": {
+        "action": "PASS",
+        "reason": "0 of 6 agents for it",
+        "agents": [],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 6,
+              "why": "המגמה חזקה, אבל המחיר עדיין בתוך טווח הפתיחה, רחוק ומתוח מהממוצעים, והשוק נגד לונגים, ולכן אין אישור להמשך מגמה בביטחון 8.",
+              "evidence": [
+                "Price 63.28 is above SMA50 46.45 and SMA200 42.93, with a new 52-week high above 55.67",
+                "Gap of 14.25% on relVol 11.04, and up 3.74% since the open (vsSpy +3.64%)",
+                "Price is still inside the opening range (60.5-64.44), only 0.71 above VWAP 62.57"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 4,
+              "why": "המניה קפצה בגאפ גדול, נמצאת בתוך טווח הפתיחה ללא פריצה או ריטסט ברור, והשוק נגד לונגים, ולכן אין כניסה בטוחה.",
+              "evidence": [
+                "Gap +14.25% above prevHigh 54.58; price 63.28 is already extended (~4 ATR above prevHigh)",
+                "Price inside opening range (orHigh 64.44, orLow 60.5), no breakout",
+                "Market is against longs; strict bar of 8 confidence not met"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "הקטליזטור (תוצאות ניסוי חיוביות) כבר תומחר בגאפ של 14% ועוד 3.7% מאז הפתיחה, המחיר בתוך טווח הפתיחה והשוק נגד לונגים, ולכן אין כניסה.",
+              "evidence": [
+                "The catalyst (positive sleep disorder trial) already moved the price: gap +14.25% and a further +3.7",
+                "Price 63.28 is inside the opening range (60.5-64.44) with no breakout, and it sits only slightly abo",
+                "The market is against new longs, which requires confidence 8, and the setup does not reach it"
+              ]
+            },
+            "strength": {
+              "failed": true
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 0,
+              "why": "המחיר נמצא בתוך טווח הפתיחה ולא פרץ מעל 64.44, ולכן אין תנאי כניסה ללונג.",
+              "evidence": [
+                "orBreak is inside: price 63.28 is below orHigh 64.44",
+                "barsSinceOpen is 11, but there is no breakout above the range",
+                "The market is against new longs and requires confidence 8"
+              ]
+            },
+            "volume": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 4,
+              "why": "הנפח גבוה מאוד והגאפ חזק, אבל המחיר עדיין בתוך טווח הפתיחה, השוק נגד לונגים, והדרישה לביטחון 8 לא מתקיימת, ולכן אין עסקה.",
+              "evidence": [
+                "relVol 11.04 with a 14.25% gap up on catalyst news (trial results)",
+                "Move since open only +3.74%, price inside opening range (orHigh 64.44, orLow 60.5)",
+                "Price 63.28 is just above VWAP 62.57, so there is no strong break"
+              ]
+            }
+          },
+          "support": 0,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
     }
   },
   "dayStartEquity": 10002.85,
   "halted": false,
   "mark": {
-    "ts": 1797433855,
+    "ts": 1797434452,
     "equity": 10002.85,
     "dayPct": 0
   },
