@@ -15,21 +15,22 @@
     "scan-11:40",
     "scan-12:00",
     "scan-12:30",
-    "scan-13:00"
+    "scan-13:00",
+    "scan-13:30"
   ],
-  "aiCalls": 79,
+  "aiCalls": 88,
   "aiLimitHits": 0,
   "market": {
     "stance": "NEUTRAL",
-    "reason": "Breadth is healthy (61% of stocks up, median +0.4%, 70% up since open) and SPY is above its VWAP and has broken above its opening range, but both indexes remain 6-8% below their 200-day averages in a downtrend (a death cross on QQQ) and SPY volume is light, so only selective longs are supported.",
-    "ts": 1797444066,
+    "reason": "Breadth is healthy (60% of stocks up, 69% up since open, 15% up >2% vs 5% down >2%) and SPY is above its opening range and VWAP, but both indexes sit below falling 200-day averages (SPY -5.7%, QQQ -7.6%) with a QQQ death cross and QQQ stuck inside its opening range, so the broader trend is weak and longs deserve selectivity rather than full support.",
+    "ts": 1797445870,
     "breadth": {
       "stocks": 503,
-      "upTodayPct": 61,
-      "upSinceOpenPct": 70,
-      "medianChangePct": 0.4,
+      "upTodayPct": 60,
+      "upSinceOpenPct": 69,
+      "medianChangePct": 0.32,
       "downMoreThan2Pct": 5,
-      "upMoreThan2Pct": 16
+      "upMoreThan2Pct": 15
     }
   },
   "memory": {
@@ -129,16 +130,16 @@
       }
     },
     "ALKS": {
-      "ts": 1797444066,
-      "price": 66.36,
+      "ts": 1797445870,
+      "price": 65.83,
       "decision": {
         "action": "BUY",
-        "confidence": 5,
-        "entry": 66.36,
-        "stop": 64.4,
-        "target": 70.3,
+        "confidence": 6,
+        "entry": 65.83,
+        "stop": 63.8,
+        "target": 69.89,
         "independent": 3,
-        "reason": "קטליזטור אמיתי (תוצאות ניסוי חיוביות) עם נפח חריג, פריצה לשיא שנתי חדש ומבנה תוך-יומי שמחזיק מעל טווח הפתיחה ו-VWAP מצדיקים לונג סלקטיבי עם סטופ מתחת ל-64.44 ויחס סיכוי-סיכון של כ-2, אך הביטחון מוגבל כי התנועה מתוחה (כ-4 ATR), השוק הכללי במגמת ירידה, וכל ארבעת הקולות נשענים בעיקר על אותו אירוע חדשותי.",
+        "reason": "זרז פונדמנטלי אמיתי (תוצאות ניסוי חיוביות) עם נפח חריג, פריצה מעל טווח הפתיחה ומעל VWAP ומגמה ארוכה חזקה מעל שיא 52 שבועות. כל הקולות נשענים בעיקר על אותה ידיעה ואותו גאפ, ולכן יש רק כ-3 ראיות עצמאיות. המחיר צמוד ל-EMA20 והשוק הרחב חלש, ולכן הביטחון מתון, עם סטופ מתחת ל-VWAP ויחס סיכון-סיכוי של 1:2.",
         "agents": [
           "momentum",
           "strength",
@@ -151,76 +152,76 @@
               "action": "LONG",
               "vote": true,
               "confidence": 6,
-              "why": "המניה פורצת לשיא חדש מעל כל הממוצעים עם נפח חריג וכוח יחסי חזק, ולכן זו המשכיות מגמה, אך הסטופ הדוק מתחת ל-VWAP כי המחיר מתוח.",
+              "why": "המניה פרצה לשיאים חדשים מעל ממוצעי 50 ו-200 עם נפח חריג וחוזק מאז הפתיחה, ולכן זו המשכיות מגמה מובהקת, אם כי אחרי גאפ גדול הסיכון מוגבר.",
               "evidence": [
-                "Price 66.36 is above the SMA50 (46.45) and SMA200 (42.93)",
-                "Price is above the 52-week high (55.67), so this is a new-high breakout",
-                "Gap up of 14.25% with a further 8.78% move since the open"
+                "Price 65.83 is above the 50-day (46.45) and 200-day (42.93) averages, and above the 52-week high of ",
+                "Gapped up 14.25% and has kept rising since the open (+7.92%)",
+                "Relative volume is 7.41, which shows institutional demand"
               ]
             },
             "levels": {
               "action": "NONE",
               "vote": false,
               "confidence": 3,
-              "why": "המחיר כבר רחוק מעל גבול הטווח העליון (64.44) אחרי גאפ גדול, אין טווח צפוף ואין ריטסט שנשמר, ולכן הכניסה מתוחה והסיכון/סיכוי לא נקי.",
+              "why": "המחיר כבר פרץ ורחוק מהרמות הנקיות, אין טווח הדוק או ריטסט, ולכן כניסה עכשיו היא רדיפה אחרי הגאפ עם סטופ לא טבעי.",
               "evidence": [
-                "Price 66.36 is already 1.92 above the opening-range high of 64.44, so this is not a fresh breakout",
-                "The opening range of 60.5 to 64.44 is about 2 ATR wide, not a tight range",
-                "The gap to 61 is far above prevHigh 54.58 and sma50 46.45, so those levels are irrelevant for a stop"
+                "Price 65.83 is only 1.39 above orHigh 64.44, so the opening-range breakout has already happened and ",
+                "No tight range and no retest of a level that held: prevHigh 54.58 and sma50 46.45 are far below, and",
+                "Strong catalyst and relVol 7.41, but gap of 14.25% is extended and price is right at ema20 75 (65.75"
               ]
             },
             "news": {
               "action": "NONE",
               "vote": false,
               "confidence": 7,
-              "why": "החדשות החיוביות על תרופת השינה כבר תומחרו בגאפ של 14% ובעלייה של כמעט 9% נוספים, ולכן אין יתרון בכניסה מאוחרת.",
+              "why": "הקטליזטור אמיתי (נתוני ניסוי חיוביים), אבל המחיר כבר קפץ יותר מ-14% בפער ועוד כ-8% ביום, ולכן התנועה כבר מתומחרת ואין כניסה טובה.",
               "evidence": [
-                "The catalyst is positive sleep-disorder trial data, but the price already gapped up 14.25% and is up",
-                "Price is 66.36, well above the 52-week high of 55.67, and 7.45x relative volume shows the move is al",
-                "Price is about 4.7 ATR above sma50 and 54.57% above sma200, so the entry is extended"
+                "Positive sleep-disorder trial data is a real catalyst, but price already gapped 14.25% and moved 7.9",
+                "relVol 7.41 and price 65.83 is far above prevHigh 54.58, so the move is already priced in",
+                "Price is extended: above the opening range high of 64.44 and well above sma50 46.45, and vsSpy is +7"
               ]
             },
             "strength": {
               "action": "LONG",
               "vote": true,
               "confidence": 7,
-              "why": "המניה מכה את SPY בבירור, במגמת עלייה, עם פריצה מעל טווח הפתיחה ונפח גבוה בעקבות חדשות חיוביות.",
+              "why": "המניה מנצחת בבירור את SPY, בטרנד עולה חזק ופרצה מעל טווח הפתיחה בנפח גבוה, ולכן LONG.",
               "evidence": [
-                "vsSpyPct 8.59 clearly beats SPY",
-                "movePct 8.78 with relVol 7.45",
-                "aboveSma200Pct 54.57, price above sma50 46.45 and sma200 42.93"
+                "vsSpyPct 7.74 – clearly beats SPY",
+                "movePct 7.92 since open, price 65.83 above VWAP 64.14",
+                "aboveSma200Pct 53.34, SMA50 46.45 > SMA200 42.93"
               ]
             },
             "breakout": {
               "action": "LONG",
               "vote": true,
               "confidence": 6,
-              "why": "המחיר פרץ מעל טווח הפתיחה (64.44) אחרי 44 נרות, עם נפח חריג וחדשות חיוביות, והסטופ הדוק מתחת לפריצה ואינו רחב מהטווח.",
+              "why": "המחיר פרץ מעל טווח הפתיחה אחרי שהטווח הושלם, עם נפח חריג, מעל VWAP וחדשות חיוביות, והסטופ הדוק מתחת ל-orHigh.",
               "evidence": [
-                "orBreak is above: price 66.36 vs orHigh 64.44",
-                "barsSinceOpen 44, so the opening range is complete (at least 8 bars)",
-                "Price is above VWAP 63.97 and EMA20 65.55"
+                "orBreak is above: price 65.83 vs orHigh 64.44",
+                "barsSinceOpen 49, so the opening range is complete",
+                "Price is above VWAP 64.14 and EMA20 65.75"
               ]
             },
             "volume": {
               "action": "LONG",
               "vote": true,
               "confidence": 7,
-              "why": "נפח חריג גבוה מאוד יחד עם גאפ ותנועה חזקה באותו כיוון ופריצה מעל טווח הפתיחה תומכים בלונג, כשהסטופ מתחת ל-VWAP.",
+              "why": "נפח יחסי גבוה מאוד (7.41) יחד עם המשך עלייה מעל פתיחה, VWAP וטווח הפתיחה, בעקבות חדשות חיוביות – תמיכה בעסקת לונג.",
               "evidence": [
-                "relVol 7.45 with a 14.25% gap up on positive trial news",
-                "Price 66.36 is up 8.78% since the open and above the opening range high of 64.44",
-                "Price is above VWAP 63.97 and EMA20 65.55, well above SMA50 and SMA200"
+                "relVol 7.41 with price up 7.92% since open",
+                "Gap +14.25% on positive trial news, held and extended",
+                "Price 65.83 above opening range high 64.44 and above VWAP 64.14"
               ]
             }
           },
           "support": 4,
           "needed": 2,
-          "bear": "**Bear case: the entry is chasing an exhausted gap.**\n\nALKS is at 66.36 after a 14% gap, 7.45x relative volume, and a close to 9% move, which is about 4x ATR. It sits 54% above its 200-day SMA and well beyond the prior 52-week high of 55.67, so there is no overhead reference. News-driven gaps like this often fade.\n\nPrice is only about 1.9 above VWAP (63.97) and 0.8 above EMA20 (65.55), so a pullback to those levels costs roughly 1 ATR or more. The stop has to sit below the opening range, which is far from entry, so risk/reward is poor.",
+          "bear": "Bear case: the move is already spent, and entry sits at the top of it.\n\nALKS gapped up 14% on news and has run to 65.83, well above the 52-week high of 55.67 and about 53% over the SMA200. Price is only 0.08 above EMA20 (65.75), so momentum is flat, and it's 1.7 over VWAP, which leaves little room. Relative volume is 7.41, which suggests a blow-off or exhaustion. The opening range high was 64.44, so the breakout has already been paid for. A pullback to VWAP is about 0.8 ATR of downside, while the gap fill target sits far below. A late long chases a crowded headline.",
           "judge": {
             "action": "BUY",
-            "confidence": 5,
-            "reason": "קטליזטור אמיתי (תוצאות ניסוי חיוביות) עם נפח חריג, פריצה לשיא שנתי חדש ומבנה תוך-יומי שמחזיק מעל טווח הפתיחה ו-VWAP מצדיקים לונג סלקטיבי עם סטופ מתחת ל-64.44 ויחס סיכוי-סיכון של כ-2, אך הביטחון מוגבל כי התנועה מתוחה (כ-4 ATR), השוק הכללי במגמת ירידה, וכל ארבעת הקולות נשענים בעיקר על אותו אירוע חדשותי."
+            "confidence": 6,
+            "reason": "זרז פונדמנטלי אמיתי (תוצאות ניסוי חיוביות) עם נפח חריג, פריצה מעל טווח הפתיחה ומעל VWAP ומגמה ארוכה חזקה מעל שיא 52 שבועות. כל הקולות נשענים בעיקר על אותה ידיעה ואותו גאפ, ולכן יש רק כ-3 ראיות עצמאיות. המחיר צמוד ל-EMA20 והשוק הרחב חלש, ולכן הביטחון מתון, עם סטופ מתחת ל-VWAP ויחס סיכון-סיכוי של 1:2."
           }
         }
       }
@@ -229,7 +230,7 @@
   "dayStartEquity": 10002.85,
   "halted": false,
   "mark": {
-    "ts": 1797444065,
+    "ts": 1797445870,
     "equity": 10002.85,
     "dayPct": 0
   },
