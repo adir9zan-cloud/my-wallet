@@ -4,9 +4,10 @@
     "premarket",
     "scan-09:40",
     "scan-09:50",
-    "scan-10:00"
+    "scan-10:00",
+    "scan-10:10"
   ],
-  "aiCalls": 2,
+  "aiCalls": 8,
   "aiLimitHits": 0,
   "market": {
     "stance": "AGAINST_LONG",
@@ -14,11 +15,95 @@
     "ts": 1797432065,
     "breadth": null
   },
-  "memory": {},
+  "memory": {
+    "TRMB": {
+      "ts": 1797433856,
+      "price": 55.37,
+      "decision": {
+        "action": "PASS",
+        "reason": "0 of 6 agents for it",
+        "agents": [],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "המניה מתחת לממוצעים של 50 ו-200 יום, והעלייה היא פער חדשותי ולא המשך מגמה, והשוק נגד פוזיציות לונג, ולכן אין עסקה.",
+              "evidence": [
+                "Price 55.37 is below SMA50 57.56 and SMA200 58.78 (-5.8% vs SMA200), so no established uptrend",
+                "Today's move is a gap-up on news (asset sale/buyback), not trend continuation",
+                "Price 55.37 is above VWAP 54.5 and the opening range high 55.21, but the market is against new longs"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 4,
+              "why": "אין כניסה: המניה כבר מתוחה אחרי גאפ, מתחת ל-sma50 ול-sma200, והשוק נגד לונגים, ולכן הסיכוי/סיכון לא מספיק טוב.",
+              "evidence": [
+                "Price 55.37 broke above prevHigh 53.51 and orHigh 55.21, but it is extended after a 3.06% gap and is",
+                "Price is below sma50 57.56 and sma200 58.78, so overhead resistance is close",
+                "Market is against longs today, which requires confidence 8, and the setup does not reach it"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "הקטליזטור משמעותי אבל המחיר כבר זז חזק (גאפ 3% ועלייה של 4%), השוק נגד לונגים והמניה מתחת לממוצעים, ולכן אין כניסה.",
+              "evidence": [
+                "The $2.2B sale and $1.7B buyback are a major catalyst, but the price has already moved: gap +3.06%, ",
+                "The price is below sma50 (57.56) and sma200 (58.78), and the market is against new longs",
+                "The next earnings report is 2027-02-09, so it is no near-term catalyst"
+              ]
+            },
+            "strength": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "המניה מנצחת את השוק היום בגלל חדשות, אבל היא מתחת לממוצעים של 50 ו-200 יום והשוק נגד לונגים, ולכן אין מגמת עלייה ברורה ולא נכנסים.",
+              "evidence": [
+                "vsSpyPct +4.16 beats SPY, but aboveSma200Pct is -5.8 (below the 200-day average)",
+                "Price 55.37 is below sma50 57.56 and sma200 58.78, so the trend is down",
+                "Market is against longs today, which requires judge confidence 8"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 6,
+              "why": "הפריצה תקפה והנפח חזק, אבל השוק נגד לונגים, המחיר מתחת לממוצעים ארוכי הטווח והכניסה צמודה מדי לסטופ, ולכן אין ביטחון 8 הנדרש.",
+              "evidence": [
+                "orBreak is above (55.37 vs orHigh 55.21) and barsSinceOpen is 9, so the setup is technically valid",
+                "relVol is 5.76 and the stock beats SPY by 4.16%, backed by a $2.2B sale and a $1.7B buyback",
+                "The market is against new longs, so confidence 8 is required, and this setup does not reach it"
+              ]
+            },
+            "volume": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 6,
+              "why": "הנפח והמחיר תומכים זה בזה והחדשות חיוביות, אבל השוק נגד לונגים, המחיר מתוח וכבר רחוק מהפתיחה, ומתחת לממוצעים 50 ו-200 יש התנגדות, ולכן הביטחון נמוך מ-8.",
+              "evidence": [
+                "relVol 5.76 with a gap of 3.06% and a move of 4.12% since the open, so volume confirms price",
+                "Price is above the opening range high (55.21), above VWAP (54.5) and above EMA20 (53.66)",
+                "Beats SPY by 4.16%, but the market is against new longs and the bar is confidence 8"
+              ]
+            }
+          },
+          "support": 0,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
+    }
+  },
   "dayStartEquity": 10002.85,
   "halted": false,
   "mark": {
-    "ts": 1797433258,
+    "ts": 1797433855,
     "equity": 10002.85,
     "dayPct": 0
   },

@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-16 10:00 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-16 10:10 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $10002.85 (+0.03% since the start) · cash $10002.85 · realized $2.85 · 
 This week: +0.12% · SPY -4.63%
 Max drawdown: -0.09% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 2 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 8 AI calls
 
 ## Open positions (0)
 none
@@ -58,6 +58,15 @@ Lessons:
 - all time, judge: 1 graded, 0 would have won, 1 lost, average -0.41R
 
 ## Last 40 decisions (newest first)
+- 2026-12-16 TRMB 🔥 ⚡ PASS · screen 8 · open
+  agents: momentum NONE 2, levels NONE 4, news NONE 3, strength NONE 3, breakout NONE 6, volume NONE 6
+  - momentum: המניה מתחת לממוצעים של 50 ו-200 יום, והעלייה היא פער חדשותי ולא המשך מגמה, והשוק נגד פוזיציות לונג, ולכן אין עסקה.
+  - levels: אין כניסה: המניה כבר מתוחה אחרי גאפ, מתחת ל-sma50 ול-sma200, והשוק נגד לונגים, ולכן הסיכוי/סיכון לא מספיק טוב.
+  - news: הקטליזטור משמעותי אבל המחיר כבר זז חזק (גאפ 3% ועלייה של 4%), השוק נגד לונגים והמניה מתחת לממוצעים, ולכן אין כניסה.
+  - strength: המניה מנצחת את השוק היום בגלל חדשות, אבל היא מתחת לממוצעים של 50 ו-200 יום והשוק נגד לונגים, ולכן אין מגמת עלייה ברורה ולא נכנסים.
+  - breakout: הפריצה תקפה והנפח חזק, אבל השוק נגד לונגים, המחיר מתחת לממוצעים ארוכי הטווח והכניסה צמודה מדי לסטופ, ולכן אין ביטחון 8 הנדרש.
+  - volume: הנפח והמחיר תומכים זה בזה והחדשות חיוביות, אבל השוק נגד לונגים, המחיר מתוח וכבר רחוק מהפתיחה, ומתחת לממוצעים 50 ו-200 יש התנגדות, ולכן הביטחון נמוך מ-8.
+  gate: TRMB: PASS
 - 2026-12-16 ETN BELOW_TREND · screen 8 · open
 - 2026-12-16 CAT BELOW_TREND · screen 8 · open
 - 2026-12-16 APP BELOW_TREND · screen 8 · open
@@ -284,15 +293,6 @@ Lessons:
   - volume: הנפח החריג והמומנטום חיוביים, אבל השוק נגד לונגים, המניה מתחת לממוצעים הנעים ב-50 וב-200 ואין קטליזטור ברור, ולכן הביטחון נמוך מהסף הנדרש של 8.
   gate: ACAD: PASS
 - 2026-12-14 PRM 🌐 BELOW_TREND · screen 8 · midday · price by close -1.33% · shadow (simulated): flat -0.37R
-- 2026-12-14 PRM 🌐 ⚡ PASS · screen 8 · midday · price by close -3.52% · shadow (simulated): stop -1R
-  agents: momentum NONE 4, levels NONE 3, news NONE 3, strength NONE 5, breakout LONG 8, volume NONE 5
-  - momentum: המניה קפצה בגלל צירוף למדד ולא מגמת עלייה מבוססת, השוק נגד לונגים, והביטחון נמוך מהרף הנדרש של 8.
-  - levels: הפריצה כבר התרחשה והמחיר מתוח, בלי טווח הדוק או ריטסט, והעלייה נובעת מצירוף למדד בשוק שמתנגד ללונגים, ולכן אין כניסה נקייה עם סטOP קרוב.
-  - news: הקטליסט של הצטרפות למדד S&P SmallCap 600 כבר מתומחר בעליית מחיר חדה, והשוק נגד לונגים, ולכן אין יתרון מספיק לכניסה.
-  - strength: המניה חזקה מאוד מול SPY ובמגמת עלייה, אבל העלייה נובעת מחדשות צירוף למדד חד-פעמיות, היא כבר מתוחה והשוק נגד לונגים, ולכן אין ביטחון מספיק לכניסה.
-  - breakout: פריצה מעל טווח הפתיחה עם נפח חריג, חוזק יחסי חזק ומעל VWAP, והסיכון קטן מהטווח, למרות שהשוק חלש.
-  - volume: הנפח והמחיר תומכים זה בזה, אבל הזינוק נובע מצירוף למדד (ביקוש חד-פעמי שנוטה להתפוגג), המחיר מתוח ליד VWAP, והשוק נגד לונגים, ולכן אין ביטחון 8 הנדרש.
-  gate: PRM: PASS
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -300,7 +300,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (4 runs)
+## Today's reports (5 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -395,6 +395,30 @@ No stock above trend (EMA20 and VWAP). No agents were called.
 🎯 Near misses: SMTC🌐 (screen score 4 (needs 5))
 
 Data: snapshot of 509 stocks OK + 57 market-wide movers · Yahoo requests this scan: 12 · newest price 10:00 NY
+
+FRVO: skipped, less than a year of price history
+```
+
+### 10:10 NY · scan (scan-10:10)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 10:10 NY 2026-12-16 (simulated, sp500)
+🔥 Hot movers: FRVO🌐 (volume x5.3, +6.56% from open, gap 9.56%), TRMB (volume x3.72, +4.12% from open, gap 3.06%), CRWV🌐 (volume x3.33, +4.02% from open, gap 5.94%)
+
+Screen: CAT 8, TRMB🔥 8, ETN 7, BE 7, AMD 7, FLEX🌐 7, CRWV🔥🌐 7, APP 6, KLAC 6, STM🌐 6, ONTO🌐 6, CLS🌐 6, CIEN 5, SMTC🌐 5
+
+CAT: above trend (price 548.35, EMA20 539.92, VWAP 547.33)
+
+TRMB🔥: above trend (price 55.37, EMA20 53.66, VWAP 54.5)
+
+Market (view from 30 min ago): AGAINST_LONG. Both SPY and QQQ trade well below their 200-day SMAs (-5.9% and -7.5%), QQQ has a death cross (50-day below 200-day), SPY's 50-day is above its 200-day only by a wide gap while price sits far below both, relative volume is light on SPY (0.89), and intraday action is flat and sitting at VWAP after a gap-up that is fading, so the trend backdrop does not favor new longs.
+
+Market veto, except strong stocks: TRMB🔥 +4.16% vs SPY (judge needs 8).
+
+🔥 ⚡ TRMB: PASS
+0 of 6 agents for it
+
+Data: snapshot of 509 stocks OK + 56 market-wide movers · Yahoo requests this scan: 13 · newest price 10:10 NY
 
 FRVO: skipped, less than a year of price history
 ```
