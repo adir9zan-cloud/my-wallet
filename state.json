@@ -18,9 +18,10 @@
     "scan-13:00",
     "scan-13:30",
     "scan-14:00",
-    "scan-14:30"
+    "scan-14:30",
+    "scan-14:45"
   ],
-  "aiCalls": 105,
+  "aiCalls": 113,
   "aiLimitHits": 0,
   "market": {
     "stance": "SUPPORTS_LONG",
@@ -132,16 +133,16 @@
       }
     },
     "ALKS": {
-      "ts": 1797447654,
-      "price": 67.13,
+      "ts": 1797450340,
+      "price": 67.5,
       "decision": {
-        "action": "PASS",
-        "confidence": 5,
-        "entry": 67.13,
-        "stop": 64.37,
-        "target": 71.19,
+        "action": "BUY",
+        "confidence": 6,
+        "entry": 67.5,
+        "stop": 64.44,
+        "target": 73.6,
         "independent": 3,
-        "reason": "ארבעת הקולות נשענים על אותן עובדות (קטליסט החדשות עם נפח חריג, פריצת טווח הפתיחה מעל VWAP, ומגמה מעל הממוצעים), כך שיש בפועל רק כשלוש ראיות נפרדות, והכניסה היא רדיפה אחרי מחיר מתוח מאוד (כ-10 ATR מעל SMA50) עם יחס סיכון/סיכוי של כ-1.5 בלבד בשוק עם מגמה רחבה חלשה, ולכן עדיף לוותר.",
+        "reason": "קטליזטור קליני אמיתי עם נפח חריג, פריצה מעל שיא 52 שבועות, מעל טווח הפתיחה וה-VWAP ושוק תומך מצדיקים לונג. הארבעה מצביעים נשענים על אותן עובדות ולכן נספרים כשלוש ראיות בלבד, וההתמתחות של כ-26% מעל הסגירה הקודמת מצדיקה ביטחון מתון בלבד, עם סטופ מתחת ל-64.44 ויחס סיכוי-סיכון של כ-2.",
         "agents": [
           "momentum",
           "strength",
@@ -154,76 +155,76 @@
               "action": "LONG",
               "vote": true,
               "confidence": 6,
-              "why": "המניה פורצת לשיא חדש עם גאפ, נפח חריג ומעל כל הממוצעים וה-VWAP, ולכן זו המשכיות מגמה, אך המתיחות הגבוהה מעל ה-SMA50 מגבילה את הביטחון.",
+              "why": "המניה פורצת לשיא חדש מעל כל הממוצעים וה-VWAP בנפח חריג וממשיכה את המגמה מאז הפתיחה, לכן כניסה לונג עם סטOP מתחת לטווח הפתיחה.",
               "evidence": [
-                "Price 67.13 is above the SMA50 (46.45) and SMA200 (42.93), and well above the 52-week high of 55.67",
-                "It gapped up 14.25% and has kept rising 10.05% since the open (open 61)",
-                "Price is above VWAP 64.37 and EMA20 66.22, and has broken above the opening range high of 64.44"
+                "Price 67.5 is above SMA50 46.45 and SMA200 42.93",
+                "Breakout above the 52-week high of 55.67 on relative volume 7.62",
+                "Price is above VWAP 64.79, EMA20 67.04 and the opening-range high 64.44"
               ]
             },
             "levels": {
               "action": "NONE",
               "vote": false,
               "confidence": 3,
-              "why": "המניה כבר רחוקה מכל רמה (פריצת ה-OR הסתיימה), אין טווח הדוק או ריטסט, והסטופ הלוגי רחוק מדי, ולכן עדיף לא להיכנס עכשיו.",
+              "why": "המחיר כבר מתוח אחרי גאפ של 14% על חדשות, אין טווח צר ואין ריטסט שנשמר, ולכן כניסה עכשיו היא רדיפה אחרי המחיר עם סטופ רחב.",
               "evidence": [
-                "Gap up of 14.25% on relVol 7.54 after sleep-drug data; the news move is already priced in",
-                "Price 67.13 is far above prevHigh 54.58 and sma50 46.45, so no nearby level to put a stop behind",
-                "The opening-range breakout above orHigh 64.44 already happened; price is now 2.69 above it and 0.91 "
+                "Price 67.5 is far above prevHigh 54.58 after a 14.25% gap, so that level is irrelevant now",
+                "Price is above the opening range high 64.44 and VWAP 64.79, but only 0.46 above ema20 67.04, with no",
+                "No retest of a held level is visible, so a long now would be chasing a news-driven spike (relVol 7.6"
               ]
             },
             "news": {
               "action": "NONE",
               "vote": false,
               "confidence": 7,
-              "why": "הקטליזטור (נתוני תרופת שינה) כבר תומחר בגאפ של 14% ועלייה של 10%, ולכן אין יתרון בכניסה מאוחרת.",
+              "why": "הקטליזטור אמיתי אבל המחיר כבר זינק חזק (גאפ 14% ותנועה 10%) ולכן אין יתרון בכניסה מאוחרת.",
               "evidence": [
-                "Headlines cite new sleep drug data, but the catalyst is already priced in: gapPct 14.25 and movePct ",
-                "Price 67.13 is far above open 61 and prevClose 53.39, and is already trading above the 52-week high ",
-                "relVol 7.54 and price above VWAP 64.37 and EMA20 66.22 show the move is already crowded; a chase ent"
+                "Headline catalyst is real: mid-stage hypersomnia study success",
+                "Price already gapped +14.25% and moved +10.66% intraday, headline cites a 23.3% surge",
+                "relVol 7.62 and price 67.5 is well above prevHigh 54.58 and 52-week high 55.67, so the move is alrea"
               ]
             },
             "strength": {
               "action": "LONG",
               "vote": true,
               "confidence": 7,
-              "why": "המניה מנצחת את SPY בפער גדול, בנפח חריג, במגמת עלייה ובפריצה מעל טווח הפתיחה, ולכן יש יתרון ל-LONG.",
+              "why": "המניה מכה את SPY בכ-10%, במגמת עלייה ברורה מעל ה-SMA200, עם פריצה מעל טווח הפתיחה, נפח חריג וקטליזטור חדשותי חזק.",
               "evidence": [
-                "vsSpyPct +9.3 — strongly beats SPY",
-                "movePct +10.05 with relVol 7.54",
-                "aboveSma200Pct 56.37, price above sma50 46.45 and sma200 42.93"
+                "vsSpyPct 10.05: beats SPY by a wide margin",
+                "movePct 10.66 with relVol 7.62 on a clinical data catalyst",
+                "aboveSma200Pct 57.23, and sma50 46.45 is above sma200 42.93"
               ]
             },
             "breakout": {
               "action": "LONG",
               "vote": true,
               "confidence": 6,
-              "why": "המחיר פרץ מעל טווח הפתיחה אחרי 55 נרות עם נפח חריג ומעל VWAP, ולכן עסקת לונג עם סטופ בתוך הטווח מתאימה לכללים, אם כי הכניסה מורחקת מהפריצה.",
+              "why": "הפריצה מעל טווח הפתיחה אושרה עם נפח חריג, קטליזטור חדשותי ומחיר מעל VWAP, והסטופ מתחת ל-orHigh צר מגודל הטווח.",
               "evidence": [
-                "orBreak is above, with price 67.13 over orHigh 64.44",
-                "barsSinceOpen 55, so the opening range is complete",
-                "relVol 7.54 and gap +14.25% on sleep-drug data"
+                "orBreak is above: price 67.5 vs orHigh 64.44",
+                "barsSinceOpen 64, so the opening range is complete (8 or more bars)",
+                "Price is above VWAP 64.79 and EMA20 67.04"
               ]
             },
             "volume": {
               "action": "LONG",
               "vote": true,
               "confidence": 7,
-              "why": "נפח חריג של פי 7.5 מלווה בתנועה חזקה באותו כיוון, פריצה מעל טווח הפתיחה ו-VWAP, וקטליסטור חדשותי ברור, ולכן יש תמיכה בלונג.",
+              "why": "נפח חריג גבוה מאוד עם פער ותנועה חזקה באותו כיוון, פריצה מעל טווח הפתיחה וחדשות חיוביות תומכים בכניסה ללונג.",
               "evidence": [
-                "relVol 7.54 with price up 10.05% since open, volume confirms the move",
-                "Gap up 14.25% on sleep drug data catalyst, held and extended",
-                "Price 67.13 above OR high 64.44, VWAP 64.37 and EMA20 66.22"
+                "relVol 7.62 with a 14.25% gap and a further 10.66% move since the open",
+                "Price 67.5 is above the opening range high of 64.44, VWAP 64.79 and EMA20 67.04",
+                "Catalyst is positive mid-stage sleep drug data, and the stock is far above SMA50 and SMA200"
               ]
             }
           },
           "support": 4,
           "needed": 2,
-          "bear": "**Bear case:** The entry is a chase after the move is already spent. ALKS gapped +14% and is up 10% on the day, trading 7.5x normal volume and about 24% above its 52-week high of 55.67, with no resistance reference left. At 67.13 it is roughly 3.4 ATR (~$7) above the SMA50 and 56% above the SMA200, so it is very stretched. It sits about $2.8 above VWAP (64.37) and $0.9 above EMA20, so a long enters near the intraday high with a wide stop. News-driven gaps like this often fade toward VWAP or the opening range (64.44) once the first buyers take profit. Risk/reward is poor.",
+          "bear": "The bear case: this is a chase after the news has already been priced in.\n\n- **Extended price:** ALKS is up 26% from the prior close of 53.39 and well above the old 52-week high of 55.67. It is 45% above its SMA50 and 57% above its SMA200. That is roughly 6.5 ATRs above the prior close, and mean reversion risk is high.\n- **Fading momentum:** After 64 bars, price sits at 67.5, above the opening-range high of 64.44 but only about 0.5 above its EMA20 and 2.7 above VWAP. The stock has likely already made much of its move, so a long here has a poor entry.\n- **Weak catalyst:** The news is mid-stage ",
           "judge": {
-            "action": "PASS",
-            "confidence": 5,
-            "reason": "ארבעת הקולות נשענים על אותן עובדות (קטליסט החדשות עם נפח חריג, פריצת טווח הפתיחה מעל VWAP, ומגמה מעל הממוצעים), כך שיש בפועל רק כשלוש ראיות נפרדות, והכניסה היא רדיפה אחרי מחיר מתוח מאוד (כ-10 ATR מעל SMA50) עם יחס סיכון/סיכוי של כ-1.5 בלבד בשוק עם מגמה רחבה חלשה, ולכן עדיף לוותר."
+            "action": "BUY",
+            "confidence": 6,
+            "reason": "קטליזטור קליני אמיתי עם נפח חריג, פריצה מעל שיא 52 שבועות, מעל טווח הפתיחה וה-VWAP ושוק תומך מצדיקים לונג. הארבעה מצביעים נשענים על אותן עובדות ולכן נספרים כשלוש ראיות בלבד, וההתמתחות של כ-26% מעל הסגירה הקודמת מצדיקה ביטחון מתון בלבד, עם סטופ מתחת ל-64.44 ויחס סיכוי-סיכון של כ-2."
           }
         }
       }
@@ -232,7 +233,7 @@
   "dayStartEquity": 10002.85,
   "halted": false,
   "mark": {
-    "ts": 1797449446,
+    "ts": 1797450340,
     "equity": 10002.85,
     "dayPct": 0
   },

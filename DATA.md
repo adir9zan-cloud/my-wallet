@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-16 14:30 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-16 14:45 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $10002.85 (+0.03% since the start) · cash $10002.85 · realized $2.85 · 
 This week: +0.12% · SPY -4.63%
 Max drawdown: -0.09% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 105 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 113 AI calls
 
 ## Open positions (0)
 none
@@ -60,12 +60,24 @@ Lessons:
 - KLAC · screen score 6 (needs 7) · plan 138.17/131.96/150.59 (standard) · open
 - ONTO 🌐 · screen score 6 (needs 7) · plan 171.65/162.94/189.08 (standard) · open
 - FLEX 🌐 · screen score 6 (needs 7) · plan 79.71/75.95/87.23 (standard) · open
+- BE · screen score 4 (needs 5) · plan 191.05/178.08/216.99 (standard) · open
+- CLS 🌐 · screen score 4 (needs 5) · plan 226.41/214.33/250.58 (standard) · open
 - all time, screen: 75 graded, 28 would have won, 46 lost, average -0.15R
 - all time, trend: 20 graded, 4 would have won, 16 lost, average -0.23R
 - all time, agents: 10 graded, 4 would have won, 6 lost, average -0.21R
 - all time, judge: 1 graded, 0 would have won, 1 lost, average -0.41R
 
 ## Last 40 decisions (newest first)
+- 2026-12-16 ALKS 🔥 BLOCKED · judge BUY 6 · screen 8 · late
+  agents: momentum LONG 6, levels NONE 3, news NONE 7, strength LONG 7, breakout LONG 6, volume LONG 7
+  - momentum: המניה פורצת לשיא חדש מעל כל הממוצעים וה-VWAP בנפח חריג וממשיכה את המגמה מאז הפתיחה, לכן כניסה לונג עם סטOP מתחת לטווח הפתיחה.
+  - levels: המחיר כבר מתוח אחרי גאפ של 14% על חדשות, אין טווח צר ואין ריטסט שנשמר, ולכן כניסה עכשיו היא רדיפה אחרי המחיר עם סטופ רחב.
+  - news: הקטליזטור אמיתי אבל המחיר כבר זינק חזק (גאפ 14% ותנועה 10%) ולכן אין יתרון בכניסה מאוחרת.
+  - strength: המניה מכה את SPY בכ-10%, במגמת עלייה ברורה מעל ה-SMA200, עם פריצה מעל טווח הפתיחה, נפח חריג וקטליזטור חדשותי חזק.
+  - breakout: הפריצה מעל טווח הפתיחה אושרה עם נפח חריג, קטליזטור חדשותי ומחיר מעל VWAP, והסטופ מתחת ל-orHigh צר מגודל הטווח.
+  - volume: נפח חריג גבוה מאוד עם פער ותנועה חזקה באותו כיוון, פריצה מעל טווח הפתיחה וחדשות חיוביות תומכים בכניסה ללונג.
+  judge: קטליזטור קליני אמיתי עם נפח חריג, פריצה מעל שיא 52 שבועות, מעל טווח הפתיחה וה-VWAP ושוק תומך מצדיקים לונג. הארבעה מצביעים נשענים על אותן עובדות ולכן נספרים כשלוש ראיות בלבד, וההתמתחות של כ-26% מעל הסגירה הקודמת מצדיקה ביטחון מתון בלבד, עם סטופ מתחת ל-64.44 ויחס סיכוי-סיכון של כ-2.
+  gate: ALKS: blocked, confidence 6
 - 2026-12-16 TRMB 🔥 PASS · judge PASS 4 · screen 7 · midday
   agents: momentum NONE 7, levels NONE 3, news NONE 7, strength NONE 7, breakout LONG 6, volume LONG 6
   - momentum: המחיר מתחת לממוצעים של 50 ו-200 יום והעלייה נובעת מחדשות, ולכן זו לא המשכיות מגמה עולה ואין כניסה.
@@ -330,16 +342,6 @@ Lessons:
   - volume: הנפח והמהלך תומכים, אבל המחיר עדיין בתוך טווח הפתיחה, השוק נגד לונגים והמניה מתחת לממוצעים הארוכים, ולכן אין ביטחון 8 הנדרש.
   gate: ORCL: PASS
 - 2026-12-15 RLAY 🌐 BELOW_TREND · screen 8 · open · price by close +1.24% · shadow (simulated): flat +0.36R
-- 2026-12-15 RLAY 🌐 ⚡ PASS · judge PASS 7 · screen 8 · open · price by close -0.95% · shadow (simulated): flat -0.28R
-  agents: momentum LONG 8, levels NONE 5, news NONE 3, strength LONG 8, breakout LONG 8, volume LONG 8
-  - momentum: המניה פורצת לשיא חדש של 52 שבועות מעל כל הממוצעים, עם נפח חריג וחוזק יחסי חזק מול השוק, ולכן המשך מגמה הוא תרחיש סביר.
-  - levels: הפריצה אמיתית עם נפח גבוה, אבל המניה כבר מתוחה אחרי גאפ, הטווח לא היה צר, השוק נגד לונגים, ואין כניסה נקייה עם סטOP קרוב מעל רמה שנבחנה מחדש.
-  - news: הקטליזטורים (נתוני ASH ומסלול FDA) כבר תומחרו בגאפ של כ-10% ובעלייה של 7%, השוק נגד לונגים, ואין קטליזטור קרוב נוסף, לכן אין עסקה.
-  - strength: המניה חזקה בהרבה מ-SPY (+8.15%), במגמת עלייה ברורה, פורצת מעל טווח הפתיחה ו-VWAP בנפח חריג, ולכן מצדיק לונג למרות שוק חלש, עם סטופ הדוק.
-  - breakout: הפריצה מעל טווח הפתיחה מאושרת, עם נפח חריג, מחיר מעל VWAP ושיא 52 שבועות, והחוזק היחסי מצדיק כניסה גם בשוק חלש, עם סטופ צמוד ב-orHigh.
-  - volume: נפח חריג פי 8 יחד עם תנועת מחיר חזקה באותו כיוון ופריצה מעל טווח הפתיחה, VWAP ושיא 52 שבועות, ולכן יש יתרון ללונג, אך השוק נגדנו והמניה מתוחה, ולכן הביטחון רק 8.
-  judge: שבע ההצבעות נשענות בעצם על שלוש ראיות בלבד: הקטליזטור עם הנפח החריג, הפריצה מעל טווח הפתיחה, ה-VWAP ושיא 52 השבועות, והחוזק היחסי מול SPY. בשוק שפועל נגד לונגים, עם מניית ביוטק שכבר עלתה כ-18% מסגירת אתמול, הסיכון לדעיכת הגאפ גבוה מדי ואין כאן את הביטחון 8 שנדרש.
-  gate: RLAY: PASS
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -347,7 +349,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (18 runs)
+## Today's reports (19 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -835,6 +837,34 @@ Breadth: 68% of S&P stocks up today, 80% up since the open, median +0.67%
 למרות פריצת טווח הפתיחה עם נפח חריג וקטליזטור חזק (מכירת סגמנט ורכישה עצמית), המחיר כבר מתוח מעל ATR אחד מעל טווח הפתיחה, ה-SMA50 ב-57.56 חוסם במרחק 0.84 בלבד מול סיכון של 1.51, יחס הסיכוי-סיכון הכולל חלש (כ-1.36), והשוק הרחב במגמה חלשה, ולכן עדיף לוותר.
 
 Data: snapshot of 509 stocks OK + 60 market-wide movers · Yahoo requests this scan: 15 · newest price 14:30 NY
+
+FRVO: skipped, less than a year of price history
+```
+
+### 14:45 NY · scan (scan-14:45)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 14:45 NY 2026-12-16 (simulated, sp500)
+🔥 Hot movers: ALKS🌐 (volume x5.34, +10.66% from open, gap 14.25%), FRVO🌐 (volume x2.31, +14.44% from open, gap 9.56%), TRMB (volume x1.86, +6.21% from open, gap 3.06%)
+
+Screen: ALKS🔥🌐 8, TRMB🔥 7, APP 6, CAT 6, FLEX🌐 6, CIEN 5, KLAC 5, SMTC🌐 5, STM🌐 5, BE 4, ONTO🌐 4, CLS🌐 4, ETN 3, AMD 3
+
+ALKS🔥🌐: above trend (price 67.5, EMA20 67.04, VWAP 64.79)
+
+TRMB🔥: below trend (price 56.48, EMA20 56.55, VWAP 55.68)
+
+APP: below trend (price 441.93, EMA20 442.18, VWAP 444.14)
+
+CAT: below trend (price 540.3, EMA20 540.47, VWAP 538.91)
+
+Market (view from 15 min ago): SUPPORTS_LONG. Intraday tape is strong with SPY and QQQ up on elevated relative volume and holding above the opening-range highs and VWAP, and breadth is broad (68% of S&P stocks up, 80% up since open, 21% up more than 2% against 3% down more than 2%), though both indexes remain below their 50/200-day averages, so longs should be sized with caution.
+
+🔥🌐 ALKS: blocked, confidence 6
+קטליזטור קליני אמיתי עם נפח חריג, פריצה מעל שיא 52 שבועות, מעל טווח הפתיחה וה-VWAP ושוק תומך מצדיקים לונג. הארבעה מצביעים נשענים על אותן עובדות ולכן נספרים כשלוש ראיות בלבד, וההתמתחות של כ-26% מעל הסגירה הקודמת מצדיקה ביטחון מתון בלבד, עם סטופ מתחת ל-64.44 ויחס סיכוי-סיכון של כ-2.
+
+🎯 Near misses: BE (screen score 4 (needs 5)), CLS🌐 (screen score 4 (needs 5))
+
+Data: snapshot of 509 stocks OK + 61 market-wide movers · Yahoo requests this scan: 13 · newest price 14:45 NY
 
 FRVO: skipped, less than a year of price history
 ```

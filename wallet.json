@@ -2157,6 +2157,32 @@
         "target": 87.23,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-16",
+        "ts": 1797450339,
+        "symbol": "BE",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 191.05,
+        "stop": 178.08,
+        "target": 216.99,
+        "plan": "standard",
+        "status": "open"
+      },
+      {
+        "date": "2026-12-16",
+        "ts": 1797450338,
+        "symbol": "CLS",
+        "src": "global",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 226.41,
+        "stop": 214.33,
+        "target": 250.58,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {
