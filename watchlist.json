@@ -1,89 +1,83 @@
 {
-  "date": "2026-12-15",
-  "source": "sp500 (503 loaded, 9 chosen by the agent)",
+  "date": "2026-12-16",
+  "source": "sp500 (503 loaded, 7 chosen by the agent)",
   "symbols": [
-    "ORCL",
-    "COHR",
-    "CMCSA",
-    "TSLA",
-    "MU",
-    "META",
-    "AMZN",
-    "ABNB",
-    "WELL",
-    "CSGP",
-    "KOD",
-    "ABVX",
-    "SYM",
-    "RLAY",
-    "SMTC"
+    "APP",
+    "CAT",
+    "ETN",
+    "BE",
+    "CIEN",
+    "AMD",
+    "KLAC",
+    "SMTC",
+    "STM",
+    "FLEX",
+    "ONTO",
+    "CLS"
   ],
   "reasons": {
-    "ORCL": "גאפ של 4.6% עם קטליזטור ברור: זינוק בהכנסות של 38% והכרזות חדשות בענן וב-AI",
-    "COHR": "שדרוג מ-BofA עם יעד 325$, ההנהלה אומרת ש-2027 כמעט מלאה בהזמנות, מומנטום חזק במגזר האופטיקה ל-AI",
-    "CMCSA": "שדרוג של JPMorgan ל-Overweight עם יעד 34$ לקראת ההפרדה ב-2027, גאפ של 2.6%",
-    "TSLA": "אישור אירופי לתוכנת נהיגה אוטונומית בכל 27 המדינות, גאפ של 2.6% ונזילות גבוהה",
-    "MU": "גאפ של 2.25% ומומנטום במגזר השבבים וה-AI, ללא חדשות שליליות",
-    "META": "גאפ של 2.1% בתמיכת הטכנולוגיה החזקה בפרימרקט, מניה נזילה עם עניין רב",
-    "AMZN": "גאפ של 1.8% ונזילות גבוהה, חיובי בשוק הרחב",
-    "ABNB": "שדרוג של JPMorgan וגאפ חיובי של 1%",
-    "WELL": "גאפ של 2.4%, העלאת יעד מחיר ל-300$ ומגמה חיובית בדיור לקשישים",
-    "CSGP": "filled by code ranking",
-    "KOD": "🌐 premarket +10.78% · KOD Stock On Track To Hit Over 5-Year High After Kodiak Sciences Scores ‘Fourth Major Phas",
-    "ABVX": "🌐 premarket +6.33% · Abivax Maintains Obefazimod Regulatory Timeline as Cash Reserves Reach €1.04 Billion and S",
-    "SYM": "🌐 premarket +5.99% · Symbotic Insider Bought Shares Worth $3,196,452, According to a Recent SEC Filing",
-    "RLAY": "🌐 premarket +5.67% · Relay Therapeutics Outlines Accelerated FDA Approval Path For Zovegalisib in Rare Vascular",
-    "SMTC": "🌐 premarket +5.33% · Will Rising Industrial IoT Demand Boost Semtech's Revenue Growth?"
+    "APP": "קטליזטור ברור: הצעה מחייבת לרכישת Criteo ב-1.5 מיליארד דולר, פתיחת סיקור חיובית של Mizuho וגאפ של 3%",
+    "CAT": "שדרוג ל-Overweight של Barclays עם יעד מחיר 625 דולר וגאפ של 4% אחרי ירידה חודשית",
+    "ETN": "השקת שנאי מצב מוצק מאושר UL למרכזי נתוני AI, קטליזטור ספציפי וגאפ של 3.5%",
+    "BE": "גאפ חזק של 5.5% ומומנטום של נושא תשתיות AI והאנרגיה אחרי ירידה שבועית",
+    "CIEN": "גאפ של 5.7% ושדרוג של Susquehanna עם יעד 350 דולר, שנתפס כנקודת כניסה אחרי ירידה",
+    "AMD": "גאפ של 7% בראש הרשימה, ריבאונד של סקטור השבבים אחרי ירידה חודשית חדה והקלה בחדשות סין",
+    "KLAC": "גאפ של 6.3% עם מומנטום חזק בסקטור ציוד השבבים, אך יש חשש מהגבלות על מכירות לסין",
+    "SMTC": "🌐 premarket +6.84% · Semtech Connects the Physical World to AI at CES 2027",
+    "STM": "🌐 premarket +8.81% · STMicroelectronics Wins Multibillion-Dollar Amazon AI Chip Deal",
+    "FLEX": "🌐 premarket +7.68% · Airbus Stock Leads A Search For Developed Market Exporters In A Stronger Dollar",
+    "ONTO": "🌐 premarket +7.22% · 3 Semiconductor Stocks to Watch After TSMC’s $22.6b Texas Chip Campus Move",
+    "CLS": "🌐 premarket +7.04% · Super Micro’s Quarterly Revenue Nearly Quadrupled. Its Stock Is Down 28% in 2026: Dead Mon"
   },
   "global": [
     {
-      "symbol": "KOD",
-      "gap": 10.78,
-      "kept": false,
-      "sector": "Health Care",
-      "name": "Kodiak Sciences Inc",
-      "reason": "premarket +10.78% · KOD Stock On Track To Hit Over 5-Year High After Kodiak Sciences Scores ‘Fourth Major Phas"
-    },
-    {
-      "symbol": "ABVX",
-      "gap": 6.33,
-      "kept": false,
-      "sector": "Health Care",
-      "name": "Abivax SA",
-      "reason": "premarket +6.33% · Abivax Maintains Obefazimod Regulatory Timeline as Cash Reserves Reach €1.04 Billion and S"
-    },
-    {
-      "symbol": "SYM",
-      "gap": 5.99,
-      "kept": false,
-      "sector": "Industrials",
-      "name": "Symbotic Inc.",
-      "reason": "premarket +5.99% · Symbotic Insider Bought Shares Worth $3,196,452, According to a Recent SEC Filing"
-    },
-    {
-      "symbol": "RLAY",
-      "gap": 5.67,
-      "kept": false,
-      "sector": "Health Care",
-      "name": "Relay Therapeutics, Inc.",
-      "reason": "premarket +5.67% · Relay Therapeutics Outlines Accelerated FDA Approval Path For Zovegalisib in Rare Vascular"
-    },
-    {
       "symbol": "SMTC",
-      "gap": 5.33,
-      "kept": false,
+      "gap": 6.84,
+      "kept": true,
       "sector": "Information Technology",
       "name": "Semtech Corporation",
-      "reason": "premarket +5.33% · Will Rising Industrial IoT Demand Boost Semtech's Revenue Growth?"
+      "reason": "premarket +6.84% · Semtech Connects the Physical World to AI at CES 2027"
+    },
+    {
+      "symbol": "STM",
+      "gap": 8.81,
+      "kept": false,
+      "sector": "Information Technology",
+      "name": "STMicroelectronics N.V.",
+      "reason": "premarket +8.81% · STMicroelectronics Wins Multibillion-Dollar Amazon AI Chip Deal"
+    },
+    {
+      "symbol": "FLEX",
+      "gap": 7.68,
+      "kept": false,
+      "sector": "Information Technology",
+      "name": "Flex Ltd.",
+      "reason": "premarket +7.68% · Airbus Stock Leads A Search For Developed Market Exporters In A Stronger Dollar"
+    },
+    {
+      "symbol": "ONTO",
+      "gap": 7.22,
+      "kept": false,
+      "sector": "Information Technology",
+      "name": "Onto Innovation Inc.",
+      "reason": "premarket +7.22% · 3 Semiconductor Stocks to Watch After TSMC’s $22.6b Texas Chip Campus Move"
+    },
+    {
+      "symbol": "CLS",
+      "gap": 7.04,
+      "kept": false,
+      "sector": "Information Technology",
+      "name": "Celestica, Inc.",
+      "reason": "premarket +7.04% · Super Micro’s Quarterly Revenue Nearly Quadrupled. Its Stock Is Down 28% in 2026: Dead Mon"
     }
   ],
   "requested": [],
   "takenRequests": [],
   "sectors": {
-    "KOD": "Health Care",
-    "ABVX": "Health Care",
-    "SYM": "Industrials",
-    "RLAY": "Health Care",
-    "SMTC": "Information Technology"
+    "SMTC": "Information Technology",
+    "STM": "Information Technology",
+    "FLEX": "Information Technology",
+    "ONTO": "Information Technology",
+    "CLS": "Information Technology"
   }
 }
