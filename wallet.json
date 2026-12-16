@@ -2144,6 +2144,19 @@
         "target": 189.08,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-16",
+        "ts": 1797444029,
+        "symbol": "FLEX",
+        "src": "global",
+        "stage": "screen",
+        "check": "screen score 6 (needs 7)",
+        "entry": 79.71,
+        "stop": 75.95,
+        "target": 87.23,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {

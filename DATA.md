@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-16 12:30 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-16 13:01 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $10002.85 (+0.03% since the start) · cash $10002.85 · realized $2.85 · 
 This week: +0.12% · SPY -4.63%
 Max drawdown: -0.09% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 62 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 79 AI calls
 
 ## Open positions (0)
 none
@@ -59,12 +59,33 @@ Lessons:
 - CIEN · screen score 6 (needs 7) · plan 265.74/251.07/295.08 (standard) · open
 - KLAC · screen score 6 (needs 7) · plan 138.17/131.96/150.59 (standard) · open
 - ONTO 🌐 · screen score 6 (needs 7) · plan 171.65/162.94/189.08 (standard) · open
+- FLEX 🌐 · screen score 6 (needs 7) · plan 79.71/75.95/87.23 (standard) · open
 - all time, screen: 75 graded, 28 would have won, 46 lost, average -0.15R
 - all time, trend: 20 graded, 4 would have won, 16 lost, average -0.23R
 - all time, agents: 10 graded, 4 would have won, 6 lost, average -0.21R
 - all time, judge: 1 graded, 0 would have won, 1 lost, average -0.41R
 
 ## Last 40 decisions (newest first)
+- 2026-12-16 TRMB 🔥 PASS · judge PASS 6 · screen 8 · midday
+  agents: momentum NONE 3, levels NONE 3, news NONE 6, strength NONE 6, breakout LONG 6, volume LONG 6
+  - momentum: המניה עדיין מתחת לממוצעים של 50 ו-200 יום ולכן אין מגמת עלייה ברורה, והעלייה היא תגובה לחדשות ולא המשך מגמה.
+  - levels: המחיר כבר פרץ ומתוח אחרי עלייה של 6%, והתנגדות sma50 קרובה כך שיחס סיכון-סיכוי הוא בערך 1:1 ולכן אין כניסה.
+  - news: הקטליסטים חשובים (מכירה של 2.2 מיליארד דולר ורכישה עצמית), אבל המניה כבר עלתה כ-6% בנפח גבוה, ולכן רוב התגובה כבר בתמחור ואין כניסה אטרקטיבית.
+  - strength: המניה חזקה מאוד מול SPY היום, אבל היא עדיין מתחת ל-SMA200 ול-SMA50 ולכן אין מגמת עלייה ואין כניסת LONG.
+  - breakout: הפריצה מעל טווח הפתיחה אושרה עם נפח גבוה, חדשות חיוביות ומחיר מעל VWAP, והסטופ הדוק מהטווח, אך הממוצעים 50 ו-200 מעל המחיר מהווים התנגדות.
+  - volume: נפח חריג של 3.8 פי הרגיל יחד עם עלייה של 6% מהפתיחה, פריצה מעל טווח הפתיחה וחדשות חיוביות תומכים בלונג, כשהיעד הוא SMA200 ב-58.78.
+  judge: שני הקולות נשענים על אותן עובדות (פריצת טווח הפתיחה, נפח וחדשות המכירה והבאייבק), כך שיש רק כשתי ראיות נפרדות; המחיר כבר מתוח כ-3.7 ATR מעל הסגירה הקודמת, וה-SMA50 ב-57.56 נמצא במרחק של כ-1.18 בלבד, כלומר יחס סיכוי-סיכון של כ-1:1 עד ההתנגדות הראשונה, בשוק ניטרלי שנמצא במגמת ירידה.
+  gate: TRMB: PASS
+- 2026-12-16 ALKS 🔥 BLOCKED · judge BUY 5 · screen 8 · midday
+  agents: momentum LONG 6, levels NONE 3, news NONE 7, strength LONG 7, breakout LONG 6, volume LONG 7
+  - momentum: המניה פורצת לשיא חדש מעל כל הממוצעים עם נפח חריג וכוח יחסי חזק, ולכן זו המשכיות מגמה, אך הסטופ הדוק מתחת ל-VWAP כי המחיר מתוח.
+  - levels: המחיר כבר רחוק מעל גבול הטווח העליון (64.44) אחרי גאפ גדול, אין טווח צפוף ואין ריטסט שנשמר, ולכן הכניסה מתוחה והסיכון/סיכוי לא נקי.
+  - news: החדשות החיוביות על תרופת השינה כבר תומחרו בגאפ של 14% ובעלייה של כמעט 9% נוספים, ולכן אין יתרון בכניסה מאוחרת.
+  - strength: המניה מכה את SPY בבירור, במגמת עלייה, עם פריצה מעל טווח הפתיחה ונפח גבוה בעקבות חדשות חיוביות.
+  - breakout: המחיר פרץ מעל טווח הפתיחה (64.44) אחרי 44 נרות, עם נפח חריג וחדשות חיוביות, והסטופ הדוק מתחת לפריצה ואינו רחב מהטווח.
+  - volume: נפח חריג גבוה מאוד יחד עם גאפ ותנועה חזקה באותו כיוון ופריצה מעל טווח הפתיחה תומכים בלונג, כשהסטופ מתחת ל-VWAP.
+  judge: קטליזטור אמיתי (תוצאות ניסוי חיוביות) עם נפח חריג, פריצה לשיא שנתי חדש ומבנה תוך-יומי שמחזיק מעל טווח הפתיחה ו-VWAP מצדיקים לונג סלקטיבי עם סטופ מתחת ל-64.44 ויחס סיכוי-סיכון של כ-2, אך הביטחון מוגבל כי התנועה מתוחה (כ-4 ATR), השוק הכללי במגמת ירידה, וכל ארבעת הקולות נשענים בעיקר על אותו אירוע חדשותי.
+  gate: ALKS: blocked, confidence 5
 - 2026-12-16 TRMB 🔥 PASS · judge PASS 4 · screen 8 · midday
   agents: momentum NONE 7, levels NONE 3, news NONE 7, strength NONE 3, breakout LONG 6, volume LONG 6
   - momentum: המחיר עדיין מתחת לממוצעים של 50 ו-200 יום, ולכן זו קפיצה מבוססת חדשות ולא המשך מגמת עלייה ברורה.
@@ -309,16 +330,6 @@ Lessons:
   gate: ORCL: PASS
 - 2026-12-15 SYM 🌐 BELOW_TREND · screen 8 · open · price by close -1.17% · shadow (simulated): flat -0.22R
 - 2026-12-15 TSLA BELOW_TREND · screen 8 · open · price by close -2.21% · shadow (simulated): flat -0.58R
-- 2026-12-15 ORCL BELOW_TREND · screen 9 · open · price by close +2.22% · shadow (simulated): flat +0.55R
-- 2026-12-15 SYM 🌐 PASS · screen 8 · open · price by close -2.73% · shadow (simulated): stop -1R
-  agents: momentum NONE 8, levels NONE 3, news NONE 7, strength NONE 7, breakout NONE 9, volume LONG 5
-  - momentum: המניה מתחת לממוצעים של 50 ו-200 יום וקרובה לשפל של 52 שבועות, ולכן זה ריבאונד בתוך מגמת ירידה ולא המשך מגמה עולה.
-  - levels: אין טווח הדוק או ריטסט ברור, המניה בטרנד ירידה מתחת ל-sma50 ול-sma200 והפריצה כבר מתוחה, ולכן עדיף לא להיכנס.
-  - news: אין קטליסט חשוב שהמחיר עוד לא הגיב אליו: השדרוג של UBS כבר תומחר בגאפ, מכירת סופטבנק מעיקה, והמגמה עדיין יורדת.
-  - strength: המניה מנצחת את SPY היום, אבל היא במגמת ירידה ברורה (26.7% מתחת ל-SMA200), ולכן אין כאן תנאי לונג.
-  - breakout: טווח הפתיחה עדיין לא הושלם ואין פריצה מאושרת, ולכן אין כניסה ל-LONG.
-  - volume: הנפח היחסי גבוה והמחיר עולה באותו כיוון מעל VWAP והגאפ, אבל המגמה הכללית שלילית ולכן הביטחון בינוני בלבד.
-  gate: SYM: PASS
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -326,7 +337,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (14 runs)
+## Today's reports (15 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -712,6 +723,34 @@ Breadth: 63% of S&P stocks up today, 69% up since the open, median +0.4%
 🎯 Near misses: APP (screen score 6 (needs 7)), CAT (screen score 6 (needs 7)), CIEN (screen score 6 (needs 7)), KLAC (screen score 6 (needs 7)), ONTO🌐 (screen score 6 (needs 7))
 
 Data: snapshot of 509 stocks OK + 63 market-wide movers · Yahoo requests this scan: 20 · newest price 12:30 NY
+
+FRVO: skipped, less than a year of price history
+```
+
+### 13:01 NY · scan (scan-13:00)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 13:01 NY 2026-12-16 (simulated, sp500)
+🔥 Hot movers: ALKS🌐 (volume x5.78, +8.78% from open, gap 14.25%), FRVO🌐 (volume x2.48, +12.84% from open, gap 9.56%), TRMB (volume x2.16, +6.03% from open, gap 3.06%)
+
+Screen (midday: needs 7+): ALKS🔥🌐 8, TRMB🔥 8, APP 6, CAT 6, FLEX🌐 6, BE 5, CIEN 5, KLAC 5, SMTC🌐 5, STM🌐 5, ONTO🌐 5, AMD 4, CLS🌐 4, ETN 3
+
+ALKS🔥🌐: above trend (price 66.36, EMA20 65.55, VWAP 63.97)
+
+TRMB🔥: above trend (price 56.39, EMA20 56.15, VWAP 55.44)
+
+Market: NEUTRAL. Breadth is healthy (61% of stocks up, median +0.4%, 70% up since open) and SPY is above its VWAP and has broken above its opening range, but both indexes remain 6-8% below their 200-day averages in a downtrend (a death cross on QQQ) and SPY volume is light, so only selective longs are supported.
+Breadth: 61% of S&P stocks up today, 70% up since the open, median +0.4%
+
+🔥🌐 ALKS: blocked, confidence 5
+קטליזטור אמיתי (תוצאות ניסוי חיוביות) עם נפח חריג, פריצה לשיא שנתי חדש ומבנה תוך-יומי שמחזיק מעל טווח הפתיחה ו-VWAP מצדיקים לונג סלקטיבי עם סטופ מתחת ל-64.44 ויחס סיכוי-סיכון של כ-2, אך הביטחון מוגבל כי התנועה מתוחה (כ-4 ATR), השוק הכללי במגמת ירידה, וכל ארבעת הקולות נשענים בעיקר על אותו אירוע חדשותי.
+
+🔥 TRMB: PASS
+שני הקולות נשענים על אותן עובדות (פריצת טווח הפתיחה, נפח וחדשות המכירה והבאייבק), כך שיש רק כשתי ראיות נפרדות; המחיר כבר מתוח כ-3.7 ATR מעל הסגירה הקודמת, וה-SMA50 ב-57.56 נמצא במרחק של כ-1.18 בלבד, כלומר יחס סיכוי-סיכון של כ-1:1 עד ההתנגדות הראשונה, בשוק ניטרלי שנמצא במגמת ירידה.
+
+🎯 Near misses: FLEX🌐 (screen score 6 (needs 7))
+
+Data: snapshot of 509 stocks OK + 63 market-wide movers · Yahoo requests this scan: 19 · newest price 13:01 NY
 
 FRVO: skipped, less than a year of price history
 ```
