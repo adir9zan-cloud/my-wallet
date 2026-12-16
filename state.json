@@ -1,12 +1,26 @@
 {
   "date": "2026-12-16",
   "slotsDone": [
-    "premarket"
+    "premarket",
+    "scan-09:40"
   ],
-  "aiCalls": 1,
+  "aiCalls": 2,
   "aiLimitHits": 0,
-  "market": null,
+  "market": {
+    "stance": "AGAINST_LONG",
+    "reason": "Both SPY and QQQ trade well below their 200-day SMAs (-5.9% and -7.5%), QQQ has a death cross (50-day below 200-day), SPY's 50-day is above its 200-day only by a wide gap while price sits far below both, relative volume is light on SPY (0.89), and intraday action is flat and sitting at VWAP after a gap-up that is fading, so the trend backdrop does not favor new longs.",
+    "ts": 1797432065,
+    "breadth": null
+  },
   "memory": {},
   "dayStartEquity": 10002.85,
-  "halted": false
+  "halted": false,
+  "mark": {
+    "ts": 1797432064,
+    "equity": 10002.85,
+    "dayPct": 0
+  },
+  "alerts": {
+    "yahoo-snapshot": 1797432065
+  }
 }

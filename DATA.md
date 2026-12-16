@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-16 09:00 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-16 09:41 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $10002.85 (+0.03% since the start) · cash $10002.85 · realized $2.85 · 
 This week: +0.12% · SPY -4.63%
 Max drawdown: -0.09% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: 0/8 trades · 1 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 2 AI calls
 
 ## Open positions (0)
 none
@@ -48,12 +48,20 @@ Lessons:
 - Exits (73 real + simulated trades): as planned average -0.28R, stop to entry at +1R average -0.27R
 
 ## Near misses (information only, they never change a threshold)
+- ETN · screen score 4 (needs 5) · plan 312.23/302.59/331.51 (standard) · open
+- AMD · screen score 4 (needs 5) · plan 438.22/415.76/483.15 (standard) · open
+- STM 🌐 · below trend by 0.21% · plan 43.44/42.02/46.29 (standard) · open
 - all time, screen: 75 graded, 28 would have won, 46 lost, average -0.15R
 - all time, trend: 20 graded, 4 would have won, 16 lost, average -0.23R
 - all time, agents: 10 graded, 4 would have won, 6 lost, average -0.21R
 - all time, judge: 1 graded, 0 would have won, 1 lost, average -0.41R
 
 ## Last 40 decisions (newest first)
+- 2026-12-16 CAT MARKET_VETO · screen 7 · open
+  gate: market against longs, +1.02% vs SPY (needs +3%)
+- 2026-12-16 STM 🌐 BELOW_TREND · screen 6 · open
+- 2026-12-16 ONTO 🌐 BELOW_TREND · screen 8 · open
+- 2026-12-16 FLEX 🌐 BELOW_TREND · screen 8 · open
 - 2026-12-15 ORCL ⚡ PASS · screen 8 · late · price by close -0.76% · shadow (simulated): flat -0.19R
   agents: momentum NONE 2, levels NONE 4, news NONE 3, strength NONE 3, breakout NONE 5, volume NONE 6
   - momentum: המניה מתחת לממוצעים של 50 ו-200 יום בתוך מגמת ירידה, והעלייה היום היא רק קפיצה אחרי דוחות בשוק חלש, ולכן אין המשך מגמה ברור ללונג.
@@ -302,37 +310,6 @@ Lessons:
   - volume: הנפח החריג (פי 9.6) מלווה בגאפ ובעלייה באותו כיוון עם חדשות חזקות והמחיר מעל VWAP, ולכן יש תמיכה בלונג, אך המחיר עדיין בתוך טווח הפתיחה וצמוד לשיא השנתי, ולכן הביטחון בינוני.
   judge: שני הקולות נשענים בעיקר על אותו קטליזטור, נתוני פסוריאזיס עם נפח חריג וגאפ, ועל מגמה מעל הממוצעים, אך המחיר נדחה מ-118.64, נמצא בתוך טווח הפתיחה וצמוד ל-VWAP בלי יתרון, ושיא 52 השבועות ב-115.52 חוסם את הדרך ליעד, כך שיחס הסיכוי לסיכון לא מצדיק כניסה כעת.
   gate: ORKA: PASS
-- 2026-12-14 LNC 🌐 BELOW_TREND · screen 8 · late-morning · price by close -0.07% · shadow (simulated): flat -0.02R
-- 2026-12-14 ACAD 🔥 PASS · judge PASS 4 · screen 9 · open · price by close -0.05% · shadow (simulated): stop -1R
-  agents: momentum NONE 8, levels NONE 3, news NONE 7, strength NONE 7, breakout LONG 6, volume LONG 6
-  - momentum: המניה מתחת לממוצעים של 50 ו-200 יום ובמגמת ירידה ארוכת טווח, ולכן החוזק התוך-יומי אינו המשך מגמה עולה ואין כניסה ל-LONG.
-  - levels: המחיר כבר רץ הרבה מעל הרמה ונמצא ממש מתחת להתנגדות SMA50, ולכן יחס הסיכון לתשואה גרוע ואין כניסה נקייה.
-  - news: אין קטליזטור חדש וחשוב בכותרות, המחיר כבר זז 4.2% עם נפח חריג, והדוח הבא רחוק, ולכן אין כניסה.
-  - strength: המניה מנצחת את SPY בבירור היום, אבל היא נמצאת 17% מתחת לממוצע 200 ומתחת לממוצע 50, כלומר במגמת ירידה ולא במגמת עלייה, ולכן אין כניסה ל-LONG.
-  - breakout: המחיר פרץ מעל טווח הפתיחה אחרי 19 נרות עם נפח חריג ומעל VWAP, והסטופ קרוב וקטן מהטווח, אבל SMA50 קרוב מעל ולכן הביטחון בינוני.
-  - volume: נפח חריג של פי 8.8 עם תנועה חזקה באותו כיוון ופריצה מעל טווח הפתיחה ו-VWAP תומכים בעסקת לונג, אך המחיר עדיין מתחת ל-SMA200 ולכן הביטחון בינוני.
-  judge: שני ההצבעות נשענות כמעט על אותן עובדות (פריצת טווח פתיחה, נפח חריג ומחיר מעל VWAP), ו-SMA50 ב-19.08 נמצא רק 0.19 מעל הכניסה מול סיכון של 0.32 עד הסטופ, בתוך מגמת ירידה מתחת ל-SMA200 ואחרי הורדת מחיר יעד, כך שיחס הסיכוי-סיכון בפועל עד ההתנגדות הראשונה חלש מדי.
-  gate: ACAD: PASS
-- 2026-12-14 ORKA 🌐 PASS · judge PASS 4 · screen 8 · open · price by close -4.71% · shadow (simulated): stop -1R
-  agents: momentum LONG 6, levels NONE 3, news NONE 8, strength LONG 6, breakout NONE 8, volume LONG 6
-  - momentum: המניה פורצת לשיא חדש מעל ממוצעי 50 ו-200 עם מחזור חריג ומעל VWAP, ולכן זו המשכיות מגמה, אך היא מורחקת ועדיין בתוך טווח הפתיחה, ולכן הביטחון בינוני.
-  - levels: המחיר עדיין בתוך טווח הפתיחה ללא פריצה או ריטסט נקי של רמה, והרמות הטכניות רחוקות מדי כדי לקבוע סטוп הגיוני.
-  - news: החדשות החיוביות על הפסוריאזיס כבר תומחרו בעלייה של כ-12% עם מחזור חריג, ולכן אין יתרון נקי להיכנס עכשיו.
-  - strength: המניה חזקה בהרבה מ-SPY, במגמת עלייה ברורה ומעל כל הממוצעים עם נפח חריג וקטליזטור, לכן קנייה עם סטופ מתחת ל-EMA20.
-  - breakout: המחיר 116.4 עדיין בתוך טווח הפתיחה ומתחת ל-orHigh 118.64, ללא פריצה כלפי מעלה, ולכן אין כניסה ללונג.
-  - volume: נפח חריג עם תנועת מחיר באותו כיוון, פריצה מעל שיא 52 שבועות וחדשות חזקות תומכים בלונג, אך המחיר עדיין בתוך טווח הפתיחה ומתוח, לכן הביטחון בינוני.
-  judge: שלושת הקולות נשענים על אותן עובדות (פריצת שיא 52 שבועות ומגמה, נפח חריג מקטליזטור אחד, ומחיר מעל VWAP/EMA20), אבל המניה כבר עלתה כ-23.7% מהסגירה, מתוחה כ-4 ATR, עדיין בתוך טווח הפתיחה ונסוגה מהשיא 118.64, ולכן עדיף לחכות לפריצה מאושרת מעל 118.64 במקום לרדוף.
-  gate: ORKA: PASS
-- 2026-12-14 LNC 🌐 PASS · judge PASS 6 · screen 8 · open · price by close -1.43% · shadow (simulated): flat -0.35R
-  agents: momentum NONE 7, levels LONG 5, news NONE 7, strength NONE 3, breakout LONG 6, volume LONG 6
-  - momentum: המחיר נמצא מתחת לממוצעים של 50 ו-200 יום, ולכן זה ריבאונד בתוך מגמת ירידה ולא המשך מגמה עולה, ואין כניסה לונג לפי הקריטריונים.
-  - levels: פריצה מעל טווח הפתיחה (37.4) עם נפח חריג ושמירה על רמת prevHigh 36 כתמיכה, הסטופ מתחתיה והיעד ב-SMA50, אבל המחיר מתחת ל-SMA200 והטווח לא היה הדוק ולכן הביטחון בינוני.
-  - news: אין קטליזטור משמעותי בכותרות (מינוי סמנכ"ל כספים הוא שגרתי), והמחיר כבר זינק בפער של 5.44% ובתנועה של 4.07%, ולכן לא כדאי להיכנס.
-  - strength: המניה חזקה מאוד מול SPY היום, אבל היא מתחת ל-SMA200 ול-SMA50 ולכן אינה במגמת עלייה ואין כאן סט-אפ לונג נקי.
-  - breakout: המחיר פרץ מעל גבול הטווח העליון אחרי 13 נרות, בנפח חריג ומעל VWAP, והסטופ הדוק מתחת לפריצה.
-  - volume: נפח חריג פי 4.66 עם תנועה באותו כיוון, פריצה מעל טווח הפתיחה ומעל VWAP תומכים בלונג, אם כי המחיר עדיין מתחת ל-SMA50 ולכן הביטחון בינוני.
-  judge: שני הקולות נשענים על אותן עובדות: פריצת טווח הפתיחה, VWAP ונפח חריג סביב הגאפ. לכן יש רק שתי ראיות עצמאיות. המחיר כבר עבר כ-1.1 ATR מהפתיחה, הקטליזטור (מינוי סמנכ"ל כספים) חלש, ה-SMA200 ב-39.08 חוסם קרוב מעל, והשוק מתחת לממוצעים ללא תמיכה במגמה. לכן היחס סיכון/סיכוי לא מצדיק כניסה במרדף.
-  gate: LNC: PASS
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -340,7 +317,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (1 runs)
+## Today's reports (2 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -366,4 +343,27 @@ STM (STMicroelectronics N.V.): premarket +8.81% · STMicroelectronics Wins Multi
 FLEX (Flex Ltd.): premarket +7.68% · Airbus Stock Leads A Search For Developed Market Exporters In A Stronger Dollar
 ONTO (Onto Innovation Inc.): premarket +7.22% · 3 Semiconductor Stocks to Watch After TSMC’s $22.6b Texas Chip Campus Move
 CLS (Celestica, Inc.): premarket +7.04% · Super Micro’s Quarterly Revenue Nearly Quadrupled. Its Stock Is Down 28% in 2026: Dead Mon
+```
+
+### 09:41 NY · scan (scan-09:40)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 09:41 NY 2026-12-16 (simulated, sp500)
+Screen: FLEX🌐 8, ONTO🌐 8, CAT 7, STM🌐 6, APP 5, BE 5, CIEN 5, KLAC 5, SMTC🌐 5, CLS🌐 5, ETN 4, AMD 4
+
+FLEX🌐: below trend (price 81.86, EMA20 77.59, VWAP 82.75)
+
+ONTO🌐: below trend (price 174.78, EMA20 169.23, VWAP 175.65)
+
+CAT: above trend (price 551.63, EMA20 537.22, VWAP 547.96)
+
+STM🌐: below trend (price 43.44, EMA20 41.41, VWAP 43.53)
+
+Market: AGAINST_LONG. Both SPY and QQQ trade well below their 200-day SMAs (-5.9% and -7.5%), QQQ has a death cross (50-day below 200-day), SPY's 50-day is above its 200-day only by a wide gap while price sits far below both, relative volume is light on SPY (0.89), and intraday action is flat and sitting at VWAP after a gap-up that is fading, so the trend backdrop does not favor new longs.
+
+Market veto: no new buys (no stock beats SPY by 3%+ since the open).
+
+🎯 Near misses: ETN (screen score 4 (needs 5)), AMD (screen score 4 (needs 5)), STM🌐 (below trend by 0.21%)
+
+Data: snapshot failed (no crumb from Yahoo (HTTP 429)) · Yahoo requests this scan: 52 · newest price 09:41 NY
 ```

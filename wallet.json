@@ -2001,6 +2001,45 @@
         "result": "flat",
         "r": -0.34,
         "at": 1797367832
+      },
+      {
+        "date": "2026-12-16",
+        "ts": 1797432063,
+        "symbol": "ETN",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 312.23,
+        "stop": 302.59,
+        "target": 331.51,
+        "plan": "standard",
+        "status": "open"
+      },
+      {
+        "date": "2026-12-16",
+        "ts": 1797432066,
+        "symbol": "AMD",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 438.22,
+        "stop": 415.76,
+        "target": 483.15,
+        "plan": "standard",
+        "status": "open"
+      },
+      {
+        "date": "2026-12-16",
+        "ts": 1797432065,
+        "symbol": "STM",
+        "src": "global",
+        "stage": "trend",
+        "check": "below trend by 0.21%",
+        "entry": 43.44,
+        "stop": 42.02,
+        "target": 46.29,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {
