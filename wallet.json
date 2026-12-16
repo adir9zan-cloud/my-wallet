@@ -2053,6 +2053,19 @@
         "target": 125.17,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-16",
+        "ts": 1797436242,
+        "symbol": "TRMB",
+        "src": "hot",
+        "stage": "agents",
+        "check": "agents for it 1 (needs 2)",
+        "entry": 55.9,
+        "stop": 55.21,
+        "target": 57.56,
+        "plan": "agent",
+        "status": "open"
       }
     ],
     "totals": {

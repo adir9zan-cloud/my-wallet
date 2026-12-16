@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-16 10:40 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-16 10:50 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $10002.85 (+0.03% since the start) · cash $10002.85 · realized $2.85 · 
 This week: +0.12% · SPY -4.63%
 Max drawdown: -0.09% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 15 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 21 AI calls
 
 ## Open positions (0)
 none
@@ -52,12 +52,22 @@ Lessons:
 - AMD · screen score 4 (needs 5) · plan 438.22/415.76/483.15 (standard) · open
 - STM 🌐 · below trend by 0.21% · plan 43.44/42.02/46.29 (standard) · open
 - SMTC 🌐 · screen score 4 (needs 5) · plan 113.02/106.95/125.17 (standard) · open
+- TRMB 🔥 · agents for it 1 (needs 2) · plan 55.9/55.21/57.56 (agent) · open
 - all time, screen: 75 graded, 28 would have won, 46 lost, average -0.15R
 - all time, trend: 20 graded, 4 would have won, 16 lost, average -0.23R
 - all time, agents: 10 graded, 4 would have won, 6 lost, average -0.21R
 - all time, judge: 1 graded, 0 would have won, 1 lost, average -0.41R
 
 ## Last 40 decisions (newest first)
+- 2026-12-16 TRMB 🔥 ⚡ PASS · screen 8 · open
+  agents: momentum NONE 3, levels NONE 6, news NONE 4, strength NONE 4, breakout LONG 8, volume NONE 5
+  - momentum: המניה מתחת לממוצעים של 50 ו-200 יום ובמגמת ירידה, והעלייה היא קפיצה חד-פעמית על חדשות ולא המשך מגמה, ולכן אין עסקת לונג.
+  - levels: המחיר כבר התרחק מעל רמת הפריצה 55.21 אחרי טווח רחב ולא הדוק, יש התנגדות ב-SMA50 ‏57.56 והשוק נגד לונגים, ולכן אין כאן ביטחון 8 ועדיף לחכות לריטסט.
+  - news: החדשות על המכירה והרכישה העצמית משמעותיות, אבל המחיר כבר זז בכ-5% בנפח גבוה, והשוק נגד לונגים, ולכן אין כאן כניסה מאוחרת ראויה.
+  - strength: המניה חזקה מאוד מול SPY, אבל היא מתחת ל-SMA200 וב-SMA50 ולכן אין מגמת עלייה, והשוק נגד לונגים, ולכן אין כניסה.
+  - breakout: פריצה מעל טווח הפתיחה עם נפח חריג, חדשות חזקות וחוזק יחסי מול השוק, עם סטופ הדוק מתחת ל-orHigh ויעד ב-SMA50.
+  - volume: הנפח והתנועה תומכים, אבל השוק נגד לונגים, המחיר מתחת לממוצעים 50 ו-200, והעלייה כבר מתומחרת אחרי חדשות המכירה, ולכן אין ביטחון 8 הנדרש.
+  gate: TRMB: PASS
 - 2026-12-16 ALKS 🔥 ⚡ PASS · screen 8 · open
   agents: momentum NONE 6, levels NONE 4, news NONE 3, strength failed, breakout NONE 0, volume NONE 4
   - momentum: המגמה חזקה, אבל המחיר עדיין בתוך טווח הפתיחה, רחוק ומתוח מהממוצעים, והשוק נגד לונגים, ולכן אין אישור להמשך מגמה בביטחון 8.
@@ -291,15 +301,6 @@ Lessons:
   - breakout: הפריצה תקפה והנפח חזק, אבל השוק נגד לונגים, המניה מתחת ל-SMA50 ול-SMA200 והיא קרובה להתנגדות, ולכן הביטחון נמוך מ-8 הנדרש.
   - volume: הנפח החריג מלווה בתנועה חזקה מעל טווח הפתיחה, אבל השוק נגד לונגים והמניה מתחת ל-SMA200, ולכן הביטחון נמוך מהנדרש (8) ואין כניסה.
   gate: ACAD: PASS
-- 2026-12-14 ACAD 🔥 ⚡ PASS · screen 8 · midday · price by close +0.64% · shadow (simulated): flat +0.23R
-  agents: momentum NONE 2, levels NONE 3, news NONE 2, strength NONE 3, breakout NONE 6, volume NONE 4
-  - momentum: המניה בתוך מגמת ירידה (מתחת ל-50 ול-200 יום) והשוק נגד לונגים, ולכן זה לא המשך מגמה עולה אלא רק ריבאונד יומי.
-  - levels: הפריצה כבר התרחשה והמחיר רחוק מהרמה, ההתנגדות ב-SMA50 קרובה מדי ויחס סיכון-סיכוי גרוע, והשוק נגד לונגים, ולכן אין עסקה.
-  - news: אין קטליזטור חשוב בכותרות (מינוי מנהל מדעי והורדת מחיר יעד), הדוחות רחוקים, והשוק נגד לונגים, ולכן אין עסקה.
-  - strength: המניה חזקה מ-SPY היום, אבל היא נמצאת במגמת ירידה ברורה (17.65% מתחת ל-SMA200) והשוק נגד לונגים, ולכן אין כניסה.
-  - breakout: הפריצה תקינה טכנית, אבל השוק נגד לונגים, המניה מתחת ל-SMA50 ול-SMA200 והיעד קרוב להתנגדות, ולכן הביטחון נמוך מ-8 ואין כניסה.
-  - volume: הנפח החריג והמומנטום חיוביים, אבל השוק נגד לונגים, המניה מתחת לממוצעים הנעים ב-50 וב-200 ואין קטליזטור ברור, ולכן הביטחון נמוך מהסף הנדרש של 8.
-  gate: ACAD: PASS
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -307,7 +308,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (8 runs)
+## Today's reports (9 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -510,6 +511,39 @@ Market veto, except strong stocks: ALKS🔥🌐 +4.72% vs SPY (judge needs 8).
 0 of 6 agents for it
 
 Data: snapshot of 509 stocks OK + 62 market-wide movers · Yahoo requests this scan: 11 · newest price 10:40 NY
+
+FRVO: skipped, less than a year of price history
+```
+
+### 10:50 NY · scan (scan-10:50)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 10:50 NY 2026-12-16 (simulated, sp500)
+🔥 Hot movers: ALKS🌐 (volume x8.45, +3.85% from open, gap 14.25%), FRVO🌐 (volume x3.7, +6.8% from open, gap 9.56%), TRMB (volume x3.4, +5.12% from open, gap 3.06%)
+
+Screen: CAT 8, FLEX🌐 8, ALKS🔥🌐 8, TRMB🔥 8, APP 7, ETN 7, BE 7, AMD 6, STM🌐 6, ONTO🌐 6, CLS🌐 6, CIEN 5, KLAC 5, SMTC🌐 4
+
+CAT: below trend (price 540.66, EMA20 541.29, VWAP 546.42)
+
+FLEX🌐: below trend (price 79.24, EMA20 78.79, VWAP 80.61)
+
+ALKS🔥🌐: above trend (price 63.35, EMA20 61.52, VWAP 62.88)
+
+TRMB🔥: above trend (price 55.91, EMA20 54.84, VWAP 55.06)
+
+Market (view from 30 min ago): AGAINST_LONG. SPY and QQQ both trade below their 200-day SMAs (-5.8% and -7.3%) and SPY is below its 50-day, after a roughly 9% monthly drop, and breadth is weak (only 38% of S&P stocks up today, median change -0.27%, more stocks down than up by 2%), so the small gap-up bounce on modest volume lacks broad support.
+
+Market veto, except strong stocks: ALKS🔥🌐 +4.05% vs SPY, TRMB🔥 +5.32% vs SPY (judge needs 8).
+
+🔥🌐 ⚡ ALKS: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+🔥 ⚡ TRMB: PASS
+1 of 6 agents for it
+
+🎯 Near misses: TRMB🔥 (agents for it 1 (needs 2))
+
+Data: snapshot of 509 stocks OK + 64 market-wide movers · Yahoo requests this scan: 13 · newest price 10:50 NY
 
 FRVO: skipped, less than a year of price history
 ```
