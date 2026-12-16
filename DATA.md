@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-16 11:40 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-16 12:00 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -311,7 +311,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (12 runs)
+## Today's reports (13 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -638,6 +638,35 @@ Breadth: 50% of S&P stocks up today, 61% up since the open, median +0.02%
 🎯 Near misses: ALKS🔥🌐 (judge confidence 6 (needs 7))
 
 Data: snapshot of 509 stocks OK + 62 market-wide movers · Yahoo requests this scan: 20 · newest price 11:40 NY
+
+FRVO: skipped, less than a year of price history
+```
+
+### 12:00 NY · scan (scan-12:00)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 12:00 NY 2026-12-16 (simulated, sp500)
+🔥 Hot movers: ALKS🌐 (volume x6.58, +8% from open, gap 14.25%), FRVO🌐 (volume x2.7, +11.13% from open, gap 9.56%), TRMB (volume x2.64, +5.89% from open, gap 3.06%)
+
+Screen: CAT 8, FLEX🌐 8, ALKS🔥🌐 8, TRMB🔥 8, APP 6, BE 6, STM🌐 6, CIEN 5, AMD 5, KLAC 5, SMTC🌐 5, ONTO🌐 5, CLS🌐 5, ETN 4
+
+CAT: below trend (price 539.16, EMA20 538.95, VWAP 542.67)
+
+FLEX🌐: below trend (price 79.35, EMA20 79.05, VWAP 79.94)
+
+ALKS🔥🌐: above trend (price 65.88, EMA20 64.25, VWAP 63.52)
+
+TRMB🔥: above trend (price 56.31, EMA20 55.71, VWAP 55.31)
+
+Market (view from 20 min ago): NEUTRAL. SPY and QQQ sit 6-8% below their 200-day SMAs with the 50-day also above price (a downtrend), but intraday they are flat inside the opening range near VWAP and breadth is balanced (median change 0.02%, 61% up since open, 12% up >2% vs 7% down >2%), so there is no clear edge for or against new longs.
+
+🔥🌐 ALKS: blocked, confidence 6 (verdict from the last 30 min)
+זהו המשך של גאפ שנבע מקטליסט ממשי בנפח חריג, עם פריצה מעל גבוה טווח הפתיחה ומעל ה-VWAP ובשיא של 52 שבועות. חמשת הקולות נשענים בפועל על שלוש עדויות בלבד, הסיכון להתמתחות שהדוב מעלה ממשי אך מוגזם בחישוביו, ויחס סיכוי-סיכון של כ-1:2 עם סטופ מתחת ל-VWAP מצדיק כניסה בביטחון בינוני.
+
+🔥 TRMB: blocked, confidence 5 (verdict from the last 30 min)
+שלושת הקולות נשענים על אותן שלוש ראיות: פריצת טווח הפתיחה מעל VWAP, נפח חריג פי 4.66 וקטליזטור מהותי של מכירת יחידה ב-2.2 מיליארד ובייבק של 1.7 מיליארד. הן תומכות בלונג ביחס סיכוי/סיכון של כ-2 עד ה-SMA50, אבל המגמה היומית היורדת, השוק החלש והכניסה המתוחה מעל VWAP מצדיקים ביטחון בינוני וסטופ צמוד מתחת ל-55.21/VWAP.
+
+Data: snapshot of 509 stocks OK + 61 market-wide movers · Yahoo requests this scan: 11 · newest price 12:00 NY
 
 FRVO: skipped, less than a year of price history
 ```
