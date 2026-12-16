@@ -2066,6 +2066,19 @@
         "target": 57.56,
         "plan": "agent",
         "status": "open"
+      },
+      {
+        "date": "2026-12-16",
+        "ts": 1797439252,
+        "symbol": "ALKS",
+        "src": "hot",
+        "stage": "judge",
+        "check": "judge confidence 6 (needs 7)",
+        "entry": 65.21,
+        "stop": 63.1,
+        "target": 69.27,
+        "plan": "judge",
+        "status": "open"
       }
     ],
     "totals": {

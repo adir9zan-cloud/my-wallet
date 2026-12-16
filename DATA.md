@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-16 11:20 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-16 11:40 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $10002.85 (+0.03% since the start) · cash $10002.85 · realized $2.85 · 
 This week: +0.12% · SPY -4.63%
 Max drawdown: -0.09% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 28 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 45 AI calls
 
 ## Open positions (0)
 none
@@ -53,12 +53,33 @@ Lessons:
 - STM 🌐 · below trend by 0.21% · plan 43.44/42.02/46.29 (standard) · open
 - SMTC 🌐 · screen score 4 (needs 5) · plan 113.02/106.95/125.17 (standard) · open
 - TRMB 🔥 · agents for it 1 (needs 2) · plan 55.9/55.21/57.56 (agent) · open
+- ALKS 🔥 · judge confidence 6 (needs 7) · plan 65.21/63.1/69.27 (judge) · open
 - all time, screen: 75 graded, 28 would have won, 46 lost, average -0.15R
 - all time, trend: 20 graded, 4 would have won, 16 lost, average -0.23R
 - all time, agents: 10 graded, 4 would have won, 6 lost, average -0.21R
 - all time, judge: 1 graded, 0 would have won, 1 lost, average -0.41R
 
 ## Last 40 decisions (newest first)
+- 2026-12-16 TRMB 🔥 BLOCKED · judge BUY 5 · screen 8 · late-morning
+  agents: momentum NONE 3, levels LONG 6, news NONE 7, strength NONE 7, breakout LONG 6, volume LONG 6
+  - momentum: המניה מתחת לממוצעים של 50 ו-200 יום, ולכן זה ריבאונד מבוסס חדשות ולא המשך מגמת עלייה, ואין כאן סטאפ מומנטום לפי המתודולוגיה.
+  - levels: הפריצה מעל גבול הטווח הפותח עם נפח חריג וחדשות חיוביות, והסטופ צמוד מתחת לרמה שנפרצה, והיעד הוא ה-sma50 ביחס סיכוי/סיכון של כ-2.
+  - news: הידיעות חשובות (מכירת יחידה ובייבק), אבל המחיר כבר זז חזק עם מחזור גבוה, ולכן הקטליזטור כבר מתומחר ואין יתרון נקי.
+  - strength: המניה מכה את SPY בבירור היום, אך היא מתחת ל-SMA200 ול-SMA50 ולכן אינה במגמת עלייה, ולכן התשובה היא NONE.
+  - breakout: המחיר פרץ מעל גבול הטווח העליון (55.21) עם נפח חריג ומעל VWAP, והטווח הושלם, אז יש כניסת לונג עם סטoptional קרוב מתחת לפריצה ויעד ב-SMA50.
+  - volume: הנפח גבוה פי 4.66 והמחיר עלה בכיוון אותו הנפח, עם פריצה מעל טווח הפתיחה וקטליזטור ברור (מכירת יחידה ובייבק), לכן יש תמיכה בלונג.
+  judge: שלושת הקולות נשענים על אותן שלוש ראיות: פריצת טווח הפתיחה מעל VWAP, נפח חריג פי 4.66 וקטליזטור מהותי של מכירת יחידה ב-2.2 מיליארד ובייבק של 1.7 מיליארד. הן תומכות בלונג ביחס סיכוי/סיכון של כ-2 עד ה-SMA50, אבל המגמה היומית היורדת, השוק החלש והכניסה המתוחה מעל VWAP מצדיקים ביטחון בינוני וסטופ צמוד מתחת ל-55.21/VWAP.
+  gate: TRMB: blocked, confidence 5
+- 2026-12-16 ALKS 🔥 BLOCKED · judge BUY 6 · screen 8 · late-morning
+  agents: momentum LONG 6, levels LONG 6, news NONE 7, strength LONG 7, breakout LONG 6, volume LONG 7
+  - momentum: המניה פורצת לשיא חדש עם נפח חריג, מעל כל הממוצעים וה-VWAP, ולכן זו המשכיות מגמה, אך היא מתוחה אחרי גאפ ולכן הביטחון בינוני.
+  - levels: הפריצה מעל גבוה טווח הפתיחה עם נפח חריג, חדשות חיוביות ומחיר מעל VWAP נותנת המשך מגמה, והסטופ הדוק מתחת לרמה.
+  - news: החדשות על תוצאות הניסוי כבר מתומחרות אחרי גאפ של 14% ותנועה נוספת של 6.9%, ולכן אין יתרון בכניסה עכשיו.
+  - strength: המניה מנצחת את SPY בפער ברור (7.13%), במגמת עלייה חזקה מעל ה-SMA200, עם פריצה מעל טווח הפתיחה, VWAP וווליום חריג בעקבות חדשות חיוביות.
+  - breakout: המחיר פרץ מעל גבול הטווח העליון אחרי 27 נרות, עם מחזור חריג וקטליסט חדשותי, והוא מעל VWAP, ולכן יש כניסה ל-LONG עם סטופ צמוד מתחת ל-orHigh.
+  - volume: נפח חריג פי 7.85 עם גאפ של 14% והמשך עלייה מהפתיחה, פריצה מעל טווח הפתיחה ו-VWAP על רקע חדשות חיוביות, ולכן יש תמיכה בכניסה ארוכה.
+  judge: זהו המשך של גאפ שנבע מקטליסט ממשי בנפח חריג, עם פריצה מעל גבוה טווח הפתיחה ומעל ה-VWAP ובשיא של 52 שבועות. חמשת הקולות נשענים בפועל על שלוש עדויות בלבד, הסיכון להתמתחות שהדוב מעלה ממשי אך מוגזם בחישוביו, ויחס סיכוי-סיכון של כ-1:2 עם סטופ מתחת ל-VWAP מצדיק כניסה בביטחון בינוני.
+  gate: ALKS: blocked, confidence 6
 - 2026-12-16 ALKS 🔥 ⚡ PASS · screen 8 · open
   agents: momentum NONE 6, levels NONE 3, news NONE 3, strength NONE 6, breakout NONE 0, volume NONE 6
   - momentum: המגמה חזקה וברורה, אבל המחיר עדיין בתוך טווח הפתיחה, השוק נגד לונגים והמניה מתוחה, ולכן אין אישור להמשכיות ברמת הביטחון הנדרשת (8).
@@ -283,24 +304,6 @@ Lessons:
   - volume: אין נפח חריג (relVol 0.94), המחיר כמעט לא זז מהפתיחה והוא נמצא מתחת לממוצעים הנעים הארוכים, ולכן אין סיגנל לקנייה.
   gate: TSLA: PASS
 - 2026-12-15 KOD 🌐 BELOW_TREND · screen 10 · open · price by close +0.22% · shadow (simulated): target +2R
-- 2026-12-14 PFG 🔥 ⚡ PASS · screen 8 · late · price by close -0.46% · shadow (simulated): flat -0.16R
-  agents: momentum NONE 2, levels NONE 4, news NONE 2, strength NONE 3, breakout NONE 3, volume NONE 4
-  - momentum: המניה מתחת לממוצעים של 50 ו-200 יום והעלייה היא ריבאונד מחדשות, לא המשך מגמה עולה, והשוק נגד לונגים, לכן אין עסקה.
-  - levels: המחיר עדיין מתחת לרמת prevHigh ללא פריצה מאושרת, המניה מתחת ל-sma50 והשוק נגד לונגים, ולכן אין סיבה להיכנס בביטחון נמוך מ-8.
-  - news: אין קטליזטור חיובי ברור: הכותרות עוסקות בתקלה שכבר נפתרה, המחיר כבר זינק 5.23%, והשוק נגד פוזיציות לונג.
-  - strength: המניה חזקה מאוד מול SPY, אבל היא נמצאת מתחת ל-SMA200 ול-SMA50, כלומר לא במגמת עלייה, והשוק נגד לונגים, ולכן אין כניסה.
-  - breakout: הפריצה תקפה טכנית, אבל המחיר כבר מתוח הרבה מעל orHigh, ההתנגדות של prevHigh קרובה, המניה מתחת לממוצעים הנעים והשוק נגד לונגים, ולכן אין יחס סיכוי-סיכון מספק.
-  - volume: הנפח והמהלך תומכים, אבל השוק נגד לונגים, המניה מתחת ל-SMA200, קרובה להתנגדות של 95.52 וכבר נמתחה, ולכן אין ביטחון מספיק לעסקה.
-  gate: PFG: PASS
-- 2026-12-14 PFG 🔥 ⚡ PASS · screen 8 · midday · price by close -1.2% · shadow (simulated): flat -0.42R
-  agents: momentum NONE 2, levels NONE 4, news NONE 2, strength NONE 3, breakout NONE 3, volume NONE 5
-  - momentum: המניה מתחת לממוצעים של 50 ו-200 יום, ולכן זה ריבאונד חד־יומי בתוך מגמת ירידה ולא המשך מגמה עולה, והשוק נגד לונגים.
-  - levels: אין כאן פריצה נקייה אחרי טווח צר אלא מהלך מתוח מתחת ל-sma50, השוק נגד לונגים והחדשות שליליות, ולכן עדיף לא להיכנס.
-  - news: אין קטליזטור חיובי: החדשות שליליות (תקלה, הורדת מחיר יעד), המניה כבר זזה 6% והשוק נגד לונגים, ולכן אין עסקה.
-  - strength: המניה מכה את SPY בבירור, אבל היא מתחת ל-SMA200 ול-SMA50 (אין מגמת עלייה), השוק נגד לונגים וחדשות שליליות, ולכן אין עסקה.
-  - breakout: הפריצה מעל טווח הפתיחה תקפה, אבל המחיר כבר מורחק מדי מ-orHigh (סטופ רחב מהטווח), השוק נגד לונגים, המניה מתחת לממוצעים הארוכים והחדשות שליליות, ולכן אין כאן יתרון מספיק.
-  - volume: הנפח והתנועה תומכים, אבל המגמה הארוכה שלילית, השוק נגד לונגים, והחדשות שליליות, ולכן אין ביטחון מספיק (8) לעסקה.
-  gate: PFG: PASS
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -308,7 +311,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (11 runs)
+## Today's reports (12 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -605,6 +608,36 @@ Market veto, except strong stocks: ALKS🔥🌐 +5.44% vs SPY, TRMB🔥 +4.68% v
 1 of 6 agents for it
 
 Data: snapshot of 509 stocks OK + 62 market-wide movers · Yahoo requests this scan: 10 · newest price 11:20 NY
+
+FRVO: skipped, less than a year of price history
+```
+
+### 11:40 NY · scan (scan-11:40)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 11:40 NY 2026-12-16 (simulated, sp500)
+🔥 Hot movers: ALKS🌐 (volume x6.52, +6.9% from open, gap 14.25%), TRMB (volume x2.81, +5.13% from open, gap 3.06%), FRVO🌐 (volume x2.68, +7.64% from open, gap 9.56%)
+
+Screen: FLEX🌐 9, ALKS🔥🌐 8, TRMB🔥 8, APP 7, CAT 7, BE 6, KLAC 6, STM🌐 6, ONTO🌐 6, ETN 5, CIEN 5, AMD 5, SMTC🌐 5, CLS🌐 5
+
+FLEX🌐: below trend (price 79.06, EMA20 78.9, VWAP 80.01)
+
+ALKS🔥🌐: above trend (price 65.21, EMA20 63.44, VWAP 63.16)
+
+TRMB🔥: above trend (price 55.91, EMA20 55.41, VWAP 55.24)
+
+Market: NEUTRAL. SPY and QQQ sit 6-8% below their 200-day SMAs with the 50-day also above price (a downtrend), but intraday they are flat inside the opening range near VWAP and breadth is balanced (median change 0.02%, 61% up since open, 12% up >2% vs 7% down >2%), so there is no clear edge for or against new longs.
+Breadth: 50% of S&P stocks up today, 61% up since the open, median +0.02%
+
+🔥🌐 ALKS: blocked, confidence 6
+זהו המשך של גאפ שנבע מקטליסט ממשי בנפח חריג, עם פריצה מעל גבוה טווח הפתיחה ומעל ה-VWAP ובשיא של 52 שבועות. חמשת הקולות נשענים בפועל על שלוש עדויות בלבד, הסיכון להתמתחות שהדוב מעלה ממשי אך מוגזם בחישוביו, ויחס סיכוי-סיכון של כ-1:2 עם סטופ מתחת ל-VWAP מצדיק כניסה בביטחון בינוני.
+
+🔥 TRMB: blocked, confidence 5
+שלושת הקולות נשענים על אותן שלוש ראיות: פריצת טווח הפתיחה מעל VWAP, נפח חריג פי 4.66 וקטליזטור מהותי של מכירת יחידה ב-2.2 מיליארד ובייבק של 1.7 מיליארד. הן תומכות בלונג ביחס סיכוי/סיכון של כ-2 עד ה-SMA50, אבל המגמה היומית היורדת, השוק החלש והכניסה המתוחה מעל VWAP מצדיקים ביטחון בינוני וסטופ צמוד מתחת ל-55.21/VWAP.
+
+🎯 Near misses: ALKS🔥🌐 (judge confidence 6 (needs 7))
+
+Data: snapshot of 509 stocks OK + 62 market-wide movers · Yahoo requests this scan: 20 · newest price 11:40 NY
 
 FRVO: skipped, less than a year of price history
 ```
