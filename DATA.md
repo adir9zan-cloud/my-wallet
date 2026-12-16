@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-16 09:41 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-16 09:50 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -57,6 +57,10 @@ Lessons:
 - all time, judge: 1 graded, 0 would have won, 1 lost, average -0.41R
 
 ## Last 40 decisions (newest first)
+- 2026-12-16 ETN BELOW_TREND · screen 8 · open
+- 2026-12-16 CAT BELOW_TREND · screen 8 · open
+- 2026-12-16 APP BELOW_TREND · screen 8 · open
+- 2026-12-16 AMD BELOW_TREND · screen 9 · open
 - 2026-12-16 CAT MARKET_VETO · screen 7 · open
   gate: market against longs, +1.02% vs SPY (needs +3%)
 - 2026-12-16 STM 🌐 BELOW_TREND · screen 6 · open
@@ -288,28 +292,6 @@ Lessons:
   - breakout: פריצה מעל טווח הפתיחה עם נפח חריג, חוזק יחסי חזק ומעל VWAP, והסיכון קטן מהטווח, למרות שהשוק חלש.
   - volume: הנפח והמחיר תומכים זה בזה, אבל הזינוק נובע מצירוף למדד (ביקוש חד-פעמי שנוטה להתפוגג), המחיר מתוח ליד VWAP, והשוק נגד לונגים, ולכן אין ביטחון 8 הנדרש.
   gate: PRM: PASS
-- 2026-12-14 ORKA 🌐 BELOW_TREND · screen 8 · late-morning · price by close -1.64% · shadow (simulated): flat -0.45R
-- 2026-12-14 VOD 🔥 BELOW_TREND · screen 9 · late-morning · price by close -0.42% · shadow (simulated): flat -0.26R
-- 2026-12-14 PRM 🌐 BLOCKED · judge BUY 5 · screen 8 · late-morning · price by close -4.71% · shadow (simulated): stop -1R
-  agents: momentum NONE 6, levels NONE 3, news NONE 7, strength LONG 6, breakout LONG 6, volume LONG 6
-  - momentum: המניה קפצה מתחת לממוצעים בגלל אירוע חד-פעמי של הצטרפות למדד ולא מתוך מגמת עלייה מבוססת, והיא מתוחה, ולכן אין כאן המשך מגמה נקי.
-  - levels: המחיר כבר רחוק מעל רמת הפריצה 31.97 אחרי זינוק של 10% על חדשות הכללה במדד, אז זו רדיפה ולא פריצה או ריטסט נקי.
-  - news: הקטליזטור, הצטרפות למדד S&P SmallCap 600, כבר התומחר בעלייה של יותר מ-10% ובמחזור חריג, ולכן אין יתרון בכניסה עכשיו.
-  - strength: המניה מנצחת בבירור את SPY (כמעט +10%) עם מחזורים חריגים, נמצאת מעל ממוצע 200 ו-50 ופרצה מעל טווח הפתיחה, ולכן LONG, אך הזינוק מונע מאירוע הכללה במדד ולכן הביטחון בינוני.
-  - breakout: המחיר פרץ מעל גבול הטווח העליון עם נפח חריג ומעל VWAP, והסטופ מתחת ל-orHigh קטן מהטווח, אבל הכניסה מורחבת ולכן הביטחון בינוני.
-  - volume: נפח חריג עם תנועת מחיר באותו כיוון ושבירת טווח הפתיחה תומכים בלונג, אך הקטליזטור הוא קנייה חד-פעמית של הצטרפות למדד ולכן הביטחון מתון.
-  judge: שלושת הקולות נשענים בעיקר על אותו קטליזטור של הכללה ב-S&P SmallCap 600 ועל אותו נפח חריג. לכן יש רק שתי ראיות נפרדות: התנועה מונעת הקטליזטור עם נפח, ומגמה מעל SMA50/SMA200. המחיר מורחב רק כ-0.56 ATR מעל VWAP, ויחס הסיכון לסיכוי כ-1:2.45 עם סטופ מתחת לגבול טווח הפתיחה, אבל הסיכון לדעיכה של קפיצת הכללה ושוק כללי חלש מצדיקים ביטחון מתון בלבד.
-  gate: PRM: blocked, confidence 5
-- 2026-12-14 ORKA 🌐 PASS · judge PASS 4 · screen 8 · late-morning · price by close -1.97% · shadow (simulated): flat -0.41R
-  agents: momentum NONE 4, levels NONE 3, news NONE 7, strength LONG 6, breakout NONE 9, volume LONG 6
-  - momentum: המגמה חזקה, אבל המחיר נסוג מהגבוה של טווח הפתיחה וצמוד ל-VWAP בלי פריצה ברורה, ולכן אין כרגע כניסה נקייה להמשך מגמה.
-  - levels: המחיר באמצע טווח הפתיחה, צמוד ל-VWAP, ואין רמה קרובה לסטופ הגיוני, לכן אין כניסה ברורה אחרי הזינוק של 8.7%.
-  - news: הקטליזטור אמיתי אבל המחיר כבר זינק חזק (גאפ 10.6%, תנועה 8.7%, מחזור פי 9.6), ואין כניסה נקייה בתוך טווח הפתיחה ליד שיא שנתי.
-  - strength: המניה חזקה בהרבה מ-SPY היום, במגמת עלייה ברורה מעל ממוצעי 50 ו-200 ובנפח חריג בעקבות חדשות, אבל היא עדיין בתוך טווח הפתיחה ולכן הביטחון בינוני.
-  - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל orHigh, ולכן אין כניסה.
-  - volume: הנפח החריג (פי 9.6) מלווה בגאפ ובעלייה באותו כיוון עם חדשות חזקות והמחיר מעל VWAP, ולכן יש תמיכה בלונג, אך המחיר עדיין בתוך טווח הפתיחה וצמוד לשיא השנתי, ולכן הביטחון בינוני.
-  judge: שני הקולות נשענים בעיקר על אותו קטליזטור, נתוני פסוריאזיס עם נפח חריג וגאפ, ועל מגמה מעל הממוצעים, אך המחיר נדחה מ-118.64, נמצא בתוך טווח הפתיחה וצמוד ל-VWAP בלי יתרון, ושיא 52 השבועות ב-115.52 חוסם את הדרך ליעד, כך שיחס הסיכוי לסיכון לא מצדיק כניסה כעת.
-  gate: ORKA: PASS
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -317,7 +299,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (2 runs)
+## Today's reports (3 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -366,4 +348,27 @@ Market veto: no new buys (no stock beats SPY by 3%+ since the open).
 🎯 Near misses: ETN (screen score 4 (needs 5)), AMD (screen score 4 (needs 5)), STM🌐 (below trend by 0.21%)
 
 Data: snapshot failed (no crumb from Yahoo (HTTP 429)) · Yahoo requests this scan: 52 · newest price 09:41 NY
+```
+
+### 09:50 NY · scan (scan-09:50)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 09:50 NY 2026-12-16 (simulated, sp500)
+🔥 Hot movers: ALKS🌐 (volume x16.33, +3.75% from open, gap 14.25%), FRVO🌐 (volume x7.86, +8.65% from open, gap 9.56%), SMCI (volume x3.51, +3.04% from open, gap 3.08%)
+
+Screen: AMD 9, APP 8, CAT 8, ETN 8, BE 8, FLEX🌐 8, ONTO🌐 8, ALKS🔥🌐 8, SMCI🔥 8, CIEN 7, KLAC 7, CLS🌐 7, SMTC🌐 6, STM🌐 6
+
+AMD: below trend (price 434.3, EMA20 427.56, VWAP 439.83)
+
+APP: below trend (price 448.59, EMA20 440.93, VWAP 455.08)
+
+CAT: below trend (price 542.17, EMA20 536.76, VWAP 547.74)
+
+ETN: below trend (price 306.67, EMA20 308.36, VWAP 311.44)
+
+No stock above trend (EMA20 and VWAP). No agents were called.
+
+Data: snapshot of 509 stocks OK + 57 market-wide movers · Yahoo requests this scan: 29 · newest price 09:50 NY
+
+FRVO: skipped, less than a year of price history
 ```
