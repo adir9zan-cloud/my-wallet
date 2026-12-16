@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-16 14:00 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-16 14:30 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $10002.85 (+0.03% since the start) · cash $10002.85 · realized $2.85 · 
 This week: +0.12% · SPY -4.63%
 Max drawdown: -0.09% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 104 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 105 AI calls
 
 ## Open positions (0)
 none
@@ -347,7 +347,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (17 runs)
+## Today's reports (18 runs)
 
 ### 09:00 NY · premarket (premarket)
 ```
@@ -809,6 +809,32 @@ Market (view from 30 min ago): NEUTRAL. Breadth is healthy (60% of stocks up, 69
 למרות פריצת טווח הפתיחה עם נפח חריג וקטליזטור חזק (מכירת סגמנט ורכישה עצמית), המחיר כבר מתוח מעל ATR אחד מעל טווח הפתיחה, ה-SMA50 ב-57.56 חוסם במרחק 0.84 בלבד מול סיכון של 1.51, יחס הסיכוי-סיכון הכולל חלש (כ-1.36), והשוק הרחב במגמה חלשה, ולכן עדיף לוותר.
 
 Data: snapshot of 509 stocks OK + 61 market-wide movers · Yahoo requests this scan: 13 · newest price 14:00 NY
+
+FRVO: skipped, less than a year of price history
+```
+
+### 14:30 NY · scan (scan-14:30)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 14:30 NY 2026-12-16 (simulated, sp500)
+🔥 Hot movers: ALKS🌐 (volume x5.3, +11.28% from open, gap 14.25%), FRVO🌐 (volume x2.27, +14.16% from open, gap 9.56%), TRMB (volume x1.91, +6.98% from open, gap 3.06%)
+
+Screen (midday: needs 7+): ALKS🔥🌐 8, TRMB🔥 8, FLEX🌐 7, STM🌐 6, APP 5, CAT 5, CIEN 5, KLAC 5, SMTC🌐 5, ONTO🌐 5, BE 4, CLS🌐 4, ETN 3, AMD 3
+
+ALKS🔥🌐: above trend (price 67.88, EMA20 66.89, VWAP 64.62)
+
+TRMB🔥: above trend (price 56.89, EMA20 56.54, VWAP 55.66)
+
+Market: SUPPORTS_LONG. Intraday tape is strong with SPY and QQQ up on elevated relative volume and holding above the opening-range highs and VWAP, and breadth is broad (68% of S&P stocks up, 80% up since open, 21% up more than 2% against 3% down more than 2%), though both indexes remain below their 50/200-day averages, so longs should be sized with caution.
+Breadth: 68% of S&P stocks up today, 80% up since the open, median +0.67%
+
+🔥🌐 ALKS: PASS (verdict from the last 30 min)
+ארבעת הקולות נשענים על אותן עובדות (קטליסט החדשות עם נפח חריג, פריצת טווח הפתיחה מעל VWAP, ומגמה מעל הממוצעים), כך שיש בפועל רק כשלוש ראיות נפרדות, והכניסה היא רדיפה אחרי מחיר מתוח מאוד (כ-10 ATR מעל SMA50) עם יחס סיכון/סיכוי של כ-1.5 בלבד בשוק עם מגמה רחבה חלשה, ולכן עדיף לוותר.
+
+🔥 TRMB: PASS (verdict from the last 30 min)
+למרות פריצת טווח הפתיחה עם נפח חריג וקטליזטור חזק (מכירת סגמנט ורכישה עצמית), המחיר כבר מתוח מעל ATR אחד מעל טווח הפתיחה, ה-SMA50 ב-57.56 חוסם במרחק 0.84 בלבד מול סיכון של 1.51, יחס הסיכוי-סיכון הכולל חלש (כ-1.36), והשוק הרחב במגמה חלשה, ולכן עדיף לוותר.
+
+Data: snapshot of 509 stocks OK + 60 market-wide movers · Yahoo requests this scan: 15 · newest price 14:30 NY
 
 FRVO: skipped, less than a year of price history
 ```

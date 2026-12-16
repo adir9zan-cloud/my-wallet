@@ -17,21 +17,22 @@
     "scan-12:30",
     "scan-13:00",
     "scan-13:30",
-    "scan-14:00"
+    "scan-14:00",
+    "scan-14:30"
   ],
-  "aiCalls": 104,
+  "aiCalls": 105,
   "aiLimitHits": 0,
   "market": {
-    "stance": "NEUTRAL",
-    "reason": "Breadth is healthy (60% of stocks up, 69% up since open, 15% up >2% vs 5% down >2%) and SPY is above its opening range and VWAP, but both indexes sit below falling 200-day averages (SPY -5.7%, QQQ -7.6%) with a QQQ death cross and QQQ stuck inside its opening range, so the broader trend is weak and longs deserve selectivity rather than full support.",
-    "ts": 1797445870,
+    "stance": "SUPPORTS_LONG",
+    "reason": "Intraday tape is strong with SPY and QQQ up on elevated relative volume and holding above the opening-range highs and VWAP, and breadth is broad (68% of S&P stocks up, 80% up since open, 21% up more than 2% against 3% down more than 2%), though both indexes remain below their 50/200-day averages, so longs should be sized with caution.",
+    "ts": 1797449447,
     "breadth": {
       "stocks": 503,
-      "upTodayPct": 60,
-      "upSinceOpenPct": 69,
-      "medianChangePct": 0.32,
-      "downMoreThan2Pct": 5,
-      "upMoreThan2Pct": 15
+      "upTodayPct": 68,
+      "upSinceOpenPct": 80,
+      "medianChangePct": 0.67,
+      "downMoreThan2Pct": 3,
+      "upMoreThan2Pct": 21
     }
   },
   "memory": {
@@ -231,7 +232,7 @@
   "dayStartEquity": 10002.85,
   "halted": false,
   "mark": {
-    "ts": 1797447654,
+    "ts": 1797449446,
     "equity": 10002.85,
     "dayPct": 0
   },
