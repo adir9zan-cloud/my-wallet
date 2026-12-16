@@ -19,21 +19,22 @@
     "scan-13:30",
     "scan-14:00",
     "scan-14:30",
-    "scan-14:45"
+    "scan-14:45",
+    "scan-15:00"
   ],
-  "aiCalls": 113,
+  "aiCalls": 120,
   "aiLimitHits": 0,
   "market": {
-    "stance": "SUPPORTS_LONG",
-    "reason": "Intraday tape is strong with SPY and QQQ up on elevated relative volume and holding above the opening-range highs and VWAP, and breadth is broad (68% of S&P stocks up, 80% up since open, 21% up more than 2% against 3% down more than 2%), though both indexes remain below their 50/200-day averages, so longs should be sized with caution.",
-    "ts": 1797449447,
+    "stance": "NEUTRAL",
+    "reason": "Intraday tape is constructive (SPY and QQQ above VWAP and EMA20 with opening-range breakouts, elevated relative volume, breadth 64% up today and 78% up since open), but both indexes sit about 5-7% below a falling 200-day SMA with the 50-day below it, so the larger trend is bearish and only selective, short-term longs are supported.",
+    "ts": 1797451250,
     "breadth": {
       "stocks": 503,
-      "upTodayPct": 68,
-      "upSinceOpenPct": 80,
-      "medianChangePct": 0.67,
-      "downMoreThan2Pct": 3,
-      "upMoreThan2Pct": 21
+      "upTodayPct": 64,
+      "upSinceOpenPct": 78,
+      "medianChangePct": 0.51,
+      "downMoreThan2Pct": 5,
+      "upMoreThan2Pct": 20
     }
   },
   "memory": {
@@ -228,12 +229,95 @@
           }
         }
       }
+    },
+    "CAT": {
+      "ts": 1797451250,
+      "price": 541.82,
+      "decision": {
+        "action": "PASS",
+        "reason": "0 of 6 agents for it",
+        "agents": [],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 8,
+              "why": "המניה בתוך מגמת ירידה ברורה מתחת לממוצעים 50 ו-200, הגאפ נחלש מאז הפתיחה, ולכן אין המשך מגמה עולה ללונג.",
+              "evidence": [
+                "Price 541.82 is below SMA50 633.18 and SMA200 788.33 (-31% from SMA200)",
+                "Gap up 3.49% faded: movePct -0.94% since open, price below open 546.95",
+                "Underperforming SPY by 1.73% and inside opening range (540.82-554.28)"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "אין פריצה ברורה ואין ריטסט שהחזיק – המחיר בתוך טווח הפתיחה, מתחת לפתיחה ולממוצעים, ולכן עדיף לא לסחור.",
+              "evidence": [
+                "Price 541.82 is inside the opening range (540.82–554.28), with no breakout",
+                "Price is below the open (546.95) and prevHigh (544.65), so the breakout level has not been reclaimed",
+                "Price is far below sma50 (633.18) and sma200 (788.33), a strong downtrend against a long"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "השדרוג של Barclays כבר מתומחר בגאפ של 3.5%, המחיר דועך בתוך טווח הפתיחה וחלש מהשוק, ולכן אין קטליזטור שלא מומש.",
+              "evidence": [
+                "The Barclays upgrade is the only real catalyst, and it is already priced in: gapPct 3.49% and the he",
+                "movePct is -0.94% and the price is inside the opening range (orBreak inside), so the gap is fading",
+                "vsSpyPct is -1.73% and the price is far below sma50 (633.18) and sma200 (788.33), a weak trend"
+              ]
+            },
+            "strength": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 9,
+              "why": "המניה חלשה מ-SPY היום (‎-1.73%) ונמצאת במגמת ירידה חזקה מתחת ל-SMA200, ולכן אין עסקת LONG.",
+              "evidence": [
+                "vsSpyPct -1.73: stock is lagging SPY today",
+                "movePct -0.94 since the open, price inside the opening range",
+                "aboveSma200Pct -31.27: price far below SMA200 (788.33) and SMA50 (633.18), a downtrend"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 9,
+              "why": "המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעליו, ולכן אין סיגנל כניסה ללונג.",
+              "evidence": [
+                "orBreak is \"inside\", not \"above\"",
+                "price 541.82 is between orLow 540.82 and orHigh 554.28",
+                "barsSinceOpen 67 meets the minimum, but there is no breakout"
+              ]
+            },
+            "volume": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 7,
+              "why": "נפח חריג גבוה אבל המחיר דועך מתחת לפתיחה אחרי הגאפ ונשאר בתוך טווח הפתיחה, זו אזהרה ולא סיגנל לקנייה.",
+              "evidence": [
+                "relVol 3.67 is high, but price is -0.94% since the open",
+                "Gap of +3.49% has faded and price is below the open (541.82 vs 546.95)",
+                "Price is inside the opening range (540.82-554.28), no breakout"
+              ]
+            }
+          },
+          "support": 0,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
     }
   },
   "dayStartEquity": 10002.85,
   "halted": false,
   "mark": {
-    "ts": 1797450340,
+    "ts": 1797451249,
     "equity": 10002.85,
     "dayPct": 0
   },
