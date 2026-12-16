@@ -2079,6 +2079,71 @@
         "target": 69.27,
         "plan": "judge",
         "status": "open"
+      },
+      {
+        "date": "2026-12-16",
+        "ts": 1797442250,
+        "symbol": "APP",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 6 (needs 7)",
+        "entry": 439.51,
+        "stop": 419.57,
+        "target": 479.4,
+        "plan": "standard",
+        "status": "open"
+      },
+      {
+        "date": "2026-12-16",
+        "ts": 1797442247,
+        "symbol": "CAT",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 6 (needs 7)",
+        "entry": 537.34,
+        "stop": 521.72,
+        "target": 568.59,
+        "plan": "standard",
+        "status": "open"
+      },
+      {
+        "date": "2026-12-16",
+        "ts": 1797442250,
+        "symbol": "CIEN",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 6 (needs 7)",
+        "entry": 265.74,
+        "stop": 251.07,
+        "target": 295.08,
+        "plan": "standard",
+        "status": "open"
+      },
+      {
+        "date": "2026-12-16",
+        "ts": 1797442240,
+        "symbol": "KLAC",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 6 (needs 7)",
+        "entry": 138.17,
+        "stop": 131.96,
+        "target": 150.59,
+        "plan": "standard",
+        "status": "open"
+      },
+      {
+        "date": "2026-12-16",
+        "ts": 1797442238,
+        "symbol": "ONTO",
+        "src": "global",
+        "stage": "screen",
+        "check": "screen score 6 (needs 7)",
+        "entry": 171.65,
+        "stop": 162.94,
+        "target": 189.08,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {
