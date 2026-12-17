@@ -2334,6 +2334,19 @@
         "target": 288.66,
         "plan": "agent",
         "status": "open"
+      },
+      {
+        "date": "2026-12-17",
+        "ts": 1797524455,
+        "symbol": "COIN",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 91.86,
+        "stop": 86.45,
+        "target": 102.69,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {
