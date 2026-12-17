@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-17 10:30 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-17 10:40 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -325,7 +325,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (7 runs)
+## Today's reports (8 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -502,4 +502,27 @@ BE: PASS (verdict from the last 30 min)
 0 of 6 agents for it
 
 Data: snapshot of 509 stocks OK + 59 market-wide movers · Yahoo requests this scan: 13 · newest price 10:30 NY
+```
+
+### 10:40 NY · scan (scan-10:40)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 10:40 NY 2026-12-17 (simulated, sp500)
+🔥 Hot movers: MRNA (volume x14.5, +4.67% from open, gap 18.63%), KMX🌐 (volume x4.62, +6.32% from open, gap 7.24%), AAOI🌐 (volume x3.55, +3.13% from open, gap 5.35%)
+
+Screen: BE 9, COHR 8, LITE 8, LEN 8, MRNA🔥 8, KMX🔥🌐 8, SMTC🌐 7, ONTO🌐 7, AAOI🔥🌐 7, CLS🌐 6, STM🌐 6, FLEX🌐 6, CIEN 5, COIN 5, MET 4, FCX 3
+
+BE: above trend (price 211.91, EMA20 207.94, VWAP 210.48)
+
+COHR: above trend (price 280.06, EMA20 273.09, VWAP 274.19)
+
+Market (view from 30 min ago): SUPPORTS_LONG. Breadth is strong (73% of S&P 500 stocks up, 83% since open, median +0.8%, only 2% down more than 2%), and SPY and QQQ are both gapping up and holding above VWAP and the opening-range highs on elevated SPY volume, though both remain below their 200-day averages (-3% to -4%), so a longer-term downtrend argues for selective sizing.
+
+BE: PASS (verdict from the last 30 min)
+1 of 6 agents for it
+
+COHR: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+Data: snapshot of 509 stocks OK + 62 market-wide movers · Yahoo requests this scan: 11 · newest price 10:40 NY
 ```
