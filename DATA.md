@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-17 09:51 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-17 10:01 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -329,7 +329,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (3 runs)
+## Today's reports (4 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -409,4 +409,27 @@ LITE: PASS
 0 of 6 agents for it
 
 Data: snapshot of 509 stocks OK + 62 market-wide movers · Yahoo requests this scan: 14 · newest price 09:51 NY
+```
+
+### 10:01 NY · scan (scan-10:00)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 10:01 NY 2026-12-17 (simulated, sp500)
+🔥 Hot movers: KMX🌐 (volume x7.24, +4.41% from open, gap 7.24%), ARM🌐 (volume x5.01, +3.47% from open, gap 6.6%), ASTS🌐 (volume x4.24, +6.89% from open, gap 5.86%)
+
+Screen: BE 9, COHR 8, LITE 8, LEN 8, SMTC🌐 8, ONTO🌐 8, KMX🔥🌐 8, ARM🔥🌐 8, ASTS🔥🌐 8, CIEN 7, COIN 7, STM🌐 7, FCX 6, MET 6, CLS🌐 6, FLEX🌐 5
+
+BE: above trend (price 212.05, EMA20 202.32, VWAP 208.48)
+
+COHR: above trend (price 275.9, EMA20 266.86, VWAP 271.64)
+
+Market (view from 20 min ago): NEUTRAL. Breadth is strong (63% of stocks up, 73% up since open, median +0.35%, only 1% down >2%) and price is above VWAP and the 20-day EMA after a gap up, but both SPY and QQQ remain 4-5% below their 200-day SMAs and below their 50-day SMAs amid a prolonged monthly losing streak, so the broader trend is still bearish and longs warrant caution.
+
+BE: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+COHR: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+Data: snapshot of 509 stocks OK + 63 market-wide movers · Yahoo requests this scan: 11 · newest price 10:01 NY
 ```
