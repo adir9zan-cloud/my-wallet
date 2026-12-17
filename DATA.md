@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-17 12:01 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-17 12:30 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -58,6 +58,7 @@ Lessons:
 - COHR · agents for it 1 (needs 2) · plan 280.03/276.63/288.66 (agent) · open
 - COIN · screen score 4 (needs 5) · plan 91.86/86.45/102.69 (standard) · open
 - ARM 🔥 · agents for it 1 (needs 2) · plan 191.15/191.1/201.03 (agent) · open
+- SMTC 🌐 · screen score 6 (needs 7) · plan 124.43/118.66/135.98 (standard) · open
 - all time, screen: 86 graded, 39 would have won, 46 lost, average -0.06R
 - all time, trend: 21 graded, 5 would have won, 16 lost, average -0.2R
 - all time, agents: 11 graded, 4 would have won, 7 lost, average -0.27R
@@ -371,7 +372,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (13 runs)
+## Today's reports (14 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -697,4 +698,29 @@ LEN: PASS
 🎯 Near misses: ARM🔥🌐 (agents for it 1 (needs 2))
 
 Data: snapshot of 509 stocks OK + 62 market-wide movers · Yahoo requests this scan: 19 · newest price 12:01 NY
+```
+
+### 12:30 NY · scan (scan-12:30)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 12:30 NY 2026-12-17 (simulated, sp500)
+🔥 Hot movers: KMX🌐 (volume x3.02, +7.58% from open, gap 7.24%), MRNA (volume x8.03, +2.24% from open, gap 18.63%), ARM🌐 (volume x2.16, +5.4% from open, gap 6.6%)
+
+Screen (midday: needs 7+): LEN 10, ARM🔥🌐 9, BE 8, ONTO🌐 8, KMX🔥🌐 8, LITE 7, MRNA🔥 7, COHR 6, SMTC🌐 6, COIN 5, STM🌐 5, CIEN 4, CLS🌐 4, FLEX🌐 4, FCX 3, MET 3
+
+LEN: above trend (price 68.7, EMA20 68.04, VWAP 66.84)
+
+ARM🔥🌐: above trend (price 191.9, EMA20 189.97, VWAP 188.98)
+
+Market (view from 30 min ago): SUPPORTS_LONG. SPY and QQQ are up 1.6% and 2.0% on a gap-up, holding above VWAP and EMA20 with an opening-range breakout and very strong breadth (80% of S&P stocks up, 32% up over 2%, only 2% down over 2%), though both remain below their 200-day averages, which caps conviction.
+
+LEN: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+🔥🌐 ARM: PASS (verdict from the last 30 min)
+1 of 6 agents for it
+
+🎯 Near misses: SMTC🌐 (screen score 6 (needs 7))
+
+Data: snapshot of 509 stocks OK + 64 market-wide movers · Yahoo requests this scan: 9 · newest price 12:30 NY
 ```

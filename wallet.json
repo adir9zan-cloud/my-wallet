@@ -2360,6 +2360,19 @@
         "target": 201.03,
         "plan": "agent",
         "status": "open"
+      },
+      {
+        "date": "2026-12-17",
+        "ts": 1797528648,
+        "symbol": "SMTC",
+        "src": "global",
+        "stage": "screen",
+        "check": "screen score 6 (needs 7)",
+        "entry": 124.43,
+        "stop": 118.66,
+        "target": 135.98,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {
