@@ -2386,6 +2386,19 @@
         "target": 69.93,
         "plan": "agent",
         "status": "open"
+      },
+      {
+        "date": "2026-12-17",
+        "ts": 1797532278,
+        "symbol": "MRNA",
+        "src": "hot",
+        "stage": "screen",
+        "check": "screen score 6 (needs 7)",
+        "entry": 266.67,
+        "stop": 254.51,
+        "target": 291,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {

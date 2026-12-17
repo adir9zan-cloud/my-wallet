@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-17 13:00 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-17 13:31 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $10002.85 (+0.03% since the start) · cash $10002.85 · realized $2.85 · 
 This week: +0.12% · SPY -3.4%
 Max drawdown: -0.09% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 119 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 134 AI calls
 
 ## Open positions (0)
 none
@@ -60,12 +60,32 @@ Lessons:
 - ARM 🔥 · agents for it 1 (needs 2) · plan 191.15/191.1/201.03 (agent) · open
 - SMTC 🌐 · screen score 6 (needs 7) · plan 124.43/118.66/135.98 (standard) · open
 - LEN · agents for it 1 (needs 2) · plan 68.25/67.34/69.93 (agent) · open
+- MRNA 🔥 · screen score 6 (needs 7) · plan 266.67/254.51/291 (standard) · open
 - all time, screen: 86 graded, 39 would have won, 46 lost, average -0.06R
 - all time, trend: 21 graded, 5 would have won, 16 lost, average -0.2R
 - all time, agents: 11 graded, 4 would have won, 7 lost, average -0.27R
 - all time, judge: 2 graded, 1 would have won, 1 lost, average +0.49R
 
 ## Last 40 decisions (newest first)
+- 2026-12-17 ONTO 🌐 PASS · judge PASS 4 · screen 8 · midday
+  agents: momentum NONE 8, levels NONE 6, news NONE 3, strength NONE 7, breakout LONG 6, volume LONG 6
+  - momentum: המניה מתחת לממוצעים של 50 ו-200 יום, ולכן זו קפיצה בתוך מגמת ירידה ולא המשך מגמה עולה, ולכן אין כניסה.
+  - levels: אין טווח הדוק או ריטסט נקי של רמה שהחזיקה, המחיר כבר רחוק מהגאפ ונצמד לרמת הפריצה, ו-sma50 קרוב מעל כהתנגדות, ולכן עדיף לא להיכנס.
+  - news: אין קטליזטור חדש ומשמעותי, והמחיר כבר זז חזק (גאפ 5% ונפח פי 7), לכן אין יתרון בכניסה עכשיו.
+  - strength: המניה מובילה בבירור מול SPY היום, אבל היא נמצאת במגמת ירידה (24% מתחת ל-SMA200 ומתחת ל-SMA50), ולכן אין כאן תנאי מגמת עלייה ל-LONG.
+  - breakout: המחיר פרץ מעל גבול הטווח העליון אחרי שהטווח הושלם, עם נפח חריג ומעל VWAP, והסטופ הדוק ממש מתחת לפריצה.
+  - volume: נפח חריג של פי 7 לצד עלייה של 5.5% ופריצה מעל טווח הפתיחה תומכים בלונג, אם כי המניה עדיין מתחת ל-SMA50 ול-SMA200, ולכן הביטחון בינוני.
+  judge: שתי ההצבעות נשענות על אותן עובדות (פריצת טווח הפתיחה, נפח פי 7, מיקום מעל VWAP), כך שיש בפועל רק כשלוש ראיות נפרדות, והיחס סיכון-סיכוי חלש: הסטופ ההגיוני ב-188.5 מסכן כ-6.5 דולר מול כ-9.4 דולר עד ההתנגדות ב-SMA50 (כ-1.4R), כשהמחיר רק בקושי מעל גבול הטווח ובתוך מגמת ירידה עמוקה מתחת ל-SMA200, ולכן לא מצדיק כניסה למרות השוק התומך.
+  gate: ONTO: PASS
+- 2026-12-17 LEN PASS · screen 10 · midday
+  agents: momentum NONE 8, levels NONE 3, news NONE 7, strength NONE 8, breakout LONG 5, volume LONG 5
+  - momentum: אין מגמת עלייה: המניה מתחת לממוצעים של 50 ו-200 יום, קרוב לשפל שנתי אחרי דוח מאכזב, והעלייה היום היא רק קפיצה מהפער למטה ולא המשך מגמה.
+  - levels: המחיר עדיין מתחת לרמת prevLow ‏68.74 שהפכה להתנגדות, במגמת ירידה חזקה אחרי דוחות חלשים, ואין פריצה או ריטסט מאושר, ולכן אין עסקה.
+  - news: הדוח כבר תומחר בגאפ של -7.5% והמניה בטרנד ירידה, והעלייה היום נובעת בעיקר מראלי שוק רחב ולא מקטליזטור חדש.
+  - strength: המניה אמנם חזקה מ-SPY היום, אבל היא במגמת ירידה ברורה (20% מתחת ל-SMA200) אחרי פספוס דוחות, ולכן אין לונג.
+  - breakout: המחיר פרץ מעל טווח הפתיחה עם נפח חריג ומעל VWAP, אבל המגמה הכללית שלילית אחרי דוחות חלשים ולכן הביטחון בינוני והיעד הוא סגירת הגאפ ב-69.93.
+  - volume: נפח חריג פי 4.28 עם עלייה של 5.67% מהפתיחה ופריצה מעל טווח הפתיחה ו-VWAP תומכים בקנייה, אך המגמה הכללית שלילית ולכן הביטחון בינוני.
+  gate: LEN: PASS
 - 2026-12-17 ARM 🔥 PASS · screen 9 · midday
   agents: momentum NONE 8, levels NONE 3, news NONE 2, strength NONE 7, breakout NONE 9, volume LONG 6
   - momentum: המחיר מתחת לממוצעים של 50 ו-200 יום, ולכן זה ריבאונד בתוך מגמת ירידה ולא המשך מגמה עולה, ואין פריצה מעל טווח הפתיחה.
@@ -379,8 +399,6 @@ Lessons:
   - volume: הנפח והמחיר תומכים זה בזה והחדשות חיוביות, אבל השוק נגד לונגים, המחיר מתוח וכבר רחוק מהפתיחה, ומתחת לממוצעים 50 ו-200 יש התנגדות, ולכן הביטחון נמוך מ-8.
   gate: TRMB: PASS
 - 2026-12-16 ETN BELOW_TREND · screen 8 · open · price by close +2.64% · shadow (simulated): flat +0.84R
-- 2026-12-16 CAT BELOW_TREND · screen 8 · open · price by close +0.12% · shadow (simulated): flat +0.04R
-- 2026-12-16 APP BELOW_TREND · screen 8 · open · price by close +0.01% · shadow (simulated): flat +0R
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -388,7 +406,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (15 runs)
+## Today's reports (16 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -765,4 +783,32 @@ LEN: PASS
 🎯 Near misses: LEN (agents for it 1 (needs 2))
 
 Data: snapshot of 509 stocks OK + 63 market-wide movers · Yahoo requests this scan: 19 · newest price 13:00 NY
+```
+
+### 13:31 NY · scan (scan-13:30)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 13:31 NY 2026-12-17 (simulated, sp500)
+🔥 Hot movers: KMX🌐 (volume x2.64, +6.53% from open, gap 7.24%), MRNA (volume x6.5, +1.79% from open, gap 18.63%), FRVO🌐 (volume x1.99, +6.26% from open, gap 4.23%)
+
+Screen (midday: needs 7+): LEN 10, ONTO🌐 8, KMX🔥🌐 8, LITE 7, BE 6, SMTC🌐 6, MRNA🔥 6, COHR 5, COIN 5, CIEN 4, CLS🌐 4, STM🌐 4, FLEX🌐 4, FCX 3, MET 3
+
+LEN: above trend (price 68.32, EMA20 68.18, VWAP 67)
+
+ONTO🌐: above trend (price 194.97, EMA20 194.08, VWAP 191.68)
+
+Market: SUPPORTS_LONG. Strong broad-based rally (82% of S&P stocks up, median +1.07%, only 2% down more than 2%) with SPY and QQQ gapping up, holding above VWAP and EMA20, breaking the opening range higher on heavy relative volume, though both remain about 2-3% below their 200-day SMAs so overhead resistance is a caution.
+Breadth: 82% of S&P stocks up today, 87% up since the open, median +1.07%
+
+LEN: PASS
+0 of 6 agents for it
+
+🌐 ONTO: PASS
+שתי ההצבעות נשענות על אותן עובדות (פריצת טווח הפתיחה, נפח פי 7, מיקום מעל VWAP), כך שיש בפועל רק כשלוש ראיות נפרדות, והיחס סיכון-סיכוי חלש: הסטופ ההגיוני ב-188.5 מסכן כ-6.5 דולר מול כ-9.4 דולר עד ההתנגדות ב-SMA50 (כ-1.4R), כשהמחיר רק בקושי מעל גבול הטווח ובתוך מגמת ירידה עמוקה מתחת ל-SMA200, ולכן לא מצדיק כניסה למרות השוק התומך.
+
+🎯 Near misses: MRNA🔥 (screen score 6 (needs 7))
+
+Data: snapshot of 509 stocks OK + 64 market-wide movers · Yahoo requests this scan: 20 · newest price 13:31 NY
+
+FRVO: skipped, less than a year of price history
 ```
