@@ -306,6 +306,11 @@
       "date": "2026-12-16",
       "equity": 10002.85,
       "spy": 696.96
+    },
+    {
+      "date": "2026-12-17",
+      "equity": 10002.85,
+      "spy": 716.72
     }
   ],
   "proposals": {},
@@ -2242,7 +2247,10 @@
         "stop": 177.98,
         "target": 203.18,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": 0.73,
+        "at": 1797540641
       },
       {
         "date": "2026-12-17",
@@ -2255,7 +2263,10 @@
         "stop": 227.36,
         "target": 263.61,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": -0.16,
+        "at": 1797540647
       },
       {
         "date": "2026-12-17",
@@ -2268,7 +2279,10 @@
         "stop": 48.41,
         "target": 52.5,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": 0.34,
+        "at": 1797540646
       },
       {
         "date": "2026-12-17",
@@ -2281,7 +2295,10 @@
         "stop": 86.02,
         "target": 91.82,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": 0.35,
+        "at": 1797540644
       },
       {
         "date": "2026-12-17",
@@ -2294,7 +2311,10 @@
         "stop": 209.06,
         "target": 226.76,
         "plan": "agent",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": -0.91,
+        "at": 1797540646
       },
       {
         "date": "2026-12-17",
@@ -2307,7 +2327,10 @@
         "stop": 278.51,
         "target": 323.71,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": 0.17,
+        "at": 1797540642
       },
       {
         "date": "2026-12-17",
@@ -2320,7 +2343,10 @@
         "stop": 671.62,
         "target": 689.93,
         "plan": "agent",
-        "status": "open"
+        "status": "done",
+        "result": "target",
+        "r": 1.46,
+        "at": 1797531000
       },
       {
         "date": "2026-12-17",
@@ -2333,7 +2359,10 @@
         "stop": 276.63,
         "target": 288.66,
         "plan": "agent",
-        "status": "open"
+        "status": "done",
+        "result": "target",
+        "r": 2.54,
+        "at": 1797538800
       },
       {
         "date": "2026-12-17",
@@ -2346,7 +2375,10 @@
         "stop": 86.45,
         "target": 102.69,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": 0.16,
+        "at": 1797540640
       },
       {
         "date": "2026-12-17",
@@ -2359,7 +2391,10 @@
         "stop": 191.1,
         "target": 201.03,
         "plan": "agent",
-        "status": "open"
+        "status": "done",
+        "result": "stop",
+        "r": -1,
+        "at": 1797527100
       },
       {
         "date": "2026-12-17",
@@ -2372,7 +2407,10 @@
         "stop": 118.66,
         "target": 135.98,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": -0.26,
+        "at": 1797540641
       },
       {
         "date": "2026-12-17",
@@ -2385,7 +2423,10 @@
         "stop": 67.34,
         "target": 69.93,
         "plan": "agent",
-        "status": "open"
+        "status": "done",
+        "result": "stop",
+        "r": -1,
+        "at": 1797533100
       },
       {
         "date": "2026-12-17",
@@ -2398,7 +2439,10 @@
         "stop": 254.51,
         "target": 291,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "stop",
+        "r": -1,
+        "at": 1797534900
       },
       {
         "date": "2026-12-17",
@@ -2411,7 +2455,10 @@
         "stop": 44.93,
         "target": 49.41,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": -0.19,
+        "at": 1797540647
       },
       {
         "date": "2026-12-17",
@@ -2424,7 +2471,10 @@
         "stop": 82.79,
         "target": 94.4,
         "plan": "standard",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": 0.04,
+        "at": 1797540646
       },
       {
         "date": "2026-12-17",
@@ -2437,33 +2487,36 @@
         "stop": 54.9,
         "target": 60.1,
         "plan": "judge",
-        "status": "open"
+        "status": "done",
+        "result": "flat",
+        "r": -0.07,
+        "at": 1797540646
       }
     ],
     "totals": {
       "screen": {
-        "n": 86,
-        "won": 39,
-        "lost": 46,
-        "sumR": -5.57
+        "n": 95,
+        "won": 45,
+        "lost": 49,
+        "sumR": -5.23
       },
       "trend": {
-        "n": 21,
+        "n": 22,
         "won": 5,
-        "lost": 16,
-        "sumR": -4.23
+        "lost": 17,
+        "sumR": -4.39
       },
       "agents": {
-        "n": 11,
-        "won": 4,
-        "lost": 7,
-        "sumR": -2.98
+        "n": 16,
+        "won": 6,
+        "lost": 10,
+        "sumR": -1.89
       },
       "judge": {
-        "n": 2,
+        "n": 3,
         "won": 1,
-        "lost": 1,
-        "sumR": 0.98
+        "lost": 2,
+        "sumR": 0.91
       }
     }
   }
