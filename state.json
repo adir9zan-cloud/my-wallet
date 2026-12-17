@@ -6,9 +6,10 @@
     "scan-09:50",
     "scan-10:00",
     "scan-10:10",
-    "scan-10:20"
+    "scan-10:20",
+    "scan-10:30"
   ],
-  "aiCalls": 47,
+  "aiCalls": 53,
   "aiLimitHits": 0,
   "market": {
     "stance": "SUPPORTS_LONG",
@@ -453,12 +454,95 @@
           }
         }
       }
+    },
+    "ONTO": {
+      "ts": 1797521455,
+      "price": 190.62,
+      "decision": {
+        "action": "PASS",
+        "reason": "0 of 6 agents for it",
+        "agents": [],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 8,
+              "why": "המניה נמצאת מתחת לממוצעים של 50 ו-200 יום במגמת ירידה ברורה, והעלייה היא רק קפיצה בתוך טווח הפתיחה ולא המשך מגמה, ולכן אין כניסה ל-LONG.",
+              "evidence": [
+                "Price 190.62 is below the 50-day SMA (204.35) and the 200-day SMA (256.78)",
+                "Price is 25.77% below the 200-day SMA and about 51% below the 52-week high of 386.46",
+                "Price is still inside the opening range (194.44 high, 184.44 low), with no breakout"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "המחיר עדיין בתוך טווח הפתיחה, מתחת ל-sma50, ואין פריצה ברורה או ריטסט מאושר של רמה, אז אין כניסה נקייה.",
+              "evidence": [
+                "Price 190.62 is inside the opening range (orLow 184.44, orHigh 194.44), so there is no breakout yet",
+                "Price is above prevHigh 177.8 after a 5.18% gap, so the gap is extended and there is no retest of a ",
+                "Price is below sma50 204.35 and sma200 256.78, which is a downtrend with overhead resistance"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 8,
+              "why": "אין קטליזטור אמיתי ספציפי ל-ONTO בכותרות, והמחיר כבר זז חזק, ולכן עדיף לא לפעול.",
+              "evidence": [
+                "Headlines are generic sector pieces (KLAC, Samsung Texas) with no ONTO-specific catalyst",
+                "Onramp Bitcoin headlines are unrelated to ONTO",
+                "Next earnings 2027-02-18, too far away to act as a catalyst"
+              ]
+            },
+            "strength": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 7,
+              "why": "המניה חזקה מהשוק היום, אבל היא בירידה ארוכת טווח (הרבה מתחת ל-SMA200 ול-SMA50) ועדיין בתוך טווח הפתיחה, ולכן אין תנאי מגמה ללונג.",
+              "evidence": [
+                "vsSpyPct +2.17 beats SPY, but the gap-up from 175.66 is mostly the open gap",
+                "aboveSma200Pct -25.77, price below sma50 (204.35) and sma200 (256.78): downtrend, not uptrend",
+                "orBreak inside: price 190.62 is below the opening range high 194.44"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 9,
+              "why": "המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל orHigh, ולכן אין כניסה ל-LONG.",
+              "evidence": [
+                "orBreak is \"inside\", not \"above\"",
+                "price 190.62 is below orHigh 194.44",
+                "barsSinceOpen 13 meets the minimum of 8, but there is no breakout"
+              ]
+            },
+            "volume": {
+              "action": "LONG",
+              "vote": false,
+              "confidence": 5,
+              "why": "נפח חריג של 3.63 יחד עם עלייה של 3.17% מהפתיחה ומעל VWAP תומכים בעסקה, אך המניה עדיין בתוך טווח הפתיחה ומתחת לממוצעים הארוכים ולכן הביטחון בינוני.",
+              "evidence": [
+                "relVol 3.63 with price up 3.17% since open, volume confirms direction",
+                "Gap up 5.18% held; price 190.62 above VWAP 189.02 and EMA20 185.8",
+                "Outperforming SPY by 2.17%"
+              ]
+            }
+          },
+          "support": 0,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
     }
   },
   "dayStartEquity": 10002.85,
   "halted": false,
   "mark": {
-    "ts": 1797520845,
+    "ts": 1797521455,
     "equity": 10002.85,
     "dayPct": 0
   }

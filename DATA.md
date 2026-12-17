@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-17 10:20 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-17 10:30 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $10002.85 (+0.03% since the start) · cash $10002.85 · realized $2.85 · 
 This week: +0.12% · SPY -3.4%
 Max drawdown: -0.09% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 47 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 53 AI calls
 
 ## Open positions (0)
 none
@@ -59,6 +59,16 @@ Lessons:
 - all time, judge: 2 graded, 1 would have won, 1 lost, average +0.49R
 
 ## Last 40 decisions (newest first)
+- 2026-12-17 ONTO 🌐 PASS · screen 8 · open
+  agents: momentum NONE 8, levels NONE 3, news NONE 8, strength NONE 7, breakout NONE 9, volume LONG 5
+  - momentum: המניה נמצאת מתחת לממוצעים של 50 ו-200 יום במגמת ירידה ברורה, והעלייה היא רק קפיצה בתוך טווח הפתיחה ולא המשך מגמה, ולכן אין כניסה ל-LONG.
+  - levels: המחיר עדיין בתוך טווח הפתיחה, מתחת ל-sma50, ואין פריצה ברורה או ריטסט מאושר של רמה, אז אין כניסה נקייה.
+  - news: אין קטליזטור אמיתי ספציפי ל-ONTO בכותרות, והמחיר כבר זז חזק, ולכן עדיף לא לפעול.
+  - strength: המניה חזקה מהשוק היום, אבל היא בירידה ארוכת טווח (הרבה מתחת ל-SMA200 ול-SMA50) ועדיין בתוך טווח הפתיחה, ולכן אין תנאי מגמה ללונג.
+  - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל orHigh, ולכן אין כניסה ל-LONG.
+  - volume: נפח חריג של 3.63 יחד עם עלייה של 3.17% מהפתיחה ומעל VWAP תומכים בעסקה, אך המניה עדיין בתוך טווח הפתיחה ומתחת לממוצעים הארוכים ולכן הביטחון בינוני.
+  gate: ONTO: PASS
+- 2026-12-17 LEN BELOW_TREND · screen 8 · open
 - 2026-12-17 TEM 🔥 PASS · judge PASS 4 · screen 9 · open
   agents: momentum NONE 3, levels NONE 6, news NONE 2, strength LONG 6, breakout LONG 6, volume LONG 6
   - momentum: המחיר עדיין מתחת לממוצע 50 יום ומרוחק מהשיא, ולכן זה ריבאונד בתוך מגמה חלשה ולא המשך מגמה עולה ברור.
@@ -308,24 +318,6 @@ Lessons:
   - breakout: הפריצה אמיתית, אבל השוק נגד לונגים, המניה מתחת ל-SMA50 ו-SMA200, ויחס סיכוי/סיכון עד ההתנגדות נמוך, ולכן אין מספיק ביטחון לכניסה.
   - volume: הנפח והמהלך תומכים זה בזה, אך השוק נגד לונגים, המניה מתחת ל-SMA50 ו-SMA200, ויחס הסיכון/סיכוי חלש (כ-1.2), ולכן אין עסקה.
   gate: ABVX: PASS
-- 2026-12-15 ORCL ⚡ PASS · screen 8 · midday · price by close -1.02% · shadow (simulated): flat -0.26R
-  agents: momentum NONE 2, levels NONE 4, news NONE 3, strength NONE 3, breakout NONE 6, volume NONE 6
-  - momentum: המניה מתחת לממוצעים של 50 ו-200 יום והעלייה היא קפיצה חד-פעמית אחרי דוחות בשוק שמתנגד ללונג, ולכן זו לא המשכיות של מגמת עלייה.
-  - levels: המחיר כבר התרחק מהרמות (פריצת OR קטנה בלבד, רחוק מ-prevHigh), ה-sma50 מעל כהתנגדות, והשוק נגד לונגים, לכן אין כניסה נקייה עם סטופ הדוק.
-  - news: הדוח של אורקל כבר תומחר בגאפ של כמעט 8%, השוק נגד לונגים והמניה מתחת לממוצעים הארוכים, ולכן אין יתרון מספיק לכניסה.
-  - strength: המניה חזקה מ-SPY היום, אבל היא במגמת ירידה ברורה (26% מתחת ל-SMA200) והשוק נגד לונגים, ולכן אין כניסה.
-  - breakout: הפריצה מעל הטווח קיימת, אבל היא זעירה, המניה מתחת לממוצעים 50 ו-200, והשוק נגד לונגים, ולכן הביטחון לא מגיע ל-8 ועדיף לא להיכנס.
-  - volume: הנפח והמחיר מאשרים זה את זה, אבל השוק נגד לונגים, המניה מתחת לממוצעים ארוכים והכניסה מאוחרת אחרי גאפ גדול, ולכן אין מספיק ביטחון (8) לעסקה.
-  gate: ORCL: PASS
-- 2026-12-15 ABVX 🌐 ⚡ PASS · screen 8 · midday · price by close -3.33% · shadow (simulated): flat -0.8R
-  agents: momentum NONE 2, levels NONE 4, news NONE 3, strength NONE 3, breakout NONE 5, volume NONE 6
-  - momentum: המניה מתחת לממוצעים של 50 ו-200 יום בטרנד ירידה ארוך, והחוזק היומי הוא רק קפיצה בתוך מגמה שלילית בשוק לא תומך, ולכן אין המשך מגמה ללונג.
-  - levels: הפריצה כבר התרחשה והמחיר רחוק מהרמה, השוק נגד לונגים, ויש התנגדות קרובה ב-SMA50 ולכן יחס הסיכוי לסיכון חלש.
-  - news: הכותרות הן עדכון מזומנים ולוחות זמנים ישנים, המחיר כבר זינק יותר מ-7%, המגמה הכללית שלילית והשוק נגד לונגים, ולכן אין כאן קטליזטור שלא תומחר.
-  - strength: המניה חזקה מאוד מול SPY היום, אבל היא במגמת ירידה (25% מתחת ל-SMA200) והשוק נגד לונגים, לכן אין כניסה.
-  - breakout: הפריצה אמיתית, אבל השוק נגד לונגים, המניה במגמת ירידה מתחת ל-SMA50 ו-SMA200, והמחיר כבר רחוק מהסטופ עם יחס סיכוי-סיכון חלש, ולכן אין ביטחון 8 הנדרש.
-  - volume: הנפח והמחיר מאשרים זה את זה, אבל השוק נגד לונגים, המניה מתחת ל-SMA50 ו-SMA200, והיחס סיכוי-סיכון עד ההתנגדות חלש, ולכן אין ביטחון 8 הנדרש.
-  gate: ABVX: PASS
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -333,7 +325,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (6 runs)
+## Today's reports (7 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -485,4 +477,29 @@ BE: PASS (verdict from the last 30 min)
 שלוש ההצבעות נשענות על אותן ראיות (פריצת טווח הפתיחה מעל VWAP, נפח יחסי, כוח יחסי מול SPY ומיקום מעל SMA200). אך המניה כבר עלתה כ-11.5% מהסגירה הקודמת, כ-1.7 ATR, בלי קטליזטור ברור ואחרי הורדת יעד של BofA ל-63, וה-SMA50 ב-66.42 קרוב מדי מעל, כך שיחס הסיכוי לסיכון עד ההתנגדות (כ-1.35 רווח מול כ-1.77 סיכון) אינו מצדיק רדיפה אחרי המחיר.
 
 Data: snapshot of 509 stocks OK + 60 market-wide movers · Yahoo requests this scan: 13 · newest price 10:20 NY
+```
+
+### 10:30 NY · scan (scan-10:30)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 10:30 NY 2026-12-17 (simulated, sp500)
+🔥 Hot movers: MRNA (volume x16.07, +4.05% from open, gap 18.63%), KMX🌐 (volume x5.15, +5.94% from open, gap 7.24%), ARM🌐 (volume x3.48, +4.04% from open, gap 6.6%)
+
+Screen: BE 9, LEN 8, ONTO🌐 8, MRNA🔥 8, KMX🔥🌐 8, ARM🔥🌐 8, COHR 7, LITE 7, SMTC🌐 7, CLS🌐 7, COIN 6, STM🌐 6, CIEN 5, FLEX🌐 5, FCX 4, MET 4
+
+BE: above trend (price 213.23, EMA20 207.14, VWAP 210.28)
+
+LEN: below trend (price 66.89, EMA20 67.5, VWAP 66.27)
+
+ONTO🌐: above trend (price 190.62, EMA20 185.8, VWAP 189.02)
+
+Market (view from 20 min ago): SUPPORTS_LONG. Breadth is strong (73% of S&P 500 stocks up, 83% since open, median +0.8%, only 2% down more than 2%), and SPY and QQQ are both gapping up and holding above VWAP and the opening-range highs on elevated SPY volume, though both remain below their 200-day averages (-3% to -4%), so a longer-term downtrend argues for selective sizing.
+
+BE: PASS (verdict from the last 30 min)
+1 of 6 agents for it
+
+🌐 ONTO: PASS
+0 of 6 agents for it
+
+Data: snapshot of 509 stocks OK + 59 market-wide movers · Yahoo requests this scan: 13 · newest price 10:30 NY
 ```
