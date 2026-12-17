@@ -11,9 +11,10 @@
     "scan-10:40",
     "scan-10:50",
     "scan-11:00",
-    "scan-11:20"
+    "scan-11:20",
+    "scan-11:40"
   ],
-  "aiCalls": 87,
+  "aiCalls": 93,
   "aiLimitHits": 0,
   "market": {
     "stance": "SUPPORTS_LONG",
@@ -293,84 +294,82 @@
       }
     },
     "LITE": {
-      "ts": 1797522654,
-      "price": 679.06,
+      "ts": 1797525647,
+      "price": 681.15,
       "decision": {
         "action": "PASS",
-        "reason": "1 of 6 agents for it",
-        "agents": [
-          "breakout"
-        ],
+        "reason": "0 of 6 agents for it",
+        "agents": [],
         "votes": {
           "agents": {
             "momentum": {
               "action": "NONE",
               "vote": false,
               "confidence": 7,
-              "why": "המחיר מתחת לממוצעים של 50 ו-200 יום והנפח חלש, ולכן זה ריבאונד בתוך מגמת ירידה ולא המשך מגמה עולה.",
+              "why": "המניה מתחת לממוצעים של 50 ו-200 יום, ולכן אין מגמת עלייה ברורה, והעלייה היומית היא רק ריבאונד בנפח חלש.",
               "evidence": [
-                "Price 679.06 is below the 200-day SMA of 809.5 (-16.11%)",
-                "Price 679.06 is below the 50-day SMA of 689.93",
-                "Intraday strength is real: +3.79% on the day, above the opening range high of 671.62, above VWAP 667"
+                "Price 681.15 is below the 200-day SMA of 809.5 (-15.86%)",
+                "Price is below the 50-day SMA of 689.93",
+                "Price is above the open, VWAP (671) and EMA20 (675.64), with an opening range breakout"
               ]
             },
             "levels": {
               "action": "NONE",
               "vote": false,
-              "confidence": 6,
-              "why": "הפריצה מעל טווח הפתיחה אמיתית, אבל ה-sma50 קרוב מעל המחיר, הווליום חלש והיחס סיכון/סיכוי פחות מ-1, ולכן אין כניסה.",
+              "confidence": 3,
+              "why": "אין כאן פריצה נקייה: המחיר קרוב להתנגדות של ממוצע 50, הנפח חלש, והמרחק לסטופ גדול ביחס לפוטנציאל הרווח, ולכן עדיף לא להיכנס.",
               "evidence": [
-                "Price 679.06 broke above the opening range high of 671.62, but sma50 at 689.93 is only about 1.6% ov",
-                "Relative volume is only 0.93, so the breakout has no volume confirmation",
-                "Price is 16% below sma200 (809.5), in a longer-term downtrend"
+                "Price 681.15 is above prevHigh 636.51 after a gap up, but the move is already extended (+4.11%) with",
+                "Price sits just under sma50 689.93, which is overhead resistance, and well below sma200 809.5",
+                "relVol 0.89 shows no volume confirmation for the breakout"
               ]
             },
             "news": {
               "action": "NONE",
               "vote": false,
               "confidence": 3,
-              "why": "אין קטליזטור ספציפי ל-LITE שלא התמחר: העלייה של כ-3.8% כבר קרתה, והחדשות הן על הסקטור ועל מתחרה (STMicro), ולכן עדיף לא להיכנס.",
+              "why": "אין קטליזטור ספציפי ל-LITE, והעלייה מהכותרות על המגזר כבר מגולמת במחיר (פער וגם תנועה של יותר מ-4%), ולכן עדיף לא לפעול.",
               "evidence": [
-                "The price already rose 3.79% (gap 3.78%) on the sector news, so the move is mostly priced in",
-                "The headlines are a sector-wide chip rally and an Amazon laser deal that went to STMicro, a competit",
-                "The next earnings report is 2027-02-02, too far away to be a catalyst"
+                "Lumentum already up 4.11% on the day with a 3.78% gap, so the sector rally headline is largely price",
+                "Headlines are sector or peer news (Marvell, Fabrinet, STMicro, Coherent) with no LITE-specific catal",
+                "Next earnings 2027-02-02 is far away, and price is 15.86% below the SMA200 with relVol only 0.89"
               ]
             },
             "strength": {
               "action": "NONE",
               "vote": false,
               "confidence": 6,
-              "why": "המניה חזקה מ-SPY היום, אבל היא נמצאת 16% מתחת ל-SMA200 ומתחת ל-SMA50, כלומר אין מגמת עלייה, ולכן אין לונג.",
+              "why": "למרות חוזק יחסי ברור מול SPY, המניה נמצאת 15.9% מתחת ל-SMA200 ללא נפח חריג, ולכן אין מגמת עלייה ולא נכנסים ל-LONG.",
               "evidence": [
-                "vsSpyPct +2.68 beats SPY clearly, movePct +3.79",
-                "aboveSma200Pct -16.11: price well below SMA200 (809.5), not an uptrend",
-                "Price 679.06 also below SMA50 689.93"
+                "vsSpyPct +2.66 beats SPY clearly, movePct +4.11, above VWAP 671 and opening range breakout",
+                "aboveSma200Pct -15.86: price far below the 200-day SMA, so not in a long-term uptrend",
+                "relVol 0.89: the move is not backed by above-average volume"
               ]
             },
             "breakout": {
-              "action": "LONG",
-              "vote": true,
-              "confidence": 6,
-              "why": "המחיר פרץ מעל טווח הפתיחה אחרי שהטווח הושלם, מעל VWAP, עם סיכון קטן עד orHigh, אבל נפח יחסי חלש והתנגדות ב-SMA50 מגבילים את הביטחון.",
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "הפריצה תקפה טכנית, אבל נפח נמוך והתנגדות קרובה ב-SMA50 נותנים יחס סיכוי/סיכון פחות מ-1, ולכן עדיף לא להיכנס.",
               "evidence": [
-                "orBreak above: price 679.06 vs orHigh 671.62",
-                "barsSinceOpen 17 (at least 8), so the opening range is complete",
-                "Price above VWAP 667.82 and EMA20 665.35"
+                "orBreak above, barsSinceOpen 27, so the setup is technically valid",
+                "Price 681.15 is above orHigh 671.62, VWAP 671 and EMA20 675.64",
+                "relVol 0.89 means the breakout has no volume confirmation"
               ]
             },
             "volume": {
               "action": "NONE",
               "vote": false,
-              "confidence": 3,
-              "why": "אין נפח חריג (relVol 0.93) שמאשר את העלייה, והמחיר עדיין מתחת ל-SMA50 וה-SMA200, ולכן אין סיגנל לעסקה.",
+              "confidence": 2,
+              "why": "הנפח היחסי נמוך (0.89) ולכן העלייה והגאפ אינם נתמכים בנפח חריג, והמחיר עדיין מתחת לממוצע 50 ולממוצע 200, ולכן אין סיגנל.",
               "evidence": [
-                "relVol 0.93 is below normal, so there is no unusual volume",
-                "Gap +3.78% and move since open +3.79% point the same way, but without volume confirmation",
-                "Price 679.06 is below sma50 689.93 and 16% below sma200 809.5"
+                "relVol 0.89 is below average, so there is no unusual volume",
+                "Gap +3.78% and move +4.11% are not backed by volume",
+                "Price 681.15 is below SMA50 689.93 and 15.86% below SMA200"
               ]
             }
           },
-          "support": 1,
+          "support": 0,
           "needed": 2,
           "bear": null,
           "judge": null
@@ -643,7 +642,7 @@
   "dayStartEquity": 10002.85,
   "halted": false,
   "mark": {
-    "ts": 1797524456,
+    "ts": 1797525646,
     "equity": 10002.85,
     "dayPct": 0
   }

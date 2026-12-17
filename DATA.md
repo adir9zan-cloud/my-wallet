@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-17 11:20 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-17 11:40 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $10002.85 (+0.03% since the start) · cash $10002.85 · realized $2.85 · 
 This week: +0.12% · SPY -3.4%
 Max drawdown: -0.09% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 87 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 93 AI calls
 
 ## Open positions (0)
 none
@@ -63,6 +63,15 @@ Lessons:
 - all time, judge: 2 graded, 1 would have won, 1 lost, average +0.49R
 
 ## Last 40 decisions (newest first)
+- 2026-12-17 LITE PASS · screen 8 · late-morning
+  agents: momentum NONE 7, levels NONE 3, news NONE 3, strength NONE 6, breakout NONE 3, volume NONE 2
+  - momentum: המניה מתחת לממוצעים של 50 ו-200 יום, ולכן אין מגמת עלייה ברורה, והעלייה היומית היא רק ריבאונד בנפח חלש.
+  - levels: אין כאן פריצה נקייה: המחיר קרוב להתנגדות של ממוצע 50, הנפח חלש, והמרחק לסטופ גדול ביחס לפוטנציאל הרווח, ולכן עדיף לא להיכנס.
+  - news: אין קטליזטור ספציפי ל-LITE, והעלייה מהכותרות על המגזר כבר מגולמת במחיר (פער וגם תנועה של יותר מ-4%), ולכן עדיף לא לפעול.
+  - strength: למרות חוזק יחסי ברור מול SPY, המניה נמצאת 15.9% מתחת ל-SMA200 ללא נפח חריג, ולכן אין מגמת עלייה ולא נכנסים ל-LONG.
+  - breakout: הפריצה תקפה טכנית, אבל נפח נמוך והתנגדות קרובה ב-SMA50 נותנים יחס סיכוי/סיכון פחות מ-1, ולכן עדיף לא להיכנס.
+  - volume: הנפח היחסי נמוך (0.89) ולכן העלייה והגאפ אינם נתמכים בנפח חריג, והמחיר עדיין מתחת לממוצע 50 ולממוצע 200, ולכן אין סיגנל.
+  gate: LITE: PASS
 - 2026-12-17 LEN PASS · screen 9 · late-morning
   agents: momentum NONE 8, levels NONE 3, news NONE 7, strength NONE 8, breakout LONG 5, volume LONG 5
   - momentum: המניה במגמת ירידה ברורה מתחת לממוצעים של 50 ו-200 יום אחרי פער ירידה בדוחות, והעלייה היומית היא רק קפיצה טכנית ולא המשך מגמה, לכן אין כניסה.
@@ -338,7 +347,6 @@ Lessons:
   gate: market against longs, +1.02% vs SPY (needs +3%)
 - 2026-12-16 STM 🌐 BELOW_TREND · screen 6 · open · price by close +1.54% · shadow (simulated): flat +0.47R
 - 2026-12-16 ONTO 🌐 BELOW_TREND · screen 8 · open · price by close +0.96% · shadow (simulated): flat +0.19R
-- 2026-12-16 FLEX 🌐 BELOW_TREND · screen 8 · open · price by close -0.15% · shadow (simulated): flat -0.03R
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -346,7 +354,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (11 runs)
+## Today's reports (12 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -623,4 +631,27 @@ LEN: PASS
 🎯 Near misses: COIN (screen score 4 (needs 5))
 
 Data: snapshot of 509 stocks OK + 60 market-wide movers · Yahoo requests this scan: 19 · newest price 11:20 NY
+```
+
+### 11:40 NY · scan (scan-11:40)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 11:40 NY 2026-12-17 (simulated, sp500)
+🔥 Hot movers: MRNA (volume x10.1, +6.38% from open, gap 18.63%), KMX🌐 (volume x3.48, +9.15% from open, gap 7.24%), AAOI🌐 (volume x2.4, +4% from open, gap 5.35%)
+
+Screen: LEN 9, LITE 8, ONTO🌐 8, MRNA🔥 8, KMX🔥🌐 8, BE 7, AAOI🔥🌐 7, COHR 6, SMTC🌐 6, COIN 5, CLS🌐 5, STM🌐 5, FLEX🌐 5, CIEN 4, FCX 3, MET 3
+
+LEN: above trend (price 67.77, EMA20 67.38, VWAP 66.6)
+
+LITE: above trend (price 681.15, EMA20 675.64, VWAP 671)
+
+Market (view from 20 min ago): SUPPORTS_LONG. Strong breadth (75% of S&P stocks up, 84% above their open, 30% up more than 2%, only 1% down more than 2%), SPY and QQQ gapping up and holding above VWAP, EMA20 and the opening-range high on heavy relative volume outweigh the caution that both indexes remain about 3% below their 200-day averages.
+
+LEN: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+LITE: PASS
+0 of 6 agents for it
+
+Data: snapshot of 509 stocks OK + 62 market-wide movers · Yahoo requests this scan: 11 · newest price 11:40 NY
 ```
