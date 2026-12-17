@@ -2230,6 +2230,32 @@
         "result": "flat",
         "r": 0.21,
         "at": 1797454236
+      },
+      {
+        "date": "2026-12-17",
+        "ts": 1797518437,
+        "symbol": "ONTO",
+        "src": "global",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 186.38,
+        "stop": 177.98,
+        "target": 203.18,
+        "plan": "standard",
+        "status": "open"
+      },
+      {
+        "date": "2026-12-17",
+        "ts": 1797518445,
+        "symbol": "CLS",
+        "src": "global",
+        "stage": "trend",
+        "check": "below trend by 0.04%",
+        "entry": 239.44,
+        "stop": 227.36,
+        "target": 263.61,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {
