@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-17 09:40 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-17 09:51 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $10002.85 (+0.03% since the start) · cash $10002.85 · realized $2.85 · 
 This week: +0.12% · SPY -3.4%
 Max drawdown: -0.09% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 14 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 26 AI calls
 
 ## Open positions (0)
 none
@@ -56,6 +56,24 @@ Lessons:
 - all time, judge: 2 graded, 1 would have won, 1 lost, average +0.49R
 
 ## Last 40 decisions (newest first)
+- 2026-12-17 LITE PASS · screen 8 · open
+  agents: momentum NONE 2, levels NONE 7, news NONE 3, strength NONE 7, breakout NONE 8, volume NONE 8
+  - momentum: המניה מתחת לממוצעים של 50 ו-200 יום ונפחי המסחר נמוכים, ולכן זה ריבאונד בתוך מגמה שבורה ולא המשך מגמת עלייה.
+  - levels: המחיר מתחת ל-sma50, הנפח חלש, ויחס הסיכוי-סיכון לא משתלם, ולכן אין כניסה.
+  - news: אין קטליזטור חדש וספציפי ל-LITE, המחיר כבר זז על החדשות, והנפח חלש, לכן עדיף לא להיכנס.
+  - strength: המניה חזקה מ-SPY היום, אבל היא נמצאת 17% מתחת ל-SMA200 ומתחת ל-SMA50 עם נפח נמוך, ולכן אין מגמת עלייה ברורה ואין כניסה ל-LONG.
+  - breakout: עדיין לא עברו 8 נרות מהפתיחה והמחיר רק נוגע ב-orHigh בנפח נמוך מתחת לממוצעים, ולכן אין כניסה.
+  - volume: אין כאן נפח חריג (relVol 0.75), ולכן הפריצה והגאפ לא מקבלים אישור, והמחיר עדיין מתחת לממוצעים הנעים הארוכים, ולכן עדיף לא לסחור.
+  gate: LITE: PASS
+- 2026-12-17 ARM 🔥 PASS · screen 9 · open
+  agents: momentum NONE 2, levels NONE 3, news NONE 3, strength NONE 7, breakout NONE 8, volume NONE 4
+  - momentum: המניה מתחת לממוצעים של 50 ו-200 יום, ולכן זו קפיצה בתוך מגמת ירידה ולא המשך מגמה עולה, ואין כניסה.
+  - levels: המחיר בתוך טווח הפתיחה, מתחת ל-sma50 ואין פריצה או ריטסט נקי של רמה, ולכן עדיף לא להיכנס.
+  - news: אין קטalyst ספציפי וחדש ל-ARM, המניה כבר זינקה חזק על ראלי סקטוריאלי כללי ועדיין מתחת לממוצעים הנעים, ולכן אין יתרון לכניסה.
+  - strength: המניה חזקה מ-SPY היום, אבל היא נמצאת במגמת ירידה (20% מתחת ל-SMA200 ומתחת ל-SMA50) ולכן אין תנאי לונג.
+  - breakout: המחיר עדיין בתוך טווח הפתיחה ועברו רק 6 נרות במקום 8 לפחות, ולכן אין כניסה ללונג.
+  - volume: הנפח גבוה והמחיר עולה, אבל המניה עדיין בתוך טווח הפתיחה ומתחת לממוצעים הנעים, ולכן אין אישור מספיק לכניסה.
+  gate: ARM: PASS
 - 2026-12-17 COHR PASS · screen 8 · open
   agents: momentum NONE 8, levels NONE 3, news NONE 3, strength NONE 8, breakout NONE 9, volume NONE 8
   - momentum: המחיר מתחת לממוצע 200 יום, הנפח חלש והמניה חלשה מהשוק, ולכן אין המשך מגמה ברור ל-LONG.
@@ -304,24 +322,6 @@ Lessons:
   - breakout: הפריצה מעל הטווח גבולית (6 סנט בלבד), הסטופ הצמוד לא מעשי מול ATR, והשוק נגד לונגים והמניה מתחת לממוצעים, ולכן אין כניסה.
   - volume: יש נפח חריג פי 3.64 עם תנועה חזקה באותו כיוון אחרי דוחות, פריצה מעל טווח הפתיחה ומעל VWAP והמניה חזקה מהשוק, אבל הסיכון גבוה כי היא מתחת לממוצעים ארוכי הטווח והשוק נגד לונגים.
   gate: ORCL: PASS
-- 2026-12-15 ABVX 🌐 ⚡ PASS · screen 8 · late-morning · price by close -1.5% · shadow (simulated): flat -0.35R
-  agents: momentum NONE 2, levels NONE 4, news NONE 3, strength NONE 3, breakout NONE 5, volume NONE 6
-  - momentum: המניה מתחת לממוצעים של 50 ו-200 יום במגמת ירידה כללית, ולכן החוזק היום הוא רק ריבאונד ולא המשך מגמה, והשוק נגד לונגים.
-  - levels: אין טווח הדוק או ריטסט נקי, המניה מתחת ל-sma50 והשוק נגד לונגים, ולכן לא נכנסים.
-  - news: אין קטליזטור חדש, הכותרות שגרתיות והמחיר כבר זז חזק, והשוק נגד פוזיציות לונג, ולכן עדיף לא להיכנס.
-  - strength: המניה חזקה היום מול SPY, אך היא נמצאת במגמת ירידה ברורה (26% מתחת ל-SMA200 ומתחת ל-SMA50) והשוק נגד לונג, ולכן אין כניסה.
-  - breakout: הפריצה תקינה, אבל השוק נגד לונגים, המניה מתחת ל-SMA50 ול-SMA200 והסטופ צפוף ביחס ל-ATR, ולכן אין ביטחון 8 הנדרש.
-  - volume: הווליום והמהלך תומכים, אבל המניה מתחת לממוצעים הארוכים, השוק נגד לונגים ואין קטליזטור חדש, ולכן הביטחון נמוך מהנדרש (8) ועדיף לא להיכנס.
-  gate: ABVX: PASS
-- 2026-12-15 ORCL ⚡ PASS · screen 8 · late-morning · price by close +0.16% · shadow (simulated): flat +0.04R
-  agents: momentum NONE 2, levels NONE 4, news NONE 3, strength NONE 4, breakout NONE 0, volume NONE 5
-  - momentum: המניה מתחת לממוצעים של 50 ו-200 יום, כלומר במגמת ירידה, והעלייה היא רק גאפ אחרי דוחות בזמן שהשוק נגד לונגים, ולכן אין כאן המשך מגמה.
-  - levels: אין כאן פריצה נקייה או ריטסט מובהק, המחיר בתוך טווח הפתיחה מתחת ל-SMA50, והשוק נגד לונגים, לכן עדיף לא להיכנס.
-  - news: הרווח כבר מתומחר בתנועה של יותר מ-5%, המניה עדיין בטווח הפתיחה ומתחת לממוצעים, והשוק נגד לונגים, ולכן אין כאן יתרון ברור.
-  - strength: המניה חזקה מאוד מול SPY, אבל היא במגמת ירידה ברורה (27% מתחת ל-SMA200), השוק נגד לונגים ואין פריצת טווח פתיחה, ולכן לא עומדת בתנאי האפטרנד הנדרש.
-  - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל orHigh, והשוק נגד לונגים, ולכן אין עסקה.
-  - volume: הווליום והתנועה מסכימים אחרי דוח, אבל המחיר עדיין בתוך טווח הפתיחה, מתחת לממוצעים הארוכים והשוק נגד לונגים, ולכן אין ביטחון 8 הנדרש.
-  gate: ORCL: PASS
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -329,7 +329,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (2 runs)
+## Today's reports (3 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -386,4 +386,27 @@ COHR: PASS
 🎯 Near misses: ONTO🌐 (screen score 4 (needs 5)), CLS🌐 (below trend by 0.04%)
 
 Data: snapshot of 509 stocks OK + 59 market-wide movers · Yahoo requests this scan: 42 · newest price 09:40 NY
+```
+
+### 09:51 NY · scan (scan-09:50)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 09:51 NY 2026-12-17 (simulated, sp500)
+🔥 Hot movers: ARM🌐 (volume x6.24, +4.29% from open, gap 6.6%), NVDA (volume x5.71, +3.25% from open, gap 5.78%), NBIS🌐 (volume x5.3, +5.11% from open, gap 6.49%)
+
+Screen: ARM🔥🌐 9, LITE 8, BE 8, COIN 8, LEN 8, SMTC🌐 8, NVDA🔥 8, NBIS🔥🌐 8, COHR 7, FCX 7, CLS🌐 7, STM🌐 7, FLEX🌐 7, CIEN 6, ONTO🌐 6, MET 5
+
+ARM🔥🌐: above trend (price 189.86, EMA20 179.57, VWAP 187.37)
+
+LITE: above trend (price 668.91, EMA20 645.58, VWAP 660.69)
+
+Market (view from 10 min ago): NEUTRAL. Breadth is strong (63% of stocks up, 73% up since open, median +0.35%, only 1% down >2%) and price is above VWAP and the 20-day EMA after a gap up, but both SPY and QQQ remain 4-5% below their 200-day SMAs and below their 50-day SMAs amid a prolonged monthly losing streak, so the broader trend is still bearish and longs warrant caution.
+
+🔥🌐 ARM: PASS
+0 of 6 agents for it
+
+LITE: PASS
+0 of 6 agents for it
+
+Data: snapshot of 509 stocks OK + 62 market-wide movers · Yahoo requests this scan: 14 · newest price 09:51 NY
 ```
