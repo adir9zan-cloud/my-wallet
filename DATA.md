@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-17 10:50 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-17 11:00 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $10002.85 (+0.03% since the start) · cash $10002.85 · realized $2.85 · 
 This week: +0.12% · SPY -3.4%
 Max drawdown: -0.09% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 66 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 72 AI calls
 
 ## Open positions (0)
 none
@@ -55,12 +55,22 @@ Lessons:
 - BE · agents for it 1 (needs 2) · plan 214.65/209.06/226.76 (agent) · open
 - CIEN · screen score 4 (needs 5) · plan 293.58/278.51/323.71 (standard) · open
 - LITE · agents for it 1 (needs 2) · plan 679.06/671.62/689.93 (agent) · open
+- COHR · agents for it 1 (needs 2) · plan 280.03/276.63/288.66 (agent) · open
 - all time, screen: 86 graded, 39 would have won, 46 lost, average -0.06R
 - all time, trend: 21 graded, 5 would have won, 16 lost, average -0.2R
 - all time, agents: 11 graded, 4 would have won, 7 lost, average -0.27R
 - all time, judge: 2 graded, 1 would have won, 1 lost, average +0.49R
 
 ## Last 40 decisions (newest first)
+- 2026-12-17 COHR PASS · screen 8 · open
+  agents: momentum NONE 7, levels NONE 3, news NONE 3, strength NONE 7, breakout LONG 6, volume NONE 2
+  - momentum: המחיר מתחת לממוצע 200 יום והנפח חלש, ולכן זה ריבאונד בתוך מגמה פגועה ולא המשך מגמה עולה נקי.
+  - levels: הפריצה מעל הרמה אמיתית אבל בלי נפח, המחיר כבר רחוק מהכניסה והיעד (SMA200) קרוב מדי, אז יחס הסיכוי-סיכון לא מספיק טוב.
+  - news: אין קטליזטור חדש וחשוב, והמחיר כבר זז כ-4% על החדשות החיוביות, ולכן עדיף לא להיכנס.
+  - strength: המניה מתעלה בבירור על SPY, אבל היא נמצאת מתחת לממוצע 200 ולכן אין מגמת עלייה מאושרת, ולכן אין כניסה.
+  - breakout: המחיר פרץ מעל גבול הטווח העליון אחרי שהטווח הושלם, והוא מעל VWAP וחזק מול השוק, אבל הנפח חלש והתנגדות ב-SMA200 מגבילה את הביטחון.
+  - volume: הנפח היחסי נמוך (0.92) ולכן אין אישור לתנועה העולה, והמחיר עדיין מתחת ל-SMA200, ולכן אין כניסה.
+  gate: COHR: PASS
 - 2026-12-17 BE PASS · screen 9 · open
   agents: momentum NONE 3, levels NONE 3, news NONE 3, strength NONE 6, breakout NONE 4, volume NONE 3
   - momentum: המניה מתחת לממוצע 200 יום ורחוקה מהשיא השנתי, והעלייה בנפח חלש, ולכן זה לא המשך מגמה נקי ואין כניסה.
@@ -327,7 +337,6 @@ Lessons:
   - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל orHigh, והשוק נגד לונגים, ולכן אין כניסה.
   - volume: הנפח גבוה והמחיר נע איתו, אבל המניה עדיין בתוך טווח הפתיחה, השוק נגד לונגים והמחיר מתוח אחרי גאפ של חדשות, ולכן אין ביטחון מספיק (8) לעסקה.
   gate: RLAY: PASS
-- 2026-12-15 ABVX 🌐 BELOW_TREND · screen 8 · midday · price by close -1.18% · shadow (simulated): flat -0.28R
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -335,7 +344,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (9 runs)
+## Today's reports (10 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -561,4 +570,29 @@ BE: PASS
 🎯 Near misses: CIEN (screen score 4 (needs 5)), LITE (agents for it 1 (needs 2))
 
 Data: snapshot of 509 stocks OK + 62 market-wide movers · Yahoo requests this scan: 19 · newest price 10:50 NY
+```
+
+### 11:00 NY · scan (scan-11:00)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 11:00 NY 2026-12-17 (simulated, sp500)
+🔥 Hot movers: MRNA (volume x12.96, +5.23% from open, gap 18.63%), KMX🌐 (volume x4.09, +8.97% from open, gap 7.24%), AAOI🌐 (volume x3.02, +3.14% from open, gap 5.35%)
+
+Screen: BE 9, COHR 8, LITE 8, LEN 8, MRNA🔥 8, KMX🔥🌐 8, SMTC🌐 7, ONTO🌐 7, AAOI🔥🌐 7, CLS🌐 6, STM🌐 6, FLEX🌐 6, COIN 5, CIEN 4, MET 4, FCX 3
+
+BE: above trend (price 213.31, EMA20 209.8, VWAP 210.85)
+
+COHR: above trend (price 279.98, EMA20 276.08, VWAP 275.27)
+
+Market (view from 10 min ago): SUPPORTS_LONG. Both SPY and QQQ gapped up, broke above the opening range, and trade above VWAP and the 20-EMA on heavy relative volume (2.25x and 4.02x), and breadth is strong (72% of stocks up, 82% up since open, only 1% down more than 2%), which outweighs the indexes still sitting below their 200-day SMAs, so longs are supported though with a caution on the weaker longer-term trend.
+
+BE: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+COHR: PASS
+1 of 6 agents for it
+
+🎯 Near misses: COHR (agents for it 1 (needs 2))
+
+Data: snapshot of 509 stocks OK + 62 market-wide movers · Yahoo requests this scan: 11 · newest price 11:00 NY
 ```

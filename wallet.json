@@ -2321,6 +2321,19 @@
         "target": 689.93,
         "plan": "agent",
         "status": "open"
+      },
+      {
+        "date": "2026-12-17",
+        "ts": 1797523249,
+        "symbol": "COHR",
+        "src": "morning",
+        "stage": "agents",
+        "check": "agents for it 1 (needs 2)",
+        "entry": 280.03,
+        "stop": 276.63,
+        "target": 288.66,
+        "plan": "agent",
+        "status": "open"
       }
     ],
     "totals": {
