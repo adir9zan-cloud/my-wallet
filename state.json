@@ -17,21 +17,22 @@
     "scan-12:30",
     "scan-13:00",
     "scan-13:30",
-    "scan-14:00"
+    "scan-14:00",
+    "scan-14:30"
   ],
-  "aiCalls": 142,
+  "aiCalls": 151,
   "aiLimitHits": 0,
   "market": {
     "stance": "SUPPORTS_LONG",
-    "reason": "Strong broad-based rally (82% of S&P stocks up, median +1.07%, only 2% down more than 2%) with SPY and QQQ gapping up, holding above VWAP and EMA20, breaking the opening range higher on heavy relative volume, though both remain about 2-3% below their 200-day SMAs so overhead resistance is a caution.",
-    "ts": 1797532279,
+    "reason": "Both SPY and QQQ gapped up about 1.3-1.9% and are holding above VWAP with an opening-range breakout, and breadth is strong (76% of S&P stocks up, 84% up since open, only 3% down more than 2%); the caveat is that both indexes remain below their 50- and 200-day SMAs, so longs should be tactical rather than trend-following.",
+    "ts": 1797535859,
     "breadth": {
       "stocks": 503,
-      "upTodayPct": 82,
-      "upSinceOpenPct": 87,
-      "medianChangePct": 1.07,
-      "downMoreThan2Pct": 2,
-      "upMoreThan2Pct": 33
+      "upTodayPct": 76,
+      "upSinceOpenPct": 84,
+      "medianChangePct": 0.94,
+      "downMoreThan2Pct": 3,
+      "upMoreThan2Pct": 32
     }
   },
   "memory": {
@@ -384,16 +385,16 @@
       }
     },
     "TEM": {
-      "ts": 1797520844,
-      "price": 65.07,
+      "ts": 1797535859,
+      "price": 65.27,
       "decision": {
         "action": "PASS",
         "confidence": 4,
-        "entry": 65.07,
-        "stop": 63.3,
+        "entry": 65.25,
+        "stop": 63.9,
         "target": 66.42,
         "independent": 4,
-        "reason": "שלוש ההצבעות נשענות על אותן ראיות (פריצת טווח הפתיחה מעל VWAP, נפח יחסי, כוח יחסי מול SPY ומיקום מעל SMA200). אך המניה כבר עלתה כ-11.5% מהסגירה הקודמת, כ-1.7 ATR, בלי קטליזטור ברור ואחרי הורדת יעד של BofA ל-63, וה-SMA50 ב-66.42 קרוב מדי מעל, כך שיחס הסיכוי לסיכון עד ההתנגדות (כ-1.35 רווח מול כ-1.77 סיכון) אינו מצדיק רדיפה אחרי המחיר.",
+        "reason": "הפריצה מעל טווח הפתיחה עם נפח גבוה וחוזק מול SPY אמיתית, אבל אחרי גאפ של 8% המחיר כבר מתוח ונמצא רק כ-1.2 דולר מתחת ל-SMA50 היורד (66.42), כך שעם סטופ הגיוני מתחת ל-VWAP הרווח הצפוי קטן מהסיכון.",
         "agents": [
           "strength",
           "breakout",
@@ -404,77 +405,77 @@
             "momentum": {
               "action": "NONE",
               "vote": false,
-              "confidence": 3,
-              "why": "המחיר עדיין מתחת לממוצע 50 יום ומרוחק מהשיא, ולכן זה ריבאונד בתוך מגמה חלשה ולא המשך מגמה עולה ברור.",
+              "confidence": 6,
+              "why": "אין המשך מגמה נקי: המחיר עדיין מתחת לממוצע 50 יום והמניה רחוקה מהשיא, ולכן זו קפיצה בתוך מגמה שבורה ולא כניסה בטוחה.",
               "evidence": [
-                "Price 65.07 is below the 50-day SMA 66.42, so the trend condition is not met",
-                "Above the 200-day SMA 57.9 (+12.39%) and above the 20-day EMA 62.21 and VWAP 63.6",
-                "Gap up 8.07% with relVol 3.06 and an opening-range breakout above 64.6"
+                "Price 65.25 is below the 50-day SMA of 66.42, so the trend is not clean",
+                "Price is above the 200-day SMA of 57.9 (+12.7%)",
+                "Gap up of 8.07%, now +3.45% from the open, relVol 2.3, above VWAP 64.12 and opening range high 64.6"
               ]
             },
             "levels": {
               "action": "NONE",
               "vote": false,
-              "confidence": 6,
-              "why": "הפריצה מעל טווח הפתיחה כבר התרחשה, ו-sma50 ב-66.42 קרוב מדי מעל המחיר, כך שיחס סיכון-סיכוי נמוך מ-1 ואין כניסה נקייה.",
+              "confidence": 3,
+              "why": "אין כאן הקמה נקייה: המחיר צמוד להתנגדות של sma50 בגובה 66.42, הפריצה באה אחרי גאפ מורחב בלי טווח הדוק או ריטסט, והפוטנציאל עד היעד קטן.",
               "evidence": [
-                "Price 65.07 broke above the opening range high of 64.6, but sma50 at 66.42 is only 1.35 above, which",
-                "Stop just under the 64.6 level, near vwap 63.6, risks about 1.47 against about 1.35 of room to sma50",
-                "The gap above prevHigh 58.92 is already extended: gap 8.07% and price 12.4% above sma200"
+                "Price 65.25 broke above the opening range high 64.6, but sma50 at 66.42 sits just 1.8% overhead as r",
+                "Gap above prevHigh 58.92 is already extended, and 62 bars after the open there is no tight base or r",
+                "Price is above VWAP 64.12 and EMA20 65.07, but room to the sma50 target is only 1.17 against an ATR "
               ]
             },
             "news": {
               "action": "NONE",
               "vote": false,
-              "confidence": 2,
-              "why": "אין קטליזטור חשוב שהמחיר לא הגיב אליו כבר: הכותרות הן הורדת יעד שלילית וחומר שיווקי, והמחיר כבר זינק בפער של 8%.",
+              "confidence": 7,
+              "why": "אין קטליזטור חדש וחשוב בכותרות, והמניה כבר זזה חזק (גאפ של 8% ועלייה של 3.45%), ולכן אין יתרון לכניסה.",
               "evidence": [
-                "BofA cut price target to $63 from $90 with Neutral rating, which is negative and sits below the curr",
-                "Cantor upside call and market-forecast headlines are not new catalysts",
-                "Price already gapped +8.07% and the move is +3.16%, so any catalyst is largely priced in"
+                "The BofA price target cut to $63 from $90 is a negative catalyst, and the price already gapped up 8.",
+                "The Cantor Fitzgerald 66% upside note is a commentary piece, not a fresh catalyst, and the stock is ",
+                "The market-size forecast headlines are generic promotional content, and the next earnings report is "
               ]
             },
             "strength": {
               "action": "LONG",
               "vote": true,
               "confidence": 6,
-              "why": "המניה מנצחת בבירור את SPY היום, נמצאת מעל SMA200 ופרצה מעל טווח הפתיחה עם נפח גבוה, ולכן יש יתרון ללונג, אם כי SMA50 קרוב מעל המחיר.",
+              "why": "המניה מובילה בבירור מול SPY, נמצאת מעל SMA200, פרצה מעל טווח הפתיחה עם נפח גבוה, ולכן יש יתרון ללונג.",
               "evidence": [
-                "vsSpyPct +2.2 means it clearly beats SPY since the open",
-                "Price is 12.39% above the SMA200 (65.07 vs 57.9)",
-                "Opening-range breakout above 64.6, with price above VWAP 63.6 and EMA20 62.21"
+                "vsSpyPct +1.84 — stock clearly beats SPY since the open",
+                "aboveSma200Pct 12.7 — long-term uptrend",
+                "Price 65.25 above VWAP 64.12 and EMA20 65.07"
               ]
             },
             "breakout": {
               "action": "LONG",
               "vote": true,
               "confidence": 6,
-              "why": "המחיר פרץ מעל גבוה טווח הפתיחה אחרי 11 נרות, עם נפח חזק וכוח יחסי, והסטופ הדוק מתחת לפריצה.",
+              "why": "המחיר פרץ מעל גבוה טווח הפתיחה (64.6) אחרי טווח שהושלם, מעל VWAP ועם נפח גבוה, והסטופ הצמוד מתחת לפריצה מגביל את הסיכון, אך SMA50 קרוב מעל מגביל את הפוטנציאל.",
               "evidence": [
-                "orBreak is above: price 65.07 is over orHigh 64.6",
-                "barsSinceOpen 11 (at least 8), so the opening range is complete",
-                "Price is above VWAP 63.6 and EMA20 62.21"
+                "orBreak is above: price 65.25 is over orHigh 64.6",
+                "barsSinceOpen 62, so the opening range is complete (at least 8 bars)",
+                "Price is above VWAP 64.12 and EMA20 65.07"
               ]
             },
             "volume": {
               "action": "LONG",
               "vote": true,
               "confidence": 6,
-              "why": "נפח חריג פי 3 יחד עם תנועה באותו כיוון ופריצה מעל טווח הפתיחה תומכים בעסקת לונג, אך ההתנגדות ב-SMA50 סביב 66.42 מגבילה את הביטחון.",
+              "why": "נפח חריג של 2.3 פעמים הרגיל עם עלייה במחיר, פריצה מעל טווח הפתיחה ומעל VWAP תומכים בעסקת לונג, אך ההתנגדות ליד SMA50 ב-66.42 מגבילה את הביטחון.",
               "evidence": [
-                "relVol 3.06 with price up 3.16% since open, volume confirms direction",
-                "Gap up 8.07% held; price 65.07 above VWAP 63.6 and EMA20 62.21",
-                "Broke above opening range high 64.6, outperforming SPY by 2.2%"
+                "relVol 2.3 with price up 3.45% since open, volume and price agree",
+                "Gap up 8.07% held, price 65.25 above open 63.08 and VWAP 64.12",
+                "Broke above opening range high 64.6, above EMA20 65.07 and SMA200 57.9"
               ]
             }
           },
           "support": 3,
           "needed": 2,
-          "bear": "The long fails because it's buying an extended gap into overhead resistance. TEM gapped up 8% on no clear catalyst; the only fresh analyst move is BofA cutting its target to $63 (from $90), which is below the entry. At 65.07 it trades just under the 50-day SMA (66.42), a likely supply zone for trapped holders after a 23% monthly drop. The 3.16% move is less than the 8% gap, so it has already faded part of the gap. The opening-range breakout is only about 0.5 above the range top, with VWAP (63.6) just beneath, so a failed breakout back through VWAP is easy. With ATR near 4, the stop is roughly ",
+          "bear": "The long fails because the move is already extended and runs into overhead supply. TEM gapped up 8% on a 2.3x relative-volume day and is now 62 bars past the open, with price at 65.25 just under the declining 50-day SMA (66.42), a likely resistance level. The prior range was 54.56–58.92, so the gap sits far above it, and gaps like this often fade back toward VWAP (64.12) or the opening range high (64.6). The upside from entry to the SMA is only about 1.2, or 0.3 ATR, so reward is tiny against a 3.95 ATR. The BofA target cut to $63 also caps sentiment near the current price. A stop below VWAP i",
           "judge": {
             "action": "PASS",
             "confidence": 4,
-            "reason": "שלוש ההצבעות נשענות על אותן ראיות (פריצת טווח הפתיחה מעל VWAP, נפח יחסי, כוח יחסי מול SPY ומיקום מעל SMA200). אך המניה כבר עלתה כ-11.5% מהסגירה הקודמת, כ-1.7 ATR, בלי קטליזטור ברור ואחרי הורדת יעד של BofA ל-63, וה-SMA50 ב-66.42 קרוב מדי מעל, כך שיחס הסיכוי לסיכון עד ההתנגדות (כ-1.35 רווח מול כ-1.77 סיכון) אינו מצדיק רדיפה אחרי המחיר."
+            "reason": "הפריצה מעל טווח הפתיחה עם נפח גבוה וחוזק מול SPY אמיתית, אבל אחרי גאפ של 8% המחיר כבר מתוח ונמצא רק כ-1.2 דולר מתחת ל-SMA50 היורד (66.42), כך שעם סטופ הגיוני מתחת ל-VWAP הרווח הצפוי קטן מהסיכון."
           }
         }
       }
@@ -758,7 +759,7 @@
   "dayStartEquity": 10002.85,
   "halted": false,
   "mark": {
-    "ts": 1797534065,
+    "ts": 1797535859,
     "equity": 10002.85,
     "dayPct": 0
   }
