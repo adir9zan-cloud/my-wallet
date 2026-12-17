@@ -2295,6 +2295,32 @@
         "target": 226.76,
         "plan": "agent",
         "status": "open"
+      },
+      {
+        "date": "2026-12-17",
+        "ts": 1797522652,
+        "symbol": "CIEN",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 293.58,
+        "stop": 278.51,
+        "target": 323.71,
+        "plan": "standard",
+        "status": "open"
+      },
+      {
+        "date": "2026-12-17",
+        "ts": 1797522651,
+        "symbol": "LITE",
+        "src": "morning",
+        "stage": "agents",
+        "check": "agents for it 1 (needs 2)",
+        "entry": 679.06,
+        "stop": 671.62,
+        "target": 689.93,
+        "plan": "agent",
+        "status": "open"
       }
     ],
     "totals": {
