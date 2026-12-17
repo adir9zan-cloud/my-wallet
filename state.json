@@ -18,9 +18,10 @@
     "scan-13:00",
     "scan-13:30",
     "scan-14:00",
-    "scan-14:30"
+    "scan-14:30",
+    "scan-14:45"
   ],
-  "aiCalls": 151,
+  "aiCalls": 159,
   "aiLimitHits": 0,
   "market": {
     "stance": "SUPPORTS_LONG",
@@ -659,16 +660,16 @@
       }
     },
     "KMX": {
-      "ts": 1797534065,
-      "price": 56.65,
+      "ts": 1797536745,
+      "price": 56.39,
       "decision": {
         "action": "BUY",
         "confidence": 6,
-        "entry": 56.65,
-        "stop": 55.7,
-        "target": 58.55,
+        "entry": 56.39,
+        "stop": 54.9,
+        "target": 60.1,
         "independent": 4,
-        "reason": "זרז דוחות חזק עם נפח חריג, מבנה תוך-יומי מעל טווח הפתיחה ו-VWAP, מגמה מעל הממוצעים וחוזק יחסי מול SPY בשוק תומך מצדיקים כניסה, אבל המהלך כבר מתוח (כ-14.6% מסגירת אתמול) והכרית מעל VWAP דקה, ולכן הביטחון מתון והסטופ הדוק מתחת ל-orHigh.",
+        "reason": "פריצת טווח פתיחה מעל VWAP בנפח חריג אחרי דוחות חזקים, עם חוזק יחסי מול SPY, מגמה מעל הממוצעים ושוק תומך, אבל המחיר צמוד ל-VWAP ולממוצע 20 והמהלך כבר מתומחר בחלקו, ולכן הביטחון מתון והסטופ מתחת ל-VWAP ולגבול הטווח.",
         "agents": [
           "momentum",
           "strength",
@@ -681,76 +682,76 @@
               "action": "LONG",
               "vote": true,
               "confidence": 6,
-              "why": "המניה פרצה מעל שני הממוצעים ומעל טווח הפתיחה עם נפח חריג אחרי דוחות חזקים, ולכן ממשיכה את המגמה וכדאי לקנות.",
+              "why": "המניה פרצה מעל טווח הפתיחה, מעל VWAP וממוצעים 50 ו-200 עם נפח חריג אחרי דוחות, ולכן יש המשך מגמה, אבל הקרבה ל-VWAP והעובדה שלפני הגאפ המחיר היה מתחת ל-SMA50 מגבילות את הביטחון.",
               "evidence": [
-                "Price 56.65 is above SMA50 51.99 and SMA200 50.42",
-                "Gap up 7.24% on earnings, holding +6.89% from the open",
-                "Relative volume 8.15, so institutional participation"
+                "Price 56.39 is above the SMA50 (51.99) and SMA200 (50.42)",
+                "Opening range breakout: price is above the OR high of 55.77, and 6.4% up from the open",
+                "Relative volume 7.29, and price is above VWAP 56.16 and EMA20 56.35"
               ]
             },
             "levels": {
-              "action": "NONE",
+              "action": "LONG",
               "vote": false,
-              "confidence": 4,
-              "why": "המחיר כבר התרחק מעל רמת פריצה בלי טווח הדוק או ריטסט מאושר, ואין רמה קרובה לסטופ, ולכן עדיף לא להיכנס.",
+              "confidence": 5,
+              "why": "המחיר פרץ מעל גבוה טווח הפתיחה ונשאר מעל VWAP אחרי דוח חזק ונפח חריג, אז לונג עם סטop מתחת לרמה, אבל הטווח לא הדוק ולכן הביטחון בינוני.",
               "evidence": [
-                "Price 56.65 is above the opening-range high of 55.77 but only 0.88 above it, sitting on ema20 (56.57",
-                "The prevHigh (49.96) and sma50 (51.99) are far below price, so there is no nearby level to anchor a ",
-                "Gap of +7.24% with relVol 8.15 on earnings is strong, but there is no evidence of a tight range or a"
+                "Price 56.39 is above the opening-range high 55.77 (orBreak above)",
+                "Price is above VWAP 56.16 and EMA20 56.35",
+                "Gap of 7.24% on earnings with relVol 7.29"
               ]
             },
             "news": {
               "action": "NONE",
               "vote": false,
               "confidence": 7,
-              "why": "הדוחות כבר תומחרו בגאפ של 7% ובעלייה חדה בנפח, ולכן אין קטליזטור חדש שלא תומחר והכניסה עכשיו מאוחרת.",
+              "why": "הקטליזטור (דוחות חזקים) כבר מתומחר – המניה זינקה בגאפ ובתנועה גדולה בנפח חריג, ולכן אין יתרון נכנס עכשיו.",
               "evidence": [
-                "The earnings catalyst was reported before the open today and the price has already moved: gap +7.24%",
-                "Price 56.65 is above the opening-range high of 55.77, VWAP 56.16 and EMA20 56.57, so the move is alr",
-                "Headlines carry no fresh catalyst beyond the earnings; Truist's target change to $61 with a Hold rat"
+                "Earnings already reported today before the open; the headlines describe a ~15% surge on the blowout ",
+                "gapPct 7.24% and movePct 6.4% with relVol 7.29 mean the move is already largely priced in",
+                "Price 56.39 is above the opening-range high (55.77) and close to VWAP 56.16 and EMA20 56.35, so ther"
               ]
             },
             "strength": {
               "action": "LONG",
               "vote": true,
               "confidence": 7,
-              "why": "המניה חזקה בהרבה מ-SPY אחרי דוחות מצוינים, במגמת עלייה מעל SMA200 ופרצה מעל טווח הפתיחה עם נפח חריג.",
+              "why": "המניה מנצחת בבירור את SPY, נמצאת במגמת עלייה מעל ה-SMA200, ופרצה מעל טווח הפתיחה בנפח גבוה אחרי דוחות חזקים.",
               "evidence": [
-                "vsSpyPct +5.27 clearly beats SPY",
-                "movePct 6.89 with relVol 8.15 on earnings",
-                "Price 56.65 is 12.36% above SMA200 and above SMA50 51.99"
+                "vsSpyPct +4.61 — clearly beating SPY",
+                "movePct +6.4 with relVol 7.29 after earnings",
+                "Price 56.39 is 11.84% above SMA200 and above SMA50 (51.99)"
               ]
             },
             "breakout": {
               "action": "LONG",
               "vote": true,
               "confidence": 6,
-              "why": "פריצה מעל טווח הפתיחה עם נפח חריג, מחיר מעל VWAP וממוצעים, וסטופ הדוק מתחת ל-orHigh עם יחס סיכוי/סיכון של 2:1.",
+              "why": "המחיר פרץ מעל גבול הטווח העליון 55.77 אחרי 64 נרות, עם נפח חריג ומעל VWAP, ולכן יש סטאפ ארוך עם סטופ קרוב.",
               "evidence": [
-                "orBreak above, 56 bars since open, so the opening range is complete",
-                "Price 56.65 is above orHigh 55.77, VWAP 56.16 and EMA20 56.57",
-                "relVol 8.15 with a 7.24% gap on earnings, and vsSpy +5.27%"
+                "orBreak is above: price 56.39 is over orHigh 55.77",
+                "barsSinceOpen 64, so the opening range is complete (needs at least 8)",
+                "Price is above VWAP 56.16 and EMA20 56.35"
               ]
             },
             "volume": {
               "action": "LONG",
               "vote": true,
               "confidence": 7,
-              "why": "LONG: נפח חריג פי 8 עם עלייה של כמעט 7% מהפתיחה, פריצה מעל טווח הפתיחה ומעל VWAP לאחר דוחות חזקים, ולכן המומנטום נתמך.",
+              "why": "נפח חריג פי 7 עם תנועה חזקה באותו כיוון, פריצה מעל טווח הפתיחה ו-VWAP אחרי דוחות מצוינים, ולכן יש תמיכה בעסקת לונג.",
               "evidence": [
-                "relVol 8.15 with price up 6.89% since open, volume confirms the move",
-                "Gap up 7.24% on earnings, held and extended; price above open range high 55.77",
-                "Price 56.65 above VWAP 56.16 and EMA20 56.57, above SMA50 and SMA200"
+                "relVol 7.29 with price up 6.4% since open, volume confirms the move",
+                "Gap up 7.24% on earnings, held and extended above the open",
+                "Price 56.39 above opening range high 55.77, above VWAP 56.16 and EMA20 56.35"
               ]
             }
           },
           "support": 4,
           "needed": 2,
-          "bear": "**Bear case:** The entry at 56.65 buys the news after it's already priced in. KMX gapped up 7.2% and has run 56 bars, and the entry sits at the top of the day's range, only 0.09 above EMA20 and 0.49 above VWAP, so there's almost no cushion. Truist just raised its target to only $61 with a Hold, leaving about 7% upside against a 1.87 ATR (3.3%). Relative volume of 8x marks an exhaustion-prone earnings spike, and gap-and-run days often fade into the close. A slip back to VWAP (~56.16) or the opening-range high (55.77) invalidates the breakout quickly.",
+          "bear": "**Bear case:** The good news is already priced in. KMX gapped +7.2% on earnings and is now up 6.4% from the prior close. Price (56.39) is essentially at EMA20 (56.35) and VWAP (56.16), so there is no momentum edge left, only a late entry. Relative volume of 7.29 suggests the news-driven buying was concentrated early, and 64 bars after the open the move has stalled. Overhead supply sits around the 65 high, with sizeable resistance between. The stop would have to be about 1.87 ATR below VWAP, so the risk/reward is poor. Post-earnings gap fades are common once the initial pop is absorbed.",
           "judge": {
             "action": "BUY",
             "confidence": 6,
-            "reason": "זרז דוחות חזק עם נפח חריג, מבנה תוך-יומי מעל טווח הפתיחה ו-VWAP, מגמה מעל הממוצעים וחוזק יחסי מול SPY בשוק תומך מצדיקים כניסה, אבל המהלך כבר מתוח (כ-14.6% מסגירת אתמול) והכרית מעל VWAP דקה, ולכן הביטחון מתון והסטופ הדוק מתחת ל-orHigh."
+            "reason": "פריצת טווח פתיחה מעל VWAP בנפח חריג אחרי דוחות חזקים, עם חוזק יחסי מול SPY, מגמה מעל הממוצעים ושוק תומך, אבל המחיר צמוד ל-VWAP ולממוצע 20 והמהלך כבר מתומחר בחלקו, ולכן הביטחון מתון והסטופ מתחת ל-VWAP ולגבול הטווח."
           }
         }
       }
@@ -759,7 +760,7 @@
   "dayStartEquity": 10002.85,
   "halted": false,
   "mark": {
-    "ts": 1797535859,
+    "ts": 1797536745,
     "equity": 10002.85,
     "dayPct": 0
   }

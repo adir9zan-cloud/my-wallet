@@ -2399,6 +2399,45 @@
         "target": 291,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-17",
+        "ts": 1797536741,
+        "symbol": "STM",
+        "src": "global",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 46.42,
+        "stop": 44.93,
+        "target": 49.41,
+        "plan": "standard",
+        "status": "open"
+      },
+      {
+        "date": "2026-12-17",
+        "ts": 1797536740,
+        "symbol": "FLEX",
+        "src": "global",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 86.66,
+        "stop": 82.79,
+        "target": 94.4,
+        "plan": "standard",
+        "status": "open"
+      },
+      {
+        "date": "2026-12-17",
+        "ts": 1797536740,
+        "symbol": "KMX",
+        "src": "hot",
+        "stage": "judge",
+        "check": "judge confidence 6 (needs 7)",
+        "entry": 56.39,
+        "stop": 54.9,
+        "target": 60.1,
+        "plan": "judge",
+        "status": "open"
       }
     ],
     "totals": {

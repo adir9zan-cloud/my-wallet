@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-17 14:30 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-17 14:45 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $10002.85 (+0.03% since the start) · cash $10002.85 · realized $2.85 · 
 This week: +0.12% · SPY -3.4%
 Max drawdown: -0.09% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 151 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 159 AI calls
 
 ## Open positions (0)
 none
@@ -61,12 +61,25 @@ Lessons:
 - SMTC 🌐 · screen score 6 (needs 7) · plan 124.43/118.66/135.98 (standard) · open
 - LEN · agents for it 1 (needs 2) · plan 68.25/67.34/69.93 (agent) · open
 - MRNA 🔥 · screen score 6 (needs 7) · plan 266.67/254.51/291 (standard) · open
+- STM 🌐 · screen score 4 (needs 5) · plan 46.42/44.93/49.41 (standard) · open
+- FLEX 🌐 · screen score 4 (needs 5) · plan 86.66/82.79/94.4 (standard) · open
+- KMX 🔥 · judge confidence 6 (needs 7) · plan 56.39/54.9/60.1 (judge) · open
 - all time, screen: 86 graded, 39 would have won, 46 lost, average -0.06R
 - all time, trend: 21 graded, 5 would have won, 16 lost, average -0.2R
 - all time, agents: 11 graded, 4 would have won, 7 lost, average -0.27R
 - all time, judge: 2 graded, 1 would have won, 1 lost, average +0.49R
 
 ## Last 40 decisions (newest first)
+- 2026-12-17 KMX 🔥 BLOCKED · judge BUY 6 · screen 8 · late
+  agents: momentum LONG 6, levels LONG 5, news NONE 7, strength LONG 7, breakout LONG 6, volume LONG 7
+  - momentum: המניה פרצה מעל טווח הפתיחה, מעל VWAP וממוצעים 50 ו-200 עם נפח חריג אחרי דוחות, ולכן יש המשך מגמה, אבל הקרבה ל-VWAP והעובדה שלפני הגאפ המחיר היה מתחת ל-SMA50 מגבילות את הביטחון.
+  - levels: המחיר פרץ מעל גבוה טווח הפתיחה ונשאר מעל VWAP אחרי דוח חזק ונפח חריג, אז לונג עם סטop מתחת לרמה, אבל הטווח לא הדוק ולכן הביטחון בינוני.
+  - news: הקטליזטור (דוחות חזקים) כבר מתומחר – המניה זינקה בגאפ ובתנועה גדולה בנפח חריג, ולכן אין יתרון נכנס עכשיו.
+  - strength: המניה מנצחת בבירור את SPY, נמצאת במגמת עלייה מעל ה-SMA200, ופרצה מעל טווח הפתיחה בנפח גבוה אחרי דוחות חזקים.
+  - breakout: המחיר פרץ מעל גבול הטווח העליון 55.77 אחרי 64 נרות, עם נפח חריג ומעל VWAP, ולכן יש סטאפ ארוך עם סטופ קרוב.
+  - volume: נפח חריג פי 7 עם תנועה חזקה באותו כיוון, פריצה מעל טווח הפתיחה ו-VWAP אחרי דוחות מצוינים, ולכן יש תמיכה בעסקת לונג.
+  judge: פריצת טווח פתיחה מעל VWAP בנפח חריג אחרי דוחות חזקים, עם חוזק יחסי מול SPY, מגמה מעל הממוצעים ושוק תומך, אבל המחיר צמוד ל-VWAP ולממוצע 20 והמהלך כבר מתומחר בחלקו, ולכן הביטחון מתון והסטופ מתחת ל-VWAP ולגבול הטווח.
+  gate: KMX: blocked, confidence 6
 - 2026-12-17 TEM 🔥 PASS · judge PASS 4 · screen 9 · midday
   agents: momentum NONE 6, levels NONE 3, news NONE 7, strength LONG 6, breakout LONG 6, volume LONG 6
   - momentum: אין המשך מגמה נקי: המחיר עדיין מתחת לממוצע 50 יום והמניה רחוקה מהשיא, ולכן זו קפיצה בתוך מגמה שבורה ולא כניסה בטוחה.
@@ -393,15 +406,6 @@ Lessons:
   - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל orHigh, והשוק נגד לונגים, ולכן אין עסקה.
   - volume: הנפח והמחיר תומכים זה בזה והקטליזטור חזק, אבל המניה עדיין בתוך טווח הפתיחה, מתוחה מאוד, והשוק נגד לונגים, ולכן אין ביטחון 8 הנדרש.
   gate: ALKS: PASS
-- 2026-12-16 TRMB 🔥 ⚡ PASS · screen 8 · open · price by close -1.06% · shadow (simulated): flat -0.84R
-  agents: momentum NONE 3, levels NONE 6, news NONE 4, strength NONE 4, breakout LONG 8, volume NONE 5
-  - momentum: המניה מתחת לממוצעים של 50 ו-200 יום ובמגמת ירידה, והעלייה היא קפיצה חד-פעמית על חדשות ולא המשך מגמה, ולכן אין עסקת לונג.
-  - levels: המחיר כבר התרחק מעל רמת הפריצה 55.21 אחרי טווח רחב ולא הדוק, יש התנגדות ב-SMA50 ‏57.56 והשוק נגד לונגים, ולכן אין כאן ביטחון 8 ועדיף לחכות לריטסט.
-  - news: החדשות על המכירה והרכישה העצמית משמעותיות, אבל המחיר כבר זז בכ-5% בנפח גבוה, והשוק נגד לונגים, ולכן אין כאן כניסה מאוחרת ראויה.
-  - strength: המניה חזקה מאוד מול SPY, אבל היא מתחת ל-SMA200 וב-SMA50 ולכן אין מגמת עלייה, והשוק נגד לונגים, ולכן אין כניסה.
-  - breakout: פריצה מעל טווח הפתיחה עם נפח חריג, חדשות חזקות וחוזק יחסי מול השוק, עם סטופ הדוק מתחת ל-orHigh ויעד ב-SMA50.
-  - volume: הנפח והתנועה תומכים, אבל השוק נגד לונגים, המחיר מתחת לממוצעים 50 ו-200, והעלייה כבר מתומחרת אחרי חדשות המכירה, ולכן אין ביטחון 8 הנדרש.
-  gate: TRMB: PASS
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -409,7 +413,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (18 runs)
+## Today's reports (19 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -866,6 +870,37 @@ Breadth: 76% of S&P stocks up today, 84% up since the open, median +0.94%
 הפריצה מעל טווח הפתיחה עם נפח גבוה וחוזק מול SPY אמיתית, אבל אחרי גאפ של 8% המחיר כבר מתוח ונמצא רק כ-1.2 דולר מתחת ל-SMA50 היורד (66.42), כך שעם סטופ הגיוני מתחת ל-VWAP הרווח הצפוי קטן מהסיכון.
 
 Data: snapshot of 509 stocks OK + 62 market-wide movers · Yahoo requests this scan: 19 · newest price 14:30 NY
+
+FRVO: skipped, less than a year of price history
+```
+
+### 14:45 NY · scan (scan-14:45)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 14:45 NY 2026-12-17 (simulated, sp500)
+🔥 Hot movers: KMX🌐 (volume x2.53, +6.4% from open, gap 7.24%), FRVO🌐 (volume x1.82, +5.97% from open, gap 4.23%), TEM🌐 (volume x1.7, +3.96% from open, gap 8.07%)
+
+Screen: TEM🔥🌐 9, LEN 8, ONTO🌐 8, KMX🔥🌐 8, LITE 7, BE 6, SMTC🌐 6, CIEN 5, COHR 5, COIN 5, CLS🌐 4, STM🌐 4, FLEX🌐 4, FCX 3, MET 3
+
+TEM🔥🌐: above trend (price 65.58, EMA20 65.13, VWAP 64.13)
+
+LEN: below trend (price 66.71, EMA20 67.15, VWAP 67.64)
+
+ONTO🌐: below trend (price 194.44, EMA20 194.46, VWAP 192.69)
+
+KMX🔥🌐: above trend (price 56.39, EMA20 56.35, VWAP 56.16)
+
+Market (view from 15 min ago): SUPPORTS_LONG. Both SPY and QQQ gapped up about 1.3-1.9% and are holding above VWAP with an opening-range breakout, and breadth is strong (76% of S&P stocks up, 84% up since open, only 3% down more than 2%); the caveat is that both indexes remain below their 50- and 200-day SMAs, so longs should be tactical rather than trend-following.
+
+🔥🌐 TEM: PASS (verdict from the last 30 min)
+הפריצה מעל טווח הפתיחה עם נפח גבוה וחוזק מול SPY אמיתית, אבל אחרי גאפ של 8% המחיר כבר מתוח ונמצא רק כ-1.2 דולר מתחת ל-SMA50 היורד (66.42), כך שעם סטופ הגיוני מתחת ל-VWAP הרווח הצפוי קטן מהסיכון.
+
+🔥🌐 KMX: blocked, confidence 6
+פריצת טווח פתיחה מעל VWAP בנפח חריג אחרי דוחות חזקים, עם חוזק יחסי מול SPY, מגמה מעל הממוצעים ושוק תומך, אבל המחיר צמוד ל-VWAP ולממוצע 20 והמהלך כבר מתומחר בחלקו, ולכן הביטחון מתון והסטופ מתחת ל-VWAP ולגבול הטווח.
+
+🎯 Near misses: STM🌐 (screen score 4 (needs 5)), FLEX🌐 (screen score 4 (needs 5)), KMX🔥🌐 (judge confidence 6 (needs 7))
+
+Data: snapshot of 509 stocks OK + 63 market-wide movers · Yahoo requests this scan: 13 · newest price 14:45 NY
 
 FRVO: skipped, less than a year of price history
 ```
