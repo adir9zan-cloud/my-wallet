@@ -1,83 +1,85 @@
 {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "source": "sp500 (503 loaded, 7 chosen by the agent)",
   "symbols": [
-    "APP",
-    "CAT",
-    "ETN",
-    "BE",
     "CIEN",
-    "AMD",
-    "KLAC",
+    "COHR",
+    "LITE",
+    "BE",
+    "COIN",
+    "FCX",
+    "MET",
+    "LEN",
     "SMTC",
-    "STM",
-    "FLEX",
     "ONTO",
-    "CLS"
+    "CLS",
+    "STM",
+    "FLEX"
   ],
   "reasons": {
-    "APP": "קטליזטור ברור: הצעה מחייבת לרכישת Criteo ב-1.5 מיליארד דולר, פתיחת סיקור חיובית של Mizuho וגאפ של 3%",
-    "CAT": "שדרוג ל-Overweight של Barclays עם יעד מחיר 625 דולר וגאפ של 4% אחרי ירידה חודשית",
-    "ETN": "השקת שנאי מצב מוצק מאושר UL למרכזי נתוני AI, קטליזטור ספציפי וגאפ של 3.5%",
-    "BE": "גאפ חזק של 5.5% ומומנטום של נושא תשתיות AI והאנרגיה אחרי ירידה שבועית",
-    "CIEN": "גאפ של 5.7% ושדרוג של Susquehanna עם יעד 350 דולר, שנתפס כנקודת כניסה אחרי ירידה",
-    "AMD": "גאפ של 7% בראש הרשימה, ריבאונד של סקטור השבבים אחרי ירידה חודשית חדה והקלה בחדשות סין",
-    "KLAC": "גאפ של 6.3% עם מומנטום חזק בסקטור ציוד השבבים, אך יש חשש מהגבלות על מכירות לסין",
-    "SMTC": "🌐 premarket +6.84% · Semtech Connects the Physical World to AI at CES 2027",
-    "STM": "🌐 premarket +8.81% · STMicroelectronics Wins Multibillion-Dollar Amazon AI Chip Deal",
-    "FLEX": "🌐 premarket +7.68% · Airbus Stock Leads A Search For Developed Market Exporters In A Stronger Dollar",
-    "ONTO": "🌐 premarket +7.22% · 3 Semiconductor Stocks to Watch After TSMC’s $22.6b Texas Chip Campus Move",
-    "CLS": "🌐 premarket +7.04% · Super Micro’s Quarterly Revenue Nearly Quadrupled. Its Stock Is Down 28% in 2026: Dead Mon"
+    "CIEN": "קטליזטור ברור: Susquehanna פתחה כיסוי עם יעד 350$ וציינה אותה כמרוויחה מרכזית מ-AI. גאפ של 3.8% ומומנטום חזק.",
+    "COHR": "גאפ של 4.3%, מנכ\"ל אומר ש-2027 כמעט סגורה בהזמנות, ווול סטריט הופכת לחיובית. מגמה נקייה.",
+    "LITE": "מומנטום בסקטור הלייזר והאופטיקה: עסקת לייזרים של אמזון בסקטור, ייצוא שבבים לסין, גאפ של 3.5%.",
+    "BE": "הגאפ הגבוה ברשימה (כ-5%) בזכות ראלי תשתיות AI ואנרגיה. סקטור שונה מהטכנולוגיה, מגוון טוב.",
+    "COIN": "גאפ של 4.5% אחרי ירידה חדה למינימום של 52 שבועות. פוטנציאל לריבאונד, אבל תנודתי ותלוי בביטקוין.",
+    "FCX": "גאפ של 3.7% אחרי החודש הגרוע בנחושת מאז 2011. הזדמנות לריבאונד, ויש הכרזת דיבידנד.",
+    "MET": "גאפ של 3.7% בסקטור הפיננסי. סיכון: כותרות על תקיפות סייבר בענף הביטוח, לכן רק למעקב זהיר.",
+    "LEN": "filled by code ranking",
+    "SMTC": "🌐 premarket +5.62% · SMTC vs. SNPS: Which AI Infrastructure Stock Has an Edge Right Now?",
+    "ONTO": "🌐 premarket +5.31% · Onramp Issues Year-End Report on Bitcoin, 'The Repricing': NYSE Content Update",
+    "CLS": "🌐 premarket +4.52% · Jabil Has the Momentum, Celestica Has the Discount. Which Is the Better AI Hardware Play f",
+    "STM": "🌐 premarket +4.18% · Amazon Picks STMicro to Supply Laser Chips for Its AI Data Centers",
+    "FLEX": "🌐 premarket +4.07% · How Much Of Flex's Rise Did The Business Earn?"
   },
   "global": [
     {
       "symbol": "SMTC",
-      "gap": 6.84,
+      "gap": 5.62,
       "kept": true,
       "sector": "Information Technology",
       "name": "Semtech Corporation",
-      "reason": "premarket +6.84% · Semtech Connects the Physical World to AI at CES 2027"
-    },
-    {
-      "symbol": "STM",
-      "gap": 8.81,
-      "kept": false,
-      "sector": "Information Technology",
-      "name": "STMicroelectronics N.V.",
-      "reason": "premarket +8.81% · STMicroelectronics Wins Multibillion-Dollar Amazon AI Chip Deal"
-    },
-    {
-      "symbol": "FLEX",
-      "gap": 7.68,
-      "kept": false,
-      "sector": "Information Technology",
-      "name": "Flex Ltd.",
-      "reason": "premarket +7.68% · Airbus Stock Leads A Search For Developed Market Exporters In A Stronger Dollar"
+      "reason": "premarket +5.62% · SMTC vs. SNPS: Which AI Infrastructure Stock Has an Edge Right Now?"
     },
     {
       "symbol": "ONTO",
-      "gap": 7.22,
-      "kept": false,
+      "gap": 5.31,
+      "kept": true,
       "sector": "Information Technology",
       "name": "Onto Innovation Inc.",
-      "reason": "premarket +7.22% · 3 Semiconductor Stocks to Watch After TSMC’s $22.6b Texas Chip Campus Move"
+      "reason": "premarket +5.31% · Onramp Issues Year-End Report on Bitcoin, 'The Repricing': NYSE Content Update"
     },
     {
       "symbol": "CLS",
-      "gap": 7.04,
-      "kept": false,
+      "gap": 4.52,
+      "kept": true,
       "sector": "Information Technology",
       "name": "Celestica, Inc.",
-      "reason": "premarket +7.04% · Super Micro’s Quarterly Revenue Nearly Quadrupled. Its Stock Is Down 28% in 2026: Dead Mon"
+      "reason": "premarket +4.52% · Jabil Has the Momentum, Celestica Has the Discount. Which Is the Better AI Hardware Play f"
+    },
+    {
+      "symbol": "STM",
+      "gap": 4.18,
+      "kept": true,
+      "sector": "Information Technology",
+      "name": "STMicroelectronics N.V.",
+      "reason": "premarket +4.18% · Amazon Picks STMicro to Supply Laser Chips for Its AI Data Centers"
+    },
+    {
+      "symbol": "FLEX",
+      "gap": 4.07,
+      "kept": true,
+      "sector": "Information Technology",
+      "name": "Flex Ltd.",
+      "reason": "premarket +4.07% · How Much Of Flex's Rise Did The Business Earn?"
     }
   ],
   "requested": [],
   "takenRequests": [],
   "sectors": {
     "SMTC": "Information Technology",
-    "STM": "Information Technology",
-    "FLEX": "Information Technology",
     "ONTO": "Information Technology",
-    "CLS": "Information Technology"
+    "CLS": "Information Technology",
+    "STM": "Information Technology",
+    "FLEX": "Information Technology"
   }
 }
