@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-17 13:31 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-17 14:01 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $10002.85 (+0.03% since the start) · cash $10002.85 · realized $2.85 · 
 This week: +0.12% · SPY -3.4%
 Max drawdown: -0.09% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 134 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 142 AI calls
 
 ## Open positions (0)
 none
@@ -67,6 +67,16 @@ Lessons:
 - all time, judge: 2 graded, 1 would have won, 1 lost, average +0.49R
 
 ## Last 40 decisions (newest first)
+- 2026-12-17 KMX 🔥 BLOCKED · judge BUY 6 · screen 8 · midday
+  agents: momentum LONG 6, levels NONE 4, news NONE 7, strength LONG 7, breakout LONG 6, volume LONG 7
+  - momentum: המניה פרצה מעל שני הממוצעים ומעל טווח הפתיחה עם נפח חריג אחרי דוחות חזקים, ולכן ממשיכה את המגמה וכדאי לקנות.
+  - levels: המחיר כבר התרחק מעל רמת פריצה בלי טווח הדוק או ריטסט מאושר, ואין רמה קרובה לסטופ, ולכן עדיף לא להיכנס.
+  - news: הדוחות כבר תומחרו בגאפ של 7% ובעלייה חדה בנפח, ולכן אין קטליזטור חדש שלא תומחר והכניסה עכשיו מאוחרת.
+  - strength: המניה חזקה בהרבה מ-SPY אחרי דוחות מצוינים, במגמת עלייה מעל SMA200 ופרצה מעל טווח הפתיחה עם נפח חריג.
+  - breakout: פריצה מעל טווח הפתיחה עם נפח חריג, מחיר מעל VWAP וממוצעים, וסטופ הדוק מתחת ל-orHigh עם יחס סיכוי/סיכון של 2:1.
+  - volume: LONG: נפח חריג פי 8 עם עלייה של כמעט 7% מהפתיחה, פריצה מעל טווח הפתיחה ומעל VWAP לאחר דוחות חזקים, ולכן המומנטום נתמך.
+  judge: זרז דוחות חזק עם נפח חריג, מבנה תוך-יומי מעל טווח הפתיחה ו-VWAP, מגמה מעל הממוצעים וחוזק יחסי מול SPY בשוק תומך מצדיקים כניסה, אבל המהלך כבר מתוח (כ-14.6% מסגירת אתמול) והכרית מעל VWAP דקה, ולכן הביטחון מתון והסטופ הדוק מתחת ל-orHigh.
+  gate: KMX: blocked, confidence 6
 - 2026-12-17 ONTO 🌐 PASS · judge PASS 4 · screen 8 · midday
   agents: momentum NONE 8, levels NONE 6, news NONE 3, strength NONE 7, breakout LONG 6, volume LONG 6
   - momentum: המניה מתחת לממוצעים של 50 ו-200 יום, ולכן זו קפיצה בתוך מגמת ירידה ולא המשך מגמה עולה, ולכן אין כניסה.
@@ -398,7 +408,6 @@ Lessons:
   - breakout: הפריצה תקפה והנפח חזק, אבל השוק נגד לונגים, המחיר מתחת לממוצעים ארוכי הטווח והכניסה צמודה מדי לסטופ, ולכן אין ביטחון 8 הנדרש.
   - volume: הנפח והמחיר תומכים זה בזה והחדשות חיוביות, אבל השוק נגד לונגים, המחיר מתוח וכבר רחוק מהפתיחה, ומתחת לממוצעים 50 ו-200 יש התנגדות, ולכן הביטחון נמוך מ-8.
   gate: TRMB: PASS
-- 2026-12-16 ETN BELOW_TREND · screen 8 · open · price by close +2.64% · shadow (simulated): flat +0.84R
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -406,7 +415,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (16 runs)
+## Today's reports (17 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -809,6 +818,33 @@ LEN: PASS
 🎯 Near misses: MRNA🔥 (screen score 6 (needs 7))
 
 Data: snapshot of 509 stocks OK + 64 market-wide movers · Yahoo requests this scan: 20 · newest price 13:31 NY
+
+FRVO: skipped, less than a year of price history
+```
+
+### 14:01 NY · scan (scan-14:00)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 14:01 NY 2026-12-17 (simulated, sp500)
+🔥 Hot movers: KMX🌐 (volume x2.61, +6.89% from open, gap 7.24%), FRVO🌐 (volume x1.93, +6.32% from open, gap 4.23%), TEM🌐 (volume x1.86, +3.34% from open, gap 8.07%)
+
+Screen (midday: needs 7+): LEN 9, ONTO🌐 8, KMX🔥🌐 8, TEM🔥🌐 8, LITE 7, BE 7, SMTC🌐 6, COHR 5, COIN 5, CIEN 4, CLS🌐 4, STM🌐 4, FLEX🌐 4, FCX 3, MET 3
+
+LEN: below trend (price 67.38, EMA20 67.82, VWAP 67.69)
+
+ONTO🌐: above trend (price 194.8, EMA20 194.52, VWAP 191.38)
+
+KMX🔥🌐: above trend (price 56.65, EMA20 56.57, VWAP 56.16)
+
+Market (view from 30 min ago): SUPPORTS_LONG. Strong broad-based rally (82% of S&P stocks up, median +1.07%, only 2% down more than 2%) with SPY and QQQ gapping up, holding above VWAP and EMA20, breaking the opening range higher on heavy relative volume, though both remain about 2-3% below their 200-day SMAs so overhead resistance is a caution.
+
+🌐 ONTO: PASS (verdict from the last 30 min)
+שתי ההצבעות נשענות על אותן עובדות (פריצת טווח הפתיחה, נפח פי 7, מיקום מעל VWAP), כך שיש בפועל רק כשלוש ראיות נפרדות, והיחס סיכון-סיכוי חלש: הסטופ ההגיוני ב-188.5 מסכן כ-6.5 דולר מול כ-9.4 דולר עד ההתנגדות ב-SMA50 (כ-1.4R), כשהמחיר רק בקושי מעל גבול הטווח ובתוך מגמת ירידה עמוקה מתחת ל-SMA200, ולכן לא מצדיק כניסה למרות השוק התומך.
+
+🔥🌐 KMX: blocked, confidence 6
+זרז דוחות חזק עם נפח חריג, מבנה תוך-יומי מעל טווח הפתיחה ו-VWAP, מגמה מעל הממוצעים וחוזק יחסי מול SPY בשוק תומך מצדיקים כניסה, אבל המהלך כבר מתוח (כ-14.6% מסגירת אתמול) והכרית מעל VWAP דקה, ולכן הביטחון מתון והסטופ הדוק מתחת ל-orHigh.
+
+Data: snapshot of 509 stocks OK + 63 market-wide movers · Yahoo requests this scan: 12 · newest price 14:01 NY
 
 FRVO: skipped, less than a year of price history
 ```
