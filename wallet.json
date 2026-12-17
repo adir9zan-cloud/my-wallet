@@ -2373,6 +2373,19 @@
         "target": 135.98,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-17",
+        "ts": 1797530454,
+        "symbol": "LEN",
+        "src": "morning",
+        "stage": "agents",
+        "check": "agents for it 1 (needs 2)",
+        "entry": 68.25,
+        "stop": 67.34,
+        "target": 69.93,
+        "plan": "agent",
+        "status": "open"
       }
     ],
     "totals": {
