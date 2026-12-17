@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-17 11:40 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-17 12:01 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $10002.85 (+0.03% since the start) · cash $10002.85 · realized $2.85 · 
 This week: +0.12% · SPY -3.4%
 Max drawdown: -0.09% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 93 AI calls
+Today: +0% (limit -3%) · 0/8 trades · 106 AI calls
 
 ## Open positions (0)
 none
@@ -57,12 +57,31 @@ Lessons:
 - LITE · agents for it 1 (needs 2) · plan 679.06/671.62/689.93 (agent) · open
 - COHR · agents for it 1 (needs 2) · plan 280.03/276.63/288.66 (agent) · open
 - COIN · screen score 4 (needs 5) · plan 91.86/86.45/102.69 (standard) · open
+- ARM 🔥 · agents for it 1 (needs 2) · plan 191.15/191.1/201.03 (agent) · open
 - all time, screen: 86 graded, 39 would have won, 46 lost, average -0.06R
 - all time, trend: 21 graded, 5 would have won, 16 lost, average -0.2R
 - all time, agents: 11 graded, 4 would have won, 7 lost, average -0.27R
 - all time, judge: 2 graded, 1 would have won, 1 lost, average +0.49R
 
 ## Last 40 decisions (newest first)
+- 2026-12-17 ARM 🔥 PASS · screen 9 · midday
+  agents: momentum NONE 8, levels NONE 3, news NONE 7, strength NONE 7, breakout LONG 5, volume LONG 6
+  - momentum: המניה מתחת לממוצעים של 50 ו-200 יום, ולכן זה ריבאונד בתוך מגמת ירידה ולא המשך מגמת עלייה, ואין כניסה ל-LONG.
+  - levels: המחיר כבר רץ ונמצא בדיוק על גבול טווח הפתיחה, ללא טווח הדוק או ריטסט, והתנגדות ב-sma50 קרובה, אז רודפים אחרי המהלך ולא נכנסים.
+  - news: אין קטליזטור ספציפי וחשוב ל-ARM, והמחיר כבר זינק חזק על ראלי סקטוריאלי, ולכן עדיף לא להיכנס.
+  - strength: המניה חזקה היום מול SPY, אבל היא נמצאת מתחת ל-SMA200 ול-SMA50, ולכן אין מגמת עלייה ואין כניסת LONG.
+  - breakout: הפריצה מעל הטווח אושרה עם נפח גבוה ומחיר מעל VWAP, אבל המחיר צמוד לרמת הפריצה והמניה מתחת לממוצעים הארוכים, ולכן הביטחון בינוני-נמוך.
+  - volume: הנפח גבוה פי 2 והמחיר עולה באותו כיוון ופורץ מעל טווח הפתיחה, אבל המניה עדיין מתחת ל-SMA50 ו-SMA200 ולכן הביטחון בינוני.
+  gate: ARM: PASS
+- 2026-12-17 LEN PASS · screen 10 · midday
+  agents: momentum NONE 8, levels NONE 3, news NONE 2, strength NONE 7, breakout LONG 5, volume LONG 5
+  - momentum: המניה במגמת ירידה ברורה מתחת לממוצעים 50 ו-200 סמוך לשפל שנתי, והעלייה היום היא רק ריבאונד אחרי פער ירידה בעקבות דוח חלש, לא המשך מגמה.
+  - levels: המניה בדאונטרנד חזק אחרי דוח חלש, עדיין מתחת לרמת prevLow ‏68.74 שהיא התנגדות, ואין כאן פריצה אחרי טווח צפוף או ריטסט נקי, ולכן עדיף לא להיכנס.
+  - news: הדוחות כבר תומחרו (גאפ למטה ואז התאוששות חדה בנפח גבוה), המגמה שלילית, ואין קטליזטור חדש שלא תומחר.
+  - strength: המניה אמנם חזקה מ-SPY היום, אבל היא במגמת ירידה ברורה (20.8% מתחת ל-SMA200) אחרי דוח מאכזב, ולכן אין תנאי מגמה ללונג.
+  - breakout: המחיר פרץ מעל טווח הפתיחה עם נפח חריג ומעל VWAP, והסטופ הדוק בגובה orHigh, אך המגמה הכללית שלילית אז הביטחון בינוני.
+  - volume: קנייה: נפח חריג פי 5 עם עלייה של 5.3% מהפתיחה, פריצה מעל טווח הפתיחה ומעל VWAP אחרי גאפ מטה, אבל המגמה הכללית שלילית (מתחת ל-SMA50/200) ולכן הביטחון בינוני.
+  gate: LEN: PASS
 - 2026-12-17 LITE PASS · screen 8 · late-morning
   agents: momentum NONE 7, levels NONE 3, news NONE 3, strength NONE 6, breakout NONE 3, volume NONE 2
   - momentum: המניה מתחת לממוצעים של 50 ו-200 יום, ולכן אין מגמת עלייה ברורה, והעלייה היומית היא רק ריבאונד בנפח חלש.
@@ -345,8 +364,6 @@ Lessons:
 - 2026-12-16 AMD BELOW_TREND · screen 9 · open · price by close +5.81% · shadow (simulated): flat +1.12R
 - 2026-12-16 CAT MARKET_VETO · screen 7 · open · price by close -1.59% · shadow (simulated): stop -1R
   gate: market against longs, +1.02% vs SPY (needs +3%)
-- 2026-12-16 STM 🌐 BELOW_TREND · screen 6 · open · price by close +1.54% · shadow (simulated): flat +0.47R
-- 2026-12-16 ONTO 🌐 BELOW_TREND · screen 8 · open · price by close +0.96% · shadow (simulated): flat +0.19R
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -354,7 +371,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (12 runs)
+## Today's reports (13 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -654,4 +671,30 @@ LITE: PASS
 0 of 6 agents for it
 
 Data: snapshot of 509 stocks OK + 62 market-wide movers · Yahoo requests this scan: 11 · newest price 11:40 NY
+```
+
+### 12:01 NY · scan (scan-12:00)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 12:01 NY 2026-12-17 (simulated, sp500)
+🔥 Hot movers: MRNA (volume x8.98, +4.59% from open, gap 18.63%), KMX🌐 (volume x3.19, +9.41% from open, gap 7.24%), ARM🌐 (volume x2.24, +4.99% from open, gap 6.6%)
+
+Screen: LEN 10, ARM🔥🌐 9, ONTO🌐 8, MRNA🔥 8, KMX🔥🌐 8, LITE 7, BE 7, COHR 6, SMTC🌐 6, COIN 5, CLS🌐 5, STM🌐 5, FLEX🌐 5, CIEN 4, FCX 3, MET 3
+
+LEN: above trend (price 68.08, EMA20 67.67, VWAP 66.7)
+
+ARM🔥🌐: above trend (price 191.15, EMA20 189.36, VWAP 188.76)
+
+Market: SUPPORTS_LONG. SPY and QQQ are up 1.6% and 2.0% on a gap-up, holding above VWAP and EMA20 with an opening-range breakout and very strong breadth (80% of S&P stocks up, 32% up over 2%, only 2% down over 2%), though both remain below their 200-day averages, which caps conviction.
+Breadth: 80% of S&P stocks up today, 86% up since the open, median +0.94%
+
+LEN: PASS
+0 of 6 agents for it
+
+🔥🌐 ARM: PASS
+1 of 6 agents for it
+
+🎯 Near misses: ARM🔥🌐 (agents for it 1 (needs 2))
+
+Data: snapshot of 509 stocks OK + 62 market-wide movers · Yahoo requests this scan: 19 · newest price 12:01 NY
 ```

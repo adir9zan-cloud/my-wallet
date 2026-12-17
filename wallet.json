@@ -2347,6 +2347,19 @@
         "target": 102.69,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-17",
+        "ts": 1797526861,
+        "symbol": "ARM",
+        "src": "hot",
+        "stage": "agents",
+        "check": "agents for it 1 (needs 2)",
+        "entry": 191.15,
+        "stop": 191.1,
+        "target": 201.03,
+        "plan": "agent",
+        "status": "open"
       }
     ],
     "totals": {
