@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-17 14:45 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-17 15:01 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -413,7 +413,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (19 runs)
+## Today's reports (20 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -903,4 +903,13 @@ Market (view from 15 min ago): SUPPORTS_LONG. Both SPY and QQQ gapped up about 1
 Data: snapshot of 509 stocks OK + 63 market-wide movers · Yahoo requests this scan: 13 · newest price 14:45 NY
 
 FRVO: skipped, less than a year of price history
+```
+
+### 15:01 NY · scan (scan-15:00)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 15:01 NY 2026-12-17 (simulated, sp500)
+No new entries at 15:01 NY (new positions only 09:30-15:00).
+
+Data: snapshot of 509 stocks OK · Yahoo requests this scan: 8 · newest price 15:01 NY
 ```
