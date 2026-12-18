@@ -18,13 +18,16 @@ on:
         description: "settings: on or off"
         default: ""
       risk:
-        description: "settings: 0.25, 0.5, 0.75 or 1"
+        description: "settings: 0.25, 0.5, 0.75, 1 or 1.5"
         default: ""
       loss:
-        description: "settings: 1, 2 or 3"
+        description: "settings: 1, 2, 3 or 5"
         default: ""
       trades:
         description: "settings: 3, 5, 8 or 10"
+        default: ""
+      shorts:
+        description: "settings: short trades on or off"
         default: ""
       undo:
         description: "settings: 1 = undo the last learned change"
@@ -96,6 +99,7 @@ jobs:
           IN_RISK: ${{ inputs.risk }}
           IN_LOSS: ${{ inputs.loss }}
           IN_TRADES: ${{ inputs.trades }}
+          IN_SHORTS: ${{ inputs.shorts }}
           IN_UNDO: ${{ inputs.undo }}
           IN_PUSH: ${{ inputs.push }}
           VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
