@@ -1,15 +1,21 @@
 {
   "date": "2026-12-18",
   "slotsDone": [
-    "premarket"
+    "premarket",
+    "scan-09:40"
   ],
-  "aiCalls": 1,
-  "aiLimitHits": 1,
+  "aiCalls": 2,
+  "aiLimitHits": 2,
   "market": null,
   "memory": {},
   "dayStartEquity": 10002.85,
   "halted": false,
   "alerts": {
     "ai-limit": 1797602464
+  },
+  "mark": {
+    "ts": 1797604852,
+    "equity": 10002.85,
+    "dayPct": 0
   }
 }

@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-18 09:01 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-18 09:40 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $10002.85 (+0.03% since the start) · cash $10002.85 · realized $2.85 · 
 This week: +0.12% · SPY +1.65%
 Max drawdown: -0.09% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: 0/8 trades · 1 AI calls, AI limit hit 1x
+Today: +0% (limit -3%) · 0/8 trades · 2 AI calls, AI limit hit 2x
 
 ## Open positions (0)
 none
@@ -48,12 +48,18 @@ Lessons:
 - Exits (91 real + simulated trades): as planned average -0.14R, stop to entry at +1R average -0.14R
 
 ## Near misses (information only, they never change a threshold)
+- NVDA · screen score 4 (needs 5) · plan 135.94/130.12/147.58 (standard) · open
+- LVS 🔥 · below trend by 0.03% · plan 35.38/34.33/37.48 (standard) · open
+- JPM · below trend by 0.04% · plan 302.49/297.21/313.05 (standard) · open
 - all time, screen: 95 graded, 45 would have won, 49 lost, average -0.06R
 - all time, trend: 22 graded, 5 would have won, 17 lost, average -0.2R
 - all time, agents: 16 graded, 6 would have won, 10 lost, average -0.12R
 - all time, judge: 3 graded, 1 would have won, 2 lost, average +0.3R
 
 ## Last 40 decisions (newest first)
+- 2026-12-18 DRI 🌐 BELOW_TREND · screen 8 · open
+- 2026-12-18 JPM BELOW_TREND · screen 9 · open
+- 2026-12-18 LVS 🔥 BELOW_TREND · screen 10 · open
 - 2026-12-17 KMX 🔥 BLOCKED · judge BUY 6 · screen 8 · late · price by close -0.18% · shadow (simulated): flat -0.07R
   agents: momentum LONG 6, levels LONG 5, news NONE 7, strength LONG 7, breakout LONG 6, volume LONG 7
   - momentum: המניה פרצה מעל טווח הפתיחה, מעל VWAP וממוצעים 50 ו-200 עם נפח חריג אחרי דוחות, ולכן יש המשך מגמה, אבל הקרבה ל-VWAP והעובדה שלפני הגאפ המחיר היה מתחת ל-SMA50 מגבילות את הביטחון.
@@ -361,35 +367,6 @@ Lessons:
   - volume: נפח חריג גבוה מאוד יחד עם גאפ ותנועה חזקה באותו כיוון ופריצה מעל טווח הפתיחה ו-VWAP תומכים בעסקת לונג, והסיכון מוגדר מתחת ל-VWAP.
   judge: זרז מהותי של תוצאות ניסוי חיוביות עם נפח חריג פי 8 הוא ראיה אחת. נוספות לו פריצה מעל שיא 52 שבועות, מגמה עולה מעל הממוצעים ומבנה תוך-יומי חזק מעל VWAP וטווח הפתיחה, כשהמחיר ממשיך לעלות ולא דועך כפי שטוען הדובי. לכן העסקה מצדיקה לונג זהיר עם יחס סיכוי-סיכון של כ-2, למרות ההתמתחות והשוק הניטרלי.
   gate: ALKS: blocked, confidence 6
-- 2026-12-16 TRMB 🔥 BLOCKED · judge BUY 5 · screen 8 · late-morning · price by close -1.06% · shadow (simulated): flat -0.73R
-  agents: momentum NONE 3, levels LONG 6, news NONE 7, strength NONE 7, breakout LONG 6, volume LONG 6
-  - momentum: המניה מתחת לממוצעים של 50 ו-200 יום, ולכן זה ריבאונד מבוסס חדשות ולא המשך מגמת עלייה, ואין כאן סטאפ מומנטום לפי המתודולוגיה.
-  - levels: הפריצה מעל גבול הטווח הפותח עם נפח חריג וחדשות חיוביות, והסטופ צמוד מתחת לרמה שנפרצה, והיעד הוא ה-sma50 ביחס סיכוי/סיכון של כ-2.
-  - news: הידיעות חשובות (מכירת יחידה ובייבק), אבל המחיר כבר זז חזק עם מחזור גבוה, ולכן הקטליזטור כבר מתומחר ואין יתרון נקי.
-  - strength: המניה מכה את SPY בבירור היום, אך היא מתחת ל-SMA200 ול-SMA50 ולכן אינה במגמת עלייה, ולכן התשובה היא NONE.
-  - breakout: המחיר פרץ מעל גבול הטווח העליון (55.21) עם נפח חריג ומעל VWAP, והטווח הושלם, אז יש כניסת לונג עם סטoptional קרוב מתחת לפריצה ויעד ב-SMA50.
-  - volume: הנפח גבוה פי 4.66 והמחיר עלה בכיוון אותו הנפח, עם פריצה מעל טווח הפתיחה וקטליזטור ברור (מכירת יחידה ובייבק), לכן יש תמיכה בלונג.
-  judge: שלושת הקולות נשענים על אותן שלוש ראיות: פריצת טווח הפתיחה מעל VWAP, נפח חריג פי 4.66 וקטליזטור מהותי של מכירת יחידה ב-2.2 מיליארד ובייבק של 1.7 מיליארד. הן תומכות בלונג ביחס סיכוי/סיכון של כ-2 עד ה-SMA50, אבל המגמה היומית היורדת, השוק החלש והכניסה המתוחה מעל VWAP מצדיקים ביטחון בינוני וסטופ צמוד מתחת ל-55.21/VWAP.
-  gate: TRMB: blocked, confidence 5
-- 2026-12-16 ALKS 🔥 BLOCKED · judge BUY 6 · screen 8 · late-morning · price by close +4.49% · shadow (simulated): flat +1.39R
-  agents: momentum LONG 6, levels LONG 6, news NONE 7, strength LONG 7, breakout LONG 6, volume LONG 7
-  - momentum: המניה פורצת לשיא חדש עם נפח חריג, מעל כל הממוצעים וה-VWAP, ולכן זו המשכיות מגמה, אך היא מתוחה אחרי גאפ ולכן הביטחון בינוני.
-  - levels: הפריצה מעל גבוה טווח הפתיחה עם נפח חריג, חדשות חיוביות ומחיר מעל VWAP נותנת המשך מגמה, והסטופ הדוק מתחת לרמה.
-  - news: החדשות על תוצאות הניסוי כבר מתומחרות אחרי גאפ של 14% ותנועה נוספת של 6.9%, ולכן אין יתרון בכניסה עכשיו.
-  - strength: המניה מנצחת את SPY בפער ברור (7.13%), במגמת עלייה חזקה מעל ה-SMA200, עם פריצה מעל טווח הפתיחה, VWAP וווליום חריג בעקבות חדשות חיוביות.
-  - breakout: המחיר פרץ מעל גבול הטווח העליון אחרי 27 נרות, עם מחזור חריג וקטליסט חדשותי, והוא מעל VWAP, ולכן יש כניסה ל-LONG עם סטופ צמוד מתחת ל-orHigh.
-  - volume: נפח חריג פי 7.85 עם גאפ של 14% והמשך עלייה מהפתיחה, פריצה מעל טווח הפתיחה ו-VWAP על רקע חדשות חיוביות, ולכן יש תמיכה בכניסה ארוכה.
-  judge: זהו המשך של גאפ שנבע מקטליסט ממשי בנפח חריג, עם פריצה מעל גבוה טווח הפתיחה ומעל ה-VWAP ובשיא של 52 שבועות. חמשת הקולות נשענים בפועל על שלוש עדויות בלבד, הסיכון להתמתחות שהדוב מעלה ממשי אך מוגזם בחישוביו, ויחס סיכוי-סיכון של כ-1:2 עם סטופ מתחת ל-VWAP מצדיק כניסה בביטחון בינוני.
-  gate: ALKS: blocked, confidence 6
-- 2026-12-16 ALKS 🔥 ⚡ PASS · screen 8 · open · price by close +6.54% · shadow (simulated): target +2.01R
-  agents: momentum NONE 6, levels NONE 3, news NONE 3, strength NONE 6, breakout NONE 0, volume NONE 6
-  - momentum: המגמה חזקה וברורה, אבל המחיר עדיין בתוך טווח הפתיחה, השוק נגד לונגים והמניה מתוחה, ולכן אין אישור להמשכיות ברמת הביטחון הנדרשת (8).
-  - levels: אין טווח הדוק ואין רמה קרובה לסטופ, המחיר בתוך טווח הפתיחה והשוק נגד לונגים, ולכן עדיף לא להיכנס.
-  - news: הקטליזטור (תוצאות הניסוי) כבר תומחר בגאפ של 14% ובעלייה נוספת, השוק נגד לונגים והמחיר בתוך טווח הפתיחה, ולכן אין יתרון ברור לכניסה.
-  - strength: המניה חזקה מאוד מול SPY ובמגמת עלייה, אבל היא עדיין בתוך טווח הפתיחה אחרי זינוק חד והשוק נגד לונגים, ולכן אין ביטחון מספיק (8) לכניסה.
-  - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל orHigh, והשוק נגד לונגים, ולכן אין עסקה.
-  - volume: הנפח והמחיר תומכים זה בזה והקטליזטור חזק, אבל המניה עדיין בתוך טווח הפתיחה, מתוחה מאוד, והשוק נגד לונגים, ולכן אין ביטחון 8 הנדרש.
-  gate: ALKS: PASS
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -397,7 +374,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (1 runs)
+## Today's reports (2 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -415,4 +392,27 @@ DRI (Darden Restaurants, Inc.): premarket +5.81% · earnings just reported · St
 BSY (Bentley Systems, Incorporated): premarket +4.82% · Bentley Systems (BSY): Why Aristotle Sees a Rare Mix of Recurring Revenue and Double-Digit
 WTTR (Select Water Solutions, Inc.): premarket +4.28% · Pentair Rewards Shareholders With 5.6% Hike in Quarterly Dividend
 KMX (CarMax Inc): premarket +4.05% · earnings just reported · CarMax Stock Post Q3 Analysis: Is the Stock a Buy, Hold or Sell?
+```
+
+### 09:40 NY · scan (scan-09:40)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 09:40 NY 2026-12-18 (simulated, sp500)
+⚠️ AI limit reached, scan skipped (no new orders).
+
+🔥 Hot movers: LVS (volume x4.37, +3.91% from open, gap -4%), NTSK🌐 (volume x3.56, +4.73% from open, gap 3.26%), ANET (volume x3.46, +6.54% from open, gap -3.96%)
+
+Screen: LVS🔥 10, JPM 9, ANET🔥 9, DRI🌐 8, KMX🌐 8, NTSK🔥🌐 8, AAPL 7, MSFT 7, XOM 7, AMZN 6, AMD 6, TSLA 6, CBSH🌐 5, BSY🌐 5, WTTR🌐 5, NVDA 4
+
+LVS🔥: below trend (price 35.38, EMA20 35.39, VWAP 35.29)
+
+JPM: below trend (price 302.49, EMA20 301.07, VWAP 302.62)
+
+ANET🔥: above trend (price 224.79, EMA20 219.85, VWAP 219.87)
+
+DRI🌐: below trend (price 244.46, EMA20 234.3, VWAP 245.67)
+
+🎯 Near misses: NVDA (screen score 4 (needs 5)), LVS🔥 (below trend by 0.03%), JPM (below trend by 0.04%)
+
+Data: snapshot of 509 stocks OK + 72 market-wide movers · Yahoo requests this scan: 36 · newest price 09:40 NY
 ```
