@@ -10,9 +10,10 @@
     "scan-10:30",
     "scan-10:40",
     "scan-10:50",
-    "scan-11:00"
+    "scan-11:00",
+    "scan-11:20"
   ],
-  "aiCalls": 25,
+  "aiCalls": 33,
   "aiLimitHits": 8,
   "market": {
     "stance": "SUPPORTS_LONG",
@@ -219,6 +220,102 @@
           }
         }
       }
+    },
+    "CCL": {
+      "ts": 1797610850,
+      "price": 31.21,
+      "decision": {
+        "action": "BUY",
+        "confidence": 6,
+        "entry": 31.25,
+        "stop": 30.27,
+        "target": 33.2,
+        "independent": 4,
+        "reason": "ארבע ראיות נפרדות תומכות בלונג: קטליזטור דוחות עם נפח חריג ופער באותו כיוון, מגמה מעל SMA50 ו-SMA200, חוזק יחסי מול SPY ומחיר מעל VWAP, ובנוסף שוק תומך; אבל הפריצה של טווח הפתיחה טרם אושרה, ולכן הכניסה מעט מעל 31.22 עם סטופ של ATR אחד מתחת ל-VWAP ויעד של כ-2R.",
+        "agents": [
+          "momentum",
+          "strength",
+          "volume"
+        ],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 6,
+              "why": "המניה במגמת עלייה ברורה מעל ממוצעי 50 ו-200, עם פער חיובי, נפח חריג וחוזק יחסי, ולכן המשך מגמה לונג הגיוני עם סטופ של ATR אחד.",
+              "evidence": [
+                "Price 31.20 is above the 50-day average (28.37) and the 200-day average (26.79), which is 16.5% abov",
+                "Up 3.67% on the day after a 2.59% gap, holding above VWAP 30.89 and EMA20 31.04",
+                "Relative volume is 4.27x, and the stock is up 2.53% against SPY"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "המחיר עדיין בתוך טווח הפתיחה, רחוק מרמות התמיכה, ואין פריצה מאושרת או ריטסט נקי, ולכן עדיף לא להיכנס.",
+              "evidence": [
+                "Price 31.2 is inside the opening range (orBreak inside), just under orHigh 31.22, so there is no con",
+                "Price is 1.83 above prevHigh 29.37, about 2 ATR, so a retest entry is far from the level",
+                "The opening range 29.96-31.22 is 1.26 wide, more than ATR 0.93, so it is not a tight range"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "הרווחים של קרניבל כבר תומחרו במחיר (פער של 2.59% ותנועה של 3.67% עם מחזור גבוה), ואין פריצה מעל טווח הפתיחה, ולכן אין יתרון ברור לכניסה.",
+              "evidence": [
+                "Carnival earnings were reported before the open today, and the price already moved +3.67% with a +2.",
+                "relVol 4.27 and vsSpyPct 2.53 show the market has already priced in the catalyst",
+                "Price is inside the opening range (orBreak inside), with no breakout confirmation, at 31.2 against a"
+              ]
+            },
+            "strength": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 7,
+              "why": "המניה מובילה בבירור מול SPY (+2.53%) עם נפח גבוה אחרי דוחות, ונמצאת במגמת עלייה מעל SMA200 ו-SMA50, ולכן LONG.",
+              "evidence": [
+                "vsSpyPct +2.53 clearly beats SPY",
+                "movePct +3.67 with relVol 4.27 after earnings",
+                "Price 31.2 is 16.48% above SMA200 and SMA50 28.37 > SMA200 26.79"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 8,
+              "why": "המחיר 31.2 עדיין בתוך טווח הפתיחה ומתחת ל-orHigh 31.22, ולכן אין פריצה מאושרת ואין כניסה.",
+              "evidence": [
+                "orBreak is \"inside\", not \"above\"",
+                "price 31.2 is below orHigh 31.22",
+                "barsSinceOpen 23 so range is complete, but no breakout confirmed"
+              ]
+            },
+            "volume": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 6,
+              "why": "נפח חריג פי 4.27 אחרי דוחות חיוביים, והמחיר עולה באותו כיוון מעל VWAP ו-EMA20, ולכן יש תמיכה בעסקת לונג.",
+              "evidence": [
+                "relVol 4.27 on earnings day (reported before the open)",
+                "Gap +2.59% and move since open +3.67%, same direction as the volume",
+                "Price 31.2 is above VWAP 30.89 and EMA20 31.04"
+              ]
+            }
+          },
+          "support": 3,
+          "needed": 2,
+          "bear": "**Bear case: the earnings news is already priced in, and the entry is poor.**\n\nCCL gapped up 2.6% and is up 3.67% on 4.27x relative volume after earnings. The move is a reaction to news that is already out, so the catalyst is spent. At 31.2 it sits right at the opening-range high (31.22) while still \"inside\" the range, with no confirmed breakout. It is only about 0.3 above VWAP (30.89) and 0.16 above the EMA20 (31.04), so there is almost no cushion. A fade back to VWAP, about 0.3 below, would hit a tight stop. Overhead resistance is the 52-week high at 34.03. The stock is also 16% above its SM",
+          "judge": {
+            "action": "BUY",
+            "confidence": 6,
+            "reason": "ארבע ראיות נפרדות תומכות בלונג: קטליזטור דוחות עם נפח חריג ופער באותו כיוון, מגמה מעל SMA50 ו-SMA200, חוזק יחסי מול SPY ומחיר מעל VWAP, ובנוסף שוק תומך; אבל הפריצה של טווח הפתיחה טרם אושרה, ולכן הכניסה מעט מעל 31.22 עם סטופ של ATR אחד מתחת ל-VWAP ויעד של כ-2R."
+          }
+        }
+      }
     }
   },
   "dayStartEquity": 10002.85,
@@ -227,7 +324,7 @@
     "ai-limit": 1797602464
   },
   "mark": {
-    "ts": 1797609686,
+    "ts": 1797610849,
     "equity": 10002.85,
     "dayPct": 0
   }

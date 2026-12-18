@@ -2582,6 +2582,19 @@
         "target": 251.73,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-18",
+        "ts": 1797610849,
+        "symbol": "CCL",
+        "src": "hot",
+        "stage": "judge",
+        "check": "judge confidence 6 (needs 7)",
+        "entry": 31.25,
+        "stop": 30.27,
+        "target": 33.2,
+        "plan": "judge",
+        "status": "open"
       }
     ],
     "totals": {
