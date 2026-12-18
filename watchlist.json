@@ -1,85 +1,79 @@
 {
-  "date": "2026-12-17",
-  "source": "sp500 (503 loaded, 7 chosen by the agent)",
+  "date": "2026-12-18",
+  "source": "fixed",
   "symbols": [
-    "CIEN",
-    "COHR",
-    "LITE",
-    "BE",
-    "COIN",
-    "FCX",
-    "MET",
-    "LEN",
-    "SMTC",
-    "ONTO",
-    "CLS",
-    "STM",
-    "FLEX"
+    "SPY",
+    "AAPL",
+    "NVDA",
+    "JPM",
+    "MSFT",
+    "QQQ",
+    "AMZN",
+    "XOM",
+    "AMD",
+    "TSLA",
+    "CBSH",
+    "DRI",
+    "BSY",
+    "WTTR",
+    "KMX"
   ],
   "reasons": {
-    "CIEN": "קטליזטור ברור: Susquehanna פתחה כיסוי עם יעד 350$ וציינה אותה כמרוויחה מרכזית מ-AI. גאפ של 3.8% ומומנטום חזק.",
-    "COHR": "גאפ של 4.3%, מנכ\"ל אומר ש-2027 כמעט סגורה בהזמנות, ווול סטריט הופכת לחיובית. מגמה נקייה.",
-    "LITE": "מומנטום בסקטור הלייזר והאופטיקה: עסקת לייזרים של אמזון בסקטור, ייצוא שבבים לסין, גאפ של 3.5%.",
-    "BE": "הגאפ הגבוה ברשימה (כ-5%) בזכות ראלי תשתיות AI ואנרגיה. סקטור שונה מהטכנולוגיה, מגוון טוב.",
-    "COIN": "גאפ של 4.5% אחרי ירידה חדה למינימום של 52 שבועות. פוטנציאל לריבאונד, אבל תנודתי ותלוי בביטקוין.",
-    "FCX": "גאפ של 3.7% אחרי החודש הגרוע בנחושת מאז 2011. הזדמנות לריבאונד, ויש הכרזת דיבידנד.",
-    "MET": "גאפ של 3.7% בסקטור הפיננסי. סיכון: כותרות על תקיפות סייבר בענף הביטוח, לכן רק למעקב זהיר.",
-    "LEN": "filled by code ranking",
-    "SMTC": "🌐 premarket +5.62% · SMTC vs. SNPS: Which AI Infrastructure Stock Has an Edge Right Now?",
-    "ONTO": "🌐 premarket +5.31% · Onramp Issues Year-End Report on Bitcoin, 'The Repricing': NYSE Content Update",
-    "CLS": "🌐 premarket +4.52% · Jabil Has the Momentum, Celestica Has the Discount. Which Is the Better AI Hardware Play f",
-    "STM": "🌐 premarket +4.18% · Amazon Picks STMicro to Supply Laser Chips for Its AI Data Centers",
-    "FLEX": "🌐 premarket +4.07% · How Much Of Flex's Rise Did The Business Earn?"
+    "CBSH": "🌐 premarket +6.54% · 3 US Regional Bank Stocks Built To Handle Higher Rates",
+    "DRI": "🌐 premarket +5.81% · earnings just reported · Stock market today: Dow, S&P 500, Nasdaq futures mixed after Micron earnings",
+    "BSY": "🌐 premarket +4.82% · Bentley Systems (BSY): Why Aristotle Sees a Rare Mix of Recurring Revenue and Double-Digit",
+    "WTTR": "🌐 premarket +4.28% · Pentair Rewards Shareholders With 5.6% Hike in Quarterly Dividend",
+    "KMX": "🌐 premarket +4.05% · earnings just reported · CarMax Stock Post Q3 Analysis: Is the Stock a Buy, Hold or Sell?"
   },
   "global": [
     {
-      "symbol": "SMTC",
-      "gap": 5.62,
-      "kept": true,
-      "sector": "Information Technology",
-      "name": "Semtech Corporation",
-      "reason": "premarket +5.62% · SMTC vs. SNPS: Which AI Infrastructure Stock Has an Edge Right Now?"
+      "symbol": "CBSH",
+      "gap": 6.54,
+      "kept": false,
+      "sector": "Financials",
+      "name": "Commerce Bancshares, Inc.",
+      "reason": "premarket +6.54% · 3 US Regional Bank Stocks Built To Handle Higher Rates"
     },
     {
-      "symbol": "ONTO",
-      "gap": 5.31,
-      "kept": true,
-      "sector": "Information Technology",
-      "name": "Onto Innovation Inc.",
-      "reason": "premarket +5.31% · Onramp Issues Year-End Report on Bitcoin, 'The Repricing': NYSE Content Update"
+      "symbol": "DRI",
+      "gap": 5.81,
+      "kept": false,
+      "sector": "Consumer Discretionary",
+      "name": "Darden Restaurants, Inc.",
+      "reason": "premarket +5.81% · earnings just reported · Stock market today: Dow, S&P 500, Nasdaq futures mixed after Micron earnings"
     },
     {
-      "symbol": "CLS",
-      "gap": 4.52,
-      "kept": true,
+      "symbol": "BSY",
+      "gap": 4.82,
+      "kept": false,
       "sector": "Information Technology",
-      "name": "Celestica, Inc.",
-      "reason": "premarket +4.52% · Jabil Has the Momentum, Celestica Has the Discount. Which Is the Better AI Hardware Play f"
+      "name": "Bentley Systems, Incorporated",
+      "reason": "premarket +4.82% · Bentley Systems (BSY): Why Aristotle Sees a Rare Mix of Recurring Revenue and Double-Digit"
     },
     {
-      "symbol": "STM",
-      "gap": 4.18,
-      "kept": true,
-      "sector": "Information Technology",
-      "name": "STMicroelectronics N.V.",
-      "reason": "premarket +4.18% · Amazon Picks STMicro to Supply Laser Chips for Its AI Data Centers"
+      "symbol": "WTTR",
+      "gap": 4.28,
+      "kept": false,
+      "sector": "Energy",
+      "name": "Select Water Solutions, Inc.",
+      "reason": "premarket +4.28% · Pentair Rewards Shareholders With 5.6% Hike in Quarterly Dividend"
     },
     {
-      "symbol": "FLEX",
-      "gap": 4.07,
-      "kept": true,
-      "sector": "Information Technology",
-      "name": "Flex Ltd.",
-      "reason": "premarket +4.07% · How Much Of Flex's Rise Did The Business Earn?"
+      "symbol": "KMX",
+      "gap": 4.05,
+      "kept": false,
+      "sector": "Consumer Discretionary",
+      "name": "CarMax Inc",
+      "reason": "premarket +4.05% · earnings just reported · CarMax Stock Post Q3 Analysis: Is the Stock a Buy, Hold or Sell?"
     }
   ],
   "requested": [],
   "takenRequests": [],
   "sectors": {
-    "SMTC": "Information Technology",
-    "ONTO": "Information Technology",
-    "CLS": "Information Technology",
-    "STM": "Information Technology",
-    "FLEX": "Information Technology"
+    "CBSH": "Financials",
+    "DRI": "Consumer Discretionary",
+    "BSY": "Information Technology",
+    "WTTR": "Energy",
+    "KMX": "Consumer Discretionary"
   }
 }
