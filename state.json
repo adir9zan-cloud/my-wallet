@@ -8,19 +8,225 @@
     "scan-10:10",
     "scan-10:20",
     "scan-10:30",
-    "scan-10:40"
+    "scan-10:40",
+    "scan-10:50"
   ],
-  "aiCalls": 8,
+  "aiCalls": 25,
   "aiLimitHits": 8,
-  "market": null,
-  "memory": {},
+  "market": {
+    "stance": "SUPPORTS_LONG",
+    "reason": "Breadth is very strong (88% of S&P stocks up, median +1.17%, only 2% down more than 2%) and SPY/QQQ are up about 1% above VWAP with opening-range breakouts on elevated volume, which outweighs the index trading below its 50- and 200-day SMAs.",
+    "ts": 1797609056,
+    "breadth": {
+      "stocks": 503,
+      "upTodayPct": 88,
+      "upSinceOpenPct": 90,
+      "medianChangePct": 1.17,
+      "downMoreThan2Pct": 2,
+      "upMoreThan2Pct": 22
+    }
+  },
+  "memory": {
+    "KMX": {
+      "ts": 1797609056,
+      "price": 60.87,
+      "decision": {
+        "action": "BUY",
+        "confidence": 5,
+        "entry": 60.87,
+        "stop": 58.5,
+        "target": 65.28,
+        "independent": 3,
+        "reason": "שלושת הקולות נשענים על אותן עובדות, שהן בפועל שלוש ראיות נפרדות: מגמה מעל SMA50/200, גאפ פוסט-דוחות בנפח פי 3, והחזקה מעל VWAP. יחד עם שוק תומך ויחס סיכוי-סיכון של כ-1.9 הן מצדיקות כניסה בביטחון בינוני, אבל המחיר עדיין בתוך טווח הפתיחה ויעד RBC של 59 נמוך מהמחיר, ולכן הביטחון לא גבוה.",
+        "agents": [
+          "momentum",
+          "strength",
+          "volume"
+        ],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 6,
+              "why": "המניה במגמת עלייה ברורה מעל ממוצעי 50 ו-200, עם פער עולה, נפח גבוה וחוזק מעל VWAP, ולכן יש המשך מגמה סביר לכיוון השיא השנתי.",
+              "evidence": [
+                "Price 60.87 is above the 50-day (52.05) and 200-day (50.49) averages, 20.6% above the 200-day",
+                "Up 4.06% since the open (58.5), gapped up 3.93% and is holding above VWAP 60.08 and EMA20 59.98",
+                "Relative volume 3.03 and +3.09% versus SPY after earnings"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "המחיר כבר רחוק מעל הרמה (58.3) ועדיין בתוך טווח הפתיחה, אין פריצה מאושרת ואין ריטסט, והסטופ הלוגי רחוק מדי ביחס לתשואה.",
+              "evidence": [
+                "Price 60.87 is already 2.57 above prevHigh 58.3, so the level break has happened and there is no ret",
+                "Price is inside the opening range (58.13-61.16), below orHigh 61.16, so no breakout is confirmed",
+                "A stop just under prevHigh 58.3 is about 2.6 away, roughly 1 ATR (2.4), for about 1.6R to the 52-wee"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 7,
+              "why": "הקטליזטור (הדוחות) כבר התמחר עם גאפ ותנועה של כ-4%, והחדשות הן רק פרשנות אחרי הדוחות ולכן אין יתרון לכניסה.",
+              "evidence": [
+                "Earnings were reported 12-17, so the catalyst is a day old and the price has already moved: gapPct 3",
+                "Headlines are only post-earnings commentary and an RBC price target change to $59 with a Sector Perf",
+                "Price 60.87 is above the RBC target of $59 and sits inside the opening range (orHigh 61.16, orLow 58"
+              ]
+            },
+            "strength": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 6,
+              "why": "המניה מנצחת בבירור את SPY (+3.09%) בנפח גבוה ונמצאת במגמת עלייה מעל SMA200 ו-VWAP, ולכן LONG.",
+              "evidence": [
+                "vsSpyPct +3.09 clearly beats SPY",
+                "movePct +4.06 with relVol 3.03",
+                "Price 60.87 is 20.57% above SMA200 and above SMA50 52.05"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 8,
+              "why": "המחיר 60.87 עדיין בתוך טווח הפתיחה ומתחת ל-61.16, ולכן אין פריצה ואין כניסה ל-LONG.",
+              "evidence": [
+                "orBreak is \"inside\", not \"above\"",
+                "price 60.87 is below orHigh 61.16",
+                "barsSinceOpen 17 meets the minimum of 8, but there is no breakout"
+              ]
+            },
+            "volume": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 6,
+              "why": "נפח חריג פי 3 עם גאפ ותנועה חזקה באותו כיוון מעל VWAP וממוצעים, לכן יש תמיכה בלונג, אך המחיר עדיין בתוך טווח הפתיחה ולכן הביטחון בינוני.",
+              "evidence": [
+                "relVol 3.03 (about 3x normal volume) the day after earnings",
+                "Gap +3.93% and a further +4.06% move since the open, in the same direction as the volume",
+                "Price 60.87 is above VWAP 60.08 and EMA20 59.98, and above SMA50 and SMA200"
+              ]
+            }
+          },
+          "support": 3,
+          "needed": 2,
+          "bear": "**Bear case: the gap-up is already spent and the entry is chasing.**\n\nKMX is up 4% the day after earnings, with the news already priced in. Price is 17 bars into the session and still *inside* the opening range (61.16 high), so there's no breakout confirmation. It sits just 0.8 above VWAP (60.08), and the EMA20 is at 59.98, so a fade back to ~60 costs about 0.9, roughly a third of an ATR. It's 20% above the SMA200 and near the 52-week high of 65.28. RBC's $59 target is *below* the price, with a Sector Perform rating. Post-earnings drift can reverse once the opening momentum fades.",
+          "judge": {
+            "action": "BUY",
+            "confidence": 5,
+            "reason": "שלושת הקולות נשענים על אותן עובדות, שהן בפועל שלוש ראיות נפרדות: מגמה מעל SMA50/200, גאפ פוסט-דוחות בנפח פי 3, והחזקה מעל VWAP. יחד עם שוק תומך ויחס סיכוי-סיכון של כ-1.9 הן מצדיקות כניסה בביטחון בינוני, אבל המחיר עדיין בתוך טווח הפתיחה ויעד RBC של 59 נמוך מהמחיר, ולכן הביטחון לא גבוה."
+          }
+        }
+      }
+    },
+    "BB": {
+      "ts": 1797609056,
+      "price": 13.41,
+      "decision": {
+        "action": "PASS",
+        "confidence": 4,
+        "entry": 13.41,
+        "stop": 12.79,
+        "target": 14.65,
+        "independent": 3,
+        "reason": "שלושת הקולות נשענים על אותן עובדות: קטליזטור הדוח עם הנפח החריג, המגמה מעל הממוצעים והחזקה מעל VWAP. המחיר כבר עלה כ-4 ATR היום ונכנס ממש מתחת להתנגדות 13.59-13.62 בלי פריצה מאושרת, ולכן עדיף לחכות לפריצה מעל 13.62 או לתיקון ל-VWAP במקום לרדוף אחרי המהלך.",
+        "agents": [
+          "momentum",
+          "strength",
+          "volume"
+        ],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 6,
+              "why": "המניה במגמת עלייה חזקה מעל ממוצעי 50 ו-200, מעל VWAP, בנפח חריג וקרובה לשיא 52 שבועות, ולכן יש המשך מגמה, אם כי היא מתוחה ולכן הביטחון בינוני.",
+              "evidence": [
+                "Price 13.41 is above the SMA50 (9.26) and SMA200 (7.85), 70.8% above the 200-day",
+                "Up 17.42% since the open, 16.45% ahead of SPY, relVol 7.08 after the earnings beat",
+                "Price is above VWAP (13.09) and EMA20 (13.02), so buyers are holding the move"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "המניה כבר קפצה 17% אחרי הדוחות, נמצאת בתוך טווח הפתיחה ממש מתחת להתנגדות 13.62, ואין רמה קרובה לסטופ הדוק, ולכן עדיף לא להיכנס.",
+              "evidence": [
+                "Price 13.41 is up 17.42% on 7.08x relative volume after a Q3 earnings beat, but it is already extend",
+                "Price is inside the opening range (orHigh 13.62, orLow 11.24), so there is no clean breakout",
+                "Price is 0.18 below the 52-week high of 13.59, and the nearby orHigh of 13.62 is overhead resistance"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 7,
+              "why": "הקטליזטור, דוחות Q3 חזקים עם תחזית מוגברת, כבר תומחר במלואו בעלייה של 17% עם מחזור חריג, והמניה קרובה לשיא של 52 שבועות, ולכן אין יתרון בכניסה.",
+              "evidence": [
+                "The Q3 earnings catalyst (revenue +15%, record QNX sales, raised outlook) was reported 12-17 and is ",
+                "movePct is +17.42% with relVol 7.08, so the move is large and already happened",
+                "Price 13.41 is near the 52-week high of 13.59, about 3x ATR above prevClose, and extended against sm"
+              ]
+            },
+            "strength": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 6,
+              "why": "המניה מכה בבירור את ה-SPY (+16.45%) במגמת עלייה חזקה עם נפח גבוה אחרי דוחות, אבל היא מתוחה ליד שיא 52 שבועות, ולכן הביטחון בינוני.",
+              "evidence": [
+                "vsSpyPct +16.45, so it clearly beats SPY today",
+                "movePct +17.42 on relVol 7.08 after the Q3 beat and record QNX sales",
+                "Price is 70.83% above SMA200 and sma50 (9.26) is above sma200 (7.85)"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 8,
+              "why": "המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל orHigh, ולכן אין כניסה ל-LONG.",
+              "evidence": [
+                "orBreak is \"inside\", not \"above\"",
+                "price 13.41 is below orHigh 13.62",
+                "barsSinceOpen 17 meets the minimum, but the breakout condition is not met"
+              ]
+            },
+            "volume": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 6,
+              "why": "נפח חריג פי 7 עם תנועה חזקה באותו כיוון אחרי דוח חזק תומכים בלונג, אך המחיר מתוח ליד שיא השנה ולכן הביטחון בינוני.",
+              "evidence": [
+                "relVol 7.08 with price +17.42% since open, so volume confirms the move",
+                "Q3 earnings catalyst: revenue +15%, record QNX sales, raised outlook",
+                "Price 13.41 is above VWAP 13.09 and EMA20 13.02, near the 52-week high of 13.59"
+              ]
+            }
+          },
+          "support": 3,
+          "needed": 2,
+          "bear": "The move is already spent. BB is up 17.4% on earnings that were reported last night, and relVol of 7x says the news is fully priced in. At 13.41 it sits just under the 52-week high of 13.59 and the opening-range high of 13.62, so the long is buying into resistance with little room. The stop is also awkward. VWAP (13.09) and EMA20 (13.02) are 0.3-0.4 below entry, about 0.5-0.6 ATR, so a normal pullback to them costs most of the risk budget. The stock is 71% above its 200-day average, which is stretched. The next catalyst isn't until April, so there is nothing to fuel a continuation. A failed br",
+          "judge": {
+            "action": "PASS",
+            "confidence": 4,
+            "reason": "שלושת הקולות נשענים על אותן עובדות: קטליזטור הדוח עם הנפח החריג, המגמה מעל הממוצעים והחזקה מעל VWAP. המחיר כבר עלה כ-4 ATR היום ונכנס ממש מתחת להתנגדות 13.59-13.62 בלי פריצה מאושרת, ולכן עדיף לחכות לפריצה מעל 13.62 או לתיקון ל-VWAP במקום לרדוף אחרי המהלך."
+          }
+        }
+      }
+    }
+  },
   "dayStartEquity": 10002.85,
   "halted": false,
   "alerts": {
     "ai-limit": 1797602464
   },
   "mark": {
-    "ts": 1797608482,
+    "ts": 1797609055,
     "equity": 10002.85,
     "dayPct": 0
   }
