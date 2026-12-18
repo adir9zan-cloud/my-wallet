@@ -2634,6 +2634,19 @@
         "target": 13.82,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-18",
+        "ts": 1797623146,
+        "symbol": "AAPL",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 337.92,
+        "stop": 333.12,
+        "target": 347.52,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {

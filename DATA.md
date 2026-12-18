@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-18 14:31 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-18 14:45 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $10002.85 (+0.03% since the start) · cash $10002.85 · realized $2.85 · 
 This week: +0.12% · SPY +1.65%
 Max drawdown: -0.09% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 74 AI calls, AI limit hit 8x
+Today: +0% (limit -3%) · 0/8 trades · 83 AI calls, AI limit hit 8x
 
 ## Open positions (0)
 none
@@ -59,12 +59,23 @@ Lessons:
 - AMD · screen score 4 (needs 5) · plan 502.93/478.95/550.9 (standard) · open
 - KMX 🌐 · screen score 6 (needs 7) · plan 60.41/58.61/64.01 (standard) · open
 - BB 🔥 · below trend by 0.23% · plan 12.89/12.43/13.82 (standard) · open
+- AAPL · screen score 4 (needs 5) · plan 337.92/333.12/347.52 (standard) · open
 - all time, screen: 95 graded, 45 would have won, 49 lost, average -0.06R
 - all time, trend: 22 graded, 5 would have won, 17 lost, average -0.2R
 - all time, agents: 16 graded, 6 would have won, 10 lost, average -0.12R
 - all time, judge: 3 graded, 1 would have won, 2 lost, average +0.3R
 
 ## Last 40 decisions (newest first)
+- 2026-12-18 KMX 🌐 BLOCKED · judge BUY 5 · screen 6 · late
+  agents: momentum LONG 6, levels NONE 3, news NONE 7, strength LONG 6, breakout NONE 8, volume LONG 6
+  - momentum: המניה במגמת עלייה ברורה מעל ממוצעי 50 ו-200 עם נפח חריג אחרי דוחות ומחזיקה מעל VWAP, ולכן המשך המגמה סביר, אך היא עדיין בתוך טווח הפתיחה ולכן הביטחון בינוני.
+  - levels: המחיר באמצע טווח הפתיחה, לא פריצה ולא ריטסט נקי של רמה, ולכן אין כניסה עם סטופ הגיוני.
+  - news: הקטליסט (דוחות חזקים ושדרוג UBS) כבר תומחר בגאפ ובעלייה חדה בנפח גבוה, והמחיר בתוך טווח הפתיחה ללא פריצה, ולכן אין יתרון ברור.
+  - strength: המניה חזקה בבירור מול SPY (+2.15%), במגמת עלייה מעל SMA200 ועם נפח גבוה אחרי דוח ושדרוג, ולכן LONG עם סטפ מתחת לטווח הפתיחה.
+  - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל הגבוה, ולכן אין תנאי כניסה ללונג.
+  - volume: נפח גבוה פי 3.5 עם גאפ ותנועה באותו כיוון, המחיר מעל VWAP וכל הממוצעים ויש קטליזטור (שדרוג ודוחות), אז יש תמיכה בלונג, אך עדיין בתוך טווח הפתיחה ולכן הביטחון בינוני.
+  judge: שלושת הקולות נשענים על אותן עובדות, ולכן יש רק שלוש ראיות נפרדות: מגמת עלייה מעל SMA50 ו-SMA200, קטליזטור של דוחות ושדרוג UBS עם נפח חריג פי 3.5, וחוזק יחסי מול SPY בשוק תומך. יחס הסיכוי לסיכון כ-1:2 סביר והסטופ מתחת לאזור מילוי הגאפ, אבל המחיר עדיין תקוע בתוך טווח הפתיחה וצמוד ל-VWAP ללא פריצה, ולכן הביטחון בינוני בלבד.
+  gate: KMX: blocked, confidence 5
 - 2026-12-18 CCL 🔥 BELOW_TREND · screen 8 · late
 - 2026-12-18 CCL 🔥 BLOCKED · judge BUY 6 · screen 8 · midday
   agents: momentum LONG 6, levels LONG 6, news NONE 6, strength LONG 7, breakout LONG 6, volume LONG 6
@@ -365,7 +376,6 @@ Lessons:
   - breakout: טווח הפתיחה עדיין לא הושלם ואין פריצה מאושרת מעל orHigh, ולכן אין עסקת LONG.
   - volume: אין נפח חריג (relVol 1.03), לכן התנועה במחיר אינה נתמכת ואין סיבה להיכנס לעסקה.
   gate: BE: PASS
-- 2026-12-17 CLS 🌐 BELOW_TREND · screen 9 · open · price by close -0.8% · shadow (simulated): flat -0.16R
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -373,7 +383,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (18 runs)
+## Today's reports (19 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -773,4 +783,31 @@ No stock above trend (EMA20 and VWAP). No agents were called.
 🎯 Near misses: BB🔥🌐 (below trend by 0.23%)
 
 Data: snapshot of 509 stocks OK + 72 market-wide movers · Yahoo requests this scan: 11 · newest price 14:31 NY
+```
+
+### 14:45 NY · scan (scan-14:45)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 14:45 NY 2026-12-18 (simulated, sp500)
+🔥 Hot movers: BB🌐 (volume x4.59, +11.82% from open, gap -2.48%), CCL (volume x2.37, +4.3% from open, gap 2.59%), LEGN🌐 (volume x2.95, +9.17% from open, gap -0.44%)
+
+Screen: BB🔥🌐 8, CCL🔥 8, KMX🌐 6, DRI🌐 5, BSY🌐 5, LEGN🔥🌐 5, AAPL 4, AMD 4, WTTR🌐 4, MSFT 3, AMZN 3, XOM 3, TSLA 3, NVDA 2, JPM 2, CBSH🌐 2
+
+BB🔥🌐: below trend (price 12.77, EMA20 12.74, VWAP 13.01)
+
+CCL🔥: below trend (price 31.4, EMA20 31.4, VWAP 31.06)
+
+KMX🌐: above trend (price 60.55, EMA20 60.44, VWAP 60.49)
+
+DRI🌐: below trend (price 245.57, EMA20 245.6, VWAP 245.06)
+
+Market: SUPPORTS_LONG. Broad strength (84% of S&P 500 stocks up, median +1.15%, only 2% down >2%) with SPY and QQQ up 1.35% and 1.73% on heavy relative volume, above VWAP and EMA20 and holding an opening-range breakout, though both indexes remain slightly below their 200-day SMAs, so size positions with some caution.
+Breadth: 84% of S&P stocks up today, 84% up since the open, median +1.15%
+
+🌐 KMX: blocked, confidence 5
+שלושת הקולות נשענים על אותן עובדות, ולכן יש רק שלוש ראיות נפרדות: מגמת עלייה מעל SMA50 ו-SMA200, קטליזטור של דוחות ושדרוג UBS עם נפח חריג פי 3.5, וחוזק יחסי מול SPY בשוק תומך. יחס הסיכוי לסיכון כ-1:2 סביר והסטופ מתחת לאזור מילוי הגאפ, אבל המחיר עדיין תקוע בתוך טווח הפתיחה וצמוד ל-VWAP ללא פריצה, ולכן הביטחון בינוני בלבד.
+
+🎯 Near misses: AAPL (screen score 4 (needs 5))
+
+Data: snapshot of 509 stocks OK + 71 market-wide movers · Yahoo requests this scan: 19 · newest price 14:45 NY
 ```
