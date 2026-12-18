@@ -21,7 +21,8 @@
     "scan-14:30",
     "scan-14:45",
     "scan-15:00",
-    "manage"
+    "manage",
+    "close"
   ],
   "aiCalls": 83,
   "aiLimitHits": 8,
@@ -421,7 +422,7 @@
     "ai-limit": 1797602464
   },
   "mark": {
-    "ts": 1797624079,
+    "ts": 1797627070,
     "equity": 10002.85,
     "dayPct": 0
   }
