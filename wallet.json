@@ -2595,6 +2595,19 @@
         "target": 33.2,
         "plan": "judge",
         "status": "open"
+      },
+      {
+        "date": "2026-12-18",
+        "ts": 1797612074,
+        "symbol": "AMD",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 502.93,
+        "stop": 478.95,
+        "target": 550.9,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {

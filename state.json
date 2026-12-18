@@ -11,21 +11,22 @@
     "scan-10:40",
     "scan-10:50",
     "scan-11:00",
-    "scan-11:20"
+    "scan-11:20",
+    "scan-11:40"
   ],
-  "aiCalls": 33,
+  "aiCalls": 42,
   "aiLimitHits": 8,
   "market": {
     "stance": "SUPPORTS_LONG",
-    "reason": "Breadth is very strong (88% of S&P stocks up, median +1.17%, only 2% down more than 2%) and SPY/QQQ are up about 1% above VWAP with opening-range breakouts on elevated volume, which outweighs the index trading below its 50- and 200-day SMAs.",
-    "ts": 1797609056,
+    "reason": "Breadth is very strong (91% of S&P stocks up, 35% up more than 2%, median +1.61%), and SPY and QQQ are up about 1.4% and trading above VWAP, EMA20 and the opening range, though both remain below their 50/200-day SMAs, which limits the trend backdrop.",
+    "ts": 1797612075,
     "breadth": {
       "stocks": 503,
-      "upTodayPct": 88,
-      "upSinceOpenPct": 90,
-      "medianChangePct": 1.17,
+      "upTodayPct": 91,
+      "upSinceOpenPct": 94,
+      "medianChangePct": 1.61,
       "downMoreThan2Pct": 2,
-      "upMoreThan2Pct": 22
+      "upMoreThan2Pct": 35
     }
   },
   "memory": {
@@ -126,16 +127,16 @@
       }
     },
     "BB": {
-      "ts": 1797609056,
-      "price": 13.41,
+      "ts": 1797612075,
+      "price": 13.25,
       "decision": {
-        "action": "PASS",
-        "confidence": 4,
-        "entry": 13.41,
-        "stop": 12.79,
-        "target": 14.65,
+        "action": "BUY",
+        "confidence": 5,
+        "entry": 13.25,
+        "stop": 12.63,
+        "target": 14.49,
         "independent": 3,
-        "reason": "שלושת הקולות נשענים על אותן עובדות: קטליזטור הדוח עם הנפח החריג, המגמה מעל הממוצעים והחזקה מעל VWAP. המחיר כבר עלה כ-4 ATR היום ונכנס ממש מתחת להתנגדות 13.59-13.62 בלי פריצה מאושרת, ולכן עדיף לחכות לפריצה מעל 13.62 או לתיקון ל-VWAP במקום לרדוף אחרי המהלך.",
+        "reason": "שלושת הקולות נשענים על אותן עובדות, ובפועל יש שלוש ראיות נפרדות: מגמה מעל הממוצעים, נפח חריג עם חוזק יחסי מול SPY, וקטליזטור דוחות עם תחזית מועלית, והשוק תומך; אך המחיר מורחב ונמצא ממש מתחת להתנגדות 13.59-13.62 בתוך טווח הפתיחה, ולכן הביטחון מוגבל והעדיף להוסיף רק בפריצה מעל 13.62.",
         "agents": [
           "momentum",
           "strength",
@@ -147,76 +148,76 @@
               "action": "LONG",
               "vote": true,
               "confidence": 6,
-              "why": "המניה במגמת עלייה חזקה מעל ממוצעי 50 ו-200, מעל VWAP, בנפח חריג וקרובה לשיא 52 שבועות, ולכן יש המשך מגמה, אם כי היא מתוחה ולכן הביטחון בינוני.",
+              "why": "המניה במגמת עלייה ברורה מעל ממוצעי 50 ו-200, עם נפח חריג ותמיכה מעל VWAP וקרוב לשיא 52 שבועות, אך היא מתוחה ועדיין בתוך טווח הפתיחה, ולכן ביטחון בינוני.",
               "evidence": [
-                "Price 13.41 is above the SMA50 (9.26) and SMA200 (7.85), 70.8% above the 200-day",
-                "Up 17.42% since the open, 16.45% ahead of SPY, relVol 7.08 after the earnings beat",
-                "Price is above VWAP (13.09) and EMA20 (13.02), so buyers are holding the move"
+                "Price 13.25 is above the 50-day (9.26) and 200-day (7.85) averages",
+                "Up 16.01% from the open, 14.62% ahead of SPY, relative volume 9.14",
+                "Holding above VWAP 13.21 and EMA20 13.15, 0.34 below the 52-week high of 13.59"
               ]
             },
             "levels": {
               "action": "NONE",
               "vote": false,
               "confidence": 3,
-              "why": "המניה כבר קפצה 17% אחרי הדוחות, נמצאת בתוך טווח הפתיחה ממש מתחת להתנגדות 13.62, ואין רמה קרובה לסטופ הדוק, ולכן עדיף לא להיכנס.",
+              "why": "המחיר נמצא רחוק מרמות המפתח (prevHigh, sma50) אחרי עלייה חדה, בתוך טווח הפתיחה ובלי פריצה או ריטסט נקי, ולכן אין כאן סטאפ ברור.",
               "evidence": [
-                "Price 13.41 is up 17.42% on 7.08x relative volume after a Q3 earnings beat, but it is already extend",
-                "Price is inside the opening range (orHigh 13.62, orLow 11.24), so there is no clean breakout",
-                "Price is 0.18 below the 52-week high of 13.59, and the nearby orHigh of 13.62 is overhead resistance"
+                "Price 13.25 is up 16% on the day, 68.8% above sma200 and 43% above sma50 (9.26), so it is extended",
+                "Price is inside the opening range (orHigh 13.62, orLow 11.24), with no confirmed breakout",
+                "Price sits right at vwap 13.21 and ema20 13.15, and 52-week high 13.59 is just 0.34 above, so reward"
               ]
             },
             "news": {
               "action": "NONE",
               "vote": false,
               "confidence": 7,
-              "why": "הקטליזטור, דוחות Q3 חזקים עם תחזית מוגברת, כבר תומחר במלואו בעלייה של 17% עם מחזור חריג, והמניה קרובה לשיא של 52 שבועות, ולכן אין יתרון בכניסה.",
+              "why": "הקטליסט (דוחות Q3 חזקים) כבר תומחר בעלייה של 16% בנפח חריג, ולכן אין יתרון נוסף לכניסה.",
               "evidence": [
-                "The Q3 earnings catalyst (revenue +15%, record QNX sales, raised outlook) was reported 12-17 and is ",
-                "movePct is +17.42% with relVol 7.08, so the move is large and already happened",
-                "Price 13.41 is near the 52-week high of 13.59, about 3x ATR above prevClose, and extended against sm"
+                "Catalyst is Q3 earnings reported 12-17 (revenue +15%, record QNX sales, raised outlook), already pri",
+                "movePct is +16.01% with relVol 9.14, price 13.25 near 52-week high 13.59",
+                "Price is 68.76% above SMA200 and sits at VWAP 13.21 and EMA20 13.15, so the move is extended and no "
               ]
             },
             "strength": {
               "action": "LONG",
               "vote": true,
               "confidence": 6,
-              "why": "המניה מכה בבירור את ה-SPY (+16.45%) במגמת עלייה חזקה עם נפח גבוה אחרי דוחות, אבל היא מתוחה ליד שיא 52 שבועות, ולכן הביטחון בינוני.",
+              "why": "המניה מכה את SPY בצורה ברורה אחרי דוחות חזקים, במגמת עלייה ובנפח חריג, אך היא מורחבת ולכן הביטחון בינוני.",
               "evidence": [
-                "vsSpyPct +16.45, so it clearly beats SPY today",
-                "movePct +17.42 on relVol 7.08 after the Q3 beat and record QNX sales",
-                "Price is 70.83% above SMA200 and sma50 (9.26) is above sma200 (7.85)"
+                "vsSpyPct +14.62 — far outperforming SPY today",
+                "movePct +16.01 on relVol 9.14 after Q3 earnings beat",
+                "Price 13.25 is 68.76% above SMA200 and above SMA50 9.26"
               ]
             },
             "breakout": {
               "action": "NONE",
               "vote": false,
-              "confidence": 8,
-              "why": "המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל orHigh, ולכן אין כניסה ל-LONG.",
+              "confidence": 9,
+              "why": "המחיר 13.25 עדיין בתוך טווח הפתיחה ומתחת ל-orHigh 13.62, ולכן אין פריצה ואין כניסה.",
               "evidence": [
                 "orBreak is \"inside\", not \"above\"",
-                "price 13.41 is below orHigh 13.62",
-                "barsSinceOpen 17 meets the minimum, but the breakout condition is not met"
+                "price 13.25 is below orHigh 13.62",
+                "barsSinceOpen 28 meets the minimum of 8, but there is no breakout"
               ]
             },
             "volume": {
               "action": "LONG",
               "vote": true,
               "confidence": 6,
-              "why": "נפח חריג פי 7 עם תנועה חזקה באותו כיוון אחרי דוח חזק תומכים בלונג, אך המחיר מתוח ליד שיא השנה ולכן הביטחון בינוני.",
+              "why": "נפח חריג גבוה מאוד עם עלייה חזקה אחרי דוחות טובים והמחיר מעל VWAP, אבל המחיר קרוב להתנגדות של שיא 52 שבועות ולכן הביטחון בינוני.",
               "evidence": [
-                "relVol 7.08 with price +17.42% since open, so volume confirms the move",
-                "Q3 earnings catalyst: revenue +15%, record QNX sales, raised outlook",
-                "Price 13.41 is above VWAP 13.09 and EMA20 13.02, near the 52-week high of 13.59"
+                "relVol 9.14 with price +16.01% since the open, so volume and direction agree",
+                "Price 13.25 is above VWAP 13.21 and EMA20 13.15, and well above SMA50 and SMA200",
+                "Q3 revenue up 15%, record QNX sales and a raised outlook, reported 12-17"
               ]
             }
           },
           "support": 3,
           "needed": 2,
-          "bear": "The move is already spent. BB is up 17.4% on earnings that were reported last night, and relVol of 7x says the news is fully priced in. At 13.41 it sits just under the 52-week high of 13.59 and the opening-range high of 13.62, so the long is buying into resistance with little room. The stop is also awkward. VWAP (13.09) and EMA20 (13.02) are 0.3-0.4 below entry, about 0.5-0.6 ATR, so a normal pullback to them costs most of the risk budget. The stock is 71% above its 200-day average, which is stretched. The next catalyst isn't until April, so there is nothing to fuel a continuation. A failed br",
+          "bear": "The bear case: you're buying a 16% post-earnings gap-and-run at 13.25, right under the 52-week high (13.59) and the opening-range high (13.62), with the news already priced in.\n\n- **Extended:** The price is 68% above the 200-day SMA and about 43% above the 50-day SMA, roughly 3 ATR over the 50-day.\n- **Crowded volume:** Relative volume of 9x suggests a climax, not a quiet base.\n- **No edge on entry:** Price sits on VWAP (13.21) and EMA20 (13.15), so there's no pullback cushion. A failure back to VWAP costs about 0.04 with no support below.\n- **Overhead supply:** The 13.59–13.62 resistance clus",
           "judge": {
-            "action": "PASS",
-            "confidence": 4,
-            "reason": "שלושת הקולות נשענים על אותן עובדות: קטליזטור הדוח עם הנפח החריג, המגמה מעל הממוצעים והחזקה מעל VWAP. המחיר כבר עלה כ-4 ATR היום ונכנס ממש מתחת להתנגדות 13.59-13.62 בלי פריצה מאושרת, ולכן עדיף לחכות לפריצה מעל 13.62 או לתיקון ל-VWAP במקום לרדוף אחרי המהלך."
+            "action": "BUY",
+            "confidence": 5,
+            "reason": "שלושת הקולות נשענים על אותן עובדות, ובפועל יש שלוש ראיות נפרדות: מגמה מעל הממוצעים, נפח חריג עם חוזק יחסי מול SPY, וקטליזטור דוחות עם תחזית מועלית, והשוק תומך; אך המחיר מורחב ונמצא ממש מתחת להתנגדות 13.59-13.62 בתוך טווח הפתיחה, ולכן הביטחון מוגבל והעדיף להוסיף רק בפריצה מעל 13.62."
           }
         }
       }
@@ -324,7 +325,7 @@
     "ai-limit": 1797602464
   },
   "mark": {
-    "ts": 1797610849,
+    "ts": 1797612074,
     "equity": 10002.85,
     "dayPct": 0
   }
