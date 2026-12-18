@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-18 12:31 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-18 13:01 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -63,6 +63,7 @@ Lessons:
 - all time, judge: 3 graded, 1 would have won, 2 lost, average +0.3R
 
 ## Last 40 decisions (newest first)
+- 2026-12-18 KMX 🌐 BELOW_TREND · screen 7 · midday
 - 2026-12-18 DRI 🌐 PASS · screen 7 · midday
   agents: momentum LONG 6, levels NONE 3, news NONE 3, strength NONE 8, breakout NONE 9, volume NONE 3
   - momentum: המניה פרצה לשיא כל הזמנים אחרי דוחות עם נפח חריג ומעל כל הממוצעים, ולכן המשך מגמה סביר, אך היא עדיין בתוך טווח הפתיחה ולכן הביטחון בינוני.
@@ -362,16 +363,6 @@ Lessons:
   - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעליו, ולכן אין סיגנל כניסה ללונג.
   - volume: נפח חריג גבוה אבל המחיר דועך מתחת לפתיחה אחרי הגאפ ונשאר בתוך טווח הפתיחה, זו אזהרה ולא סיגנל לקנייה.
   gate: CAT: PASS
-- 2026-12-16 ALKS 🔥 BLOCKED · judge BUY 6 · screen 8 · late · price by close +0.95% · shadow (simulated): flat +0.21R
-  agents: momentum LONG 6, levels NONE 3, news NONE 7, strength LONG 7, breakout LONG 6, volume LONG 7
-  - momentum: המניה פורצת לשיא חדש מעל כל הממוצעים וה-VWAP בנפח חריג וממשיכה את המגמה מאז הפתיחה, לכן כניסה לונג עם סטOP מתחת לטווח הפתיחה.
-  - levels: המחיר כבר מתוח אחרי גאפ של 14% על חדשות, אין טווח צר ואין ריטסט שנשמר, ולכן כניסה עכשיו היא רדיפה אחרי המחיר עם סטופ רחב.
-  - news: הקטליזטור אמיתי אבל המחיר כבר זינק חזק (גאפ 14% ותנועה 10%) ולכן אין יתרון בכניסה מאוחרת.
-  - strength: המניה מכה את SPY בכ-10%, במגמת עלייה ברורה מעל ה-SMA200, עם פריצה מעל טווח הפתיחה, נפח חריג וקטליזטור חדשותי חזק.
-  - breakout: הפריצה מעל טווח הפתיחה אושרה עם נפח חריג, קטליזטור חדשותי ומחיר מעל VWAP, והסטופ מתחת ל-orHigh צר מגודל הטווח.
-  - volume: נפח חריג גבוה מאוד עם פער ותנועה חזקה באותו כיוון, פריצה מעל טווח הפתיחה וחדשות חיוביות תומכים בכניסה ללונג.
-  judge: קטליזטור קליני אמיתי עם נפח חריג, פריצה מעל שיא 52 שבועות, מעל טווח הפתיחה וה-VWAP ושוק תומך מצדיקים לונג. הארבעה מצביעים נשענים על אותן עובדות ולכן נספרים כשלוש ראיות בלבד, וההתמתחות של כ-26% מעל הסגירה הקודמת מצדיקה ביטחון מתון בלבד, עם סטופ מתחת ל-64.44 ויחס סיכוי-סיכון של כ-2.
-  gate: ALKS: blocked, confidence 6
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -379,7 +370,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (14 runs)
+## Today's reports (15 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -689,4 +680,26 @@ Breadth: 91% of S&P stocks up today, 92% up since the open, median +1.53%
 1 of 6 agents for it
 
 Data: snapshot of 509 stocks OK + 71 market-wide movers · Yahoo requests this scan: 22 · newest price 12:31 NY
+```
+
+### 13:01 NY · scan (scan-13:00)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 13:01 NY 2026-12-18 (simulated, sp500)
+🔥 Hot movers: BB🌐 (volume x5.56, +10.86% from open, gap -2.48%), CCL (volume x3.05, +4.32% from open, gap 2.59%), LEGN🌐 (volume x3.07, +11.9% from open, gap -0.44%)
+
+Screen (midday: needs 7+): BB🔥🌐 8, CCL🔥 8, KMX🌐 7, DRI🌐 6, AAPL 5, BSY🌐 5, LEGN🔥🌐 5, AMZN 4, TSLA 4, WTTR🌐 4, JPM 3, MSFT 3, XOM 3, AMD 3, NVDA 2, CBSH🌐 2
+
+BB🔥🌐: below trend (price 12.66, EMA20 13.03, VWAP 13.12)
+
+CCL🔥: above trend (price 31.4, EMA20 31.34, VWAP 31)
+
+KMX🌐: below trend (price 60.16, EMA20 60.54, VWAP 60.64)
+
+Market (view from 30 min ago): SUPPORTS_LONG. Breadth is very strong (91% of S&P 500 stocks up, median +1.53%, only 2% down more than 2%), both SPY and QQQ are up about 1.5-1.7% above VWAP, EMA20 and the opening range on elevated volume, which outweighs the caveat that both sit slightly below their 200-day SMAs.
+
+🔥 CCL: blocked, confidence 6 (verdict from the last 30 min)
+קטליזטור דוחות שיא עם נפח פי 3.9, מגמה עולה מעל SMA50 ו-SMA200, פריצת טווח הפתיחה מעל VWAP, וכוח יחסי מול SPY בשוק תומך הם ארבע ראיות נפרדות; הסיכון לרדיפה אחרי המחיר אמיתי, ולכן הסטופ ב-30.4 כאחד ATR מתחת לכניסה ומתחת ל-VWAP, והיעד ב-33.18 נותן יחס סיכוי-סיכון של כ-2:1.
+
+Data: snapshot of 509 stocks OK + 69 market-wide movers · Yahoo requests this scan: 10 · newest price 13:01 NY
 ```
