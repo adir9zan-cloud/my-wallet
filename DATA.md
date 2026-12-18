@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-18 09:40 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-18 09:51 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $10002.85 (+0.03% since the start) · cash $10002.85 · realized $2.85 · 
 This week: +0.12% · SPY +1.65%
 Max drawdown: -0.09% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 2 AI calls, AI limit hit 2x
+Today: +0% (limit -3%) · 0/8 trades · 3 AI calls, AI limit hit 3x
 
 ## Open positions (0)
 none
@@ -374,7 +374,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (2 runs)
+## Today's reports (3 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -415,4 +415,23 @@ DRI🌐: below trend (price 244.46, EMA20 234.3, VWAP 245.67)
 🎯 Near misses: NVDA (screen score 4 (needs 5)), LVS🔥 (below trend by 0.03%), JPM (below trend by 0.04%)
 
 Data: snapshot of 509 stocks OK + 72 market-wide movers · Yahoo requests this scan: 36 · newest price 09:40 NY
+```
+
+### 09:51 NY · scan (scan-09:50)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 09:51 NY 2026-12-18 (simulated, sp500)
+⚠️ AI limit reached, scan skipped (no new orders).
+
+🔥 Hot movers: NTSK🌐 (volume x4.38, +4.81% from open, gap 3.26%), BB🌐 (volume x21.23, +17.86% from open, gap -2.48%), RDDT (volume x7.69, +3.37% from open, gap 1.54%)
+
+Screen: DRI🌐 8, KMX🌐 8, NTSK🔥🌐 8, BB🔥🌐 8, AAPL 7, RDDT🔥 7, JPM 6, MSFT 6, AMZN 6, XOM 6, AMD 6, TSLA 6, BSY🌐 6, WTTR🌐 6, CBSH🌐 5, NVDA 4
+
+DRI🌐: below trend (price 240.96, EMA20 235.98, VWAP 245.04)
+
+KMX🌐: above trend (price 61.02, EMA20 58.17, VWAP 59.37)
+
+NTSK🔥🌐: above trend (price 39.01, EMA20 37.5, VWAP 38.66)
+
+Data: snapshot of 509 stocks OK + 76 market-wide movers · Yahoo requests this scan: 19 · newest price 09:51 NY
 ```
