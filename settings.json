@@ -1,8 +1,9 @@
 {
     "auto":  true,
-    "risk":  0.75,
-    "loss":  3,
     "trades":  8,
-    "updated":  "2026-12-07T14:39:23.566Z",
-    "why":  "set by the owner: risk 0.75%, daily loss 3%"
+    "risk":  1.5,
+    "loss":  5,
+    "shorts":  true,
+    "updated":  "2026-12-18T22:41:28.212Z",
+    "why":  "set by the owner: risk 1.5%, daily loss 5%, cap 30%"
 }
