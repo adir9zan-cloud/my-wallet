@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-18 10:50 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-18 11:01 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -378,7 +378,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (9 runs)
+## Today's reports (10 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -563,4 +563,27 @@ Breadth: 88% of S&P stocks up today, 90% up since the open, median +1.17%
 שלושת הקולות נשענים על אותן עובדות: קטליזטור הדוח עם הנפח החריג, המגמה מעל הממוצעים והחזקה מעל VWAP. המחיר כבר עלה כ-4 ATR היום ונכנס ממש מתחת להתנגדות 13.59-13.62 בלי פריצה מאושרת, ולכן עדיף לחכות לפריצה מעל 13.62 או לתיקון ל-VWAP במקום לרדוף אחרי המהלך.
 
 Data: snapshot of 509 stocks OK + 75 market-wide movers · Yahoo requests this scan: 21 · newest price 10:50 NY
+```
+
+### 11:01 NY · scan (scan-11:00)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 11:01 NY 2026-12-18 (simulated, sp500)
+🔥 Hot movers: BB🌐 (volume x9.25, +16.55% from open, gap -2.48%), CCL (volume x4.97, +4.61% from open, gap 2.59%), PANW (volume x2.08, +4.2% from open, gap 3.2%)
+
+Screen: KMX🌐 8, BB🔥🌐 8, CCL🔥 8, PANW🔥 8, AAPL 6, MSFT 6, AMZN 6, TSLA 6, DRI🌐 6, XOM 5, AMD 5, NVDA 4, WTTR🌐 4, JPM 3, BSY🌐 3, CBSH🌐 2
+
+KMX🌐: above trend (price 61.06, EMA20 60.27, VWAP 60.11)
+
+BB🔥🌐: above trend (price 13.31, EMA20 13.1, VWAP 13.1)
+
+Market (view from 11 min ago): SUPPORTS_LONG. Breadth is very strong (88% of S&P stocks up, median +1.17%, only 2% down more than 2%) and SPY/QQQ are up about 1% above VWAP with opening-range breakouts on elevated volume, which outweighs the index trading below its 50- and 200-day SMAs.
+
+🌐 KMX: blocked, confidence 5 (verdict from the last 30 min)
+שלושת הקולות נשענים על אותן עובדות, שהן בפועל שלוש ראיות נפרדות: מגמה מעל SMA50/200, גאפ פוסט-דוחות בנפח פי 3, והחזקה מעל VWAP. יחד עם שוק תומך ויחס סיכוי-סיכון של כ-1.9 הן מצדיקות כניסה בביטחון בינוני, אבל המחיר עדיין בתוך טווח הפתיחה ויעד RBC של 59 נמוך מהמחיר, ולכן הביטחון לא גבוה.
+
+🔥🌐 BB: PASS (verdict from the last 30 min)
+שלושת הקולות נשענים על אותן עובדות: קטליזטור הדוח עם הנפח החריג, המגמה מעל הממוצעים והחזקה מעל VWAP. המחיר כבר עלה כ-4 ATR היום ונכנס ממש מתחת להתנגדות 13.59-13.62 בלי פריצה מאושרת, ולכן עדיף לחכות לפריצה מעל 13.62 או לתיקון ל-VWAP במקום לרדוף אחרי המהלך.
+
+Data: snapshot of 509 stocks OK + 71 market-wide movers · Yahoo requests this scan: 9 · newest price 11:01 NY
 ```
