@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-18 13:31 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-18 14:01 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -57,6 +57,7 @@ Lessons:
 - DRI 🌐 · below trend by 0.07% · plan 243.55/239.46/251.73 (standard) · open
 - CCL 🔥 · judge confidence 6 (needs 7) · plan 31.25/30.27/33.2 (judge) · open
 - AMD · screen score 4 (needs 5) · plan 502.93/478.95/550.9 (standard) · open
+- KMX 🌐 · screen score 6 (needs 7) · plan 60.41/58.61/64.01 (standard) · open
 - all time, screen: 95 graded, 45 would have won, 49 lost, average -0.06R
 - all time, trend: 22 graded, 5 would have won, 17 lost, average -0.2R
 - all time, agents: 16 graded, 6 would have won, 10 lost, average -0.12R
@@ -371,7 +372,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (16 runs)
+## Today's reports (17 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -726,4 +727,26 @@ Breadth: 86% of S&P stocks up today, 85% up since the open, median +1.23%
 דוחות שיא עם נפח חריג, מגמה עולה מעל הממוצעים, פריצת טווח פתיחה מעל VWAP וחוזק יחסי מול שוק תומך מצדיקים לונג. הסטופ ממוקם ATR אחד מתחת לכניסה ומתחת ל-VWAP, כדי לא להיפגע מחזרה רגילה, אך הביטחון מתון כי המחיר כבר מורחב.
 
 Data: snapshot of 509 stocks OK + 69 market-wide movers · Yahoo requests this scan: 18 · newest price 13:31 NY
+```
+
+### 14:01 NY · scan (scan-14:00)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 14:01 NY 2026-12-18 (simulated, sp500)
+🔥 Hot movers: BB🌐 (volume x4.88, +10.03% from open, gap -2.48%), CCL (volume x2.58, +4.57% from open, gap 2.59%), LEGN🌐 (volume x2.82, +13.4% from open, gap -0.44%)
+
+Screen (midday: needs 7+): BB🔥🌐 8, CCL🔥 8, DRI🌐 6, KMX🌐 6, AAPL 5, LEGN🔥🌐 5, MSFT 4, AMZN 4, AMD 4, BSY🌐 4, WTTR🌐 4, XOM 3, TSLA 3, NVDA 2, JPM 2, CBSH🌐 2
+
+BB🔥🌐: below trend (price 12.57, EMA20 12.64, VWAP 13.02)
+
+CCL🔥: above trend (price 31.48, EMA20 31.42, VWAP 31.03)
+
+Market (view from 30 min ago): SUPPORTS_LONG. Breadth is very strong (86% of S&P 500 stocks up, median +1.23%, only 2% down more than 2%), and SPY/QQQ are up 1.3–1.7% on elevated volume, holding above VWAP and EMA20 with opening-range breaks to the upside, though both remain slightly below their 200-day SMAs and a hawkish Fed headline tempers conviction.
+
+🔥 CCL: blocked, confidence 6 (verdict from the last 30 min)
+דוחות שיא עם נפח חריג, מגמה עולה מעל הממוצעים, פריצת טווח פתיחה מעל VWAP וחוזק יחסי מול שוק תומך מצדיקים לונג. הסטופ ממוקם ATR אחד מתחת לכניסה ומתחת ל-VWAP, כדי לא להיפגע מחזרה רגילה, אך הביטחון מתון כי המחיר כבר מורחב.
+
+🎯 Near misses: KMX🌐 (screen score 6 (needs 7))
+
+Data: snapshot of 509 stocks OK + 70 market-wide movers · Yahoo requests this scan: 9 · newest price 14:01 NY
 ```

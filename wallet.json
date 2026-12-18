@@ -2608,6 +2608,19 @@
         "target": 550.9,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-18",
+        "ts": 1797620455,
+        "symbol": "KMX",
+        "src": "global",
+        "stage": "screen",
+        "check": "screen score 6 (needs 7)",
+        "entry": 60.41,
+        "stop": 58.61,
+        "target": 64.01,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {
