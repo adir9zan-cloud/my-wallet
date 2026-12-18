@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-18 10:31 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-18 10:41 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $10002.85 (+0.03% since the start) · cash $10002.85 · realized $2.85 · 
 This week: +0.12% · SPY +1.65%
 Max drawdown: -0.09% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 7 AI calls, AI limit hit 7x
+Today: +0% (limit -3%) · 0/8 trades · 8 AI calls, AI limit hit 8x
 
 ## Open positions (0)
 none
@@ -378,7 +378,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (7 runs)
+## Today's reports (8 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -518,4 +518,23 @@ KMX🌐: above trend (price 61.11, EMA20 59.55, VWAP 59.93)
 BB🔥🌐: above trend (price 13.21, EMA20 12.87, VWAP 13.07)
 
 Data: snapshot of 509 stocks OK + 73 market-wide movers · Yahoo requests this scan: 16 · newest price 10:31 NY
+```
+
+### 10:41 NY · scan (scan-10:40)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 10:41 NY 2026-12-18 (simulated, sp500)
+⚠️ AI limit reached, scan skipped (no new orders).
+
+🔥 Hot movers: BB🌐 (volume x10.96, +16.99% from open, gap -2.48%), CCL (volume x5.57, +4.58% from open, gap 2.59%), RDDT (volume x3.23, +3.63% from open, gap 1.57%)
+
+Screen: DRI🌐 8, KMX🌐 8, BB🔥🌐 8, CCL🔥 8, TSLA 7, RDDT🔥 7, AAPL 6, MSFT 6, AMZN 6, XOM 5, AMD 5, NVDA 4, JPM 4, WTTR🌐 4, BSY🌐 3, CBSH🌐 2
+
+DRI🌐: below trend (price 243.5, EMA20 240.68, VWAP 243.69)
+
+KMX🌐: above trend (price 61.13, EMA20 59.94, VWAP 60.06)
+
+BB🔥🌐: above trend (price 13.36, EMA20 12.98, VWAP 13.08)
+
+Data: snapshot of 509 stocks OK + 74 market-wide movers · Yahoo requests this scan: 16 · newest price 10:41 NY
 ```
