@@ -3,6 +3,8 @@
 //   good = enough trades and net result zero or above (resets the strikes)
 //   not enough trades = no verdict, strikes unchanged
 // Removal needs `strikesToRemove` bad reviews in a row, at most one removal per kind per review.
+// Each method agent is judged per side: its long side (the old fields: status, strikes, removedReviews) and its
+// short side (methods[m].short, same fields). A side can be removed alone, e.g. "momentum: short side removed".
 import fs from "node:fs";
 import { RULES } from "./rules.mjs";
 import { METHODS } from "./agents.mjs";
@@ -32,7 +34,8 @@ export function loadTuning(file = FILE) {
     const out = { ...d, ...t };
     out.methods = { ...d.methods };
     for (const [m, v] of Object.entries(t.methods || {})) {
-      if (METHODS[m] && ["active", "removed", "probation"].includes(v?.status)) out.methods[m] = { status: v.status, strikes: v.strikes | 0, removedReviews: v.removedReviews | 0 };
+      if (METHODS[m] && ["active", "removed", "probation"].includes(v?.status)) out.methods[m] = { status: v.status, strikes: v.strikes | 0, removedReviews: v.removedReviews | 0,
+        ...(["active", "removed", "probation"].includes(v.short?.status) ? { short: { status: v.short.status, strikes: v.short.strikes | 0, removedReviews: v.short.removedReviews | 0 } } : {}) };
     }
     if (!okList(t.symbols) || !t.symbols.length) out.symbols = d.symbols;
     if (!okList(t.reserve)) out.reserve = d.reserve;
@@ -44,9 +47,19 @@ export function loadTuning(file = FILE) {
 }
 export const saveTuning = (t, file = FILE) => fs.writeFileSync(file, JSON.stringify(t, null, 2));
 
+// agents asked at all: at least one side still on (the pipeline skips a removed side: offSidesOf)
 export function activeMethods(t) {
-  const on = Object.entries(t.methods).filter(([, v]) => v.status !== "removed").map(([m]) => m);
+  const on = Object.entries(t.methods).filter(([, v]) => v.status !== "removed" || v.short?.status !== "removed").map(([m]) => m);
   return on.length ? on : Object.keys(METHODS);
+}
+// {agent: ["long"] / ["short"]}: the sides the biweekly review removed
+export function offSidesOf(t) {
+  const out = {};
+  for (const [m, v] of Object.entries(t?.methods || {})) {
+    const off = [...(v.status === "removed" ? ["long"] : []), ...(v.short?.status === "removed" ? ["short"] : [])];
+    if (off.length) out[m] = off;
+  }
+  return out;
 }
 export const activeSymbols = (t) => [...t.symbols];
 
@@ -83,7 +96,7 @@ export function reviewTuning(t0, w, today, { reviewStocks = RULES.universe === "
   const judged = [];
   for (const [m, v] of Object.entries(t.methods)) {
     if (v.status === "removed") continue;
-    const g = st.byAgent[m];
+    const g = (st.byAgentSide?.long || st.byAgent)[m]; // the long side: long trades only
     if (!g || g.trades < R.minTradesMethod) { verdicts.push(`${m}: אין מספיק עסקאות (${g ? g.trades : 0}), בלי שיפוט`); continue; }
     if (g.net < 0) { v.strikes++; verdicts.push(`${m}: רע (${g.trades} עסקאות, ${g.net}$), פסילה ${v.strikes}`); judged.push([m, g.net]); }
     else {
@@ -103,6 +116,39 @@ export function reviewTuning(t0, w, today, { reviewStocks = RULES.universe === "
     v.status = "removed"; v.strikes = 0; v.removedReviews = 0;
     changes.push(`שיטה ${cut[0]} הוסרה (${cut[1]}$ אחרי עמלות)`);
   } else if (cut) verdicts.push(`${cut[0]}: מועמדת להסרה, אבל נשארו רק ${activeCount()} שיטות`);
+
+  // the short side of every method, judged the same way on its short trades only (long trades never count here)
+  const shortOf = (m) => (t.methods[m].short ||= { status: "active", strikes: 0, removedReviews: 0 });
+  const shortSt = st.byAgentSide?.short || {};
+  const anyShorts = Object.keys(shortSt).length > 0 || Object.values(t.methods).some((v) => v.short && v.short.status !== "active");
+  if (anyShorts) {
+    for (const m of Object.keys(t.methods)) {
+      const v = shortOf(m);
+      if (v.status !== "removed") continue;
+      v.removedReviews++;
+      if (v.removedReviews >= R.probationReviews) { v.status = "probation"; v.strikes = 0; changes.push(`${m}: short side back on probation`); }
+    }
+    const judgedS = [];
+    for (const m of Object.keys(t.methods)) {
+      const v = shortOf(m);
+      if (v.status === "removed") continue;
+      const g = shortSt[m];
+      if (!g || g.trades < R.minTradesMethod) continue; // no verdict line for every quiet short side
+      if (g.net < 0) { v.strikes++; verdicts.push(`${m} (short): bad (${g.trades} trades, ${g.net}$), strike ${v.strikes}`); judgedS.push([m, g.net]); }
+      else {
+        verdicts.push(`${m} (short): ok (${g.trades} trades, ${g.net}$)`);
+        v.strikes = 0;
+        if (v.status === "probation") { v.status = "active"; changes.push(`${m}: short side passed probation`); }
+      }
+    }
+    const activeShorts = () => Object.values(t.methods).filter((v) => v.short?.status !== "removed").length;
+    const cutS = worst(judgedS.filter(([m]) => shortOf(m).status === "probation" || shortOf(m).strikes >= R.strikesToRemove), (x) => x[1]);
+    if (cutS && activeShorts() > R.minActiveMethods) {
+      const v = shortOf(cutS[0]);
+      v.status = "removed"; v.strikes = 0; v.removedReviews = 0;
+      changes.push(`${cutS[0]}: short side removed (${cutS[1]}$ after fees)`);
+    } else if (cutS) verdicts.push(`${cutS[0]} (short): candidate for removal, but only ${activeShorts()} short sides are left`);
+  }
 
   // stocks of the fixed list
   if (reviewStocks) {

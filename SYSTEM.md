@@ -8,7 +8,21 @@ Written for a reader who has never seen the code. Every number comes from the co
 - **Days:** 2 saved closes. 3 Dec: $10,000, SPY 739.27. 4 Dec: $9,990.90, SPY 728.70. Since the start: −0.09% against SPY −1.43%.
 - **Journal:** 10 entries.
 - **Learning:** default settings, no change made yet.
-- **Settings:** Auto-trade ON, risk **0.75%**, daily loss limit **3%**, up to 8 trades a day (risk and loss raised from 0.5% / 2% on 7 Dec).
+- **Settings:** Auto-trade ON, risk **1.5%**, daily loss limit **5%**, position cap **30%**, up to 8 trades a day, short trades **on** (changed 18 Dec; before: 0.75% / 3% / 20% from 7 Dec, 0.5% / 2% before that).
+
+**Changed on 18 December 2026: short selling (owner's spec)**
+- **Side everywhere:** every position, waiting order, proposal, log row, journal entry, near miss and shadow trade has `side: "long"` or `"short"`; old records without one are long. In the log, `type: "buy"` opens a trade and `"sell"` closes it (for a short: sell short, then cover).
+- **Who decides the side:** the trend filter, before any AI. Above both EMA20 and VWAP (plus the learned margin) → long candidate; below both (minus the margin) → short candidate; in between → `NO_TREND` (the journal's old name `BELOW_TREND` is still read).
+- **Which stocks can be shorted:** S&P 500 stocks plus SPY and QQQ only, never 🌐 or 🔥🌐. No new short under the short-sale restriction (Rule 201: down ≥10% from yesterday's close today, or fell ≥10% yesterday). At most **3** shorts open or waiting (`RULES.shorts = { maxOpen: 3, ssrPct: 10 }`). Settings switch `shorts` (default on; off = no new shorts).
+- **Market view by side:** longs blocked on `AGAINST_LONG` (⚡ exception: beating SPY by ≥3%, judge needs 8); shorts blocked on `SUPPORTS_LONG` (⚡ exception: lagging SPY by ≥3%, judge needs 8); `NEUTRAL` allows both.
+- **Agents:** the facts carry `side: "SHORT"`; each method agent has a mirrored short instruction (`SHORT_METHODS` in agents.mjs) and answers `SHORT`/`NONE` with stop > entry > target; only answers for the stock's side are votes; the bear argues the case against either side; the judge answers `BUY`/`SHORT`/`PASS` (the other side's answer counts as PASS). The morning picker picks for both directions. 🔥 hot movers: S&P stocks' move from the open counts by its size (fallers too); non-S&P movers only when rising.
+- **Simulation of a short:** fill at snapshot × (1 − 0.05%); cancelled if more than 0.5% below the planned entry or at/above the stop. Cash: qty × fill + fee held back as collateral (so cash never goes negative and the account value, qty × entry, is the same as for a long). Value while open: qty × (2 × entry − price). Exits on 5-minute bars: stop first (bar high ≥ stop → cover at max(stop, bar open) × 1.0005), then target (bar low ≤ target → cover at min(target, bar open)); a bar touching both = stop. be1R and the 15:30 breakeven are mirrored. Covered at the 15:50 close at snapshot × 1.0005. P&L = (entry − exit) × qty − both fees; R = (entry − exit) ÷ (initStop − entry).
+- **Gate for a short:** the same 15 checks (levels mirrored: stop > entry > target, reward/risk = (entry − target) ÷ (stop − entry) ≥ 2, stop 0.25–3 ATR), plus: shorts switched on, shortable, no short-sale restriction, fewer than 3 shorts.
+- **Auto-trade:** shorts follow it exactly like longs (ON: placed automatically, 🔻 AUTO short placed; OFF: a 🔻 SHORT proposal in Telegram, "sell short X shares", stop above the entry).
+- **Learning:** SHORT calls are graded by "% fell"; each agent has a separate track record and weight per side (`weights[agent] = { long, short }`, 0.5–1.5; context weights for longs only); lessons are split by side with a "Longs vs shorts" line; shadow trades and near misses are mirrored (standard short plan: stop 0.75 ATR above, target 2R below); the what-if table has "Longs only" and "Shorts only" rows. The 30-trade start counts real closed trades of both sides. The biweekly review judges each agent's long and short side separately and may remove one side only ("momentum: short side removed").
+- **Bigger trades:** risk options now 0.25/0.5/0.75/1/**1.5**%, daily loss 1/2/3/**5**%, `maxPositionPct` **30**. At 1.5% risk the 30% cap usually decides the size (NET at $338.80 → 8 shares; S at $32.11 → 93), so the real risk is about 1.0–1.1%.
+- **Tests:** 238 in 9 files (new: `short.test.mjs`, 31 tests). App cache `wallet-v28`. A one-time Telegram message announces the switch-on.
+- **daily.yml:** the app's Shorts switch needs a new `shorts` input in `.github/workflows/daily.yml` (prepared, placed by the owner). Until then the chat can switch shorts on or off.
 
 **Changed on 7 December 2026 (owner's rules):**
 - **Learning is applied only after 30 real closed trades** (shadow trades don't count). Until then everything is still computed and shown as "suggested, not applied (X of 30 trades)", but: no setting changes, every vote weight is 1, no lessons in the judge's prompt, no track records in the agents' prompts, and the biweekly review doesn't remove or restore agents. At 30 it starts by itself (Telegram message), with all the existing rules. Code: `LEARN.startAfterTrades`, `learningOn()`, `L.startedAt`, `L.suggested`, `reviewTuning(..., { apply })`.
@@ -275,6 +289,7 @@ There are **15**: the earnings check has a Yahoo part and a backup part.
 | 13 | Max open | positions + waiting orders + proposals < **6** |
 | 14 | Trades per day | buys today + waiting orders + proposals < your setting (3/5/8/10; now 8) |
 | 15 | Realized loss today | blocked if today's realized P&L ≤ −($10,000 × your loss %) ÷ 100 |
+| short | Shorts only (since 18 Dec) | levels mirrored (checks 3, 4, 7); shorts switched on; shortable (S&P 500, SPY, QQQ); no Rule 201 restriction; fewer than 3 shorts open or waiting |
 
 **At fill time, two more checks:** the price is no more than 0.5% above the planned entry and above the stop, and there's enough cash.
 
@@ -347,7 +362,7 @@ There are **15**: the earnings check has a Yahoo part and a backup part.
 
 **The formula:**
 - `account` = cash + open positions at their buy price.
-- `shares` = min( floor(account × risk% ÷ (price − stop)), floor(account × 20% ÷ price) ), then reduced until shares × price + fee ≤ cash.
+- `shares` = min( floor(account × risk% ÷ |price − stop|), floor(account × 30% ÷ price) ), then reduced until shares × price + fee ≤ cash. The same for shorts (the cash is held back as collateral). The cap was 20% until 18 Dec; the examples below are from before.
 
 **Real example (S, 4 Dec):**
 - account $10,000, risk 0.5% (the setting then) = $50, fill $32.11, stop $30.90 (risk $1.21 a share);
@@ -385,7 +400,8 @@ With tight stops the 20% cap decides, so the real risk is below your setting.
 | Max open | 6 (positions + waiting + proposals) | gate 13 |
 | Sector | 1 per sector | gate 12 |
 | Correlated groups | 1 per group | gate 11 |
-| Position cap | 20% of the account | `sizeFor` |
+| Position cap | 30% of the account (20% until 18 Dec) | `sizeFor` |
+| Shorts | max 3 open or waiting; S&P 500 + SPY/QQQ only; Rule 201 (10%); switch in settings | gate (`tryOrder`), scan |
 | Trades per day | 3/5/8/10 (your setting) | scan step 3, gate 14 |
 | Risk per trade | 0.25/0.5/0.75/1% (your setting) | `sizeFor` |
 | Daily loss | 1/2/3% (your setting) | `dailyLoss()` in scans and manage; gate 15 |
@@ -429,7 +445,7 @@ With tight stops the 20% cap decides, so the real risk is below your setting.
 7. **`be1R`:** switch the exit style.
 8. **Relax:** step a stricter setting back toward the default when almost nothing traded.
 
-**Never changed by learning:** your risk, loss, trade and Auto settings; the 20% cap; paper-only; the stop rule; the other gate rules; the market veto and its exception; the agents' instructions (except their track-record line); your ideas.
+**Never changed by learning:** your risk, loss, trade and Auto settings; the position cap (30%); paper-only; the stop rule; the other gate rules; the market veto and its exception; the agents' instructions (except their track-record line); your ideas.
 
 **The biweekly review** (`tuning.mjs`) can remove or restore method agents (Q20).
 
@@ -692,3 +708,5 @@ With tight stops the 20% cap decides, so the real risk is below your setting.
 - **Liquidity and partial fills:** not simulated. Every order fills completely.
 - **Pattern Day Trader rule:** every trade is a day trade. In a US margin account under $25,000, the PDT rule allows only 3 day trades in any 5 business days, and brokers such as Interactive Brokers apply it. With $10,000 of real money, this design probably couldn't trade as often as it does on paper. Check with your broker.
 - **Taxes and currency conversion:** not simulated.
+- **Short selling (since 18 Dec):** borrow fees, shares that can't be borrowed ("hard to borrow" lists), forced buy-ins, and the margin a real broker requires for shorts (in the US typically 150% of the short value under Reg T, and a margin account, which also brings the PDT rule above) are **not simulated**. The paper version holds back only 100% of the value as collateral. Rule 201 is simulated only as "no new short", not as the real "only on an uptick" order rule. A short squeeze can gap far through the stop; the simulation fills a gap at the bar's open, which may still be better than reality.
+- **Bigger positions (since 18 Dec):** at 1.5% risk with a 30% cap, about 3 positions use most of the cash, so later good ideas are cancelled for "not enough cash". A daily loss limit of 5% allows about 3–5 full losses in one day.

@@ -9,7 +9,7 @@ import { analyze, addRelative, premarketFromBars, pool } from "./data.mjs";
 import { METHODS, runPipeline, runSelector, selectorPrompt } from "./agents.mjs";
 import { premarketScore, buildShortlist, validatePicks, loadUniverse, sectorMap } from "./universe.mjs";
 import { parseConstituents } from "./update-universe.mjs";
-import { defaultTuning, loadTuning, saveTuning, activeMethods, dueForReview, reviewTuning } from "./tuning.mjs";
+import { defaultTuning, loadTuning, saveTuning, activeMethods, dueForReview, reviewTuning , offSidesOf } from "./tuning.mjs";
 import { scanDay, morningPick, symbolsForToday, loadEarnings, staleEarnings } from "./agent.mjs";
 
 Object.assign(RULES, {
@@ -192,7 +192,7 @@ test("tuning: a bad method gets strikes and is removed only on the third bad rev
   }
   const r = reviewTuning(t, w, "2026-12-29", { reviewStocks: false });
   assert.equal(r.tuning.methods.news.status, "removed");
-  assert.ok(!activeMethods(r.tuning).includes("news"));
+  assert.deepEqual(offSidesOf(r.tuning).news, ["long"]); // its long side is out; it is asked only for shorts now
   assert.match(r.changes[0], /news/);
 });
 test("tuning: a method that works is never touched, the weakest-but-positive is kept, a good review resets strikes", () => {

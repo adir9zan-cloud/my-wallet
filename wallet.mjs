@@ -7,6 +7,24 @@ export const load = () => (fs.existsSync(FILE) ? { ...fresh(), ...JSON.parse(fs.
 export const save = (w) => fs.writeFileSync(FILE, JSON.stringify(w, null, 2));
 
 const r2 = (x) => Math.round(x * 100) / 100;
+
+// ---------- sides ----------
+// Every position, order, proposal, log row and journal entry has side "long" or "short". Old records without one are long.
+// A short is simulated like a long: the cash for qty × entry is held back as collateral, so cash never goes negative
+// and accountValue (qty × entry) is the same for both sides. Log rows: type "buy" opens a trade, "sell" closes it (for a short: sell short, then cover).
+export const sideOf = (x) => (String(x?.side ?? "").toLowerCase() === "short" ? "short" : "long"); // "SHORT" (agents' facts) too
+const sgn = (x) => (sideOf(x) === "short" ? -1 : 1);
+// value of an open position at price px: long qty × px; short qty × (2 × entry − px) (the collateral plus the gain)
+export const posValue = (p, px) => (sideOf(p) === "short" ? p.qty * (2 * p.entry - px) : p.qty * px);
+// the money at risk per share, by side (entry − stop for a long, stop − entry for a short)
+export const riskPer = (p, stop = p.initStop ?? p.stop) => sgn(p) * (p.entry - stop);
+// a fill result that opened a trade
+export const opened = (r) => typeof r === "string" && /^(BOUGHT|SHORTED) /.test(r);
+// Rule 201: no new short in a stock down >= ssrPct today (from yesterday's close) or that fell >= ssrPct yesterday.
+export function ssrBlocked(stock, pct = RULES.shorts?.ssrPct ?? 10) {
+  const today = Number.isFinite(stock?.price) && Number.isFinite(stock?.prevClose) && stock.prevClose > 0 ? r2((stock.price / stock.prevClose - 1) * 100) : null; // rounded: exactly -10% counts
+  return (today != null && today <= -pct) || (Number.isFinite(stock?.prevChgPct) && stock.prevChgPct <= -pct);
+}
 export const fee = (qty, price) => r2(Math.min(Math.max(qty * RULES.feePerShare, RULES.feeMin), qty * price * 0.02));
 const dayBefore = (d) => new Date(Date.parse(d) - 864e5).toISOString().slice(0, 10);
 const realizedToday = (w, date) => w.log.filter((x) => x.type === "sell" && x.date === date).reduce((s, x) => s + x.pnl, 0);
@@ -18,17 +36,25 @@ export const buysToday = (w, date) => w.log.filter((x) => x.type === "buy" && x.
 export function tryOrder(w, stock, v, date) {
   const s = stock.symbol;
   const no = (why) => `${s}: blocked, ${why}`;
-  if (v.action !== "BUY") return `${s}: PASS`;
+  const side = sideOf(stock), short = side === "short";
+  if (v.action !== (short ? "SHORT" : "BUY")) return `${s}: PASS`; // an answer for the other side counts as PASS
   const minConf = stock.againstMarket ? Math.max(RULES.minConfidence, RULES.marketException?.minConfidence ?? 8) : RULES.minConfidence;
   if (!Number.isFinite(v.confidence) || v.confidence < minConf) return no(`confidence ${v.confidence}${stock.againstMarket ? ` (market against, needs ${minConf})` : ""}`);
-  if (![v.entry, v.stop, v.target].every(Number.isFinite) || !(v.stop < v.entry && v.entry < v.target)) return no("bad entry, stop or target");
-  const rr = (v.target - v.entry) / (v.entry - v.stop);
+  if (![v.entry, v.stop, v.target].every(Number.isFinite) || !(short ? v.stop > v.entry && v.entry > v.target : v.stop < v.entry && v.entry < v.target)) return no("bad entry, stop or target");
+  const rr = short ? (v.entry - v.target) / (v.stop - v.entry) : (v.target - v.entry) / (v.entry - v.stop);
   if (rr < RULES.minRR) return no(`reward/risk ${rr.toFixed(2)}`);
   if (!Number.isFinite(v.independent) || v.independent < RULES.minAgree) return no("not enough independent evidence");
   if (Math.abs(v.entry / stock.price - 1) * 100 > RULES.maxChasePct) return no("entry far from the price");
-  const dist = (v.entry - v.stop) / stock.atr;
+  const dist = Math.abs(v.entry - v.stop) / stock.atr;
   if (dist < 0.25 || dist > 3) return no(`stop distance ${dist.toFixed(2)} ATR`);
   if (w.positions[s] || waiting(w)[s]) return no("already held or waiting");
+  if (short) {
+    if (RULES.shortsOn === false) return no("shorts are switched off");
+    if (stock.shortable !== true) return no("not shortable (S&P 500 stocks, SPY and QQQ only)");
+    if (ssrBlocked(stock)) return no(`short-sale restriction (down ${RULES.shorts?.ssrPct ?? 10}% or more)`);
+    const shorts = [...Object.values(w.positions), ...Object.values(waiting(w))].filter((x) => sideOf(x) === "short").length;
+    if (shorts >= (RULES.shorts?.maxOpen ?? 3)) return no(`${shorts} shorts already open`);
+  }
   if (stock.earnSoon) return no(`earnings soon (${stock.earnSoon})`);
   const e = RULES.earnings[s]; // backup list, used only when Yahoo gave no report date
   if (!stock.earn && e && (date === e || date === dayBefore(e))) return no("earnings");
@@ -42,8 +68,8 @@ export function tryOrder(w, stock, v, date) {
   if (Object.keys(w.positions).length + Object.keys(waiting(w)).length >= RULES.maxOpen) return no("too many open positions");
   if (tradesToday(w, date) >= RULES.maxTradesPerDay) return no("daily trade limit");
   if (realizedToday(w, date) <= -(RULES.startingCash * RULES.dailyLossPct) / 100) return no("daily loss limit");
-  w.pending[s] = { entry: v.entry, stop: v.stop, target: v.target, date, agents: v.agents || [], reason: v.reason, sector: stock.sector ?? null, ...(stock.againstMarket ? { against: true } : {}) };
-  return `${s}: ORDER entry ${v.entry}, stop ${v.stop}, target ${v.target}`;
+  w.pending[s] = { side, entry: v.entry, stop: v.stop, target: v.target, date, agents: v.agents || [], reason: v.reason, sector: stock.sector ?? null, ...(stock.againstMarket ? { against: true } : {}) };
+  return `${s}: ${short ? "SHORT " : ""}ORDER entry ${v.entry}, stop ${v.stop}, target ${v.target}`;
 }
 
 // The account = cash plus open positions at cost. Risk per trade and the position cap are measured on it.
@@ -51,7 +77,7 @@ export const accountValue = (w) => w.cash + Object.values(w.positions).reduce((s
 // Shares so that a stop-out loses about riskPct of the account, never more than maxPositionPct of it, never more than the cash.
 export function sizeFor(w, px, stop) {
   const acct = accountValue(w);
-  let qty = Math.min(Math.floor((acct * RULES.riskPct / 100) / (px - stop)), Math.floor((acct * RULES.maxPositionPct / 100) / px));
+  let qty = Math.min(Math.floor((acct * RULES.riskPct / 100) / Math.abs(px - stop)), Math.floor((acct * RULES.maxPositionPct / 100) / px));
   while (qty > 0 && qty * px + fee(qty, px) > w.cash) qty--;
   return Math.max(0, qty);
 }
@@ -61,15 +87,17 @@ export function fillPending(w, symbol, price, date, ts) {
   const p = w.pending[symbol];
   if (!p) return null;
   delete w.pending[symbol];
-  const px = r2(price * (1 + RULES.slippagePct / 100));
-  if (px > p.entry * (1 + RULES.maxChasePct / 100) || px <= p.stop) return `${symbol}: order cancelled, price ${px} left the plan`;
+  const short = sideOf(p) === "short";
+  // slippage works against us: a buy fills higher, a short sale lower
+  const px = r2(price * (1 + (short ? -1 : 1) * RULES.slippagePct / 100));
+  if (short ? px < p.entry * (1 - RULES.maxChasePct / 100) || px >= p.stop : px > p.entry * (1 + RULES.maxChasePct / 100) || px <= p.stop) return `${symbol}: order cancelled, price ${px} left the plan`;
   let qty = sizeFor(w, px, p.stop);
   if (qty < 1) return `${symbol}: order cancelled, not enough cash`;
   const f = fee(qty, px);
   w.cash = r2(w.cash - qty * px - f);
-  w.positions[symbol] = { qty, entry: px, stop: p.stop, initStop: p.stop, jid: p.jid ?? null, target: p.target, date, agents: p.agents, buyFee: f, checkedTs: ts, sector: p.sector ?? null, last: px, lastTs: ts, openTs: ts, src: p.src ?? "morning", votes: p.votes ?? null, ...(p.against ? { against: true } : {}), ...(p.wide ? { wide: true } : {}), ...(RULES.be1R ? { be1R: true } : {}) };
-  w.log.push({ date, type: "buy", symbol, qty, price: px, fee: f, agents: p.agents, reason: p.reason, ts, jid: p.jid ?? null, src: p.src ?? "morning", stop: p.stop, target: p.target, votes: p.votes ?? null, ...(p.against ? { against: true } : {}), ...(p.wide ? { wide: true } : {}) });
-  return `BOUGHT ${qty} ${symbol} at ${px}, fee ${f}`;
+  w.positions[symbol] = { side: sideOf(p), qty, entry: px, stop: p.stop, initStop: p.stop, jid: p.jid ?? null, target: p.target, date, agents: p.agents, buyFee: f, checkedTs: ts, sector: p.sector ?? null, last: px, lastTs: ts, openTs: ts, src: p.src ?? "morning", votes: p.votes ?? null, ...(p.against ? { against: true } : {}), ...(p.wide ? { wide: true } : {}), ...(RULES.be1R ? { be1R: true } : {}) };
+  w.log.push({ date, type: "buy", side: sideOf(p), symbol, qty, price: px, fee: f, agents: p.agents, reason: p.reason, ts, jid: p.jid ?? null, src: p.src ?? "morning", stop: p.stop, target: p.target, votes: p.votes ?? null, ...(p.against ? { against: true } : {}), ...(p.wide ? { wide: true } : {}) });
+  return `${short ? "SHORTED" : "BOUGHT"} ${qty} ${symbol} at ${px}, fee ${f}`;
 }
 
 // The sell row carries the whole trade (entry, first stop, R, time held, why it ended), so the app can show one row per trade.
@@ -77,24 +105,34 @@ export function fillPending(w, symbol, price, date, ts) {
 function sell(w, symbol, px, date, why, ts) {
   const p = w.positions[symbol];
   const f = fee(p.qty, px);
-  const pnl = r2((px - p.entry) * p.qty - p.buyFee - f);
-  w.cash = r2(w.cash + p.qty * px - f);
+  const k = sgn(p), short = k < 0;
+  const pnl = r2(k * (px - p.entry) * p.qty - p.buyFee - f);
+  w.cash = r2(w.cash + posValue(p, px) - f); // a cover returns the collateral plus the gain (or minus the loss)
   delete w.positions[symbol];
-  const risk = p.entry - (p.initStop ?? p.stop), opened = p.openTs ?? null;
-  w.log.push({ date, type: "sell", symbol, qty: p.qty, price: px, fee: f, pnl, why, agents: p.agents,
-    exit: why === "stop" && p.stop >= p.entry ? "breakeven" : why, entry: p.entry, initStop: p.initStop ?? p.stop, target: p.target ?? null,
-    r: risk > 0 ? r2((px - p.entry) / risk) : null, ts: Number.isFinite(ts) ? ts : null, openTs: opened,
+  const risk = riskPer(p), opened = p.openTs ?? null;
+  w.log.push({ date, type: "sell", side: sideOf(p), symbol, qty: p.qty, price: px, fee: f, pnl, why, agents: p.agents,
+    exit: why === "stop" && (short ? p.stop <= p.entry : p.stop >= p.entry) ? "breakeven" : why, entry: p.entry, initStop: p.initStop ?? p.stop, target: p.target ?? null,
+    r: risk > 0 ? r2((k * (px - p.entry)) / risk) : null, ts: Number.isFinite(ts) ? ts : null, openTs: opened,
     heldMin: Number.isFinite(ts) && Number.isFinite(opened) ? Math.max(0, Math.round((ts - opened) / 60)) : null,
     src: p.src ?? "morning", jid: p.jid ?? null, ...(p.against ? { against: true } : {}), ...(p.wide ? { wide: true } : {}) });
-  return `SOLD ${symbol} at ${px} (${why}), net ${pnl}$`;
+  return `${short ? "COVERED" : "SOLD"} ${symbol} at ${px} (${why}), net ${pnl}$`;
 }
 
 // Walks the 5-minute bars since the last check. The stop is checked first, which is the cautious choice.
 export function checkExit(w, symbol, bars, date) {
   const p = w.positions[symbol];
   if (!p) return null;
+  const short = sideOf(p) === "short";
   for (const b of bars) {
     if (b.t <= p.checkedTs) continue;
+    if (short) { // mirrored: the stop is above, the target below; a bar touching both counts as the stop
+      if (b.h >= p.stop) return sell(w, symbol, r2(Math.max(p.stop, b.o) * (1 + RULES.slippagePct / 100)), date, "stop", b.t);
+      if (b.l <= p.target) return sell(w, symbol, r2(Math.min(p.target, b.o)), date, "target", b.t);
+      const risk = riskPer(p);
+      if (p.be1R && risk > 0 && p.stop > p.entry && b.l <= p.entry - risk) p.stop = p.entry;
+      p.checkedTs = b.t;
+      continue;
+    }
     if (b.l <= p.stop) return sell(w, symbol, r2(Math.min(p.stop, b.o) * (1 - RULES.slippagePct / 100)), date, "stop", b.t);
     if (b.h >= p.target) return sell(w, symbol, r2(Math.max(p.target, b.o)), date, "target", b.t);
     // learned exit style: once the price reached +1R, the stop moves to the entry (from the next bar, like the simulation)
@@ -106,12 +144,12 @@ export function checkExit(w, symbol, bars, date) {
 }
 
 export const sellAtClose = (w, symbol, price, date, ts) =>
-  w.positions[symbol] ? sell(w, symbol, r2(price * (1 - RULES.slippagePct / 100)), date, "close", ts) : null;
+  w.positions[symbol] ? sell(w, symbol, r2(price * (1 - sgn(w.positions[symbol]) * RULES.slippagePct / 100)), date, "close", ts) : null;
 export const cancelPending = (w) => { for (const k of Object.keys(w.pending)) delete w.pending[k]; };
 
 // Value now: each position at this run's price, else the last saved price, else the buy price.
 export const equity = (w, prices = {}) =>
-  r2(w.cash + Object.entries(w.positions).reduce((s, [k, p]) => s + p.qty * (prices[k] ?? p.last ?? p.entry), 0));
+  r2(w.cash + Object.entries(w.positions).reduce((s, [k, p]) => s + posValue(p, prices[k] ?? p.last ?? p.entry), 0));
 
 // Saves the current price of every open position, so the app (which can't call Yahoo) shows real values.
 export function markPositions(w, stocks, nowSec) {
@@ -122,8 +160,8 @@ export function markPositions(w, stocks, nowSec) {
 }
 // Open P&L of a position at its last price: dollars (after the buy fee, like the wallet value) and R (against the first stop).
 export function openPnl(p) {
-  const px = p.last ?? p.entry, risk = p.entry - (p.initStop ?? p.stop);
-  return { usd: r2((px - p.entry) * p.qty - (p.buyFee || 0)), r: risk > 0 ? r2((px - p.entry) / risk) : null };
+  const px = p.last ?? p.entry, risk = riskPer(p), k = sgn(p);
+  return { usd: r2(k * (px - p.entry) * p.qty - (p.buyFee || 0)), r: risk > 0 ? r2((k * (px - p.entry)) / risk) : null };
 }
 export function recordEquity(w, date, eq, spy) {
   const row = { date, equity: eq, spy };
@@ -135,8 +173,14 @@ export function stats(w, sinceDate = "0000-00-00") {
   const sells = w.log.filter((x) => x.type === "sell" && x.date >= sinceDate);
   const wins = sells.filter((x) => x.pnl > 0), losses = sells.filter((x) => x.pnl <= 0);
   const sum = (a) => a.reduce((s, x) => s + x.pnl, 0);
-  const byAgent = {}, bySymbol = {};
+  const byAgent = {}, bySymbol = {}, bySide = {}, byAgentSide = { long: {}, short: {} };
   for (const t of sells) {
+    for (const a of t.agents || []) {
+      const g = (byAgentSide[sideOf(t)][a] ||= { trades: 0, net: 0 });
+      g.trades++; g.net = r2(g.net + t.pnl);
+    }
+    const sd = (bySide[sideOf(t)] ||= { trades: 0, wins: 0, net: 0, rTotal: 0 });
+    sd.trades++; if (t.pnl > 0) sd.wins++; sd.net = r2(sd.net + t.pnl); if (Number.isFinite(t.r)) sd.rTotal = r2(sd.rTotal + t.r);
     for (const a of t.agents || []) {
       const g = (byAgent[a] ||= { trades: 0, net: 0 });
       g.trades++; g.net = r2(g.net + t.pnl);
@@ -155,7 +199,7 @@ export function stats(w, sinceDate = "0000-00-00") {
     rTotal: r2(sells.filter((x) => Number.isFinite(x.r)).reduce((s, x) => s + x.r, 0)),
     rAvg: sells.some((x) => Number.isFinite(x.r)) ? r2(sells.filter((x) => Number.isFinite(x.r)).reduce((s, x) => s + x.r, 0) / sells.filter((x) => Number.isFinite(x.r)).length) : null,
     fees: r2(w.log.filter((x) => x.date >= sinceDate).reduce((s, x) => s + (x.fee || 0), 0)),
-    byAgent, bySymbol,
+    byAgent, bySymbol, bySide, byAgentSide,
   };
 }
 
@@ -167,7 +211,7 @@ export function propose(w, symbol, price, nowSec, extra = {}) {
   delete w.pending[symbol];
   w.proposals ||= {};
   const id = `${symbol}~${Math.floor(nowSec).toString(36)}`;
-  w.proposals[symbol] = { ...p, ...extra, id, created: Math.floor(nowSec), price, qty: sizeFor(w, r2(price * (1 + RULES.slippagePct / 100)), p.stop) }; // sized at the fill price (with slippage), like the fill
+  w.proposals[symbol] = { ...p, ...extra, id, created: Math.floor(nowSec), price, qty: sizeFor(w, r2(price * (1 + sgn(p) * RULES.slippagePct / 100)), p.stop) }; // sized at the fill price (with slippage), like the fill
   return w.proposals[symbol];
 }
 export const APPROVE_SEC = 600;      // 10 minutes to answer
@@ -197,15 +241,15 @@ export function decideProposal(w, id, decision, price, nowSec, date, { halted = 
   if (moved > APPROVE_MOVE_PCT) return { ...base, ok: false, text: `${symbol}: price ${price} moved ${moved.toFixed(2)}% from the proposed entry ${p.entry}, cancelled.` };
   w.pending[symbol] = p;
   const r = fillPending(w, symbol, price, date, nowSec);
-  return { ...base, ok: r.startsWith("BOUGHT"), text: r.startsWith("BOUGHT") ? `✅ ${r} · stop ${p.stop} · target ${p.target}` : `❌ ${r}` };
+  return { ...base, ok: opened(r), text: opened(r) ? `✅ ${r} · stop ${p.stop} · target ${p.target}` : `❌ ${r}` };
 }
 
 // 15:30 management: a trade that is up at least 1R (profit >= its initial risk) gets its stop moved to the entry price.
 export function moveToBreakeven(w, symbol, price) {
   const p = w.positions[symbol];
   if (!p || !Number.isFinite(price)) return null;
-  const risk = p.entry - (p.initStop ?? p.stop);
-  if (!(risk > 0) || p.stop >= p.entry || price - p.entry < risk) return null;
+  const risk = riskPer(p), k = sgn(p);
+  if (!(risk > 0) || k * (p.stop - p.entry) >= 0 || k * (price - p.entry) < risk) return null;
   p.stop = p.entry;
-  return `🔒 ${symbol}: up ${((price - p.entry) / risk).toFixed(1)}R, stop moved to breakeven ${p.entry}`;
+  return `🔒 ${symbol}${k < 0 ? " (short)" : ""}: up ${((k * (price - p.entry)) / risk).toFixed(1)}R, stop moved to breakeven ${p.entry}`;
 }

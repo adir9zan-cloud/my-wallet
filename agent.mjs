@@ -15,7 +15,7 @@ import { loadExpiries, expiryWarnings } from "./watchdog.mjs";
 import { findPremarketMovers, reasonFor, GLOBAL, fetchIntradayMovers, fetchSector } from "./global.mjs";
 import { sendPush, notesFromRun, loadSubs, saveSubs, cleanSub } from "./push.mjs";
 import { detectIssues, dueIssues } from "./issues.mjs";
-import { loadLearning, saveLearning, runLearning, undoLast, bySource, learningOn, notAppliedNote, describeChange, LEARN } from "./learn.mjs";
+import { loadLearning, saveLearning, runLearning, undoLast, bySource, learningOn, notAppliedNote, describeChange, LEARN, weightsText } from "./learn.mjs";
 import { makeAsk } from "./ai.mjs";
 import { sendTelegram, removeButtons } from "./telegram.mjs";
 import { loadIdeas, activeIdeas, loadRequests, saveRequests, takeWatch } from "./owner.mjs";
@@ -186,7 +186,7 @@ async function main() {
   const clock = () => Math.floor(Date.now() / 1000);
   const ctx = { w, state, settings, now, half, date, nowSec, clock, ask, ctl, data: realData, universe, sectors, cache, journal, learning, slotId: slot, ideas: activeIdeas(loadIdeas()),
     saveBars: (d, b) => saveBars(d, b), bars: barsReader(), // what-if replays: the close saves the day's prices, replays read them
-    methods: activeMethods(tuning), today: symbolsForToday(tuning, readWatchlist(), date) };
+    methods: activeMethods(tuning), tuning, today: symbolsForToday(tuning, readWatchlist(), date) };
   Object.assign(ctx.sectors, ctx.today.sectors || {}); // 🌐 stocks are not in the S&P 500 file: their sectors come from the morning pick
 
   let title = "", out = { lines: [], alerts: [] }, walletChanged = true, out_learn = [];
@@ -224,7 +224,7 @@ async function main() {
     out = { lines: [], alerts: [{ text: undoLast(learning, date) }], silent: true };
     walletChanged = false;
   } else if (mode === "settings") {
-    try { out = runSettings(ctx, { auto: process.env.IN_AUTO, risk: process.env.IN_RISK, loss: process.env.IN_LOSS, trades: process.env.IN_TRADES }); }
+    try { out = runSettings(ctx, { auto: process.env.IN_AUTO, risk: process.env.IN_RISK, loss: process.env.IN_LOSS, trades: process.env.IN_TRADES, shorts: process.env.IN_SHORTS }); }
     catch (e) { out = { lines: [], alerts: [{ text: `⚙️ Settings NOT changed: ${e.message}` }], silent: true }; }
     walletChanged = false;
   } else if (mode === "premarket") {
@@ -294,7 +294,8 @@ async function main() {
     catch (e) { text = ctl.hit ? "⚠️ AI limit reached, written review skipped." : `Written review failed (${e.message}).`; }
     const sR = (x) => `${x >= 0 ? "+" : ""}${x}R`;
     const inR = (s) => s.rTrades ? `${sR(s.rTotal)} (average ${sR(s.rAvg)} per trade)` : "no trades";
-    const rLines = [`📏 In R (1R = the money risked on a trade; price move only, before fees; compares fairly across risk settings):`, `This week: ${inR(week)} · ${week.net}$`, `Since the start: ${inR(all)} · ${all.net}$`];
+    const rLines = [`📏 In R (1R = the money risked on a trade; price move only, before fees; compares fairly across risk settings):`, `This week: ${inR(week)} · ${week.net}$`, `Since the start: ${inR(all)} · ${all.net}$`,
+      ...(all.bySide?.short ? ["long", "short"].filter((k) => all.bySide[k]).map((k) => `${k === "short" ? "🔻 Shorts" : "Longs"} since the start: ${all.bySide[k].trades} trades, ${sR(all.bySide[k].rTotal)} · ${all.bySide[k].net}$`) : [])];
     const line = [...perfLines(performance(w, RULES.startingCash)), "", ...rLines, "", ...whatIfLines(learning.whatIf)].join("\n"); // the scoreboard and the what-if table
     const warn = all.trades < 30 ? `Only ${all.trades} closed trades so far. Fewer than 30 is not a conclusion.` : "";
     let review = "";
@@ -316,13 +317,20 @@ async function main() {
       (L.lessons.length ? L.lessons.join("\n") : "Not enough results yet.") +
       (on ? "" : `\nSetting change, ${notAppliedNote(learning)}: ${learning.suggested ? describeChange(learning.suggested) : "none"}`) +
       `\nNow: judge confidence ${p.minConfidence}, screen score ${p.screenMin}, trend margin ${p.trendMarginPct}%${p.avoidBands.length ? `, skipping ${p.avoidBands.join(", ")}` : ""}` +
-      (Object.keys(learning.weights).length ? `\nAgent weights${on ? "" : `, ${notAppliedNote(learning)} (all count 1 now)`}: ${Object.entries(learning.weights).map(([a, v]) => `${a} ${v}`).join(", ")}` : "") +
+      (Object.keys(learning.weights).length ? `\nAgent weights${on ? "" : `, ${notAppliedNote(learning)} (all count 1 now)`}: ${weightsText(learning.weights)}` : "") +
       (learning.trial ? `\nOn trial since ${learning.trial.date}: ${learning.trial.param}` : "");
     out_learn = L.messages;
     const exp = expiryWarnings(loadExpiries(), date, 30); // the weekly review looks 30 days ahead
     if (exp.length) review += `\n\n🔑 Keys:\n${exp.join("\n")}`;
     title = `Weekly review ${date}`;
     out = { lines: [`Trades this week: ${week.trades}, net ${week.net}$, fees ${week.fees}$`, line, warn, "", text + review], alerts: [] };
+  }
+
+  // once: the message that short selling is live (remembered in wallet.json, so it is sent one time only)
+  let goLive = null;
+  if (walletChanged && settings.shorts !== false && !w.notices?.shorts) {
+    w.notices = { ...(w.notices || {}), shorts: date };
+    goLive = `🔻 Short trades are on (${settings.auto ? "automatic, like longs" : "Approve/Reject in Telegram, like longs"}) · risk ${settings.risk}% · daily loss ${settings.loss}% · position cap ${RULES.maxPositionPct}%`;
   }
 
   // save first, then tell
@@ -339,6 +347,7 @@ async function main() {
   else if (mode === "settings") messages.push(...out.alerts.map((a) => ({ ...a, text: a.text && `${a.text}\n${top}` })));
   if (mode !== "settings") messages.push(...out.alerts);
   messages.push(...out_learn.map((text) => ({ text }))); // every self-change is announced
+  if (goLive) messages.push({ text: goLive });
   console.log(messages.filter((m) => m.text).map((m) => m.text).join("\n---\n"));
   logRun({ date, ny: now.hm, ts: nowSec, mode, slot, text: messages.filter((m) => m.text).map((m) => m.text).join("\n---\n") }); // every run is kept
   writeSnapshot({ w, settings, state, journal, learning, date, now: now.hm, startCash: RULES.startingCash }); // DATA.md: everything in one file

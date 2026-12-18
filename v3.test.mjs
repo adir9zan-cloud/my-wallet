@@ -71,7 +71,7 @@ test("calendar: data provider first, backup list for holidays and half-days", ()
 // ---------- settings ----------
 test("settings: only allowed values, safe defaults, wrong input refused", () => {
   assert.deepEqual(clean({ auto: "yes", risk: 5, loss: 2, trades: 8 }), { ...DEFAULTS, trades: 8 });
-  assert.deepEqual(applyInputs(DEFAULTS, { auto: "on", risk: "1", loss: "", trades: "10" }), { auto: true, risk: 1, loss: 2, trades: 10, vetoException: true });
+  assert.deepEqual(applyInputs(DEFAULTS, { auto: "on", risk: "1", loss: "", trades: "10" }), { auto: true, risk: 1, loss: 2, trades: 10, vetoException: true, shorts: true });
   assert.equal(applyInputs(DEFAULTS, { veto: "off" }).vetoException, false); assert.throws(() => applyInputs(DEFAULTS, { veto: "maybe" }), /veto/);
   assert.equal(clean({ vetoException: "no" }).vetoException, true, "only a real false turns the exception off");
   assert.throws(() => applyInputs(DEFAULTS, { risk: "2" }), /risk/);
@@ -280,16 +280,17 @@ test("trend math: EMA20 on 5-minute closes, VWAP from today's bars only", () => 
 test("trend filter: a stock below EMA20 or VWAP is skipped and reported; the next screened stock takes its place", async () => {
   const wd = world({ trend: { AAA: { ema20: 101, vwap: 99, intra: null } } }); const ctx = ctxFor(wd);
   const r = await runScan(ctx);
-  assert.ok(r.lines.some((l) => /^AAA: below trend \(price 100, EMA20 101, VWAP 99\)/.test(l)), r.lines.join("\n"));
+  assert.ok(r.lines.some((l) => /^AAA: no clear trend \(price 100, EMA20 101, VWAP 99\)/.test(l)), r.lines.join("\n"));
   assert.ok(!ctx.w.proposals?.AAA);
   assert.ok(r.lines.some((l) => /HOT🔥: above trend/.test(l)));
 });
 test("trend filter: when nothing is above trend, no AI is called at all (not even the market agent)", async () => {
   const below = { ema20: 1e6, vwap: 1e6, intra: null };
-  const wd = world({ trend: { AAA: below, HOT: below, BBB: below, SPY: below, QQQ: below } }); const ctx = ctxFor(wd);
+  const wd = world({ trend: { AAA: below, HOT: below, BBB: below, SPY: below, QQQ: below } }); const ctx = ctxFor(wd, { settings: { auto: false, risk: 0.5, loss: 2, trades: 5, shorts: false } });
   const r = await runScan(ctx);
   assert.equal(wd.asked.length, 0);
-  assert.ok(r.lines.some((l) => /No stock above trend/.test(l)));
+  assert.ok(r.lines.some((l) => /AAA: below trend, shorts are off/.test(l)), r.lines.join("\n"));
+  assert.ok(r.lines.some((l) => /No stock with a clear trend \(above EMA20 and VWAP\)/.test(l)));
 });
 test("trend filter: the agents receive EMA20 and VWAP as extra context", async () => {
   const wd = world(); const ctx = ctxFor(wd);

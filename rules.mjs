@@ -26,7 +26,10 @@ export const RULES = {
 
   startingCash: 10000,
   riskPct: 0.5,          // default only: the app's Risk settings (settings.json) decide this at every run
-  maxPositionPct: 20,    // hard cap: one position never exceeds 20% of the account, even with a very close stop
+  maxPositionPct: 30,    // hard cap: one position never exceeds 30% of the account, even with a very close stop (owner, 18 Dec: was 20)
+  // Short selling (owner, 18 Dec). Only S&P 500 stocks plus SPY and QQQ can be shorted (hard to borrow / squeeze risk otherwise).
+  // ssrPct: Rule 201, no new short in a stock down >= 10% today or that fell >= 10% yesterday. The settings switch "shorts" turns them off.
+  shorts: { maxOpen: 3, ssrPct: 10 },
   maxOpen: 6,            // open positions plus waiting orders
   maxTradesPerDay: 5,    // default only: set in the app
   dailyLossPct: 2,       // default only: set in the app. Hitting it turns Auto-trade off for the day

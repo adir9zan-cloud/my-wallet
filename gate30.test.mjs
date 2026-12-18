@@ -61,7 +61,7 @@ test("gate: grading, lessons and weights are still computed before the start (to
   runLearning(j, L, "2026-12-05", { allowChange: false });
   assert.equal(L.trades, 25);
   assert.ok(L.lessons.length > 0, "lessons computed");
-  assert.equal(L.weights.momentum, 1.5, "suggested weight computed");
+  assert.equal(L.weights.momentum.long, 1.5, "suggested weight computed");
   assert.equal(weightFor(L, "momentum"), 1, "but not used");
 });
 
@@ -84,7 +84,7 @@ test("gate: the 30th real trade starts learning by itself, with a Telegram messa
   assert.equal(L.startedAt, "2026-12-21");
   assert.equal(out.messages.length, 1);
   assert.match(out.messages[0], /🧠 Learning started: 30 real closed trades/);
-  assert.match(out.messages[0], /Never changed by learning: your risk settings, the 20% cap, paper-only, stop-losses/);
+  assert.match(out.messages[0], /Never changed by learning: your risk settings, the 30% position cap, paper-only, stop-losses/);
   assert.equal(L.history.at(-1).type, "started");
   assert.deepEqual(runLearning(j, L, "2026-12-22", { allowChange: false }).messages, [], "announced once");
   j.entries.splice(0, 10); // even if old entries leave the journal later

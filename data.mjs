@@ -259,6 +259,8 @@ export function lightStock(symbol, q, ds, minutesSinceOpen) {
     gapPct: r2((open / (q.prevClose || ds.prevClose) - 1) * 100), movePct: r2((price / open - 1) * 100),
     relVol: q.avgVolume > 0 && q.volume >= 0 ? r2(q.volume / (q.avgVolume * frac)) : null,
     sma50: ds.sma50, sma200: ds.sma200, atr: ds.atr,
+    // yesterday's move, for the short-sale restriction (Rule 201)
+    prevChgPct: Array.isArray(ds.closes31) && ds.closes31.length >= 2 && ds.closes31.at(-2) > 0 ? r2((ds.closes31.at(-1) / ds.closes31.at(-2) - 1) * 100) : null,
   };
   s.profile = { atrPct: r2((ds.atr / price) * 100), avgVolume20: ds.avgVolume20, high52: ds.high52, low52: ds.low52, aboveSma200Pct: r2((price / ds.sma200 - 1) * 100) };
   return s;
@@ -282,4 +284,6 @@ export function trendFrom(intra, off) {
   const pv = tb.reduce((s, b) => s + ((b.h + b.l + b.c) / 3) * (b.v || 0), 0);
   return { ema20: ema(intra.slice(-200).map((b) => b.c), 20), vwap: vol > 0 ? r2(pv / vol) : null };
 }
+// mirrored for a short candidate: price below both EMA20 and VWAP, by the same margin
+export const belowTrend = (price, t, marginPct = 0) => t.ema20 != null && t.vwap != null && price < t.ema20 * (1 - marginPct / 100) && price < t.vwap * (1 - marginPct / 100);
 export const aboveTrend = (price, t, marginPct = 0) => t.ema20 != null && t.vwap != null && price > t.ema20 * (1 + marginPct / 100) && price > t.vwap * (1 + marginPct / 100);

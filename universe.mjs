@@ -51,14 +51,15 @@ export function validatePicks(picks, shortlist, { size, maxPerSector } = RULES.p
 
 // ---------- hot movers: the most active S&P 500 stocks right now, scored by plain code (no AI) ----------
 // Relative volume (adjusted for how much of the session has passed), move up since the open (long only), and the gap.
-export function hotScore(q, minutesSinceOpen) {
+// absMove: score the move from the open by its size in either direction (S&P 500 stocks, which can also be shorted)
+export function hotScore(q, minutesSinceOpen, absMove = false) {
   if (!(q && q.price > 0 && q.open > 0 && q.prevClose > 0 && q.avgVolume > 0 && q.volume >= 0)) return null;
   const frac = Math.min(1, Math.max(0.05, minutesSinceOpen / 390));
   const rvol = q.volume / (q.avgVolume * frac);
   const move = (q.price / q.open - 1) * 100, gap = (q.open / q.prevClose - 1) * 100;
-  const g = Math.abs(gap);
+  const g = Math.abs(gap), m = absMove ? Math.abs(move) : move;
   const score = (rvol >= 3 ? 4 : rvol >= 2 ? 3 : rvol >= 1.5 ? 2 : rvol >= 1.2 ? 1 : 0)
-    + (move >= 3 ? 4 : move >= 2 ? 3 : move >= 1 ? 2 : move >= 0.5 ? 1 : 0)
+    + (m >= 3 ? 4 : m >= 2 ? 3 : m >= 1 ? 2 : m >= 0.5 ? 1 : 0)
     + (g >= 3 ? 2 : g >= 1.5 ? 1 : 0);
   const r = (x) => Math.round(x * 100) / 100;
   return { score, rvol: r(rvol), move: r(move), gap: r(gap) };
@@ -75,11 +76,12 @@ export function breadthOf(quotes, symbols) {
 }
 export const breadthText = (b) => b ? `Breadth: ${b.upTodayPct}% of S&P stocks up today, ${b.upSinceOpenPct}% up since the open, median ${b.medianChangePct >= 0 ? "+" : ""}${b.medianChangePct}%` : "";
 
-export function pickHotMovers(quotes, exclude, minutesSinceOpen, n = 3) {
+// absSet: symbols (the S&P 500) whose move from the open counts in either direction; others count only when rising
+export function pickHotMovers(quotes, exclude, minutesSinceOpen, n = 3, absSet = null) {
   const skip = new Set([...exclude, "SPY", "QQQ"]);
   return Object.values(quotes)
     .filter((q) => !skip.has(q.symbol) && q.price >= RULES.liquidity.minPrice && q.avgVolume >= RULES.liquidity.minAvgVolume)
-    .map((q) => ({ symbol: q.symbol, ...hotScore(q, minutesSinceOpen) }))
+    .map((q) => ({ symbol: q.symbol, ...hotScore(q, minutesSinceOpen, !!absSet?.has(q.symbol)) }))
     .filter((h) => Number.isFinite(h.score) && h.score > 0)
     .sort((a, b) => b.score - a.score || b.rvol - a.rvol)
     .slice(0, n);

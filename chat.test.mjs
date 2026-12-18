@@ -52,12 +52,12 @@ test("chat: a settings change becomes a card; nothing changes until Yes; Yes app
   assert.equal(x.st.saved.settings, "changed from the app chat"); assert.equal(c.messages[1].card.status, "done"); assert.equal(c.pending, null);
 });
 test("chat: values outside the app's buttons are refused; live trading or bigger positions cannot even be proposed", async () => {
-  const c = chat(), x = io([{ reply: "ok", proposal: { kind: "settings", risk: 5 } }]);
-  const m = await handleMessage(c, "risk 5%", x);
-  assert.equal(m.card, undefined); assert.match(m.text, /could not prepare that change: risk: 5 is not one of 0.25, 0.5, 0.75, 1/);
+  const c = chat(), x = io([{ reply: "ok", proposal: { kind: "settings", risk: 3 } }]);
+  const m = await handleMessage(c, "risk 3%", x);
+  assert.equal(m.card, undefined); assert.match(m.text, /could not prepare that change: risk: 3 is not one of 0.25, 0.5, 0.75, 1, 1.5/);
   assert.equal(makeCard({ kind: "live_trading" }, { settings: DEFAULTS, ideas: [] }), null);
   assert.equal(makeCard({ kind: "settings", maxPositionPct: 50 }, { settings: DEFAULTS, ideas: [] }), null, "only the app's settings exist");
-  assert.match(chatPrompt({ text: "x", history: [], data: "", settings: DEFAULTS, ideas: [], requests: {} }), /Never propose: live trading, removing stops, raising the 20% position cap/);
+  assert.match(chatPrompt({ text: "x", history: [], data: "", settings: DEFAULTS, ideas: [], requests: {} }), /Never propose: live trading, removing stops, raising the 30% position cap/);
 });
 test("chat: No cancels; an old card cannot be confirmed after a newer message", async () => {
   const c = chat(), x = io([{ reply: "a", proposal: { kind: "idea", text: "prefer stocks above the 200-day" } }, { reply: "b", proposal: null }]);

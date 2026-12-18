@@ -1,4 +1,5 @@
 // DATA.md: one readable file with everything that matters right now, rewritten after every run.
+import { RULES } from "./rules.mjs";
 // The full permanent record stays in history/ (every run and every archived decision).
 import { performance, perfLines } from "./perf.mjs";
 import { whatIfLines } from "./replay.mjs";
@@ -14,12 +15,12 @@ export function buildSnapshot({ w, settings, state, journal, learning, date, now
   const sells = w.log.filter((x) => x.type === "sell"), realized = sells.reduce((s, x) => s + (x.pnl || 0), 0);
   const value = equity(w); // positions at their last scan price
   out.push(`# Paper wallet: all data`, `Updated ${date} ${now} New York time. Rewritten after every run. Full record: the history/ folder.`, "");
-  out.push(`## Settings`, `Auto-trade ${settings.auto ? "ON" : "OFF"} · risk ${settings.risk}% · daily loss limit ${settings.loss}% · max ${settings.trades} trades a day`, "");
+  out.push(`## Settings`, `Auto-trade ${settings.auto ? "ON" : "OFF"} · risk ${settings.risk}% · daily loss limit ${settings.loss}% · max ${settings.trades} trades a day · short trades ${settings.shorts === false ? "OFF" : "ON (S&P 500 + SPY/QQQ, max 3 open)"} · position cap ${RULES.maxPositionPct}%`, "");
   out.push(`## Wallet`, `Value ${money(value)} (${signed(Math.round((value / startCash - 1) * 10000) / 100)}% since the start) · cash ${money(w.cash)} · realized ${money(realized)} · ${sells.length} closed trades, ${sells.filter((x) => x.pnl > 0).length} wins`);
   out.push(...perfLines(performance(w, startCash)));
   if (state) out.push(`Today: ${state.mark?.dayPct != null ? `${signed(state.mark.dayPct)}% (limit -${settings.loss}%) · ` : ""}${w.log.filter((x) => x.type === "buy" && x.date === state.date).length}/${settings.trades} trades · ${state.aiCalls || 0} AI calls${state.aiLimitHits ? `, AI limit hit ${state.aiLimitHits}x` : ""}${state.halted ? ", daily loss limit reached" : ""}`);
   const pos = Object.entries(w.positions);
-  out.push("", `## Open positions (${pos.length})`, ...(pos.length ? pos.map(([s, p]) => { const o = openPnl(p); return `- ${s}: ${p.qty} @ ${p.entry} · now ${p.last ?? p.entry}${p.lastTs ? ` (${new Intl.DateTimeFormat("en-GB", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit" }).format(new Date(p.lastTs * 1000))} NY)` : ""} · open ${money(o.usd)}${o.r != null ? ` ${signed(o.r)}R` : ""} · stop ${p.stop} · target ${p.target} · agents ${(p.agents || []).join(", ")}`; }) : ["none"]));
+  out.push("", `## Open positions (${pos.length})`, ...(pos.length ? pos.map(([s, p]) => { const o = openPnl(p); return `- ${p.side === "short" ? "🔻 SHORT " : ""}${s}: ${p.qty} @ ${p.entry} · now ${p.last ?? p.entry}${p.lastTs ? ` (${new Intl.DateTimeFormat("en-GB", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit" }).format(new Date(p.lastTs * 1000))} NY)` : ""} · open ${money(o.usd)}${o.r != null ? ` ${signed(o.r)}R` : ""} · stop ${p.stop} · target ${p.target} · agents ${(p.agents || []).join(", ")}`; }) : ["none"]));
   const props = Object.entries(w.proposals || {});
   if (props.length) out.push("", `## Waiting for approval`, ...props.map(([s, p]) => `- ${s}: ${p.qty} @ ${p.entry} · stop ${p.stop} · target ${p.target}`));
   // learning
@@ -30,7 +31,7 @@ export function buildSnapshot({ w, settings, state, journal, learning, date, now
   const p = L.params || {};
   out.push(`Now: judge confidence ${p.minConfidence} · screen score ${p.screenMin} · trend margin ${p.trendMarginPct}% · skipping ${p.avoidBands?.length ? p.avoidBands.join(", ") : "nothing"}${L.trial ? ` · on trial since ${L.trial.date}: ${L.trial.param}` : ""}`);
   out.push(...whatIfLines(L.whatIf));
-  if (Object.keys(L.weights || {}).length) out.push(`Vote weights: ${Object.entries(L.weights).map(([a, v]) => `${a} ${v}`).join(", ")}`);
+  if (Object.keys(L.weights || {}).length) out.push(`Vote weights: ${Object.entries(L.weights).map(([a, v]) => Number.isFinite(v) ? `${a} ${v}` : `${a} ${[v?.long != null ? v.long : null, v?.short != null ? `short ${v.short}` : null].filter((x) => x != null).join(" / ")}`).join(", ")}`);
   for (const [a, m] of Object.entries(L.ctxWeights || {})) out.push(`- ${a} by condition: ${Object.entries(m).map(([k, v]) => `${k} ${v}`).join(", ")}`);
   for (const [a, v] of Object.entries(L.votes || {})) out.push(`- ${a} calls: ${v.n} graded, ${v.hit}% rose, average ${signed(v.avgRet)}%`);
   for (const c of L.combos || []) out.push(`- pair ${c.agents}: ${c.n} trades, ${c.winRate}% wins, ${signed(c.avgR)}R`);
@@ -52,7 +53,7 @@ export function buildSnapshot({ w, settings, state, journal, learning, date, now
       `${e.outcome ? ` · RESULT ${signed(e.outcome.r)}R (${e.outcome.why}, ${money(e.outcome.pnl)})` : ""}${e.follow?.retClose != null ? ` · price by close ${signed(e.follow.retClose)}%` : ""}${e.shadow ? ` · shadow (simulated): ${e.shadow.result}${Number.isFinite(e.shadow.r) ? ` ${signed(e.shadow.r)}R` : ""}` : ""}` +
       `${ans ? `\n  agents: ${ans}` : ""}${d?.answers ? Object.entries(d.answers).filter(([, x]) => x.why).map(([a, x]) => `\n  - ${a}: ${x.why}`).join("") : ""}${d?.judge?.reason ? `\n  judge: ${d.judge.reason}` : ""}${e.gate && !/ORDER/.test(e.gate) ? `\n  gate: ${e.gate}` : ""}`);
   }
-  out.push("", `## Last trades`, ...w.log.slice(-30).reverse().map((x) => `- ${x.date} ${x.type.toUpperCase()} ${x.symbol} ${x.qty} @ ${x.price}${x.type === "sell" ? ` (${x.exit ?? x.why}) net ${money(x.pnl)}${x.r != null ? ` ${signed(x.r)}R` : ""}${x.heldMin != null ? ` · held ${x.heldMin} min` : ""}` : ""}${x.src === "global" ? " 🌐" : x.src === "hot" ? " 🔥" : ""}${x.against ? " ⚡ against the market" : ""}`));
+  out.push("", `## Last trades`, ...w.log.slice(-30).reverse().map((x) => `- ${x.date} ${x.side === "short" ? (x.type === "buy" ? "SHORT" : "COVER") : x.type.toUpperCase()} ${x.symbol} ${x.qty} @ ${x.price}${x.type === "sell" ? ` (${x.exit ?? x.why}) net ${money(x.pnl)}${x.r != null ? ` ${signed(x.r)}R` : ""}${x.heldMin != null ? ` · held ${x.heldMin} min` : ""}` : ""}${x.src === "global" ? " 🌐" : x.src === "hot" ? " 🔥" : ""}${x.against ? " ⚡ against the market" : ""}`));
   // today's reports, from the run log
   try {
     const f = `${historyDir}/runs-${date.slice(0, 7)}.jsonl`;

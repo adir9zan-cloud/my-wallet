@@ -38,7 +38,9 @@ export function barsReader(dir = REPLAY.dir) {
 // ---------- the ideas a setting could have traded ----------
 // Every BUY from the judge. Taken in reality: real trades and proposals. Blocked only by the confidence rule:
 // could be taken with a lower bar. Blocked by any other rule (reward/risk, limits, sectors...): never taken.
-const isBuy = (e) => e.judgeAction === "BUY" && Number.isFinite(e.judgeConf);
+// A short idea: the judge said SHORT on a short candidate (old entries have no side: long).
+const shortE = (e) => String(e?.side ?? "").toLowerCase() === "short";
+const isBuy = (e) => (e.judgeAction === "BUY" || (e.judgeAction === "SHORT" && shortE(e))) && Number.isFinite(e.judgeConf);
 const onlyConfidence = (e) => e.action === "BLOCKED" && /confidence/.test(e.gate || "");
 export function judgedIdeas(j, since) { return j.entries.filter((e) => isBuy(e) && (!since || e.date >= since)); }
 
@@ -50,8 +52,8 @@ function resultOf(e, o, w, bars) {
     if (real) { const b = (w?.log || []).find((x) => x.type === "buy" && x.jid === e.id); if (!b || !Number.isFinite(b.stop) || !Number.isFinite(b.ts)) return null; plan = { entry: b.price, stop: b.stop }; from = b.ts; }
     else { if (!e.shadow || !Number.isFinite(e.shadow.r)) return null; plan = { entry: e.shadow.entry, stop: e.shadow.stop }; from = e.ts; }
     const br = bars(e.date, e.symbol); if (!br) return null;
-    const risk = plan.entry - plan.stop;
-    const s = simulate({ ...plan, target: r2(plan.entry + o.targetR * risk) }, br, from, { be1R: !!o.be1R });
+    const risk = plan.entry - plan.stop; // negative for a short: the target lands below the entry
+    const s = simulate({ ...plan, target: r2(plan.entry + o.targetR * risk), ...(shortE(e) ? { side: "short" } : {}) }, br, from, { be1R: !!o.be1R });
     return s ? s.r : null;
   }
   if (o.be1R) return real ? (e.exitSim && Number.isFinite(e.exitSim.rBE) ? e.exitSim.rBE : null) : e.shadow && Number.isFinite(e.shadow.rBE) ? e.shadow.rBE : null;
@@ -59,11 +61,11 @@ function resultOf(e, o, w, bars) {
   return e.shadow && Number.isFinite(e.shadow.r) ? e.shadow.r : null;
 }
 
-// opts: { minConfidence, be1R, targetR, veto (false = no against-the-market trades), riskPct, days, startCash }
+// opts: { minConfidence, be1R, targetR, veto (false = no against-the-market trades), side ("long" / "short" = that side only), riskPct, days, startCash }
 export function replay(j, opts, { w = null, bars = () => null, today = new Date().toISOString().slice(0, 10) } = {}) {
   const o = { days: REPLAY.days, startCash: 10000, ...opts };
   const since = new Date(Date.parse(today) - o.days * dayMs).toISOString().slice(0, 10);
-  const taken = onePerDay(judgedIdeas(j, since).filter((e) => e.judgeConf >= o.minConfidence && (e.traded || e.action === "PROPOSED" || e.action === "TRADE" || onlyConfidence(e)) && !(o.veto === false && e.against)));
+  const taken = onePerDay(judgedIdeas(j, since).filter((e) => e.judgeConf >= o.minConfidence && (e.traded || e.action === "PROPOSED" || e.action === "TRADE" || onlyConfidence(e)) && !(o.veto === false && e.against) && (!o.side || (shortE(e) ? "short" : "long") === o.side)));
   const rs = [], skipped = { n: 0 };
   for (const e of taken) { const r = resultOf(e, o, w, bars); if (r == null) skipped.n++; else rs.push(r); }
   const n = rs.length, total = r2(rs.reduce((s, r) => s + r, 0));
@@ -79,6 +81,7 @@ export function whatIfTable(j, { params, settings, w, bars, today, startCash = 1
   rows.push([base.be1R ? "Exits as planned" : "Stop to entry at +1R", { ...base, be1R: !base.be1R }]);
   for (const t of [1.5, 3]) rows.push([`Target ${t}R`, { ...base, targetR: t }]);
   if (base.veto) rows.push(["No ⚡ against-market trades", { ...base, veto: false }]);
+  rows.push(["Longs only", { ...base, side: "long" }], ["Shorts only", { ...base, side: "short" }]);
   return { date: today, days: REPLAY.days, rows: rows.map(([label, o]) => ({ label, ...replay(j, o, { w, bars, today }) })) };
 }
 export function whatIfLines(t) {

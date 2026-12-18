@@ -92,7 +92,7 @@ test("learning: lessons per group, agent records and weights clamped 0.5-1.5", (
   many(j, 20, { r: -1, votes: ["news", "levels"] });                            // news: avg -1R
   const b = buildLessons(j);
   assert.ok(b.lines.some((l) => /Time of day open: 40 trades/.test(l)));
-  assert.equal(b.weights.momentum, 1.5); assert.equal(b.weights.news, 0.5);
+  assert.equal(b.weights.momentum.long, 1.5); assert.equal(b.weights.news.long, 0.5);
   assert.match(b.records.momentum, /20 of your LONG votes became trades: 50% wins, average \+0.5R/);
 });
 
@@ -200,9 +200,10 @@ test("journal: a scan records every decision with its numbers; an auto trade get
 });
 
 test("journal: a proposal becomes a trade only when approved; below-trend stocks are recorded too", async () => {
-  const wd = world({ trend: { HOT: { ema20: 50, vwap: 50, intra: null } } }); const ctx = ctxFor(wd); ctx.journal = { entries: [] }; ctx.learning = defaultLearning();
+  // shorts off: a stock below trend is not a short candidate, so it is recorded as NO_TREND (the old BELOW_TREND)
+  const wd = world({ trend: { HOT: { ema20: 1e6, vwap: 1e6, intra: null } } }); const ctx = ctxFor(wd, { settings: { auto: false, risk: 0.5, loss: 2, trades: 5, shorts: false } }); ctx.journal = { entries: [] }; ctx.learning = defaultLearning();
   await runScan(ctx);
-  assert.equal(ctx.journal.entries.find((x) => x.symbol === "HOT").action, "BELOW_TREND");
+  assert.equal(ctx.journal.entries.find((x) => x.symbol === "HOT").action, "NO_TREND");
   const e = ctx.journal.entries.find((x) => x.symbol === "AAA");
   assert.equal(e.action, "PROPOSED"); assert.equal(e.traded, false);
   await runApprove({ ...ctx, nowSec: NOW + 120 }, `b1:ap|${ctx.w.proposals.AAA.id}`);
@@ -220,7 +221,7 @@ test("learned settings: a stricter confidence and a trend margin change what the
   const wd = world({ trend: { AAA: { ema20: 99.8, vwap: 99.7, intra: null } } }); const ctx = ctxFor(wd, { auto: true });
   ctx.journal = { entries: [] }; ctx.learning = defaultLearning(); ctx.learning.params.trendMarginPct = 0.5;
   const r = await runScan(ctx);
-  assert.ok(r.lines.some((l) => /AAA: below trend .*needs \+0.5%/.test(l)), r.lines.join("\n")); assert.ok(!ctx.w.positions.AAA);
+  assert.ok(r.lines.some((l) => /AAA: no clear trend .*needs ±0.5%/.test(l)), r.lines.join("\n")); assert.ok(!ctx.w.positions.AAA);
   const wd2 = world(); const c2 = ctxFor(wd2, { auto: true }); c2.journal = { entries: [] }; c2.learning = defaultLearning(); c2.learning.params.minConfidence = 9;
   await runScan(c2);
   assert.ok(!c2.w.positions.AAA); assert.equal(c2.journal.entries.find((x) => x.symbol === "AAA").action, "BLOCKED");
@@ -430,7 +431,7 @@ test("v2: agent pairs that work together, and weights per market view and time o
   const L = { ...defaultLearning(), ...b, startedAt: "2026-01-01" };
   assert.equal(weightFor(L, "momentum", { band: "open" }), 1.5);
   assert.equal(weightFor(L, "momentum", { band: "midday" }), 0.5);
-  assert.equal(weightFor(L, "momentum", { band: "late" }), L.weights.momentum); // no record in this context: overall
+  assert.equal(weightFor(L, "momentum", { band: "late" }), L.weights.momentum.long); // no record in this context: overall
   assert.equal(weightFor(L, "breakout", {}), 1);                                 // unknown agent: neutral
 });
 
@@ -442,7 +443,7 @@ test("v2: every vote is graded by what the price did, so agents learn long befor
   }
   const b = buildLessons(j);
   assert.equal(b.graded, 80); assert.deepEqual(b.votes.breakout, { n: 40, hit: 100, avgRet: 2 });
-  assert.equal(b.weights.breakout, 1.25); assert.equal(b.weights.levels, 0.75); // capped at +-0.25 from votes alone
+  assert.equal(b.weights.breakout.long, 1.25); assert.equal(b.weights.levels.long, 0.75); // capped at +-0.25 from votes alone
   assert.match(b.records.breakout, /of 40 LONG calls that were not traded, the price rose more than 0.5% by the close 100% of the time/);
 });
 
@@ -1005,7 +1006,7 @@ test("agents: NONE answers are graded too; an agent that wrongly says no often l
   const b = buildLessons(j);
   assert.deepEqual([b.calls.cautious.noneN, b.calls.cautious.noneMissedPct, b.calls.cautious.longN], [40, 50, 0]);
   assert.deepEqual([b.calls.sharp.longPct, b.calls.sharp.noneMissedPct, b.calls.sharp.acc], [100, 0, 100]);
-  assert.equal(b.weights.sharp, 1.25); assert.equal(b.weights.cautious, undefined, "never said LONG: not enough to judge its weight");
+  assert.equal(b.weights.sharp.long, 1.25); assert.equal(b.weights.cautious, undefined, "never said LONG: not enough to judge its weight");
   assert.ok(!b.calls.broken, "a failed answer is not graded");
   assert.match(b.records.sharp, /when you said NONE, the stock still won 0% of 20 times; when you said LONG it won 100% of 20/);
 });

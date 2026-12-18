@@ -53,7 +53,8 @@ export function bandOf(min) {
   return "late";
 }
 
-// action: BELOW_TREND | MARKET_VETO (above trend, stopped by the market veto) | PASS (agents or judge said no) | BLOCKED (judge said BUY, the gate said no) | PROPOSED | TRADE
+// side: long | short (old entries without it are long; decided by the trend filter before the agents)
+// action: NO_TREND (old name: BELOW_TREND) | MARKET_VETO (above trend, stopped by the market veto) | PASS (agents or judge said no) | BLOCKED (judge said BUY, the gate said no) | PROPOSED | TRADE
 export function addEntry(j, e) {
   const base = `${e.date}~${e.symbol}~${Math.floor(e.ts).toString(36)}`;
   let id = base;
@@ -79,9 +80,10 @@ export const findEntry = (j, id) => (id ? j.entries.find((x) => x.id === id) : n
 // Market type when the decision was made: from breadth (share of S&P 500 stocks up today) if known, else the market agent's view.
 export const regimeOf = (breadthUp, stance) => Number.isFinite(breadthUp) ? (breadthUp < 40 ? "weak" : breadthUp > 60 ? "strong" : "mixed")
   : stance === "AGAINST_LONG" ? "weak" : stance === "SUPPORTS_LONG" ? "strong" : stance === "NEUTRAL" ? "mixed" : null;
-export function features({ s, trend, score, hot, global, wide, market, band, slot, against }) {
+export function features({ s, trend, score, hot, global, wide, market, band, slot, against, side }) {
   const pct = (a, b) => (Number.isFinite(a) && b > 0 ? r2((a / b - 1) * 100) : null);
   return {
+    side: String(side ?? s.side ?? "long").toLowerCase() === "short" ? "short" : "long", // old entries without it are long
     price: s.price, sector: s.sector ?? null, hot: !!hot, global: !!global, source: sourceOf({ hot, global }), band, slot: slot ?? null, screen: score ?? null,
     rvol: s.relVol ?? null, gap: s.gapPct ?? null, move: s.movePct ?? null,
     emaDistPct: trend ? pct(s.price, trend.ema20) : null, vwapDistPct: trend ? pct(s.price, trend.vwap) : null,
@@ -98,7 +100,7 @@ export function trackRange(p, bars) {
     if (b.t <= (p.checkedTs ?? 0)) continue;
     p.hi = Math.max(p.hi ?? p.entry, b.h);
     p.lo = Math.min(p.lo ?? p.entry, b.l);
-    if (b.l <= p.stop || b.h >= p.target) break; // the position is sold on this bar; later bars do not count
+    if (p.side === "short" ? b.h >= p.stop || b.l <= p.target : b.l <= p.stop || b.h >= p.target) break; // the position is sold on this bar; later bars do not count
   }
 }
 
@@ -110,12 +112,14 @@ export function recordExits(j, w, before, date) {
     const sell = [...w.log].reverse().find((x) => x.type === "sell" && x.symbol === sym);
     const e = findEntry(j, p.jid);
     if (!e || !sell || e.outcome) continue;
-    const risk = p.entry - (p.initStop ?? p.stop);
+    // a short is mirrored: its risk is above the entry, its best price is the lowest one
+    const k = p.side === "short" ? -1 : 1, risk = k * (p.entry - (p.initStop ?? p.stop));
+    const best = k > 0 ? p.hi : p.lo, worst = k > 0 ? p.lo : p.hi;
     e.outcome = {
       date, pnl: sell.pnl, why: sell.why, exit: sell.price,
-      r: risk > 0 ? r2((sell.price - p.entry) / risk) : 0,
-      mfeR: risk > 0 && p.hi != null ? r2((p.hi - p.entry) / risk) : null,
-      maeR: risk > 0 && p.lo != null ? r2((p.lo - p.entry) / risk) : null,
+      r: risk > 0 ? r2((k * (sell.price - p.entry)) / risk) : 0,
+      mfeR: risk > 0 && best != null ? r2((k * (best - p.entry)) / risk) : null,
+      maeR: risk > 0 && worst != null ? r2((k * (worst - p.entry)) / risk) : null,
     };
     closed.push(e);
   }

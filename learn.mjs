@@ -4,7 +4,7 @@
 //  - Track records go into the agents' prompts; agents that make money get a heavier vote (0.5 to 1.5).
 //  - Self-tuning: at most one change per week, only inside fixed bounds, never while a change is on trial.
 //    Each change is tried for 2 weeks and undone automatically if results got worse.
-//  - Never touched: your risk settings, the 20% cap, paper-only, stop-loss required, the gate itself.
+//  - Never touched: your risk settings, the 30% position cap, paper-only, stop-loss required, the gate itself.
 //  - Nothing learned is APPLIED before LEARN.startAfterTrades real closed trades (shadow trades never count):
 //    until then every number is still computed and shown as "suggested, not applied (X of 30 trades)",
 //    but no setting changes, every vote weight is 1, and no lesson or track record reaches a prompt.
@@ -59,11 +59,16 @@ export function loadLearning(file = FILE) {
     const d = defaultLearning();
     const obj = (x) => x && typeof x === "object" && !Array.isArray(x);
     // a damaged file never stops trading: every field is checked, anything wrong falls back to the default
-    const weights = obj(l.weights) ? Object.fromEntries(Object.entries(l.weights).filter(([, v]) => Number.isFinite(v)).map(([k, v]) => [k, clamp(v, [0.5, 1.5])])) : {};
+    // weights[agent] = { long, short }; an old file with plain numbers holds long weights
+    const side1 = (v) => (Number.isFinite(v) ? clamp(v, [0.5, 1.5]) : undefined);
+    const weights = obj(l.weights) ? Object.fromEntries(Object.entries(l.weights).map(([k, v]) => [k, Number.isFinite(v) ? { long: side1(v) } : obj(v) ? Object.fromEntries(Object.entries({ long: side1(v.long), short: side1(v.short) }).filter(([, x]) => x !== undefined)) : {}]).filter(([, v]) => Object.keys(v).length)) : {};
     const trial = obj(l.trial) && ["minConfidence", "screenMin", "trendMarginPct", "avoidBands", "be1R", "minConfBy"].includes(l.trial.param) && typeof l.trial.date === "string" ? l.trial : null;
     return {
       ...d, params: cleanParams(l.params), weights, trial,
       records: obj(l.records) ? Object.fromEntries(Object.entries(l.records).filter(([, v]) => typeof v === "string")) : {},
+      recordsShort: obj(l.recordsShort) ? Object.fromEntries(Object.entries(l.recordsShort).filter(([, v]) => typeof v === "string")) : {},
+      votesShort: obj(l.votesShort) ? Object.fromEntries(Object.entries(l.votesShort).filter(([, v]) => obj(v) && Number.isFinite(v.n))) : {},
+      callsShort: obj(l.callsShort) ? Object.fromEntries(Object.entries(l.callsShort).filter(([, v]) => obj(v))) : {},
       lessons: Array.isArray(l.lessons) ? l.lessons.filter((x) => typeof x === "string") : [],
       history: Array.isArray(l.history) ? l.history.filter((h) => obj(h) && typeof h.type === "string") : [],
       lastChange: typeof l.lastChange === "string" ? l.lastChange : null, updated: typeof l.updated === "string" ? l.updated : null,
@@ -103,13 +108,83 @@ function groups(T) {
   };
 }
 
+const sideOfE = (e) => (String(e?.side ?? "").toLowerCase() === "short" ? "short" : "long");
+// the judge said go for the idea's own side (BUY on a long candidate, SHORT on a short one)
+const judgeGo = (e) => e.judgeAction === (sideOfE(e) === "short" ? "SHORT" : "BUY");
+
+// One side's agent learning: every answer graded, track records, vote weights (and context weights).
+// A LONG call is right when the stock won (real result, shadow result, or rose > 0.5% by the close);
+// a SHORT call when the short won (real result, shadow result, or the stock FELL > 0.5% by the close).
+function agentSide(entries, T, side) {
+  const min = LEARN.minSamples, short = side === "short", WORD = short ? "SHORT" : "LONG";
+  const records = {}, weights = {}, ctxWeights = {}, votes = {}, calls = {};
+  const moved = (e) => (short ? -e.follow.retClose : e.follow.retClose); // the move in the trade's favour, %
+  const wonOf = (e) => e.outcome && Number.isFinite(e.outcome.r) ? e.outcome.r > 0 : e.shadow && Number.isFinite(e.shadow.r) ? e.shadow.r > 0 : Number.isFinite(e.follow?.retClose) ? moved(e) > 0.5 : null;
+  for (const e of entries) {
+    const won = e.detail?.answers ? wonOf(e) : null;
+    if (won == null) continue;
+    for (const [a, x] of Object.entries(e.detail.answers)) {
+      if (!x || x.failed) continue;
+      const c = (calls[a] ||= { longN: 0, longRight: 0, noneN: 0, noneMissed: 0 }), said = x.vote ?? (x.action === WORD && x.confidence >= 6);
+      if (said) { c.longN++; if (won) c.longRight++; } else { c.noneN++; if (won) c.noneMissed++; }
+    }
+  }
+  for (const c of Object.values(calls)) { // for the short side, "long" in these field names means "said SHORT"
+    c.longPct = c.longN ? Math.round((c.longRight / c.longN) * 100) : null;
+    c.noneMissedPct = c.noneN ? Math.round((c.noneMissed / c.noneN) * 100) : null;
+    // balanced accuracy: right when saying LONG (SHORT), and right when saying NONE, equally weighted
+    c.acc = c.longN && c.noneN ? Math.round(((c.longRight / c.longN + (1 - c.noneMissed / c.noneN)) / 2) * 100) : null;
+  }
+  const w1 = (v) => Math.round(clamp(v, [0.5, 1.5]) * 10) / 10;
+  const agents = [...new Set([...entries.flatMap((e) => e.votes || []), ...entries.flatMap((e) => Object.keys(e.detail?.answers || {}))])];
+  // every vote is graded against what the price did by the close, traded or not (many more samples than trades)
+  const graded = entries.filter((e) => !e.traded && (e.votes || []).length && Number.isFinite(e.follow?.retClose));
+  for (const a of agents) {
+    const mine = T.filter((e) => (e.votes || []).includes(a));
+    const g = graded.filter((e) => e.votes.includes(a));
+    if (g.length) {
+      const avgRet = r2(g.reduce((s, e) => s + moved(e), 0) / g.length);
+      votes[a] = { n: g.length, hit: Math.round((g.filter((e) => moved(e) > 0.5).length / g.length) * 100), avgRet };
+    }
+    const parts = [];
+    if (mine.length >= min) {
+      const s = summarize(mine);
+      parts.push(`${s.n} of your ${WORD} votes became trades: ${s.winRate}% wins, average ${s.avgR >= 0 ? "+" : ""}${s.avgR}R`);
+      weights[a] = w1(1 + s.avgR); // real trades are the strongest evidence
+      // the same agent can be good in one market and bad in another (long side only)
+      if (!short) for (const [dim, key] of [["market", (e) => e.market], ["time", (e) => e.band]]) {
+        const by = {};
+        for (const e of mine) { const k = key(e); if (k) (by[k] ||= []).push(e); }
+        for (const [k, list] of Object.entries(by)) if (list.length >= min) (ctxWeights[a] ||= {})[`${dim}:${k}`] = w1(1 + summarize(list).avgR);
+      }
+    } else if (calls[a] && calls[a].acc != null && calls[a].longN >= 5 && calls[a].noneN >= 5 && calls[a].longN + calls[a].noneN >= LEARN.minVotes) {
+      weights[a] = Math.round(clamp(1 + (calls[a].acc - 50) / 100, [0.75, 1.25]) * 100) / 100; // all its calls, LONG/SHORT and NONE (at most +-0.25)
+    } else if (votes[a]?.n >= LEARN.minVotes) {
+      weights[a] = Math.round(clamp(1 + votes[a].avgRet * 0.25, [0.75, 1.25]) * 100) / 100; // votes alone: smaller effect (at most +-0.25)
+    }
+    const c = calls[a];
+    if (c && c.longN + c.noneN >= LEARN.minVotes && c.noneN >= 5) parts.push(`when you said NONE, the ${short ? "short" : "stock"} still won ${c.noneMissedPct}% of ${c.noneN} times${c.longN ? `; when you said ${WORD} it won ${c.longPct}% of ${c.longN}` : ""}`);
+    if (votes[a]?.n >= LEARN.minVotes) parts.push(`of ${votes[a].n} ${WORD} calls that were not traded, the price ${short ? "fell" : "rose"} more than 0.5% by the close ${votes[a].hit}% of the time (average ${votes[a].avgRet >= 0 ? "+" : ""}${votes[a].avgRet}% in the trade's favour)`);
+    if (parts.length) records[a] = parts.join("; ");
+  }
+  return { records, weights, ctxWeights, votes, calls, graded };
+}
+
 // Lessons (for the reports, the app and the judge), each agent's record, and vote weights.
 export function buildLessons(j) {
   const T = closedTrades(j), min = LEARN.minSamples;
   const lines = [];
   if (T.length) lines.push(line("All trades", summarize(T)));
-  for (const [title, g] of Object.entries(groups(T))) {
-    for (const [k, list] of Object.entries(g)) if (list.length >= min) lines.push(line(`${title} ${k}`, summarize(list)));
+  // with short trades the main groups are split by side (each side needs its own minimum samples); long-only stays as before
+  const TL = T.filter((e) => sideOfE(e) === "long"), TS = T.filter((e) => sideOfE(e) === "short");
+  if (TS.length) {
+    const a = summarize(TL), b = summarize(TS), avg = (x) => `${x.avgR >= 0 ? "+" : ""}${x.avgR}R`;
+    lines.push(`Longs vs shorts: longs ${trades(a.n)}${a.n ? `, ${a.winRate}% wins, average ${avg(a)}` : ""}; shorts ${trades(b.n)}, ${b.winRate}% wins, average ${avg(b)}`);
+  }
+  for (const [pre, list0] of TS.length ? [["Long, ", TL], ["Short, ", TS]] : [["", T]]) {
+    for (const [title, g] of Object.entries(groups(list0))) {
+      for (const [k, list] of Object.entries(g)) if (list.length >= min) lines.push(line(`${pre}${title} ${k}`, summarize(list)));
+    }
   }
   const skipped = j.entries.filter((e) => !e.traded && Number.isFinite(e.follow?.retClose));
   if (skipped.length >= min) {
@@ -121,14 +196,18 @@ export function buildLessons(j) {
   if (SH.length >= min) {
     lines.push(line("Shadow trades (simulated: ideas not taken)", sh(SH)));
     const by = (fn) => { const m = {}; for (const e of SH) { const k = fn(e); if (k != null) (m[k] ||= []).push(e); } return m; };
-    for (const [title, g] of Object.entries({ "judge confidence": by((e) => confBucket(e.judgeConf)), "decision": by((e) => e.action), "source": by((e) => sourceOf(e)) }))
+    const sides = SH.some((e) => sideOfE(e) === "short") ? { "side": by((e) => sideOfE(e)) } : {};
+    for (const [title, g] of Object.entries({ ...sides, "judge confidence": by((e) => confBucket(e.judgeConf)), "decision": by((e) => e.action), "source": by((e) => sourceOf(e)) }))
       for (const [k, list] of Object.entries(g)) if (list.length >= min) lines.push(line(`Shadow, ${title} ${k}`, sh(list)));
   }
   // by market type (breadth when the decision was made): real trades and shadow trades
-  for (const g of REGIMES) {
-    const real = summarize(T.filter((e) => e.regime === g)), sim = sh(SH.filter((e) => e.regime === g));
-    if (real.n >= min) lines.push(line(`On ${g}-breadth days (real)`, real));
-    if (sim.n >= min) lines.push(line(`On ${g}-breadth days (simulated)`, sim));
+  const anyShort = TS.length > 0 || SH.some((e) => sideOfE(e) === "short");
+  for (const [pre, keep] of anyShort ? [["longs ", (e) => sideOfE(e) === "long"], ["shorts ", (e) => sideOfE(e) === "short"]] : [["", () => true]]) {
+    for (const g of REGIMES) {
+      const real = summarize(T.filter((e) => e.regime === g && keep(e))), sim = sh(SH.filter((e) => e.regime === g && keep(e)));
+      if (real.n >= min) lines.push(line(`${pre ? pre[0].toUpperCase() + pre.slice(1) : ""}${pre ? "on" : "On"} ${g}-breadth days (real)`, real));
+      if (sim.n >= min) lines.push(line(`${pre ? pre[0].toUpperCase() + pre.slice(1) : ""}${pre ? "on" : "On"} ${g}-breadth days (simulated)`, sim));
+    }
   }
   // exits: the same trades replayed with "as planned" and "stop to entry at +1R" (real trades and shadow trades)
   const EX = [...T.filter((e) => e.exitSim).map((e) => e.exitSim), ...SH.filter((e) => Number.isFinite(e.shadow.rBE)).map((e) => ({ r: e.shadow.r, rBE: e.shadow.rBE }))];
@@ -139,56 +218,13 @@ export function buildLessons(j) {
     const reached = mfe.filter((e) => e.outcome.mfeR >= 1), gaveBack = reached.filter((e) => e.outcome.r < 0.5);
     lines.push(`Real trades reaching +1R: ${Math.round((reached.length / mfe.length) * 100)}%; of those, ${reached.length ? Math.round((gaveBack.length / reached.length) * 100) : 0}% ended below +0.5R`);
   }
-  const records = {}, weights = {}, ctxWeights = {}, votes = {}, calls = {};
-  // every answer graded, LONG and NONE: did the stock win (its shadow trade, a real result, or +0.5% by the close)?
-  const wonOf = (e) => e.outcome && Number.isFinite(e.outcome.r) ? e.outcome.r > 0 : e.shadow && Number.isFinite(e.shadow.r) ? e.shadow.r > 0 : Number.isFinite(e.follow?.retClose) ? e.follow.retClose > 0.5 : null;
-  for (const e of j.entries) {
-    const won = e.detail?.answers ? wonOf(e) : null;
-    if (won == null) continue;
-    for (const [a, x] of Object.entries(e.detail.answers)) {
-      if (!x || x.failed) continue;
-      const c = (calls[a] ||= { longN: 0, longRight: 0, noneN: 0, noneMissed: 0 }), said = x.vote ?? (x.action === "LONG" && x.confidence >= 6);
-      if (said) { c.longN++; if (won) c.longRight++; } else { c.noneN++; if (won) c.noneMissed++; }
-    }
-  }
-  for (const c of Object.values(calls)) {
-    c.longPct = c.longN ? Math.round((c.longRight / c.longN) * 100) : null;
-    c.noneMissedPct = c.noneN ? Math.round((c.noneMissed / c.noneN) * 100) : null;
-    // balanced accuracy: right when saying LONG, and right when saying NONE, equally weighted
-    c.acc = c.longN && c.noneN ? Math.round(((c.longRight / c.longN + (1 - c.noneMissed / c.noneN)) / 2) * 100) : null;
-  }
-  const w1 = (v) => Math.round(clamp(v, [0.5, 1.5]) * 10) / 10;
-  const agents = [...new Set([...j.entries.flatMap((e) => e.votes || []), ...j.entries.flatMap((e) => Object.keys(e.detail?.answers || {}))])];
-  // every LONG vote is graded against what the price did by the close, traded or not (many more samples than trades)
-  const graded = j.entries.filter((e) => !e.traded && (e.votes || []).length && Number.isFinite(e.follow?.retClose));
-  for (const a of agents) {
-    const mine = T.filter((e) => (e.votes || []).includes(a));
-    const g = graded.filter((e) => e.votes.includes(a));
-    if (g.length) {
-      const avgRet = r2(g.reduce((s, e) => s + e.follow.retClose, 0) / g.length);
-      votes[a] = { n: g.length, hit: Math.round((g.filter((e) => e.follow.retClose > 0.5).length / g.length) * 100), avgRet };
-    }
-    const parts = [];
-    if (mine.length >= min) {
-      const s = summarize(mine);
-      parts.push(`${s.n} of your LONG votes became trades: ${s.winRate}% wins, average ${s.avgR >= 0 ? "+" : ""}${s.avgR}R`);
-      weights[a] = w1(1 + s.avgR); // real trades are the strongest evidence
-      // the same agent can be good in one market and bad in another
-      for (const [dim, key] of [["market", (e) => e.market], ["time", (e) => e.band]]) {
-        const by = {};
-        for (const e of mine) { const k = key(e); if (k) (by[k] ||= []).push(e); }
-        for (const [k, list] of Object.entries(by)) if (list.length >= min) (ctxWeights[a] ||= {})[`${dim}:${k}`] = w1(1 + summarize(list).avgR);
-      }
-    } else if (calls[a] && calls[a].acc != null && calls[a].longN >= 5 && calls[a].noneN >= 5 && calls[a].longN + calls[a].noneN >= LEARN.minVotes) {
-      weights[a] = Math.round(clamp(1 + (calls[a].acc - 50) / 100, [0.75, 1.25]) * 100) / 100; // all its calls, LONG and NONE (at most +-0.25)
-    } else if (votes[a]?.n >= LEARN.minVotes) {
-      weights[a] = Math.round(clamp(1 + votes[a].avgRet * 0.25, [0.75, 1.25]) * 100) / 100; // votes alone: smaller effect (at most +-0.25)
-    }
-    const c = calls[a];
-    if (c && c.longN + c.noneN >= LEARN.minVotes && c.noneN >= 5) parts.push(`when you said NONE, the stock still won ${c.noneMissedPct}% of ${c.noneN} times${c.longN ? `; when you said LONG it won ${c.longPct}% of ${c.longN}` : ""}`);
-    if (votes[a]?.n >= LEARN.minVotes) parts.push(`of ${votes[a].n} LONG calls that were not traded, the price rose more than 0.5% by the close ${votes[a].hit}% of the time (average ${votes[a].avgRet >= 0 ? "+" : ""}${votes[a].avgRet}%)`);
-    if (parts.length) records[a] = parts.join("; ");
-  }
+  // agents, per side: long ideas and trades (old entries without a side are long) and short ones, each with its own samples
+  const L = agentSide(j.entries.filter((e) => sideOfE(e) === "long"), T.filter((e) => sideOfE(e) === "long"), "long");
+  const S = agentSide(j.entries.filter((e) => sideOfE(e) === "short"), T.filter((e) => sideOfE(e) === "short"), "short");
+  const records = L.records, ctxWeights = L.ctxWeights, votes = L.votes, calls = L.calls, graded = L.graded;
+  const weights = {}; // weights[agent] = { long, short } (only the sides with enough evidence)
+  for (const [a, v] of Object.entries(L.weights)) (weights[a] ||= {}).long = v;
+  for (const [a, v] of Object.entries(S.weights)) (weights[a] ||= {}).short = v;
   // which agents work well together: pairs that voted LONG on the same trade
   const pairs = {};
   for (const e of T) {
@@ -198,18 +234,21 @@ export function buildLessons(j) {
   const combos = Object.entries(pairs).filter(([, l]) => l.length >= min).map(([k, l]) => ({ agents: k, ...summarize(l) })).sort((a, b) => b.avgR - a.avgR);
   for (const c of combos.slice(0, 3)) lines.push(line(`Agents together ${c.agents}`, c));
   if (combos.length > 3) lines.push(line(`Weakest pair ${combos.at(-1).agents}`, combos.at(-1)));
-  for (const [a, cw] of Object.entries(ctxWeights)) for (const [k, v] of Object.entries(cw)) if (Math.abs(v - (weights[a] ?? 1)) >= 0.3) lines.push(`${a} in ${k.replace(":", " ")}: vote weight ${v} (overall ${weights[a]})`);
-  return { lines, records, weights, ctxWeights, combos, votes, calls, exits, shadows: SH.length, graded: graded.length, trades: T.length };
+  for (const [a, cw] of Object.entries(ctxWeights)) for (const [k, v] of Object.entries(cw)) if (Math.abs(v - (weights[a]?.long ?? 1)) >= 0.3) lines.push(`${a} in ${k.replace(":", " ")}: vote weight ${v} (overall ${weights[a]?.long})`);
+  return { lines, records, recordsShort: S.records, weights, ctxWeights, combos, votes, votesShort: S.votes, calls, callsShort: S.calls, exits, shadows: SH.length, graded: graded.length + S.graded.length, trades: T.length };
 }
 
 // The vote weight of one agent right now: its record in this market view and time of day if there is enough of it,
 // otherwise its overall record, otherwise 1.
-export function weightFor(L, agent, { market, band } = {}) {
+// Shorts have their own weight (weights[agent].short), without market/time context.
+export function weightFor(L, agent, { market, band, side = "long" } = {}) {
   if (!learningOn(L)) return 1; // before 30 real trades every agent's vote counts the same
+  const wa = L?.weights?.[agent], sideW = (k) => (Number.isFinite(wa) ? (k === "long" ? wa : undefined) : wa?.[k]); // old files: a number = long
+  if (side === "short") return sideW("short") ?? 1;
   const c = L?.ctxWeights?.[agent] || {};
   const ks = [c[`market:${market}`], c[`time:${band}`]].filter(Number.isFinite);
   if (ks.length) return Math.round(clamp(ks.reduce((s, x) => s + x, 0) / ks.length, [0.5, 1.5]) * 100) / 100;
-  return L?.weights?.[agent] ?? 1;
+  return sideW("long") ?? 1;
 }
 
 // ---------- self-tuning ----------
@@ -233,15 +272,16 @@ export function proposeChange(j, params, today) {
   const low = S(T.filter(fin("screen")).filter((e) => e.screen <= p.screenMin + 1)), high = S(T.filter(fin("screen")).filter((e) => e.screen > p.screenMin + 1));
   if (p.screenMin < LEARN.bounds.screenMin[1] && low.n >= min && high.n >= 10 && low.avgR < 0 && high.avgR > low.avgR + 0.2)
     return { param: "screenMin", from: p.screenMin, to: p.screenMin + 1, why: `low screen scores lose (${line("low", low)}), higher scores do better (${line("high", high)})` };
-  const missed = j.entries.filter((e) => !e.traded && e.judgeAction === "BUY" && e.judgeConf === p.minConfidence - 1 && Number.isFinite(e.follow?.retClose));
+  // blocked ideas one below the bar (a short idea counts when the price FELL: its move is taken in the trade's favour)
+  const missed = j.entries.filter((e) => !e.traded && judgeGo(e) && e.judgeConf === p.minConfidence - 1 && Number.isFinite(e.follow?.retClose));
   if (p.minConfidence > LEARN.bounds.minConfidence[0] && missed.length >= min) {
-    const avg = r2(missed.reduce((s, e) => s + e.follow.retClose, 0) / missed.length);
-    if (avg > 0.8) return { param: "minConfidence", from: p.minConfidence, to: p.minConfidence - 1, why: `${missed.length} BUY ideas at confidence ${p.minConfidence - 1} were blocked but rose ${avg}% on average by the close` };
+    const avg = r2(missed.reduce((s, e) => s + (sideOfE(e) === "short" ? -1 : 1) * e.follow.retClose, 0) / missed.length);
+    if (avg > 0.8) return { param: "minConfidence", from: p.minConfidence, to: p.minConfidence - 1, why: `${missed.length} ${missed.some((e) => sideOfE(e) === "short") ? "BUY/SHORT" : "BUY"} ideas at confidence ${p.minConfidence - 1} were blocked but moved ${avg}% their way on average by the close` };
   }
   // market type: the judge's BUYs at the current bar on one type of day (real results, else shadow results)
   for (const g of REGIMES) {
     const cur = p.minConfBy?.[g] ?? p.minConfidence;
-    const judged = onePerDay(j.entries.filter((e) => e.regime === g && e.judgeAction === "BUY" && Number.isFinite(e.judgeConf)))
+    const judged = onePerDay(j.entries.filter((e) => e.regime === g && judgeGo(e) && Number.isFinite(e.judgeConf)))
       .map((e) => ({ c: e.judgeConf, r: e.outcome && Number.isFinite(e.outcome.r) ? e.outcome.r : e.shadow && Number.isFinite(e.shadow.r) ? e.shadow.r : null })).filter((x) => x.r != null);
     const avg = (xs) => r2(xs.reduce((s, x) => s + x.r, 0) / xs.length);
     const at = judged.filter((x) => x.c === cur), above = judged.filter((x) => x.c > cur), below = judged.filter((x) => x.c === cur - 1);
@@ -279,13 +319,13 @@ export function runLearning(j, L, today, { allowChange = false } = {}) {
   const messages = [];
   let judged = false;
   const b = buildLessons(j);
-  Object.assign(L, { lessons: b.lines, records: b.records, weights: b.weights, ctxWeights: b.ctxWeights, combos: b.combos, votes: b.votes, calls: b.calls, exits: b.exits, shadows: b.shadows, graded: b.graded, trades: b.trades, updated: today });
+  Object.assign(L, { lessons: b.lines, records: b.records, recordsShort: b.recordsShort, weights: b.weights, ctxWeights: b.ctxWeights, combos: b.combos, votes: b.votes, votesShort: b.votesShort, calls: b.calls, callsShort: b.callsShort, exits: b.exits, shadows: b.shadows, graded: b.graded, trades: b.trades, updated: today });
   const T = closedTrades(j);
   // learning starts after LEARN.startAfterTrades REAL closed trades (shadow trades are not trades), and stays on
   if (!learningOn(L) && T.length >= LEARN.startAfterTrades) {
     L.startedAt = today; L.suggested = null;
     L.history.push({ date: today, type: "started", param: "learning", from: null, to: null, why: `${T.length} real closed trades` });
-    messages.push(`🧠 Learning started: ${T.length} real closed trades.\nFrom now on: vote weights, the judge's lessons and the agents' track records are used, and the weekly run may change one setting a week (2-week trial, undone automatically if results get worse, Undo in the app).\nNever changed by learning: your risk settings, the 20% cap, paper-only, stop-losses.`);
+    messages.push(`🧠 Learning started: ${T.length} real closed trades.\nFrom now on: vote weights, the judge's lessons and the agents' track records are used, and the weekly run may change one setting a week (2-week trial, undone automatically if results get worse, Undo in the app).\nNever changed by learning: your risk settings, the 30% position cap, paper-only, stop-losses.`);
   }
   const on = learningOn(L);
   // before the start: what the weekly run WOULD change, shown but not applied
@@ -362,6 +402,8 @@ export function bySource(j, since = "") {
 // The judge's prompt block: the lessons, short.
 export const lessonsForJudge = (L) => learningOn(L) ? (L.lessons || []).slice(0, 14).join("\n") : ""; // none before 30 real trades
 // The agents' own track records for their prompts: none before 30 real trades.
-export const recordsForAgents = (L) => learningOn(L) ? L?.records : undefined;
+export const recordsForAgents = (L, side = "long") => learningOn(L) ? (side === "short" ? L?.recordsShort : L?.records) : undefined;
+// "momentum 1.2/0.9s" style text of the weights, for reports
+export const weightsText = (W) => Object.entries(W || {}).map(([a, v]) => Number.isFinite(v) ? `${a} ${v}` : `${a} ${[v.long != null ? `${v.long}` : null, v.short != null ? `short ${v.short}` : null].filter(Boolean).join(" / ")}`).join(", ");
 // A suggested change, worded for people (reports and the app).
 export const describeChange = (c) => c ? `${fmt(c.param, c.from)} → ${fmt(c.param, c.to)} (${c.why})` : "";
