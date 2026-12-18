@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-18 13:01 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-18 13:31 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $10002.85 (+0.03% since the start) · cash $10002.85 · realized $2.85 · 
 This week: +0.12% · SPY +1.65%
 Max drawdown: -0.09% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 65 AI calls, AI limit hit 8x
+Today: +0% (limit -3%) · 0/8 trades · 74 AI calls, AI limit hit 8x
 
 ## Open positions (0)
 none
@@ -63,6 +63,16 @@ Lessons:
 - all time, judge: 3 graded, 1 would have won, 2 lost, average +0.3R
 
 ## Last 40 decisions (newest first)
+- 2026-12-18 CCL 🔥 BLOCKED · judge BUY 6 · screen 8 · midday
+  agents: momentum LONG 6, levels LONG 6, news NONE 6, strength LONG 7, breakout LONG 6, volume LONG 6
+  - momentum: המניה במגמת עלייה ברורה מעל ממוצעי 50 ו-200, פרצה את טווח הפתיחה עם נפח חריג וחוזק יחסי, ולכן יש המשך מגמה לונג.
+  - levels: המחיר פרץ מעל גבול הטווח הפותח 31.22 עם נפח חריג ודוחות שיא, והסטופ הצמוד מתחת ל-VWAP והרמה נותן יחס סיכוי/סיכון טוב, אך המהלך כבר מורחב.
+  - news: הרווחים הושקעו כבר במחיר: המניה עלתה 4.4% עם נפח גבוה ופרצה מעל טווח הפתיחה, ולכן אין יתרון נוסף בקטליזטור הזה.
+  - strength: המניה מנצחת בבירור את ה-SPY, במגמת עלייה, עם פריצת טווח פתיחה ונפח גבוה אחרי דוחות שיא.
+  - breakout: המחיר פרץ מעל גבול הטווח העליון אחרי 50 נרות, עם נפח גבוה, מעל VWAP ומגמה עולה, לכן קיימת כניסה ללונג עם סטוп צמוד מתחת ל-orHigh.
+  - volume: נפח חריג גבוה (3.78x) עם תנועה חזקה באותו כיוון אחרי דוחות שיא, פריצה מעל טווח הפתיחה ומעל VWAP, ולכן יש יתרון ללונג, אם כי המחיר כבר התרחק מהפתיחה.
+  judge: דוחות שיא עם נפח חריג, מגמה עולה מעל הממוצעים, פריצת טווח פתיחה מעל VWAP וחוזק יחסי מול שוק תומך מצדיקים לונג. הסטופ ממוקם ATR אחד מתחת לכניסה ומתחת ל-VWAP, כדי לא להיפגע מחזרה רגילה, אך הביטחון מתון כי המחיר כבר מורחב.
+  gate: CCL: blocked, confidence 6
 - 2026-12-18 KMX 🌐 BELOW_TREND · screen 7 · midday
 - 2026-12-18 DRI 🌐 PASS · screen 7 · midday
   agents: momentum LONG 6, levels NONE 3, news NONE 3, strength NONE 8, breakout NONE 9, volume NONE 3
@@ -354,15 +364,6 @@ Lessons:
   gate: BE: PASS
 - 2026-12-17 CLS 🌐 BELOW_TREND · screen 9 · open · price by close -0.8% · shadow (simulated): flat -0.16R
 - 2026-12-17 KMX 🔥 BELOW_TREND · screen 10 · open · price by close +8.58% · shadow (simulated): target +2.01R
-- 2026-12-16 CAT PASS · screen 5 · late · price by close +0.19% · shadow (simulated): flat +0.07R
-  agents: momentum NONE 8, levels NONE 3, news NONE 3, strength NONE 9, breakout NONE 9, volume NONE 7
-  - momentum: המניה בתוך מגמת ירידה ברורה מתחת לממוצעים 50 ו-200, הגאפ נחלש מאז הפתיחה, ולכן אין המשך מגמה עולה ללונג.
-  - levels: אין פריצה ברורה ואין ריטסט שהחזיק – המחיר בתוך טווח הפתיחה, מתחת לפתיחה ולממוצעים, ולכן עדיף לא לסחור.
-  - news: השדרוג של Barclays כבר מתומחר בגאפ של 3.5%, המחיר דועך בתוך טווח הפתיחה וחלש מהשוק, ולכן אין קטליזטור שלא מומש.
-  - strength: המניה חלשה מ-SPY היום (‎-1.73%) ונמצאת במגמת ירידה חזקה מתחת ל-SMA200, ולכן אין עסקת LONG.
-  - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעליו, ולכן אין סיגנל כניסה ללונג.
-  - volume: נפח חריג גבוה אבל המחיר דועך מתחת לפתיחה אחרי הגאפ ונשאר בתוך טווח הפתיחה, זו אזהרה ולא סיגנל לקנייה.
-  gate: CAT: PASS
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -370,7 +371,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (15 runs)
+## Today's reports (16 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -702,4 +703,27 @@ Market (view from 30 min ago): SUPPORTS_LONG. Breadth is very strong (91% of S&P
 קטליזטור דוחות שיא עם נפח פי 3.9, מגמה עולה מעל SMA50 ו-SMA200, פריצת טווח הפתיחה מעל VWAP, וכוח יחסי מול SPY בשוק תומך הם ארבע ראיות נפרדות; הסיכון לרדיפה אחרי המחיר אמיתי, ולכן הסטופ ב-30.4 כאחד ATR מתחת לכניסה ומתחת ל-VWAP, והיעד ב-33.18 נותן יחס סיכוי-סיכון של כ-2:1.
 
 Data: snapshot of 509 stocks OK + 69 market-wide movers · Yahoo requests this scan: 10 · newest price 13:01 NY
+```
+
+### 13:31 NY · scan (scan-13:30)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 13:31 NY 2026-12-18 (simulated, sp500)
+🔥 Hot movers: BB🌐 (volume x5.12, +9.89% from open, gap -2.48%), CCL (volume x2.79, +4.4% from open, gap 2.59%), LEGN🌐 (volume x2.85, +12.62% from open, gap -0.44%)
+
+Screen (midday: needs 7+): BB🔥🌐 8, CCL🔥 8, KMX🌐 7, DRI🌐 6, AAPL 5, BSY🌐 5, LEGN🔥🌐 5, AMZN 4, AMD 4, WTTR🌐 4, MSFT 3, XOM 3, TSLA 3, NVDA 2, JPM 2, CBSH🌐 2
+
+BB🔥🌐: below trend (price 12.55, EMA20 12.82, VWAP 13.03)
+
+CCL🔥: above trend (price 31.43, EMA20 31.38, VWAP 31.02)
+
+KMX🌐: below trend (price 60.2, EMA20 60.41, VWAP 60.5)
+
+Market: SUPPORTS_LONG. Breadth is very strong (86% of S&P 500 stocks up, median +1.23%, only 2% down more than 2%), and SPY/QQQ are up 1.3–1.7% on elevated volume, holding above VWAP and EMA20 with opening-range breaks to the upside, though both remain slightly below their 200-day SMAs and a hawkish Fed headline tempers conviction.
+Breadth: 86% of S&P stocks up today, 85% up since the open, median +1.23%
+
+🔥 CCL: blocked, confidence 6
+דוחות שיא עם נפח חריג, מגמה עולה מעל הממוצעים, פריצת טווח פתיחה מעל VWAP וחוזק יחסי מול שוק תומך מצדיקים לונג. הסטופ ממוקם ATR אחד מתחת לכניסה ומתחת ל-VWAP, כדי לא להיפגע מחזרה רגילה, אך הביטחון מתון כי המחיר כבר מורחב.
+
+Data: snapshot of 509 stocks OK + 69 market-wide movers · Yahoo requests this scan: 18 · newest price 13:31 NY
 ```
