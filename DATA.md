@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-18 10:01 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-18 10:10 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -10,7 +10,7 @@ Value $10002.85 (+0.03% since the start) · cash $10002.85 · realized $2.85 · 
 This week: +0.12% · SPY +1.65%
 Max drawdown: -0.09% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -3%) · 0/8 trades · 4 AI calls, AI limit hit 4x
+Today: +0% (limit -3%) · 0/8 trades · 5 AI calls, AI limit hit 5x
 
 ## Open positions (0)
 none
@@ -53,6 +53,7 @@ Lessons:
 - JPM · below trend by 0.04% · plan 302.49/297.21/313.05 (standard) · open
 - CBSH 🌐 · screen score 4 (needs 5) · plan 45.46/44.49/47.4 (standard) · open
 - WTTR 🌐 · screen score 4 (needs 5) · plan 15.58/14.97/16.81 (standard) · open
+- BSY 🌐 · screen score 4 (needs 5) · plan 38.48/37.53/40.39 (standard) · open
 - all time, screen: 95 graded, 45 would have won, 49 lost, average -0.06R
 - all time, trend: 22 graded, 5 would have won, 17 lost, average -0.2R
 - all time, agents: 16 graded, 6 would have won, 10 lost, average -0.12R
@@ -376,7 +377,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (4 runs)
+## Today's reports (5 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -457,4 +458,23 @@ NTSK🔥🌐: above trend (price 39.06, EMA20 37.76, VWAP 38.71)
 🎯 Near misses: CBSH🌐 (screen score 4 (needs 5)), WTTR🌐 (screen score 4 (needs 5))
 
 Data: snapshot of 509 stocks OK + 75 market-wide movers · Yahoo requests this scan: 16 · newest price 10:01 NY
+```
+
+### 10:10 NY · scan (scan-10:10)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 10:10 NY 2026-12-18 (simulated, sp500)
+⚠️ AI limit reached, scan skipped (no new orders).
+
+🔥 Hot movers: NTSK🌐 (volume x3.04, +5.35% from open, gap 3.26%), BB🌐 (volume x15.18, +17.47% from open, gap -2.48%), CCL (volume x7.39, +3.19% from open, gap 2.59%)
+
+Screen: KMX🌐 8, NTSK🔥🌐 8, BB🔥🌐 8, CCL🔥 8, MSFT 7, AMD 7, DRI🌐 7, AAPL 6, JPM 6, AMZN 6, XOM 6, TSLA 6, NVDA 5, BSY🌐 4, WTTR🌐 4, CBSH🌐 3
+
+KMX🌐: above trend (price 60.89, EMA20 58.84, VWAP 59.74)
+
+NTSK🔥🌐: above trend (price 39.21, EMA20 37.95, VWAP 38.78)
+
+🎯 Near misses: BSY🌐 (screen score 4 (needs 5))
+
+Data: snapshot of 509 stocks OK + 71 market-wide movers · Yahoo requests this scan: 16 · newest price 10:10 NY
 ```

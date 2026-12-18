@@ -2556,6 +2556,19 @@
         "target": 16.81,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-18",
+        "ts": 1797606640,
+        "symbol": "BSY",
+        "src": "global",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 38.48,
+        "stop": 37.53,
+        "target": 40.39,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {

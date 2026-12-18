@@ -4,10 +4,11 @@
     "premarket",
     "scan-09:40",
     "scan-09:50",
-    "scan-10:00"
+    "scan-10:00",
+    "scan-10:10"
   ],
-  "aiCalls": 4,
-  "aiLimitHits": 4,
+  "aiCalls": 5,
+  "aiLimitHits": 5,
   "market": null,
   "memory": {},
   "dayStartEquity": 10002.85,
@@ -16,7 +17,7 @@
     "ai-limit": 1797602464
   },
   "mark": {
-    "ts": 1797606067,
+    "ts": 1797606647,
     "equity": 10002.85,
     "dayPct": 0
   }
