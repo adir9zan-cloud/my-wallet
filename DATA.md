@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-18 14:01 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-18 14:31 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 0.75% · daily loss limit 3% · max 8 trades a day
@@ -58,12 +58,14 @@ Lessons:
 - CCL 🔥 · judge confidence 6 (needs 7) · plan 31.25/30.27/33.2 (judge) · open
 - AMD · screen score 4 (needs 5) · plan 502.93/478.95/550.9 (standard) · open
 - KMX 🌐 · screen score 6 (needs 7) · plan 60.41/58.61/64.01 (standard) · open
+- BB 🔥 · below trend by 0.23% · plan 12.89/12.43/13.82 (standard) · open
 - all time, screen: 95 graded, 45 would have won, 49 lost, average -0.06R
 - all time, trend: 22 graded, 5 would have won, 17 lost, average -0.2R
 - all time, agents: 16 graded, 6 would have won, 10 lost, average -0.12R
 - all time, judge: 3 graded, 1 would have won, 2 lost, average +0.3R
 
 ## Last 40 decisions (newest first)
+- 2026-12-18 CCL 🔥 BELOW_TREND · screen 8 · late
 - 2026-12-18 CCL 🔥 BLOCKED · judge BUY 6 · screen 8 · midday
   agents: momentum LONG 6, levels LONG 6, news NONE 6, strength LONG 7, breakout LONG 6, volume LONG 6
   - momentum: המניה במגמת עלייה ברורה מעל ממוצעי 50 ו-200, פרצה את טווח הפתיחה עם נפח חריג וחוזק יחסי, ולכן יש המשך מגמה לונג.
@@ -364,7 +366,6 @@ Lessons:
   - volume: אין נפח חריג (relVol 1.03), לכן התנועה במחיר אינה נתמכת ואין סיבה להיכנס לעסקה.
   gate: BE: PASS
 - 2026-12-17 CLS 🌐 BELOW_TREND · screen 9 · open · price by close -0.8% · shadow (simulated): flat -0.16R
-- 2026-12-17 KMX 🔥 BELOW_TREND · screen 10 · open · price by close +8.58% · shadow (simulated): target +2.01R
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -372,7 +373,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (17 runs)
+## Today's reports (18 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -749,4 +750,27 @@ Market (view from 30 min ago): SUPPORTS_LONG. Breadth is very strong (86% of S&P
 🎯 Near misses: KMX🌐 (screen score 6 (needs 7))
 
 Data: snapshot of 509 stocks OK + 70 market-wide movers · Yahoo requests this scan: 9 · newest price 14:01 NY
+```
+
+### 14:31 NY · scan (scan-14:30)
+```
+🟢 AUTO ON · risk 0.75% · daily limit 3% · trades 0/8
+Scan 14:31 NY 2026-12-18 (simulated, sp500)
+🔥 Hot movers: BB🌐 (volume x4.71, +12.89% from open, gap -2.48%), LEGN🌐 (volume x3.01, +9.95% from open, gap -0.44%), CCL (volume x2.41, +4.12% from open, gap 2.59%)
+
+Screen: BB🔥🌐 8, CCL🔥 8, DRI🌐 7, KMX🌐 6, AAPL 5, BSY🌐 5, LEGN🔥🌐 5, AMD 4, WTTR🌐 4, MSFT 3, AMZN 3, XOM 3, TSLA 3, NVDA 2, JPM 2, CBSH🌐 2
+
+BB🔥🌐: below trend (price 12.89, EMA20 12.74, VWAP 12.92)
+
+CCL🔥: below trend (price 31.34, EMA20 31.39, VWAP 31.24)
+
+DRI🌐: below trend (price 244.85, EMA20 245.5, VWAP 244.57)
+
+KMX🌐: below trend (price 60.44, EMA20 60.43, VWAP 60.61)
+
+No stock above trend (EMA20 and VWAP). No agents were called.
+
+🎯 Near misses: BB🔥🌐 (below trend by 0.23%)
+
+Data: snapshot of 509 stocks OK + 72 market-wide movers · Yahoo requests this scan: 11 · newest price 14:31 NY
 ```

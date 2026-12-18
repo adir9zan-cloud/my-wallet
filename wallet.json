@@ -2621,6 +2621,19 @@
         "target": 64.01,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-18",
+        "ts": 1797622275,
+        "symbol": "BB",
+        "src": "hot",
+        "stage": "trend",
+        "check": "below trend by 0.23%",
+        "entry": 12.89,
+        "stop": 12.43,
+        "target": 13.82,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {
