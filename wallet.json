@@ -2530,6 +2530,32 @@
         "target": 313.05,
         "plan": "standard",
         "status": "open"
+      },
+      {
+        "date": "2026-12-18",
+        "ts": 1797606063,
+        "symbol": "CBSH",
+        "src": "global",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 45.46,
+        "stop": 44.49,
+        "target": 47.4,
+        "plan": "standard",
+        "status": "open"
+      },
+      {
+        "date": "2026-12-18",
+        "ts": 1797606005,
+        "symbol": "WTTR",
+        "src": "global",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 15.58,
+        "stop": 14.97,
+        "target": 16.81,
+        "plan": "standard",
+        "status": "open"
       }
     ],
     "totals": {
