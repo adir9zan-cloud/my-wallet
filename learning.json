@@ -8,11 +8,21 @@
     "minConfBy": {}
   },
   "weights": {
-    "momentum": 1.03,
-    "strength": 1.04,
-    "breakout": 0.99,
-    "volume": 1,
-    "levels": 0.94
+    "momentum": {
+      "long": 1.03
+    },
+    "strength": {
+      "long": 1.04
+    },
+    "breakout": {
+      "long": 0.99
+    },
+    "volume": {
+      "long": 1
+    },
+    "levels": {
+      "long": 0.94
+    }
   },
   "ctxWeights": {},
   "combos": [],
@@ -101,9 +111,9 @@
   },
   "records": {
     "momentum": "when you said NONE, the stock still won 35% of 123 times; when you said LONG it won 42% of 31",
-    "strength": "when you said NONE, the stock still won 33% of 105 times; when you said LONG it won 42% of 48; of 46 LONG calls that were not traded, the price rose more than 0.5% by the close 28% of the time (average -0.39%)",
-    "breakout": "when you said NONE, the stock still won 37% of 109 times; when you said LONG it won 36% of 45; of 44 LONG calls that were not traded, the price rose more than 0.5% by the close 25% of the time (average -0.36%)",
-    "volume": "when you said NONE, the stock still won 37% of 90 times; when you said LONG it won 37% of 63; of 61 LONG calls that were not traded, the price rose more than 0.5% by the close 25% of the time (average -0.52%)",
+    "strength": "when you said NONE, the stock still won 33% of 105 times; when you said LONG it won 42% of 48; of 46 LONG calls that were not traded, the price rose more than 0.5% by the close 28% of the time (average -0.39% in the trade's favour)",
+    "breakout": "when you said NONE, the stock still won 37% of 109 times; when you said LONG it won 36% of 45; of 44 LONG calls that were not traded, the price rose more than 0.5% by the close 25% of the time (average -0.36% in the trade's favour)",
+    "volume": "when you said NONE, the stock still won 37% of 90 times; when you said LONG it won 37% of 63; of 61 LONG calls that were not traded, the price rose more than 0.5% by the close 25% of the time (average -0.52% in the trade's favour)",
     "levels": "when you said NONE, the stock still won 37% of 146 times; when you said LONG it won 25% of 8",
     "news": "when you said NONE, the stock still won 36% of 154 times"
   },
@@ -122,7 +132,7 @@
   "trial": null,
   "history": [],
   "lastChange": null,
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "trades": 2,
   "graded": 76,
   "shadows": 95,
@@ -133,6 +143,9 @@
   },
   "startedAt": null,
   "suggested": null,
+  "recordsShort": {},
+  "votesShort": {},
+  "callsShort": {},
   "whatIf": {
     "date": "2026-12-18",
     "days": 30,
