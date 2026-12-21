@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-21 09:50 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-21 10:01 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 1.5% · daily loss limit 5% · max 8 trades a day · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position cap 30%
@@ -56,6 +56,7 @@ Lessons:
 - all time, judge: 4 graded, 2 would have won, 2 lost, average +0.28R
 
 ## Last 40 decisions (newest first)
+- 2026-12-21 ORCL NO_TREND · screen 9 · open
 - 2026-12-21 BE PASS · screen 10 · open
   agents: momentum NONE 3, levels SHORT 5, news NONE 2, strength SHORT 6, breakout NONE 0, volume NONE 8
   - momentum: המחיר עדיין מעל ממוצע 50 עם נפח נמוך ותנועה קרובה לתמיכה, ולכן אין המשך מגמת ירידה ברורה ועדיף לא לפתוח שורט.
@@ -333,16 +334,6 @@ Lessons:
   - volume: נפח חריג של 3.63 יחד עם עלייה של 3.17% מהפתיחה ומעל VWAP תומכים בעסקה, אך המניה עדיין בתוך טווח הפתיחה ומתחת לממוצעים הארוכים ולכן הביטחון בינוני.
   gate: ONTO: PASS
 - 2026-12-17 LEN BELOW_TREND · screen 8 · open · price by close -0.88% · shadow (simulated): flat -0.28R
-- 2026-12-17 TEM 🔥 PASS · judge PASS 4 · screen 9 · open · price by close +0.98% · shadow (simulated): flat +0.22R
-  agents: momentum NONE 3, levels NONE 6, news NONE 2, strength LONG 6, breakout LONG 6, volume LONG 6
-  - momentum: המחיר עדיין מתחת לממוצע 50 יום ומרוחק מהשיא, ולכן זה ריבאונד בתוך מגמה חלשה ולא המשך מגמה עולה ברור.
-  - levels: הפריצה מעל טווח הפתיחה כבר התרחשה, ו-sma50 ב-66.42 קרוב מדי מעל המחיר, כך שיחס סיכון-סיכוי נמוך מ-1 ואין כניסה נקייה.
-  - news: אין קטליזטור חשוב שהמחיר לא הגיב אליו כבר: הכותרות הן הורדת יעד שלילית וחומר שיווקי, והמחיר כבר זינק בפער של 8%.
-  - strength: המניה מנצחת בבירור את SPY היום, נמצאת מעל SMA200 ופרצה מעל טווח הפתיחה עם נפח גבוה, ולכן יש יתרון ללונג, אם כי SMA50 קרוב מעל המחיר.
-  - breakout: המחיר פרץ מעל גבוה טווח הפתיחה אחרי 11 נרות, עם נפח חזק וכוח יחסי, והסטופ הדוק מתחת לפריצה.
-  - volume: נפח חריג פי 3 יחד עם תנועה באותו כיוון ופריצה מעל טווח הפתיחה תומכים בעסקת לונג, אך ההתנגדות ב-SMA50 סביב 66.42 מגבילה את הביטחון.
-  judge: שלוש ההצבעות נשענות על אותן ראיות (פריצת טווח הפתיחה מעל VWAP, נפח יחסי, כוח יחסי מול SPY ומיקום מעל SMA200). אך המניה כבר עלתה כ-11.5% מהסגירה הקודמת, כ-1.7 ATR, בלי קטליזטור ברור ואחרי הורדת יעד של BofA ל-63, וה-SMA50 ב-66.42 קרוב מדי מעל, כך שיחס הסיכוי לסיכון עד ההתנגדות (כ-1.35 רווח מול כ-1.77 סיכון) אינו מצדיק רדיפה אחרי המחיר.
-  gate: TEM: PASS
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -350,7 +341,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (3 runs)
+## Today's reports (4 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -433,4 +424,31 @@ Market (view from 9 min ago): NEUTRAL. SPY and QQQ sit slightly below their 200-
 🎯 Near misses: BE (agents for it 1 (needs 2))
 
 Data: snapshot of 509 stocks OK + 74 market-wide movers · Yahoo requests this scan: 17 · newest price 09:50 NY
+```
+
+### 10:01 NY · scan (scan-10:00)
+```
+🟢 AUTO ON · risk 1.5% · daily limit 5% · trades 0/8
+Scan 10:01 NY 2026-12-21 (simulated, sp500)
+🔥 Hot movers: TEM🌐 (volume x3.63, +4.19% from open, gap 3.26%), HSAI🌐 (volume x4.74, +1.64% from open, gap 6.51%), SNDK (volume x3.28, -3.71% from open, gap -0.54%)
+
+Screen: BE 10, ASTS🌐 10, ORCL 9, NOW 9, TWST🌐 8, TEM🔥🌐 8, GOOGL 7, GOOG 7, OKLO🌐 7, HSAI🔥🌐 7, SNDK🔥 7, VST 6, OKTA 6, XPEV🌐 6, CEG 5, AMZN 5, CNP 2, BSY🌐 2
+
+🔻 BE: below trend, short candidate (price 208.65, EMA20 210.4, VWAP 212)
+
+ASTS🌐: no clear trend (price 33.9, EMA20 31, VWAP 34.1)
+
+ORCL: no clear trend (price 122.36, EMA20 121.52, VWAP 123.09)
+
+🔻 NOW: below trend, short candidate (price 78.86, EMA20 79.11, VWAP 79.91)
+
+Market (view from 20 min ago): NEUTRAL. SPY and QQQ sit slightly below their 200-day averages (-0.67% and -1.46%) with SPY under its 50-day and volume light (relVol 0.83 and 0.76), but breadth is healthy (59% of stocks up today, 68% up since open, median +0.2%) and prices are near EMA20, so neither longs nor shorts get a clear edge.
+
+🔻 BE: PASS (verdict from the last 30 min)
+1 of 6 agents for it
+
+🔻 NOW: blocked, confidence 5 (verdict from the last 30 min)
+המגמה יורדת בבירור מתחת לממוצעי 50 ו-200, הגאפ למעלה נכשל והמניה מתחת ל-VWAP וחלשה מול SPY, אבל הקרבה לשפל 52 שבועות, התמיכה ב-78.21 והווליום הרגיל מגבילים את הביטחון, ולכן היעד שמרני ב-75 לפני השפל.
+
+Data: snapshot of 509 stocks OK + 73 market-wide movers · Yahoo requests this scan: 12 · newest price 10:01 NY
 ```
