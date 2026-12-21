@@ -6,9 +6,10 @@
     "scan-09:50",
     "scan-10:00",
     "scan-10:10",
-    "scan-10:20"
+    "scan-10:20",
+    "scan-10:30"
   ],
-  "aiCalls": 35,
+  "aiCalls": 41,
   "aiLimitHits": 0,
   "market": {
     "stance": "NEUTRAL",
@@ -372,12 +373,98 @@
           "judge": null
         }
       }
+    },
+    "ASTS": {
+      "ts": 1797867070,
+      "price": 34.48,
+      "decision": {
+        "action": "PASS",
+        "reason": "1 of 6 agents for it",
+        "side": "long",
+        "agents": [
+          "volume"
+        ],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "המניה נמצאת הרחק מתחת לממוצע 200 יום במגמת ירידה ארוכה, והעלייה היא גאפ של חדשות בלי פריצה, ולכן אין המשכיות מגמה ללונג.",
+              "evidence": [
+                "Price 34.48 is below the 200-day SMA 65.68 (-47.5%), a long-term downtrend",
+                "Price is only just above the 50-day SMA 33.31 and the stock is down 52% this year",
+                "The move is a news gap (+15.52%) on a partnership headline, not trend continuation"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "המחיר עדיין בתוך טווח הפתיחה, בלי פריצה ברורה ובלי ריטסט נקי של רמה, ולכן אין סטאפ ברור.",
+              "evidence": [
+                "Price 34.48 is inside the opening range (orHigh 35.4, orLow 32.43), with no breakout",
+                "Price is only just above sma50 33.31 and vwap 34.26, with no clean level retest",
+                "Gap of 15.52% on relVol 7.44 is news-driven and extended, and the stock is 47.5% below sma200"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 7,
+              "why": "הקטליסט כבר מתומחר: המניה קפצה כ-15% בגאפ ועלתה עוד 6%, והמחיר בתוך טווח הפתיחה ללא פריצה, לכן אין יתרון לכניסה כעת.",
+              "evidence": [
+                "The catalyst (joint venture of the big three carriers picking ASTS) is real, but the price already g",
+                "Headlines say the stock soared 21%, so the move is already priced in",
+                "relVol 7.44 and price 34.48 is near VWAP 34.26 and inside the opening range (orHigh 35.4), so there "
+              ]
+            },
+            "strength": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "המניה חזקה מאוד מול SPY, אבל היא נמצאת 47.5% מתחת ל-SMA200 ולכן אין מגמת עלייה, וההזנקה מונעת חדשות ולא טרנד.",
+              "evidence": [
+                "vsSpyPct 6.27 clearly beats SPY today, movePct 6.14",
+                "aboveSma200Pct -47.5: price far below SMA200 (65.68), so no long-term uptrend",
+                "Price 34.48 only slightly above SMA50 33.31, and opening range break is 'inside'"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 8,
+              "why": "המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל orHigh, ולכן אין כניסה ל-LONG.",
+              "evidence": [
+                "orBreak is \"inside\", so there is no breakout above orHigh 35.4",
+                "price 34.48 is below orHigh 35.4 and above orLow 32.43",
+                "barsSinceOpen 14 meets the minimum, but the breakout condition is not met"
+              ]
+            },
+            "volume": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 6,
+              "why": "נפח חריג פי 7.44 עם גאפ ותנועה חיובית באותו כיוון וקטליסט ברור, והמחיר מעל VWAP, ולכן יש תמיכה בעסקת לונג.",
+              "evidence": [
+                "relVol 7.44 with a catalyst (carrier JV partnership)",
+                "Gap +15.52% and move since open +6.14%, same direction",
+                "Price 34.48 above VWAP 34.26 and EMA20 32.69"
+              ]
+            }
+          },
+          "support": 1,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
     }
   },
   "dayStartEquity": 10002.85,
   "halted": false,
   "mark": {
-    "ts": 1797866456,
+    "ts": 1797867071,
     "equity": 10002.85,
     "dayPct": 0
   }

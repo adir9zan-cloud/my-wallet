@@ -323,22 +323,6 @@
     "items": [
       {
         "date": "2026-12-04",
-        "ts": 1796395221,
-        "symbol": "CGAU",
-        "src": "global",
-        "stage": "screen",
-        "check": "screen score 4 (needs 5)",
-        "entry": 20.29,
-        "stop": 19.61,
-        "target": 21.65,
-        "plan": "standard",
-        "status": "done",
-        "result": "flat",
-        "r": 0.38,
-        "at": 1796417422
-      },
-      {
-        "date": "2026-12-04",
         "ts": 1796396463,
         "symbol": "CGON",
         "src": "global",
@@ -2710,6 +2694,20 @@
         "plan": "standard",
         "status": "open",
         "side": "short"
+      },
+      {
+        "date": "2026-12-21",
+        "ts": 1797867070,
+        "symbol": "ASTS",
+        "src": "global",
+        "stage": "agents",
+        "check": "agents for it 1 (needs 2)",
+        "entry": 34.48,
+        "stop": 32.43,
+        "target": 38.86,
+        "plan": "agent",
+        "status": "open",
+        "side": "long"
       }
     ],
     "totals": {
