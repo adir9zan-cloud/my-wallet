@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-19 08:13 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-21 09:01 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 1.5% · daily loss limit 5% · max 8 trades a day · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position cap 30%
@@ -10,7 +10,7 @@ Value $10002.85 (+0.03% since the start) · cash $10002.85 · realized $2.85 · 
 This week: +0.12% · SPY +2.93%
 Max drawdown: -0.09% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: 0/8 trades · 2 AI calls
+Today: 0/8 trades · 1 AI calls
 
 ## Open positions (0)
 none
@@ -371,162 +371,33 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (2 runs)
+## Today's reports (1 runs)
 
-### 02:11 NY · weekly
+### 09:01 NY · premarket (premarket)
 ```
 🟢 AUTO ON · risk 1.5% · daily limit 5% · trades 0/8
-Weekly review 2026-12-19
-Trades this week: 1, net 11.95$, fees 5$
-
-📈 Since the start: +0.03% (+2.85$) · SPY -1.7% · 12 trading days (1 up, 1 down)
-This week: +0.12% · SPY +2.93%
-Max drawdown: -0.09% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
-Streak: 1 wins in a row · longest: 1 wins, 1 losses
-
-📏 In R (1R = the money risked on a trade; price move only, before fees; compares fairly across risk settings):
-This week: +0.27R (average +0.27R per trade) · 11.95$
-Since the start: +0.19R (average +0.1R per trade) · 2.85$
-
-🔁 What-if, last 30 days (real + simulated trades; information only, no setting changes):
-- Now: 2 trades, 50% wins, average +0.1R, total +0.19R (+14.25$)
-- Judge needs 6: 6 trades, 50% wins, average +0.18R, total +1.06R (+79.5$)
-- Judge needs 8: 2 trades, 50% wins, average +0.1R, total +0.19R (+14.25$)
-- Judge needs 9: 0 trades
-- Stop to entry at +1R: 2 trades, 50% wins, average +0.11R, total +0.22R (+16.5$)
-- Target 1.5R: 1 trades, 100% wins, average +0.28R, total +0.28R (+21$) · 1 without data
-- Target 3R: 1 trades, 100% wins, average +0.28R, total +0.28R (+21$) · 1 without data
-- No ⚡ against-market trades: 0 trades
-
-Only 2 closed trades so far. Fewer than 30 is not a conclusion.
+Morning 2026-12-21 (sp500 (503 loaded, 7 chosen by the agent))
+Today: VST, GOOGL, ORCL, CEG, OKTA, NOW, BE, GOOG, CNP, AMZN, BSY, ASTS, XPEV, TWST, OKLO
 
 
 
-סיכום שבועי: עסקה אחת בלבד, לונג על NET, שהניבה רווח נקי של 11.95 ב-0.27R. זה מה שעבד: כניסה עם מגמה, פריצה ונפח, והחזקה של 270 דקות עד הסגירה.
+השוק צפוי להיפתח בעלייה על רקע ראלי סוף שנה ומומנטום AI. הדגש על חשמל וגרעין (VST עם הסכם אמזון, CEG), גוגל ואורקל בפער עליות, ותוכנה וסייבר חזקות. מצד ההימור על ירידה: QCOM ו-AMAT בפער שלילי ו-ADBE בחולשה מבנית. נפח טרום-מסחר לא זמין, ולכן כדאי לאשר כיוון לפי המגמה התוך-יומית לפני כניסה.
 
-מה לא עבד: בסך הכול (בכל הזמן) יש רק שתי עסקאות, ושיעור ההצלחה 50%. העסקה ב-S הפסידה 9.1, אך ההפסד ב-R היה קטן (‎-0.08). העמלות הן 5 השבוע ו-10 בסך הכול, והן גדולות ביחס לרווח הכולל של 2.85. הרווח השבועי כמעט כולו נאכל בעמלה.
+VST: LONG: פער עליות של 5.7% בעקבות הסכם גרעיני עם אמזון ו-X-Energy, העלאת יעד מחיר ב-BofA
+GOOGL: LONG: פער עליות של 3.9% עם רוח גבית מגוש הטכנולוגיה, ענן ו-AI, ראלי סוף שנה
+ORCL: LONG: פער עליות של 3.4% עם חדשות על ענן ו-AI, זרימת חדשות פעילה ותנודתיות גבוהה
+CEG: LONG: פער עליות של 2% במומנטום גרעיני, העלאת יעד מחיר ב-BofA ל-371
+OKTA: LONG: פער עליות של 2.4% במומנטום סייבר חזק, אך מכירת מניות של סמנכ"ל הכספים מהווה סיכון
+NOW: LONG: פער עליות של 2.5% עם תמיכת אנליסטים בתוכנה ותנאי AI חיוביים
+BE: LONG: קשור לביקוש לחשמל למרכזי נתונים ולצנרת של אורקל, פער עליות של 1.2%
+GOOG: filled by code ranking
+CNP: filled by code ranking
+AMZN: filled by code ranking
 
-הסוכנים: momentum, strength ו-volume השתתפו בשתי העסקאות ויצאו ב-2.85+ נטו, ולכן עזרו. breakout השתתף רק בעסקת S המפסידה (‎-9.1), ולכן פגע. אבל מדובר בעסקה אחת, ולכן אין כאן מספיק נתונים למסקנה.
-
-שינוי אחד לנסות: להגדיל את גודל הפוזיציה או לדרוש יעד רווח גדול יותר, כדי שהעמלה הקבועה של 2.5 לצד תהיה קטנה ביחס לרווח הצפוי. כמו כן, כדאי לדרוש אישור נוסף מ-breakout לפני כניסה.
-
-Biweekly review, suggested, not applied (2 of 30 trades):
-momentum: אין מספיק עסקאות (2), בלי שיפוט
-levels: אין מספיק עסקאות (0), בלי שיפוט
-news: אין מספיק עסקאות (0), בלי שיפוט
-strength: אין מספיק עסקאות (2), בלי שיפוט
-breakout: אין מספיק עסקאות (1), בלי שיפוט
-volume: אין מספיק עסקאות (2), בלי שיפוט
-Would change nothing.
-By source, last 2 weeks (🌐 is outside these review rules):
-morning list: no trades
-🌐 market-wide: no trades
-🔥 hot movers: 1 trade, 100% wins, average +0.27R
-⚡ against the market (any source): 1 trade, 100% wins, average +0.27R
-
-Results by source, this week:
-morning list: no trades
-🌐 market-wide: no trades
-🔥 hot movers: 1 trade, 100% wins, average +0.27R
-⚡ against the market (any source): 1 trade, 100% wins, average +0.27R
-All time:
-morning list: no trades
-🌐 market-wide: 1 trade, 0% wins, average -0.08R
-🔥 hot movers: 1 trade, 100% wins, average +0.27R
-⚡ against the market (any source): 2 trades, 50% wins, average +0.1R
-
-🧠 Learning (2 real closed trades, 76 agent votes graded)
-Not started: suggested, not applied (2 of 30 trades). Starts by itself at 30 real trades.
-Lessons, suggested, not applied (2 of 30 trades):
-All trades: 2 trades, 50% wins, average +0.1R
-Skipped ideas: 229, 19% rose more than 1% by the close (average -0.53%)
-Shadow trades (simulated: ideas not taken): 95 trades, 39% wins, average -0.16R
-Shadow, decision BELOW_TREND: 38 trades, 45% wins, average +0.02R
-Shadow, decision PASS: 47 trades, 36% wins, average -0.24R
-Shadow, source 🌐 market-wide: 28 trades, 39% wins, average -0.19R
-Shadow, source 🔥 hot movers: 37 trades, 32% wins, average -0.23R
-Shadow, source morning list: 30 trades, 47% wins, average -0.04R
-On mixed-breadth days (simulated): 30 trades, 30% wins, average -0.43R
-Exits (97 real + simulated trades): as planned average -0.15R, stop to entry at +1R average -0.14R
-Setting change, suggested, not applied (2 of 30 trades): none
-Now: judge confidence 7, screen score 5, trend margin 0%
-Agent weights, suggested, not applied (2 of 30 trades) (all count 1 now): momentum 1.03, strength 1.04, breakout 0.99, volume 1, levels 0.94
-
-🔑 Keys:
-⚠️ cron-job.org GitHub token (the outside clock) expires in 14 days (2027-01-02). Renew it before then.
-```
-
-### 08:13 NY · weekly (weekly)
-```
-🟢 AUTO ON · risk 1.5% · daily limit 5% · trades 0/8
-Weekly review 2026-12-19
-Trades this week: 1, net 11.95$, fees 5$
-
-📈 Since the start: +0.03% (+2.85$) · SPY -1.7% · 12 trading days (1 up, 1 down)
-This week: +0.12% · SPY +2.93%
-Max drawdown: -0.09% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
-Streak: 1 wins in a row · longest: 1 wins, 1 losses
-
-📏 In R (1R = the money risked on a trade; price move only, before fees; compares fairly across risk settings):
-This week: +0.27R (average +0.27R per trade) · 11.95$
-Since the start: +0.19R (average +0.1R per trade) · 2.85$
-
-🔁 What-if, last 30 days (real + simulated trades; information only, no setting changes):
-- Now: 2 trades, 50% wins, average +0.1R, total +0.19R (+14.25$)
-- Judge needs 6: 6 trades, 50% wins, average +0.18R, total +1.06R (+79.5$)
-- Judge needs 8: 2 trades, 50% wins, average +0.1R, total +0.19R (+14.25$)
-- Judge needs 9: 0 trades
-- Stop to entry at +1R: 2 trades, 50% wins, average +0.11R, total +0.22R (+16.5$)
-- Target 1.5R: 1 trades, 100% wins, average +0.28R, total +0.28R (+21$) · 1 without data
-- Target 3R: 1 trades, 100% wins, average +0.28R, total +0.28R (+21$) · 1 without data
-- No ⚡ against-market trades: 0 trades
-
-Only 2 closed trades so far. Fewer than 30 is not a conclusion.
-
-
-
-סקירה שבועית:
-
-מה עבד: עסקה אחת בלבד, לונג על NET, הניבה רווח של 11.95 ו-0.27R. הכניסה נעשתה לפי נפח יחסי, פריצה וחוזק מול השוק. נשמרו כללי הסטופ והיעד.
-
-מה לא עבד: העמלות (5 לשבוע) כמעט מחצו את הרווח הגולמי. בסך הכול, מתחילת הדרך: 2 עסקאות, 50% הצלחה, נטו 2.85 ו-0.19R בלבד. העסקה על S הפסידה 9.1 והחזיקה 110 דקות, אחרי כניסה שהוגדרה "בקושי" עוברת את הרף.
-
-הסוכנים: momentum, strength ו-volume השתתפו בשתי העסקאות ונטו 2.85 כל אחד, כלומר הם עזרו בעסקה המנצחת ופגעו בעסקה המפסידה. breakout הצביע רק בעסקה על S והפסיד 9.1, ולכן הוא היחיד שנושא הפסד נטו.
-
-שינוי לנסות: לדרוש הסכמה חזקה יותר מ-breakout, ולוותר על עסקאות "בקושי עוברות". גם שתי העסקאות נגד השוק (against), אז כדאי להגביל כאלה.
-
-אין מספיק נתונים למסקנות סטטיסטיות; מדובר בשתי עסקאות בלבד.
-
-Next tuning review: 2026-12-19 + 13 days.
-
-Results by source, this week:
-morning list: no trades
-🌐 market-wide: no trades
-🔥 hot movers: 1 trade, 100% wins, average +0.27R
-⚡ against the market (any source): 1 trade, 100% wins, average +0.27R
-All time:
-morning list: no trades
-🌐 market-wide: 1 trade, 0% wins, average -0.08R
-🔥 hot movers: 1 trade, 100% wins, average +0.27R
-⚡ against the market (any source): 2 trades, 50% wins, average +0.1R
-
-🧠 Learning (2 real closed trades, 76 agent votes graded)
-Not started: suggested, not applied (2 of 30 trades). Starts by itself at 30 real trades.
-Lessons, suggested, not applied (2 of 30 trades):
-All trades: 2 trades, 50% wins, average +0.1R
-Skipped ideas: 229, 19% rose more than 1% by the close (average -0.53%)
-Shadow trades (simulated: ideas not taken): 95 trades, 39% wins, average -0.16R
-Shadow, decision BELOW_TREND: 38 trades, 45% wins, average +0.02R
-Shadow, decision PASS: 47 trades, 36% wins, average -0.24R
-Shadow, source 🌐 market-wide: 28 trades, 39% wins, average -0.19R
-Shadow, source 🔥 hot movers: 37 trades, 32% wins, average -0.23R
-Shadow, source morning list: 30 trades, 47% wins, average -0.04R
-On mixed-breadth days (simulated): 30 trades, 30% wins, average -0.43R
-Exits (97 real + simulated trades): as planned average -0.15R, stop to entry at +1R average -0.14R
-Setting change, suggested, not applied (2 of 30 trades): none
-Now: judge confidence 7, screen score 5, trend margin 0%
-Agent weights, suggested, not applied (2 of 30 trades) (all count 1 now): momentum 1.03, strength 1.04, breakout 0.99, volume 1, levels 0.94
-
-🔑 Keys:
-⚠️ cron-job.org GitHub token (the outside clock) expires in 14 days (2027-01-02). Renew it before then.
+🌐 Market-wide premarket movers (+3% to +15%):
+BSY (Bentley Systems, Incorporated): premarket +3.31% · Bentley Systems Insider Sold Shares Worth $19,348,764, According to a Recent SEC Filing · stays from yesterday
+ASTS (AST SpaceMobile, Inc.): premarket +10.21% · Rocket Lab Shed More Than 45% of Its Value Over 6 Months: Here’s Why One Respected Wall St
+XPEV (XPeng Inc.): premarket +8.93% · Musk Calls China “the Biggest and Toughest Market in the World.” Is Tesla’s Model Y Really
+TWST (Twist Bioscience Corporation): premarket +8.53% · Twist Bioscience Stock Enters Bigger Russell Indexes So What Changes Now
+OKLO (Oklo Inc.): premarket +7.35% · Nuclear stocks rally as AI funding fears ease, Wedbush says
 ```
