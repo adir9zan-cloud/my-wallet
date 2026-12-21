@@ -323,38 +323,6 @@
     "items": [
       {
         "date": "2026-12-04",
-        "ts": 1796396463,
-        "symbol": "CGON",
-        "src": "global",
-        "stage": "screen",
-        "check": "screen score 4 (needs 5)",
-        "entry": 86.3,
-        "stop": 81.1,
-        "target": 96.71,
-        "plan": "standard",
-        "status": "done",
-        "result": "flat",
-        "r": -0.3,
-        "at": 1796417433
-      },
-      {
-        "date": "2026-12-04",
-        "ts": 1796397655,
-        "symbol": "KLAC",
-        "src": "morning",
-        "stage": "screen",
-        "check": "screen score 4 (needs 5)",
-        "entry": 144.27,
-        "stop": 136.01,
-        "target": 160.8,
-        "plan": "standard",
-        "status": "done",
-        "result": "flat",
-        "r": 0.18,
-        "at": 1796417439
-      },
-      {
-        "date": "2026-12-04",
         "ts": 1796397656,
         "symbol": "HAS",
         "src": "morning",
@@ -2706,6 +2674,34 @@
         "stop": 32.43,
         "target": 38.86,
         "plan": "agent",
+        "status": "open",
+        "side": "long"
+      },
+      {
+        "date": "2026-12-21",
+        "ts": 1797867680,
+        "symbol": "AMZN",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 267.83,
+        "stop": 262.31,
+        "target": 278.87,
+        "plan": "standard",
+        "status": "open",
+        "side": "long"
+      },
+      {
+        "date": "2026-12-21",
+        "ts": 1797867676,
+        "symbol": "VST",
+        "src": "morning",
+        "stage": "judge",
+        "check": "judge confidence 6 (needs 7)",
+        "entry": 149.46,
+        "stop": 146.95,
+        "target": 155.15,
+        "plan": "judge",
         "status": "open",
         "side": "long"
       }

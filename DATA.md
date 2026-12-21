@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-21 10:31 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-21 10:41 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 1.5% · daily loss limit 5% · max 8 trades a day · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position cap 30%
@@ -10,7 +10,7 @@ Value $10002.85 (+0.03% since the start) · cash $10002.85 · realized $2.85 · 
 This week: +0.12% · SPY +2.93%
 Max drawdown: -0.09% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -5%) · 0/8 trades · 41 AI calls
+Today: +0% (limit -5%) · 0/8 trades · 49 AI calls
 
 ## Open positions (0)
 none
@@ -54,12 +54,24 @@ Lessons:
 - OKTA · screen score 4 (needs 5) · plan 223.44/210.41/249.5 (standard) · open
 - ORCL · above the short line by 0.16% · plan 121.81/126.57/112.29 (standard) · open
 - ASTS 🌐 · agents for it 1 (needs 2) · plan 34.48/32.43/38.86 (agent) · open
+- AMZN · screen score 4 (needs 5) · plan 267.83/262.31/278.87 (standard) · open
+- VST · judge confidence 6 (needs 7) · plan 149.46/146.95/155.15 (judge) · open
 - all time, screen: 102 graded, 50 would have won, 51 lost, average -0.04R
 - all time, trend: 26 graded, 7 would have won, 19 lost, average -0.13R
 - all time, agents: 16 graded, 6 would have won, 10 lost, average -0.12R
 - all time, judge: 4 graded, 2 would have won, 2 lost, average +0.28R
 
 ## Last 40 decisions (newest first)
+- 2026-12-21 VST BLOCKED · judge BUY 6 · screen 8 · open
+  agents: momentum LONG 6, levels LONG 6, news NONE 7, strength LONG 6, breakout LONG 6, volume LONG 6
+  - momentum: המניה מעל ממוצעי 50 ו-200, פרצה מעל טווח הפתיחה עם מחזור חריג וחוזק יחסי, ולכן יש המשך מגמה, אך הפריצה מעל ה-200 עדיין צעירה ולכן הביטחון בינוני.
+  - levels: פריצה מעל טווח הפתיחה (149.2) אחרי גאפ חזק עם נפח גבוה, מעל VWAP ו-SMA200, והסטופ צמוד מתחת לרמה.
+  - news: הקטליזטור של אמזון וויסטרה אמיתי, אבל המחיר כבר קפץ בגאפ של 4.74% ועוד 2.03% במהלך היום, ולכן הרווח כבר מתומחר ואין כניסה טובה.
+  - strength: המניה מכה את ה-SPY בבירור (+2.04%), נמצאת מעל SMA200 ו-SMA50, פרצה מעל טווח הפתיחה בנפח גבוה, ולכן LONG, אם כי המרווח מעל SMA200 קטן.
+  - breakout: המחיר פרץ מעל גבוה טווח הפתיחה אחרי 16 נרות, עם נפח חריג, מעל VWAP וממוצעים, ולכן יש אישור ללונג.
+  - volume: נפח חריג פי 3 יחד עם פריצה מעל טווח הפתיחה ותנועה באותו כיוון תומכים בעסקת לונג, עם סיכון מוגדר מתחת ל-EMA20.
+  judge: הגאפ של 4.7% על רקע הקטליזטור של אמזון נשמר והמשיך, עם פריצת טווח פתיחה בנפח פי 3 ומעל VWAP ו-SMA200, אבל חמשת הקולות נשענים על אותן עובדות, השוק ניטרלי והכניסה מתוחה, ולכן סטופ הדוק מתחת ל-VWAP ול-SMA200 נותן יחס סיכוי-סיכון של כ-2.3 בביטחון בינוני בלבד.
+  gate: VST: blocked, confidence 6
 - 2026-12-21 ASTS 🌐 PASS · screen 9 · open
   agents: momentum NONE 2, levels NONE 3, news NONE 7, strength NONE 3, breakout NONE 8, volume LONG 6
   - momentum: המניה נמצאת הרחק מתחת לממוצע 200 יום במגמת ירידה ארוכה, והעלייה היא גאפ של חדשות בלי פריצה, ולכן אין המשכיות מגמה ללונג.
@@ -329,15 +341,6 @@ Lessons:
   - volume: הנפח היחסי 1.22 חלש מכדי לאשר את הפריצה והמהלך, ולכן אין כאן אות חזק לכניסה.
   judge: פריצת טווח הפתיחה מעל VWAP עם חוזק יחסי מול SPY ושוק תומך נותנת יחס סיכוי-סיכון של כ-3.4R עד SMA200, אבל שתי ההצבעות נשענות על אותה פריצה, הסטופ צר מאוד ביחס ל-ATR של כ-8%, והמהלך הוא ראלי סקטוריאלי לפני דוחות מיקרון, ולכן הביטחון בינוני בלבד.
   gate: BE: blocked, confidence 5
-- 2026-12-17 COHR PASS · screen 8 · open · price by close +1.48% · shadow (simulated): target +2.59R
-  agents: momentum NONE 7, levels NONE 3, news NONE 3, strength NONE 7, breakout LONG 6, volume NONE 2
-  - momentum: המחיר מתחת לממוצע 200 יום והנפח חלש, ולכן זה ריבאונד בתוך מגמה פגועה ולא המשך מגמה עולה נקי.
-  - levels: הפריצה מעל הרמה אמיתית אבל בלי נפח, המחיר כבר רחוק מהכניסה והיעד (SMA200) קרוב מדי, אז יחס הסיכוי-סיכון לא מספיק טוב.
-  - news: אין קטליזטור חדש וחשוב, והמחיר כבר זז כ-4% על החדשות החיוביות, ולכן עדיף לא להיכנס.
-  - strength: המניה מתעלה בבירור על SPY, אבל היא נמצאת מתחת לממוצע 200 ולכן אין מגמת עלייה מאושרת, ולכן אין כניסה.
-  - breakout: המחיר פרץ מעל גבול הטווח העליון אחרי שהטווח הושלם, והוא מעל VWAP וחזק מול השוק, אבל הנפח חלש והתנגדות ב-SMA200 מגבילה את הביטחון.
-  - volume: הנפח היחסי נמוך (0.92) ולכן אין אישור לתנועה העולה, והמחיר עדיין מתחת ל-SMA200, ולכן אין כניסה.
-  gate: COHR: PASS
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -345,7 +348,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (7 runs)
+## Today's reports (8 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -539,4 +542,29 @@ Market (view from 10 min ago): NEUTRAL. SPY and QQQ are inside the opening range
 🎯 Near misses: ASTS🌐 (agents for it 1 (needs 2))
 
 Data: snapshot of 509 stocks OK + 70 market-wide movers · Yahoo requests this scan: 11 · newest price 10:31 NY
+```
+
+### 10:41 NY · scan (scan-10:40)
+```
+🟢 AUTO ON · risk 1.5% · daily limit 5% · trades 0/8
+Scan 10:41 NY 2026-12-21 (simulated, sp500)
+🔥 Hot movers: AGLT🌐 (volume x3.85, +2.26% from open, gap 6.71%), HSAI🌐 (volume x3.3, +2.33% from open, gap 6.51%), TEM🌐 (volume x2.3, +4.48% from open, gap 3.26%)
+
+Screen: BE 9, VST 8, ASTS🌐 8, HSAI🔥🌐 8, TEM🔥🌐 8, GOOGL 7, ORCL 7, OKLO🌐 7, NOW 6, GOOG 6, XPEV🌐 6, TWST🌐 6, AGLT🔥🌐 6, BSY🌐 5, AMZN 4, CEG 3, OKTA 3, CNP 2
+
+🔻 BE: below trend, short candidate (price 208.35, EMA20 209.75, VWAP 211.01)
+
+VST: above trend (price 149.46, EMA20 146.37, VWAP 147.15)
+
+Market (view from 20 min ago): NEUTRAL. SPY and QQQ are inside the opening range and slightly below VWAP, SPY is below its 50-day and 200-day averages and QQQ is below its 200-day, and breadth is mixed (47% of stocks up, median change -0.06%, 8% down more than 2% against 5% up), so the picture is neither bullish nor clearly bearish.
+
+🔻 BE: PASS (verdict from the last 30 min)
+1 of 6 agents for it
+
+VST: blocked, confidence 6
+הגאפ של 4.7% על רקע הקטליזטור של אמזון נשמר והמשיך, עם פריצת טווח פתיחה בנפח פי 3 ומעל VWAP ו-SMA200, אבל חמשת הקולות נשענים על אותן עובדות, השוק ניטרלי והכניסה מתוחה, ולכן סטופ הדוק מתחת ל-VWAP ול-SMA200 נותן יחס סיכוי-סיכון של כ-2.3 בביטחון בינוני בלבד.
+
+🎯 Near misses: AMZN (screen score 4 (needs 5)), VST (judge confidence 6 (needs 7))
+
+Data: snapshot of 509 stocks OK + 70 market-wide movers · Yahoo requests this scan: 11 · newest price 10:41 NY
 ```

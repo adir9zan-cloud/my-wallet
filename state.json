@@ -7,9 +7,10 @@
     "scan-10:00",
     "scan-10:10",
     "scan-10:20",
-    "scan-10:30"
+    "scan-10:30",
+    "scan-10:40"
   ],
-  "aiCalls": 41,
+  "aiCalls": 49,
   "aiLimitHits": 0,
   "market": {
     "stance": "NEUTRAL",
@@ -459,12 +460,111 @@
           "judge": null
         }
       }
+    },
+    "VST": {
+      "ts": 1797867681,
+      "price": 149.46,
+      "decision": {
+        "action": "BUY",
+        "confidence": 6,
+        "entry": 149.46,
+        "stop": 146.95,
+        "target": 155.15,
+        "independent": 4,
+        "reason": "הגאפ של 4.7% על רקע הקטליזטור של אמזון נשמר והמשיך, עם פריצת טווח פתיחה בנפח פי 3 ומעל VWAP ו-SMA200, אבל חמשת הקולות נשענים על אותן עובדות, השוק ניטרלי והכניסה מתוחה, ולכן סטופ הדוק מתחת ל-VWAP ול-SMA200 נותן יחס סיכוי-סיכון של כ-2.3 בביטחון בינוני בלבד.",
+        "agents": [
+          "momentum",
+          "levels",
+          "strength",
+          "breakout",
+          "volume"
+        ],
+        "side": "long",
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 6,
+              "why": "המניה מעל ממוצעי 50 ו-200, פרצה מעל טווח הפתיחה עם מחזור חריג וחוזק יחסי, ולכן יש המשך מגמה, אך הפריצה מעל ה-200 עדיין צעירה ולכן הביטחון בינוני.",
+              "evidence": [
+                "Price 149.46 is above the SMA50 (135.37) and the SMA200 (147.73), and above the EMA20 (146.37) and V",
+                "Gap up of 4.74% held and extended: price is above the open (146.49) and above the opening range high",
+                "Relative volume 3.07, and +2.04% vs SPY"
+              ]
+            },
+            "levels": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 6,
+              "why": "פריצה מעל טווח הפתיחה (149.2) אחרי גאפ חזק עם נפח גבוה, מעל VWAP ו-SMA200, והסטופ צמוד מתחת לרמה.",
+              "evidence": [
+                "Gap up 4.74% above prevHigh 140.07, with price 149.46 well above sma50 135.37",
+                "Opening range breakout: price 149.46 is above orHigh 149.2, with relVol 3.07",
+                "Price is above VWAP 147.15, ema20 146.37 and sma200 147.73, which now acts as support"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 7,
+              "why": "הקטליזטור של אמזון וויסטרה אמיתי, אבל המחיר כבר קפץ בגאפ של 4.74% ועוד 2.03% במהלך היום, ולכן הרווח כבר מתומחר ואין כניסה טובה.",
+              "evidence": [
+                "The Amazon and Vistra nuclear project is a real catalyst, but the stock gapped up 4.74% and is up an",
+                "The gap alone is larger than the ATR of 3.81%, so the news looks already priced in",
+                "Price is 149.46, only 1.17% above the SMA200 of 147.73 and well below the 52-week high of 182.56, so"
+              ]
+            },
+            "strength": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 6,
+              "why": "המניה מכה את ה-SPY בבירור (+2.04%), נמצאת מעל SMA200 ו-SMA50, פרצה מעל טווח הפתיחה בנפח גבוה, ולכן LONG, אם כי המרווח מעל SMA200 קטן.",
+              "evidence": [
+                "vsSpyPct +2.04 – clearly beats SPY today",
+                "Price 149.46 is above SMA200 (147.73, +1.17%) and SMA50 (135.37)",
+                "Price is above the opening range high (149.2), VWAP (147.15) and EMA20 (146.37)"
+              ]
+            },
+            "breakout": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 6,
+              "why": "המחיר פרץ מעל גבוה טווח הפתיחה אחרי 16 נרות, עם נפח חריג, מעל VWAP וממוצעים, ולכן יש אישור ללונג.",
+              "evidence": [
+                "orBreak is above: price 149.46 vs orHigh 149.2",
+                "barsSinceOpen 16 (at least 8), so the opening range is complete",
+                "relVol 3.07, gap +4.74%, vsSpy +2.04%"
+              ]
+            },
+            "volume": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 6,
+              "why": "נפח חריג פי 3 יחד עם פריצה מעל טווח הפתיחה ותנועה באותו כיוון תומכים בעסקת לונג, עם סיכון מוגדר מתחת ל-EMA20.",
+              "evidence": [
+                "relVol 3.07 with price up 2.03% since open, volume confirms direction",
+                "Gap up 4.74% held and broke above opening range high 149.2",
+                "Outperforming SPY by 2.04%, above SMA50 and SMA200"
+              ]
+            }
+          },
+          "support": 5,
+          "needed": 2,
+          "bear": "The long fails because the news is already priced in and the entry is extended.\n\n- A 4.74% gap on 3.07x relative volume is a classic catalyst-day spike. Buyers who wanted the Amazon news already own it.\n- Price is 149.46, just above the opening-range high of 149.2, and about 1.6% above VWAP (147.15). The breakout has little room before it fails back inside the range.\n- The 200-day SMA (147.73) is only 1.17% below, so a loss of it is easy. \n- Stop distance of roughly one ATR (5.69) is about 3.8% against a thin cushion.\n- 52-week high resistance at 182.56 is far, but a gap-fill toward 140 is nea",
+          "judge": {
+            "action": "BUY",
+            "confidence": 6,
+            "reason": "הגאפ של 4.7% על רקע הקטליזטור של אמזון נשמר והמשיך, עם פריצת טווח פתיחה בנפח פי 3 ומעל VWAP ו-SMA200, אבל חמשת הקולות נשענים על אותן עובדות, השוק ניטרלי והכניסה מתוחה, ולכן סטופ הדוק מתחת ל-VWAP ול-SMA200 נותן יחס סיכוי-סיכון של כ-2.3 בביטחון בינוני בלבד."
+          }
+        }
+      }
     }
   },
   "dayStartEquity": 10002.85,
   "halted": false,
   "mark": {
-    "ts": 1797867071,
+    "ts": 1797867680,
     "equity": 10002.85,
     "dayPct": 0
   }
