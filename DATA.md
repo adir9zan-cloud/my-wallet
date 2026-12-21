@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-21 11:01 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-21 11:21 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 1.5% · daily loss limit 5% · max 8 trades a day · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position cap 30%
@@ -10,7 +10,7 @@ Value $10002.85 (+0.03% since the start) · cash $10002.85 · realized $2.85 · 
 This week: +0.12% · SPY +2.93%
 Max drawdown: -0.09% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -5%) · 0/8 trades · 64 AI calls
+Today: +0% (limit -5%) · 0/8 trades · 72 AI calls
 
 ## Open positions (0)
 none
@@ -56,12 +56,23 @@ Lessons:
 - ASTS 🌐 · agents for it 1 (needs 2) · plan 34.48/32.43/38.86 (agent) · open
 - AMZN · screen score 4 (needs 5) · plan 267.83/262.31/278.87 (standard) · open
 - VST · judge confidence 6 (needs 7) · plan 149.46/146.95/155.15 (judge) · open
+- GOOG · screen score 4 (needs 5) · plan 287.94/281.76/300.3 (standard) · open
 - all time, screen: 102 graded, 50 would have won, 51 lost, average -0.04R
 - all time, trend: 26 graded, 7 would have won, 19 lost, average -0.13R
 - all time, agents: 16 graded, 6 would have won, 10 lost, average -0.12R
 - all time, judge: 4 graded, 2 would have won, 2 lost, average +0.28R
 
 ## Last 40 decisions (newest first)
+- 2026-12-21 AGLT 🔥 PASS · judge PASS 6 · screen 8 · late-morning
+  agents: momentum NONE 4, levels NONE 3, news NONE 7, strength LONG 6, breakout NONE 9, volume LONG 6
+  - momentum: המגמה חזקה, אבל המחיר רחוק מדי מהממוצע ל-50 יום ועדיין בתוך טווח הפתיחה בלי פריצה, ולכן אין כניסה נקייה להמשך מגמה.
+  - levels: המחיר עדיין בתוך טווח הפתיחה ומתוח מאוד מעל הממוצעים, אין פריצה או ריטסט ברורים, ולכן עדיף לא להיכנס.
+  - news: הקטליסט כבר מתומחר: המחיר זינק כ-6.7% בגאפ ו-5.3% בתנועה, והוא עדיין בתוך טווח הפתיחה ללא פריצה, ולכן אין יתרון ברור.
+  - strength: המניה מנצחת בבירור את SPY (+5.41%), נמצאת במגמת עלייה מעל SMA200 ועם נפח גבוה, ולכן LONG עם סטופ מתחת לטווח הפתיחה.
+  - breakout: המחיר עדיין בתוך טווח הפתיחה (15.16 מתחת ל-15.25), אין פריצה מעל orHigh ולכן אין כניסה ל-LONG.
+  - volume: נפח חריג של פי 2.56 עם תנועה באותו כיוון, המחיר מעל VWAP והממוצעים, ולכן יש תמיכה בלונג, אך עדיין בתוך טווח הפתיחה ולכן הביטחון בינוני.
+  judge: שתי ההצבעות נשענות על אותן עובדות (חוזק יחסי, נפח, מחיר מעל VWAP), אחת מהן טוענת בטעות ש-SMA50 מעל SMA200 (בפועל 9.33 מתחת ל-11.49), המניה מתוחה כ-62% מעל SMA50 ועדיין בתוך טווח הפתיחה ללא פריצה מעל 15.25 בשוק ניטרלי, ולכן עדיף להמתין לפריצה מאושרת במקום לרדוף אחרי המחיר.
+  gate: AGLT: PASS
 - 2026-12-21 U 🔥 PASS · judge PASS 6 · screen 8 · late-morning
   agents: momentum LONG 6, levels NONE 6, news NONE 8, strength LONG 7, breakout LONG 6, volume LONG 6
   - momentum: המניה במגמת עלייה ברורה מעל ממוצעי 50 ו-200, פרצה מעל טווח הפתיחה עם נפח גבוה, ולכן יש המשך מגמה, אם כי היעד קרוב לשיא השנתי.
@@ -332,15 +343,6 @@ Lessons:
   - breakout: המחיר פרץ מעל טווח הפתיחה עם נפח חריג ומעל VWAP, והסטופ הדוק בגובה orHigh, אך המגמה הכללית שלילית אז הביטחון בינוני.
   - volume: קנייה: נפח חריג פי 5 עם עלייה של 5.3% מהפתיחה, פריצה מעל טווח הפתיחה ומעל VWAP אחרי גאפ מטה, אבל המגמה הכללית שלילית (מתחת ל-SMA50/200) ולכן הביטחון בינוני.
   gate: LEN: PASS
-- 2026-12-17 LITE PASS · screen 8 · late-morning · price by close +1.05% · shadow (simulated): flat +0.23R
-  agents: momentum NONE 7, levels NONE 3, news NONE 3, strength NONE 6, breakout NONE 3, volume NONE 2
-  - momentum: המניה מתחת לממוצעים של 50 ו-200 יום, ולכן אין מגמת עלייה ברורה, והעלייה היומית היא רק ריבאונד בנפח חלש.
-  - levels: אין כאן פריצה נקייה: המחיר קרוב להתנגדות של ממוצע 50, הנפח חלש, והמרחק לסטופ גדול ביחס לפוטנציאל הרווח, ולכן עדיף לא להיכנס.
-  - news: אין קטליזטור ספציפי ל-LITE, והעלייה מהכותרות על המגזר כבר מגולמת במחיר (פער וגם תנועה של יותר מ-4%), ולכן עדיף לא לפעול.
-  - strength: למרות חוזק יחסי ברור מול SPY, המניה נמצאת 15.9% מתחת ל-SMA200 ללא נפח חריג, ולכן אין מגמת עלייה ולא נכנסים ל-LONG.
-  - breakout: הפריצה תקפה טכנית, אבל נפח נמוך והתנגדות קרובה ב-SMA50 נותנים יחס סיכוי/סיכון פחות מ-1, ולכן עדיף לא להיכנס.
-  - volume: הנפח היחסי נמוך (0.89) ולכן העלייה והגאפ אינם נתמכים בנפח חריג, והמחיר עדיין מתחת לממוצע 50 ולממוצע 200, ולכן אין סיגנל.
-  gate: LITE: PASS
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -348,7 +350,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (10 runs)
+## Today's reports (11 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -616,4 +618,31 @@ Breadth: 64% of S&P stocks up today, 61% up since the open, median +0.34%
 למרות מגמה חזקה, פריצת טווח פתיחה, נפח חריג וחוזק יחסי, הכניסה מורחבת (כ-1.8 ATR מעל הסגירה ו-3.5% מעל VWAP), ההתנגדות בשיא השנתי 56.21 קרובה מדי ויחס הסיכוי-סיכון הוא רק כ-1:1 בשוק ניטרלי שבו QQQ יורד, והכותרות עוסקות ב-AppLovin ולא מהוות זרז אמיתי למניה.
 
 Data: snapshot of 509 stocks OK + 70 market-wide movers · Yahoo requests this scan: 20 · newest price 11:01 NY
+```
+
+### 11:21 NY · scan (scan-11:20)
+```
+🟢 AUTO ON · risk 1.5% · daily limit 5% · trades 0/8
+Scan 11:21 NY 2026-12-21 (simulated, sp500)
+🔥 Hot movers: AGLT🌐 (volume x2.92, +5.31% from open, gap 6.71%), U🌐 (volume x2.72, +5.22% from open, gap 3.12%), TEM🌐 (volume x1.79, +3.29% from open, gap 3.26%)
+
+Screen: ASTS🌐 9, BE 8, AGLT🔥🌐 8, U🔥🌐 8, VST 7, ORCL 7, OKLO🌐 7, TEM🔥🌐 7, NOW 6, XPEV🌐 6, GOOGL 5, OKTA 5, BSY🌐 5, TWST🌐 5, CEG 4, GOOG 4, AMZN 4, CNP 3
+
+ASTS🌐: no clear trend (price 33.97, EMA20 33.54, VWAP 34.25)
+
+🔻 BE: below trend, short candidate (price 208.38, EMA20 208.96, VWAP 210.53)
+
+AGLT🔥🌐: above trend (price 15.16, EMA20 14.75, VWAP 14.78)
+
+Market (view from 20 min ago): NEUTRAL. Breadth is decent (64% of S&P stocks up, median +0.34%) and SPY is above its open and VWAP, but both indices sit below their 200-day averages (SPY below its 50-day too), QQQ is down 0.48% and both are still inside the opening range, so the evidence doesn't clearly favor longs or shorts.
+
+🔻 BE: PASS (verdict from the last 30 min)
+1 of 6 agents for it
+
+🔥🌐 AGLT: PASS
+שתי ההצבעות נשענות על אותן עובדות (חוזק יחסי, נפח, מחיר מעל VWAP), אחת מהן טוענת בטעות ש-SMA50 מעל SMA200 (בפועל 9.33 מתחת ל-11.49), המניה מתוחה כ-62% מעל SMA50 ועדיין בתוך טווח הפתיחה ללא פריצה מעל 15.25 בשוק ניטרלי, ולכן עדיף להמתין לפריצה מאושרת במקום לרדוף אחרי המחיר.
+
+🎯 Near misses: GOOG (screen score 4 (needs 5))
+
+Data: snapshot of 509 stocks OK + 71 market-wide movers · Yahoo requests this scan: 12 · newest price 11:21 NY
 ```

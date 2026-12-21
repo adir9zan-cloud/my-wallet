@@ -323,22 +323,6 @@
     "items": [
       {
         "date": "2026-12-04",
-        "ts": 1796397656,
-        "symbol": "HAS",
-        "src": "morning",
-        "stage": "screen",
-        "check": "screen score 4 (needs 5)",
-        "entry": 113.65,
-        "stop": 111.29,
-        "target": 118.38,
-        "plan": "standard",
-        "status": "done",
-        "result": "flat",
-        "r": -0.56,
-        "at": 1796417433
-      },
-      {
-        "date": "2026-12-04",
         "ts": 1796401250,
         "symbol": "DOCU",
         "src": "global",
@@ -2702,6 +2686,20 @@
         "stop": 146.95,
         "target": 155.15,
         "plan": "judge",
+        "status": "open",
+        "side": "long"
+      },
+      {
+        "date": "2026-12-21",
+        "ts": 1797870076,
+        "symbol": "GOOG",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 287.94,
+        "stop": 281.76,
+        "target": 300.3,
+        "plan": "standard",
         "status": "open",
         "side": "long"
       }
