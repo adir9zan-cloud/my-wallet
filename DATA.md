@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-21 11:40 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-21 12:01 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 1.5% · daily loss limit 5% · max 8 trades a day · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position cap 30%
@@ -57,6 +57,8 @@ Lessons:
 - AMZN · screen score 4 (needs 5) · plan 267.83/262.31/278.87 (standard) · open
 - VST · judge confidence 6 (needs 7) · plan 149.46/146.95/155.15 (judge) · open
 - GOOG · screen score 4 (needs 5) · plan 287.94/281.76/300.3 (standard) · open
+- BSY 🌐 · screen score 4 (needs 5) · plan 38.79/37.89/40.59 (standard) · open
+- TWST 🌐 · screen score 4 (needs 5) · plan 138.66/131.9/152.19 (standard) · open
 - all time, screen: 102 graded, 50 would have won, 51 lost, average -0.04R
 - all time, trend: 26 graded, 7 would have won, 19 lost, average -0.13R
 - all time, agents: 16 graded, 6 would have won, 10 lost, average -0.12R
@@ -352,7 +354,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (12 runs)
+## Today's reports (13 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -675,4 +677,33 @@ VST: blocked, confidence 5
 יש שלוש ראיות עצמאיות: קטליזטור אמזון עם נפח חריג, פריצת טווח הפתיחה מעל VWAP, ומגמה מעל ממוצעי 50 ו-200. אבל הפריצה צרה מאוד (5 סנט), המחיר צמוד ל-SMA200 אחרי גאפ גדול והשוק נייטרלי, ולכן הביטחון בינוני והסטופ הדוק מתחת ל-VWAP ול-SMA200, ביחס סיכוי-סיכון של כ-2.4.
 
 Data: snapshot of 509 stocks OK + 68 market-wide movers · Yahoo requests this scan: 21 · newest price 11:40 NY
+```
+
+### 12:01 NY · scan (scan-12:00)
+```
+🟢 AUTO ON · risk 1.5% · daily limit 5% · trades 0/8
+Scan 12:01 NY 2026-12-21 (simulated, sp500)
+🔥 Hot movers: U🌐 (volume x2.41, +5.88% from open, gap 3.12%), AGLT🌐 (volume x2.38, +3.86% from open, gap 6.71%), HSAI🌐 (volume x2.35, +1.99% from open, gap 6.51%)
+
+Screen: ASTS🌐 8, OKLO🌐 8, U🔥🌐 8, VST 7, BE 7, AGLT🔥🌐 7, HSAI🔥🌐 7, ORCL 6, NOW 6, GOOGL 5, OKTA 5, GOOG 5, XPEV🌐 5, CEG 4, AMZN 4, BSY🌐 4, TWST🌐 4, CNP 2
+
+ASTS🌐: below trend, cannot be shorted (S&P 500, SPY and QQQ only) (price 32.93, EMA20 33.17, VWAP 34.12)
+
+OKLO🌐: below trend, cannot be shorted (S&P 500, SPY and QQQ only) (price 22.41, EMA20 22.49, VWAP 22.94)
+
+U🔥🌐: above trend (price 54.53, EMA20 53.82, VWAP 52.76)
+
+VST: above trend (price 149.29, EMA20 148.45, VWAP 147.66)
+
+Market (view from 20 min ago): NEUTRAL. SPY and QQQ are slightly negative on the day, trading inside the opening range and below VWAP, with SPY under both its 50- and 200-day SMAs, but breadth is modestly positive (59% of stocks up, median +0.25%), so the market neither clearly supports longs nor argues against them.
+
+🔥🌐 U: PASS (verdict from the last 30 min)
+המגמה, הפריצה מעל טווח הפתיחה והנפח החריג אמיתיים, אבל שלושת הקולות נשענים על אותן עובדות; הכניסה מתוחה כ-0.75 ATR מעל VWAP, והתנגדות השיא השנתי ב-56.21 נותנת רק כ-0.6R מול סטופ ב-52.38, בשוק ניטרלי ועם כותרות שעוסקות ב-AppLovin ולא ב-Unity, ולכן אין יתרון מספק.
+
+VST: blocked, confidence 5 (verdict from the last 30 min)
+יש שלוש ראיות עצמאיות: קטליזטור אמזון עם נפח חריג, פריצת טווח הפתיחה מעל VWAP, ומגמה מעל ממוצעי 50 ו-200. אבל הפריצה צרה מאוד (5 סנט), המחיר צמוד ל-SMA200 אחרי גאפ גדול והשוק נייטרלי, ולכן הביטחון בינוני והסטופ הדוק מתחת ל-VWAP ול-SMA200, ביחס סיכוי-סיכון של כ-2.4.
+
+🎯 Near misses: BSY🌐 (screen score 4 (needs 5)), TWST🌐 (screen score 4 (needs 5))
+
+Data: snapshot of 509 stocks OK + 76 market-wide movers · Yahoo requests this scan: 11 · newest price 12:01 NY
 ```
