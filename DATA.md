@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-21 14:01 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-21 14:31 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 1.5% · daily loss limit 5% · max 8 trades a day · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position cap 30%
@@ -10,7 +10,7 @@ Value $10002.85 (+0.03% since the start) · cash $10002.85 · realized $2.85 · 
 This week: +0.12% · SPY +2.93%
 Max drawdown: -0.09% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -5%) · 0/8 trades · 136 AI calls
+Today: +0% (limit -5%) · 0/8 trades · 151 AI calls
 
 ## Open positions (0)
 none
@@ -61,12 +61,32 @@ Lessons:
 - TWST 🌐 · screen score 4 (needs 5) · plan 138.66/131.9/152.19 (standard) · open
 - NOW · screen score 6 (needs 7) · plan 79.36/76.62/84.84 (standard) · open
 - AGLT 🔥 · screen score 6 (needs 7) · plan 14.93/13.96/16.88 (standard) · open
+- XPEV 🌐 · screen score 4 (needs 5) · plan 10.1/9.82/10.66 (standard) · open
 - all time, screen: 102 graded, 50 would have won, 51 lost, average -0.04R
 - all time, trend: 26 graded, 7 would have won, 19 lost, average -0.13R
 - all time, agents: 16 graded, 6 would have won, 10 lost, average -0.12R
 - all time, judge: 4 graded, 2 would have won, 2 lost, average +0.28R
 
 ## Last 40 decisions (newest first)
+- 2026-12-21 NOW PASS · judge PASS 4 · screen 7 · late
+  agents: momentum SHORT 6, levels NONE 3, news NONE 8, strength SHORT 6, breakout NONE 9, volume SHORT 5
+  - momentum: המניה במגמת ירידה ברורה מתחת לממוצעים ה-50 וה-200, נסחרת מתחת ל-VWAP עם חולשה יחסית ונפח גבוה, ולכן יש המשך ירידה לכיוון השפל השנתי.
+  - levels: אין פריצה נקייה מתחת ל-prevLow, המחיר בתוך טווח הפתיחה וצמוד ל-VWAP, והמניה כבר מתוחה כלפי מטה ליד השפל השנתי, ולכן עדיף לא להיכנס.
+  - news: אין קטליזטור שלילי אמיתי בכותרות, והמניה כבר ירדה חזק ונמצאת קרוב לשפל השנתי, ולכן עדיף לא לפתוח שורט.
+  - strength: המניה חלשה בבירור מול SPY (‎-2.95%) ונסחרת הרבה מתחת לממוצע 200 יום, ולכן יש יתרון לשורט, אם כי המחיר קרוב לשפל השנתי.
+  - breakout: המחיר עדיין בתוך טווח הפתיחה ולא שבר מתחת ל-orLow, לכן אין תנאי כניסה לשורט.
+  - volume: נפח חריג עם ירידה אחרי גאפ עולה, מתחת לממוצעים ולוואף, בתוך מגמת ירידה, ולכן שורט סביר.
+  judge: המגמה היורדת והחולשה מול השוק ברורות, אבל המחיר עדיין בתוך טווח הפתיחה וצמוד ל-VWAP, ותמיכת השפל הקודם 78.21 נמצאת כ-0.2 ATR מתחת לכניסה, ולכן עדיף לחכות לשבירה מאושרת מתחת ל-78.21 לפני כניסה לשורט.
+  gate: NOW: PASS
+- 2026-12-21 ORCL PASS · screen 7 · late
+  agents: momentum NONE 3, levels NONE 3, news NONE 8, strength SHORT 6, breakout NONE 9, volume NONE 2
+  - momentum: המחיר מעל ממוצע 50 הימים, אין פריצה מטווח הפתיחה והמחזור נמוך, ולכן אין המשך מגמת ירידה ברורה לשורט.
+  - levels: אין שבירה מאושרת של prevLow, sma50 או orLow 120.88 ובנפח חלש, לכן אין כניסה ברורה לשורט.
+  - news: אין קטליזטור שלילי משמעותי בכותרות והמניה כבר התעלמה מהאזהרה של ברי, ולכן אין סיבה לשורט.
+  - strength: המניה חלשה בבירור מול SPY, נמצאת הרבה מתחת לממוצע 200 יום, ומכרה את הגאפ מתחת ל-VWAP, ולכן שורט.
+  - breakout: אין כניסה לשורט כי המחיר עדיין בתוך טווח הפתיחה ולא שבר מתחת ל-orLow.
+  - volume: אין נפח חריג (relVol 0.63) והמחיר עדיין בתוך טווח הפתיחה, ולכן אין אות שורט מבוסס.
+  gate: ORCL: PASS
 - 2026-12-21 BE PASS · screen 7 · midday
   agents: momentum NONE 3, levels SHORT 5, news SHORT 5, strength SHORT 6, breakout NONE 8, volume NONE 3
   - momentum: המחיר עדיין מעל ממוצע 50 ובתוך טווח הפתיחה, אין שבירה נקיה של מגמת ירידה, ולכן אין כניסה לשורט.
@@ -339,17 +359,6 @@ Lessons:
   gate: KMX: blocked, confidence 5
 - 2026-12-18 DRI 🌐 BELOW_TREND · screen 8 · open · price by close +0.67% · shadow (simulated): stop -1R
 - 2026-12-18 JPM BELOW_TREND · screen 9 · open · price by close +0.62% · shadow (simulated): flat +0.38R
-- 2026-12-18 LVS 🔥 BELOW_TREND · screen 10 · open · price by close -0.06% · shadow (simulated): flat -0.02R
-- 2026-12-17 KMX 🔥 BLOCKED · judge BUY 6 · screen 8 · late · price by close -0.18% · shadow (simulated): flat -0.07R
-  agents: momentum LONG 6, levels LONG 5, news NONE 7, strength LONG 7, breakout LONG 6, volume LONG 7
-  - momentum: המניה פרצה מעל טווח הפתיחה, מעל VWAP וממוצעים 50 ו-200 עם נפח חריג אחרי דוחות, ולכן יש המשך מגמה, אבל הקרבה ל-VWAP והעובדה שלפני הגאפ המחיר היה מתחת ל-SMA50 מגבילות את הביטחון.
-  - levels: המחיר פרץ מעל גבוה טווח הפתיחה ונשאר מעל VWAP אחרי דוח חזק ונפח חריג, אז לונג עם סטop מתחת לרמה, אבל הטווח לא הדוק ולכן הביטחון בינוני.
-  - news: הקטליזטור (דוחות חזקים) כבר מתומחר – המניה זינקה בגאפ ובתנועה גדולה בנפח חריג, ולכן אין יתרון נכנס עכשיו.
-  - strength: המניה מנצחת בבירור את SPY, נמצאת במגמת עלייה מעל ה-SMA200, ופרצה מעל טווח הפתיחה בנפח גבוה אחרי דוחות חזקים.
-  - breakout: המחיר פרץ מעל גבול הטווח העליון 55.77 אחרי 64 נרות, עם נפח חריג ומעל VWAP, ולכן יש סטאפ ארוך עם סטופ קרוב.
-  - volume: נפח חריג פי 7 עם תנועה חזקה באותו כיוון, פריצה מעל טווח הפתיחה ו-VWAP אחרי דוחות מצוינים, ולכן יש תמיכה בעסקת לונג.
-  judge: פריצת טווח פתיחה מעל VWAP בנפח חריג אחרי דוחות חזקים, עם חוזק יחסי מול SPY, מגמה מעל הממוצעים ושוק תומך, אבל המחיר צמוד ל-VWAP ולממוצע 20 והמהלך כבר מתומחר בחלקו, ולכן הביטחון מתון והסטופ מתחת ל-VWAP ולגבול הטווח.
-  gate: KMX: blocked, confidence 6
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -357,7 +366,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (17 runs)
+## Today's reports (18 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -819,4 +828,34 @@ Market (view from 30 min ago): NEUTRAL. Both SPY and QQQ sit slightly below thei
 1 of 6 agents for it
 
 Data: snapshot of 508 stocks OK + 74 market-wide movers · Yahoo requests this scan: 13 · newest price 14:01 NY
+```
+
+### 14:31 NY · scan (scan-14:30)
+```
+🟢 AUTO ON · risk 1.5% · daily limit 5% · trades 0/8
+Scan 14:31 NY 2026-12-21 (simulated, sp500)
+🔥 Hot movers: U🌐 (volume x1.72, +5.96% from open, gap 3.12%), AGLT🌐 (volume x1.6, +6.77% from open, gap 6.71%), HSAI🌐 (volume x1.76, +2.47% from open, gap 6.51%)
+
+Screen: OKLO🌐 9, ASTS🌐 8, ORCL 7, NOW 7, U🔥🌐 7, AGLT🔥🌐 7, HSAI🔥🌐 7, BE 6, VST 5, GOOGL 5, GOOG 5, CEG 4, OKTA 4, BSY🌐 4, XPEV🌐 4, AMZN 3, TWST🌐 3, CNP 2
+
+OKLO🌐: below trend, cannot be shorted (S&P 500, SPY and QQQ only) (price 21.88, EMA20 22.1, VWAP 22.58)
+
+ASTS🌐: no clear trend (price 32.74, EMA20 32.71, VWAP 33.36)
+
+🔻 ORCL: below trend, short candidate (price 121.16, EMA20 121.4, VWAP 122.19)
+
+🔻 NOW: below trend, short candidate (price 78.95, EMA20 79.05, VWAP 79.16)
+
+Market: NEUTRAL. Indices are slightly red, inside the opening range, and sit below the 200-day SMA (SPY -0.73%, QQQ -1.57%) with SPY below its 50-day, but breadth is decent (61% of stocks up, median +0.23%, 10% up more than 2% vs 6% down), so conditions are mixed and neither favor nor block longs.
+Breadth: 61% of S&P stocks up today, 58% up since the open, median +0.23%
+
+🔻 ORCL: PASS
+1 of 6 agents for it
+
+🔻 NOW: PASS
+המגמה היורדת והחולשה מול השוק ברורות, אבל המחיר עדיין בתוך טווח הפתיחה וצמוד ל-VWAP, ותמיכת השפל הקודם 78.21 נמצאת כ-0.2 ATR מתחת לכניסה, ולכן עדיף לחכות לשבירה מאושרת מתחת ל-78.21 לפני כניסה לשורט.
+
+🎯 Near misses: XPEV🌐 (screen score 4 (needs 5))
+
+Data: snapshot of 508 stocks OK + 74 market-wide movers · Yahoo requests this scan: 21 · newest price 14:31 NY
 ```

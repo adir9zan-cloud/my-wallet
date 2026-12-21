@@ -323,22 +323,6 @@
     "items": [
       {
         "date": "2026-12-04",
-        "ts": 1796409050,
-        "symbol": "COHR",
-        "src": "hot",
-        "stage": "screen",
-        "check": "screen score 6 (needs 7)",
-        "entry": 254.25,
-        "stop": 235.39,
-        "target": 291.98,
-        "plan": "standard",
-        "status": "done",
-        "result": "flat",
-        "r": -0.39,
-        "at": 1796417440
-      },
-      {
-        "date": "2026-12-04",
         "ts": 1796410864,
         "symbol": "AKAM",
         "src": "hot",
@@ -2691,6 +2675,20 @@
         "entry": 14.93,
         "stop": 13.96,
         "target": 16.88,
+        "plan": "standard",
+        "status": "open",
+        "side": "long"
+      },
+      {
+        "date": "2026-12-21",
+        "ts": 1797881485,
+        "symbol": "XPEV",
+        "src": "global",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 10.1,
+        "stop": 9.82,
+        "target": 10.66,
         "plan": "standard",
         "status": "open",
         "side": "long"

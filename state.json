@@ -17,19 +17,20 @@
     "scan-12:30",
     "scan-13:00",
     "scan-13:30",
-    "scan-14:00"
+    "scan-14:00",
+    "scan-14:30"
   ],
-  "aiCalls": 136,
+  "aiCalls": 151,
   "aiLimitHits": 0,
   "market": {
     "stance": "NEUTRAL",
-    "reason": "Both SPY and QQQ sit slightly below their 200-day averages and are trading flat inside the opening range near VWAP, while breadth is mildly positive (55% of stocks up, median +0.14%), so neither longs nor shorts get a clear edge.",
-    "ts": 1797877898,
+    "reason": "Indices are slightly red, inside the opening range, and sit below the 200-day SMA (SPY -0.73%, QQQ -1.57%) with SPY below its 50-day, but breadth is decent (61% of stocks up, median +0.23%, 10% up more than 2% vs 6% down), so conditions are mixed and neither favor nor block longs.",
+    "ts": 1797881485,
     "breadth": {
       "stocks": 501,
-      "upTodayPct": 55,
-      "upSinceOpenPct": 53,
-      "medianChangePct": 0.14,
+      "upTodayPct": 61,
+      "upSinceOpenPct": 58,
+      "medianChangePct": 0.23,
       "downMoreThan2Pct": 6,
       "upMoreThan2Pct": 10
     }
@@ -120,16 +121,16 @@
       }
     },
     "NOW": {
-      "ts": 1797877898,
-      "price": 79.01,
+      "ts": 1797881485,
+      "price": 78.95,
       "decision": {
         "action": "PASS",
         "confidence": 4,
-        "entry": 79.01,
+        "entry": 78.95,
         "stop": 81.72,
         "target": 74.24,
         "independent": 3,
-        "reason": "למרות מגמת ירידה ברורה וחולשה מול SPY, המחיר עדיין בתוך טווח הפתיחה וצמוד ל-VWAP, תמיכת השפל הקודם 78.21 נמצאת ממש מתחת לכניסה, והסטופ ההדוק (80.71) קטן מחצי ATR בשוק ניטרלי, ולכן עדיף להמתין לשבירה מאושרת מתחת ל-78.65.",
+        "reason": "המגמה היורדת והחולשה מול השוק ברורות, אבל המחיר עדיין בתוך טווח הפתיחה וצמוד ל-VWAP, ותמיכת השפל הקודם 78.21 נמצאת כ-0.2 ATR מתחת לכניסה, ולכן עדיף לחכות לשבירה מאושרת מתחת ל-78.21 לפני כניסה לשורט.",
         "agents": [
           "momentum",
           "strength"
@@ -141,76 +142,76 @@
               "action": "SHORT",
               "vote": true,
               "confidence": 6,
-              "why": "המניה בדאון-טרנד ברור מתחת לממוצעי 50 ו-200, נחלשת מאז הפתיחה ומתחת ל-VWAP, ולכן שורט להמשך המגמה עם סטופ מעל השיא הקודם.",
+              "why": "המניה במגמת ירידה ברורה מתחת לממוצעים ה-50 וה-200, נסחרת מתחת ל-VWAP עם חולשה יחסית ונפח גבוה, ולכן יש המשך ירידה לכיוון השפל השנתי.",
               "evidence": [
-                "Price 79.01 is below the 50-day average (107.97) and the 200-day average (111.16), 28.9% under the 2",
-                "The stock gapped up 2.45% to the 81.44 open, then faded about 3% and sits below VWAP 79.33 and EMA20",
-                "Relative to SPY it is down 2.83% with relative volume 1.68, so selling pressure is above normal"
+                "Price 78.95 is below SMA50 107.97 and SMA200 111.16 (-28.98% vs SMA200)",
+                "Down -3.06% from open 81.44, below VWAP 79.16 and EMA20 79.05",
+                "Underperforming SPY by -2.95% on relVol 1.86"
               ]
             },
             "levels": {
               "action": "NONE",
               "vote": false,
               "confidence": 3,
-              "why": "המחיר עדיין בתוך טווח הפתיחה ומעל prevLow ו-orLow, אין פריצה מאושרת ואין ניסיון רטסט כושל, ולכן אין כניסה נקייה לשורט.",
+              "why": "אין פריצה נקייה מתחת ל-prevLow, המחיר בתוך טווח הפתיחה וצמוד ל-VWAP, והמניה כבר מתוחה כלפי מטה ליד השפל השנתי, ולכן עדיף לא להיכנס.",
               "evidence": [
-                "Price 79.01 is still above prevLow 78.21 and orLow 78.65, so there is no confirmed breakdown",
-                "Price is inside the opening range (orBreak inside) and sits right at VWAP 79.33 and EMA20 79.18, wit",
-                "The stock is already down 2.98% from the open and 28.9% below sma200, near the 52-week low of 74.24,"
+                "Price 78.95 sits just above prevLow 78.21 and the opening range low 78.65, with no clean breakdown y",
+                "Price is inside the opening range (orBreak inside), VWAP 79.16 and EMA20 79.05 are right at price, s",
+                "Price is already 29% below sma50 and sma200 and near the 52-week low of 74.24, so the downside is ex"
               ]
             },
             "news": {
               "action": "NONE",
               "vote": false,
               "confidence": 8,
-              "why": "אין קטליזטור שלילי אמיתי בכותרות, והמניה כבר נמכרה חזק ונמצאת קרוב לשפל השנתי, ולכן אין סיבה לשורט.",
+              "why": "אין קטליזטור שלילי אמיתי בכותרות, והמניה כבר ירדה חזק ונמצאת קרוב לשפל השנתי, ולכן עדיף לא לפתוח שורט.",
               "evidence": [
-                "The headlines have no negative catalyst for NOW: they are market-size forecasts, an unrelated compan",
-                "The only mention of ServiceNow is a neutral market-forecast listing",
-                "Price is already about 29% below the 200-day average and near its 52-week low (74.24), so there is n"
+                "The headlines contain no negative catalyst for NOW: they are market-size forecasts, a generic mentio",
+                "The next earnings report is 2027-01-27, too far away to act as a catalyst",
+                "The price is already -3.06% on the day and about 29% below the SMA200, so a short now would be chasi"
               ]
             },
             "strength": {
               "action": "SHORT",
               "vote": true,
               "confidence": 6,
-              "why": "המניה חלשה בבירור מול SPY, נסחרת מתחת ל-SMA200 ומתחת ל-VWAP, ולכן יש יתרון לשורט.",
+              "why": "המניה חלשה בבירור מול SPY (‎-2.95%) ונסחרת הרבה מתחת לממוצע 200 יום, ולכן יש יתרון לשורט, אם כי המחיר קרוב לשפל השנתי.",
               "evidence": [
-                "vsSpyPct -2.83, clearly lagging SPY",
-                "movePct -2.98 since the open",
-                "Price 28.92% below SMA200 (111.16)"
+                "vsSpyPct -2.95: clearly lags SPY today",
+                "movePct -3.06 since the open",
+                "Price 28.98% below the 200-day average (78.95 vs 111.16)"
               ]
             },
             "breakout": {
               "action": "NONE",
               "vote": false,
-              "confidence": 8,
-              "why": "אין כניסה לשורט כי המחיר עדיין בתוך טווח הפתיחה ולא שבר מתחת ל-orLow.",
+              "confidence": 9,
+              "why": "המחיר עדיין בתוך טווח הפתיחה ולא שבר מתחת ל-orLow, לכן אין תנאי כניסה לשורט.",
               "evidence": [
-                "orBreak is \"inside\": price 79.01 is within the range 78.65–81.72",
-                "barsSinceOpen is 50, so the range is complete, but there is no breakdown below orLow 78.65",
-                "The stock is below sma50 and sma200, but that does not replace the breakdown trigger"
+                "orBreak is \"inside\", not \"below\"",
+                "price 78.95 is within the opening range (orLow 78.65 – orHigh 81.72)",
+                "barsSinceOpen 62 meets the minimum, but the break condition is not met"
               ]
             },
             "volume": {
-              "action": "NONE",
+              "action": "SHORT",
               "vote": false,
-              "confidence": 3,
-              "why": "הנפח היחסי רק בינוני, המחיר עדיין בתוך טווח הפתיחה וקרוב ל-VWAP, ואין פריצה ברורה כלפי מטה ולכן אין איתות שורט מספק.",
+              "confidence": 5,
+              "why": "נפח חריג עם ירידה אחרי גאפ עולה, מתחת לממוצעים ולוואף, בתוך מגמת ירידה, ולכן שורט סביר.",
               "evidence": [
-                "relVol 1.68 is only moderately elevated",
-                "movePct -2.98% since open, but price is 79.01, inside the opening range (orBreak inside)",
-                "price is near VWAP 79.33 and EMA20 79.18, with no clean breakdown"
+                "relVol 1.86 with move since open -3.06%",
+                "Gap up 2.45% faded below open (81.44 to 78.95)",
+                "Price below SMA50 (107.97) and SMA200 (111.16), downtrend"
               ]
             }
           },
           "support": 2,
           "needed": 2,
-          "bear": "**Case against shorting NOW at 79.01:**\n\n- **Extended and near support:** Price sits just above the 52-week low (74.24, ~6% away), and 28.9% below the 200-day SMA. Mean-reversion bounce risk is high for a trade this late.\n- **No edge from here:** Price is at VWAP (79.33) and EMA20 (79.18), inside the opening range (78.65–81.72), so no breakdown is confirmed. The prior low is 78.21, right beneath entry.\n- **Squeeze risk:** Relative volume is 1.68 after a 2.45% gap up. A reclaim of 81.4 would trap shorts. The ATR of 3.65 means a stop is tight relative to normal noise.\n- **Tailwind headlines:** T",
+          "bear": "**Case against shorting NOW at 78.95:**\n\n- **Stretched downside, 52-week low nearby:** Price sits just above the 74.24 low, about 29% below the 200-day SMA. Shorting here means chasing a move that's already extended, and mean-reversion bounces are likely.\n- **Support:** Prior low 78.21 is only 0.75 away (about 0.2 ATR). Price is hugging VWAP (79.16) and EMA20 (79.05), so there's no clear intraday weakness.\n- **Squeeze risk:** Inside the opening range (78.65–81.72), a bounce toward 81.7 is only about 2.8 away, under 1 ATR. Relative volume of 1.86 on a washed-out name can fuel a short squeeze.\n-",
           "judge": {
             "action": "PASS",
             "confidence": 4,
-            "reason": "למרות מגמת ירידה ברורה וחולשה מול SPY, המחיר עדיין בתוך טווח הפתיחה וצמוד ל-VWAP, תמיכת השפל הקודם 78.21 נמצאת ממש מתחת לכניסה, והסטופ ההדוק (80.71) קטן מחצי ATR בשוק ניטרלי, ולכן עדיף להמתין לשבירה מאושרת מתחת ל-78.65."
+            "reason": "המגמה היורדת והחולשה מול השוק ברורות, אבל המחיר עדיין בתוך טווח הפתיחה וצמוד ל-VWAP, ותמיכת השפל הקודם 78.21 נמצאת כ-0.2 ATR מתחת לכניסה, ולכן עדיף לחכות לשבירה מאושרת מתחת ל-78.21 לפני כניסה לשורט."
           }
         }
       }
@@ -849,12 +850,98 @@
           "judge": null
         }
       }
+    },
+    "ORCL": {
+      "ts": 1797881485,
+      "price": 121.16,
+      "decision": {
+        "action": "PASS",
+        "reason": "1 of 6 agents for it",
+        "side": "short",
+        "agents": [
+          "strength"
+        ],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "המחיר מעל ממוצע 50 הימים, אין פריצה מטווח הפתיחה והמחזור נמוך, ולכן אין המשך מגמת ירידה ברורה לשורט.",
+              "evidence": [
+                "Price 121.15 is below the 200-day average (148.74) but above the 50-day average (118.37), so the tre",
+                "Opened with a +3.36% gap up, fell -2.69% from the open, and is inside the opening range (126 to 120.",
+                "Relative volume is only 0.63, so selling pressure is weak"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "אין שבירה מאושרת של prevLow, sma50 או orLow 120.88 ובנפח חלש, לכן אין כניסה ברורה לשורט.",
+              "evidence": [
+                "המחיר 121.15 מעל prevLow 118.64 ומעל sma50 118.37, ללא שבירה",
+                "המחיר מתחת לפתיחה 124.51 ול-VWAP 122.19, אך בתוך טווח הפתיחה (orBreak inside)",
+                "נפח יחסי נמוך 0.63, ללא אישור לשבירה"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 8,
+              "why": "אין קטליזטור שלילי משמעותי בכותרות והמניה כבר התעלמה מהאזהרה של ברי, ולכן אין סיבה לשורט.",
+              "evidence": [
+                "The headlines contain no clear negative catalyst: Burry's 'could fail' comment was shrugged off and ",
+                "The other headlines are about Bloom Energy, Dell and Anthropic hiring, not Oracle-specific bad news",
+                "The next earnings report is 2027-03-11, far off, so it provides no catalyst"
+              ]
+            },
+            "strength": {
+              "action": "SHORT",
+              "vote": true,
+              "confidence": 6,
+              "why": "המניה חלשה בבירור מול SPY, נמצאת הרבה מתחת לממוצע 200 יום, ומכרה את הגאפ מתחת ל-VWAP, ולכן שורט.",
+              "evidence": [
+                "vsSpyPct -2.58 (clearly lagging SPY)",
+                "Price 121.15 is 18.55% below SMA200 148.74",
+                "movePct -2.69 after a gap up of 3.36%, gap faded"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 9,
+              "why": "אין כניסה לשורט כי המחיר עדיין בתוך טווח הפתיחה ולא שבר מתחת ל-orLow.",
+              "evidence": [
+                "orBreak is \"inside\", not \"below\"",
+                "price 121.15 is within the opening range 120.88–126",
+                "barsSinceOpen 62, so the range is complete but there is no breakdown"
+              ]
+            },
+            "volume": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "אין נפח חריג (relVol 0.63) והמחיר עדיין בתוך טווח הפתיחה, ולכן אין אות שורט מבוסס.",
+              "evidence": [
+                "relVol 0.63 is below normal, so there is no unusual volume to support a short",
+                "Price is down 2.69% since the open, but the move is on light volume",
+                "Price is inside the opening range (120.88-126), with no break below orLow"
+              ]
+            }
+          },
+          "support": 1,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
     }
   },
   "dayStartEquity": 10002.85,
   "halted": false,
   "mark": {
-    "ts": 1797879670,
+    "ts": 1797881484,
     "equity": 10002.85,
     "dayPct": 0
   }
