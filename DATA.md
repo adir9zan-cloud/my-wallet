@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-21 10:10 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-21 10:20 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 1.5% · daily loss limit 5% · max 8 trades a day · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position cap 30%
@@ -10,7 +10,7 @@ Value $10002.85 (+0.03% since the start) · cash $10002.85 · realized $2.85 · 
 This week: +0.12% · SPY +2.93%
 Max drawdown: -0.09% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -5%) · 0/8 trades · 22 AI calls
+Today: +0% (limit -5%) · 0/8 trades · 35 AI calls
 
 ## Open positions (0)
 none
@@ -52,12 +52,31 @@ Lessons:
 - BE · agents for it 1 (needs 2) · plan 208.32/209.9/202 (agent) · open
 - CEG · screen score 4 (needs 5) · plan 281.32/272.61/298.75 (standard) · open
 - OKTA · screen score 4 (needs 5) · plan 223.44/210.41/249.5 (standard) · open
+- ORCL · above the short line by 0.16% · plan 121.81/126.57/112.29 (standard) · open
 - all time, screen: 102 graded, 50 would have won, 51 lost, average -0.04R
 - all time, trend: 26 graded, 7 would have won, 19 lost, average -0.13R
 - all time, agents: 16 graded, 6 would have won, 10 lost, average -0.12R
 - all time, judge: 4 graded, 2 would have won, 2 lost, average +0.28R
 
 ## Last 40 decisions (newest first)
+- 2026-12-21 BE PASS · screen 8 · open
+  agents: momentum NONE 3, levels NONE 3, news NONE 2, strength SHORT 6, breakout NONE 8, volume NONE 2
+  - momentum: המחיר עדיין מעל ממוצע 50 יום, בתוך טווח הפתיחה ובמחזור חלש, ולכן אין המשך מגמת ירידה ברור ואין כניסה לשורט.
+  - levels: המחיר עדיין לא שבר את prevLow ואת תחתית טווח הפתיחה, הנפח חלש ואין רטסט כושל, ולכן אין כניסה ברורה לשורט.
+  - news: אין חדשות שליליות משמעותיות, הכותרות דווקא חיוביות למניה והמחיר כבר ירד היום, ולכן אין סיבה להיכנס לשורט.
+  - strength: המניה חלשה בבירור מול SPY (‎-3.55%) ונסחרת מתחת לממוצע 200 יום ומתחת ל-VWAP, ולכן שורט הגיוני.
+  - breakout: המחיר עדיין בתוך טווח הפתיחה ולא שבר מתחת ל-orLow, ולכן אין סיגנל שורט.
+  - volume: הנפח היחסי נמוך (0.78) ולכן הירידה אינה מאושרת בנפח חריג, ואין סיגנל לשורט.
+  gate: BE: PASS
+- 2026-12-21 GOOGL PASS · screen 8 · open
+  agents: momentum NONE 8, levels NONE 3, news NONE 8, strength NONE 8, breakout NONE 8, volume NONE 3
+  - momentum: המניה מתחת לממוצעים של 50 ו-200 יום ובתוך טווח הפתיחה ללא המשכיות, לכן אין מגמת עלייה ברורה ואין כניסה ללונג.
+  - levels: המחיר עדיין בתוך טווח הפתיחה ומתחת ל-sma50, אין פריצה ברורה ואין ריטסט של רמה שהחזיקה, ולכן אין סטאפ נקי.
+  - news: אין קטליזטור אמיתי ל-GOOGL בכותרות, הדוחות רחוקים, והגאפ של 4.24% כבר קרה, ולכן אין יתרון לכניסה.
+  - strength: אין יתרון יחסי ברור מול SPY (0.35 בלבד) והמניה מתחת ל-SMA200 וב-SMA50, כלומר לא במגמת עלייה, לכן אין עסקה.
+  - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל 296.69, ולכן אין כניסה ללונג.
+  - volume: נפח גבוה אבל המחיר כמעט לא זז מהפתיחה ונמצא בתוך טווח הפתיחה ומתחת לממוצעים, ולכן זו אזהרה ולא איתות.
+  gate: GOOGL: PASS
 - 2026-12-21 TWST 🌐 NO_TREND · screen 10 · open
 - 2026-12-21 ORCL NO_TREND · screen 9 · open
 - 2026-12-21 BE PASS · screen 10 · open
@@ -318,24 +337,6 @@ Lessons:
   - breakout: המחיר רק בקושי מעל orHigh, כך שסטופ הדוק ברמה 212.67 יופסק על ידי רעש רגיל (ATR גדול), הנפח חלש והמניה מתחת ל-SMA200, ולכן אין יתרון ברור.
   - volume: נפח היחסי 1.2 הוא רק מעט מעל הרגיל, ולכן אין אישור חריג לפריצה; המחיר עדיין מתחת ל-SMA200, ולכן עדיף לא להיכנס.
   gate: BE: PASS
-- 2026-12-17 LITE PASS · screen 9 · open · price by close +1.37% · shadow (simulated): target +1.46R
-  agents: momentum NONE 7, levels NONE 6, news NONE 3, strength NONE 6, breakout LONG 6, volume NONE 3
-  - momentum: המחיר מתחת לממוצעים של 50 ו-200 יום והנפח חלש, ולכן זה ריבאונד בתוך מגמת ירידה ולא המשך מגמה עולה.
-  - levels: הפריצה מעל טווח הפתיחה אמיתית, אבל ה-sma50 קרוב מעל המחיר, הווליום חלש והיחס סיכון/סיכוי פחות מ-1, ולכן אין כניסה.
-  - news: אין קטליזטור ספציפי ל-LITE שלא התמחר: העלייה של כ-3.8% כבר קרתה, והחדשות הן על הסקטור ועל מתחרה (STMicro), ולכן עדיף לא להיכנס.
-  - strength: המניה חזקה מ-SPY היום, אבל היא נמצאת 16% מתחת ל-SMA200 ומתחת ל-SMA50, כלומר אין מגמת עלייה, ולכן אין לונג.
-  - breakout: המחיר פרץ מעל טווח הפתיחה אחרי שהטווח הושלם, מעל VWAP, עם סיכון קטן עד orHigh, אבל נפח יחסי חלש והתנגדות ב-SMA50 מגבילים את הביטחון.
-  - volume: אין נפח חריג (relVol 0.93) שמאשר את העלייה, והמחיר עדיין מתחת ל-SMA50 וה-SMA200, ולכן אין סיגנל לעסקה.
-  gate: LITE: PASS
-- 2026-12-17 ONTO 🌐 PASS · screen 8 · open · price by close +0.98% · shadow (simulated): flat +0.3R
-  agents: momentum NONE 8, levels NONE 3, news NONE 8, strength NONE 7, breakout NONE 9, volume LONG 5
-  - momentum: המניה נמצאת מתחת לממוצעים של 50 ו-200 יום במגמת ירידה ברורה, והעלייה היא רק קפיצה בתוך טווח הפתיחה ולא המשך מגמה, ולכן אין כניסה ל-LONG.
-  - levels: המחיר עדיין בתוך טווח הפתיחה, מתחת ל-sma50, ואין פריצה ברורה או ריטסט מאושר של רמה, אז אין כניסה נקייה.
-  - news: אין קטליזטור אמיתי ספציפי ל-ONTO בכותרות, והמחיר כבר זז חזק, ולכן עדיף לא לפעול.
-  - strength: המניה חזקה מהשוק היום, אבל היא בירידה ארוכת טווח (הרבה מתחת ל-SMA200 ול-SMA50) ועדיין בתוך טווח הפתיחה, ולכן אין תנאי מגמה ללונג.
-  - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל orHigh, ולכן אין כניסה ל-LONG.
-  - volume: נפח חריג של 3.63 יחד עם עלייה של 3.17% מהפתיחה ומעל VWAP תומכים בעסקה, אך המניה עדיין בתוך טווח הפתיחה ומתחת לממוצעים הארוכים ולכן הביטחון בינוני.
-  gate: ONTO: PASS
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -343,7 +344,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (5 runs)
+## Today's reports (6 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -482,4 +483,34 @@ Market (view from 29 min ago): NEUTRAL. SPY and QQQ sit slightly below their 200
 🎯 Near misses: CEG (screen score 4 (needs 5)), OKTA (screen score 4 (needs 5))
 
 Data: snapshot of 509 stocks OK + 69 market-wide movers · Yahoo requests this scan: 12 · newest price 10:10 NY
+```
+
+### 10:20 NY · scan (scan-10:20)
+```
+🟢 AUTO ON · risk 1.5% · daily limit 5% · trades 0/8
+Scan 10:20 NY 2026-12-21 (simulated, sp500)
+🔥 Hot movers: AGLT🌐 (volume x5, +2.54% from open, gap 6.71%), TEM🌐 (volume x2.8, +3.19% from open, gap 3.26%), HSAI🌐 (volume x3.76, +1.81% from open, gap 6.51%)
+
+Screen: TWST🌐 10, GOOGL 8, ORCL 8, BE 8, ASTS🌐 8, TEM🔥🌐 8, NOW 7, GOOG 7, OKLO🌐 7, HSAI🔥🌐 7, VST 6, XPEV🌐 6, AGLT🔥🌐 6, AMZN 5, OKTA 4, CEG 3, BSY🌐 2, CNP 1
+
+TWST🌐: no clear trend (price 133.54, EMA20 133.53, VWAP 138.53)
+
+GOOGL: above trend (price 295.03, EMA20 290.46, VWAP 294.37)
+
+ORCL: no clear trend (price 121.81, EMA20 121.61, VWAP 122.89)
+
+🔻 BE: below trend, short candidate (price 209.18, EMA20 210.49, VWAP 211.42)
+
+Market: NEUTRAL. SPY and QQQ are inside the opening range and slightly below VWAP, SPY is below its 50-day and 200-day averages and QQQ is below its 200-day, and breadth is mixed (47% of stocks up, median change -0.06%, 8% down more than 2% against 5% up), so the picture is neither bullish nor clearly bearish.
+Breadth: 47% of S&P stocks up today, 41% up since the open, median -0.06%
+
+GOOGL: PASS
+0 of 6 agents for it
+
+🔻 BE: PASS
+1 of 6 agents for it
+
+🎯 Near misses: ORCL (above the short line by 0.16%)
+
+Data: snapshot of 509 stocks OK + 71 market-wide movers · Yahoo requests this scan: 21 · newest price 10:20 NY
 ```

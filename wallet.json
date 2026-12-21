@@ -323,22 +323,6 @@
     "items": [
       {
         "date": "2026-12-04",
-        "ts": 1796395230,
-        "symbol": "ECHO",
-        "src": "morning",
-        "stage": "screen",
-        "check": "screen score 4 (needs 5)",
-        "entry": 92.71,
-        "stop": 89.28,
-        "target": 99.58,
-        "plan": "standard",
-        "status": "done",
-        "result": "flat",
-        "r": -0.73,
-        "at": 1796417437
-      },
-      {
-        "date": "2026-12-04",
         "ts": 1796395221,
         "symbol": "CGAU",
         "src": "global",
@@ -2712,6 +2696,20 @@
         "plan": "standard",
         "status": "open",
         "side": "long"
+      },
+      {
+        "date": "2026-12-21",
+        "ts": 1797866457,
+        "symbol": "ORCL",
+        "src": "morning",
+        "stage": "trend",
+        "check": "above the short line by 0.16%",
+        "entry": 121.81,
+        "stop": 126.57,
+        "target": 112.29,
+        "plan": "standard",
+        "status": "open",
+        "side": "short"
       }
     ],
     "totals": {
