@@ -16,9 +16,10 @@
     "scan-12:00",
     "scan-12:30",
     "scan-13:00",
-    "scan-13:30"
+    "scan-13:30",
+    "scan-14:00"
   ],
-  "aiCalls": 130,
+  "aiCalls": 136,
   "aiLimitHits": 0,
   "market": {
     "stance": "NEUTRAL",
@@ -215,8 +216,8 @@
       }
     },
     "BE": {
-      "ts": 1797868880,
-      "price": 208.23,
+      "ts": 1797879670,
+      "price": 208.45,
       "decision": {
         "action": "PASS",
         "reason": "1 of 6 agents for it",
@@ -230,66 +231,66 @@
               "action": "NONE",
               "vote": false,
               "confidence": 3,
-              "why": "המחיר עדיין מעל ממוצע 50 ולא שבר את טווח הפתיחה, בנפח נמוך, ולכן אין המשך מגמת ירידה ברור ועדיף לא להיכנס לשורט.",
+              "why": "המחיר עדיין מעל ממוצע 50 ובתוך טווח הפתיחה, אין שבירה נקיה של מגמת ירידה, ולכן אין כניסה לשורט.",
               "evidence": [
-                "Price 208.23 is below the SMA200 (227.26) but above the SMA50 (201.57), so the trend is not cleanly ",
-                "Down 4.13% from the open, but price is only slightly below the EMA20 (209.14) and VWAP (210.69)",
-                "Price is inside the opening range (207.28-218.2), so there is no breakdown"
+                "Price 208.43 is below the 200-day SMA 227.26 but above the 50-day SMA 201.57, so the trend is mixed",
+                "Down 4.04% from the open, but price sits at the EMA20 (208.51) and VWAP (209.1) and is inside the op",
+                "Previous low 208.44 is barely being tested, with no clean breakdown yet"
               ]
             },
             "levels": {
               "action": "SHORT",
               "vote": false,
               "confidence": 5,
-              "why": "המחיר פרץ מעט מתחת ל-prevLow ונמצא מתחת ל-VWAP ולפתיחה, עם סטופ הדוק מעל ה-VWAP ויעד ב-sma50, אך הנפח נמוך ולכן הביטחון בינוני.",
+              "why": "מחיר פרץ מתחת ל-prevLow ולפתיחה ונמצא מתחת ל-VWAP, עם יחס סיכוי-סיכון טוב עד ה-sma50, אבל הפריצה גבולית והסטופ הדוק ולכן הביטחון בינוני.",
               "evidence": [
-                "Price 208.23 is just under prevLow 208.44, so the breakdown has started",
-                "Price is below the open 217.2, VWAP 210.69 and EMA20 209.14",
-                "Down 4.13% while SPY is also down, vsSpy -4.28"
+                "Price 208.43 has just slipped under prevLow 208.44 and is well below the open 217.2",
+                "Price is at ema20 (208.51) and under VWAP 209.1, so intraday sellers control the tape",
+                "Down 4.04% and 3.88% weaker than SPY, with a negative headline (fuel cell project delayed three mont"
               ]
             },
             "news": {
-              "action": "NONE",
+              "action": "SHORT",
               "vote": false,
-              "confidence": 2,
-              "why": "אין חדשות שליליות בכותרות, ולכן אין קטליזטור לשורט; הכותרות חיוביות ביחס למניה.",
+              "confidence": 5,
+              "why": "יש חדשות שליליות על עיכוב בפרויקט, והמחיר ירד רק כ-4% ולכן עדיין לא תומחר במלואו, עם חולשה יחסית מול השוק.",
               "evidence": [
-                "All headlines are positive or neutral (Bloom Energy up 143% this year, 2.45 GW of demand waiting), w",
-                "Price already fell 4.13% on the day, but nothing in the news explains the drop",
-                "Next earnings is 2027-02-04, so no near-term catalyst"
+                "Headline: key fuel cell project delayed three months (negative catalyst)",
+                "Price down only 4.04% on the day, not a large drop yet",
+                "Price 208.43 is below open 217.2 and VWAP 209.1"
               ]
             },
             "strength": {
               "action": "SHORT",
               "vote": true,
               "confidence": 6,
-              "why": "המניה חלשה בבירור מול SPY (-4.28%) ונסחרת מתחת לממוצע 200 יום ומתחת ל-VWAP, ולכן יש יתרון לשורט.",
+              "why": "המניה חלשה בבירור מול SPY (-3.88%) ונסחרת מתחת לממוצע 200 יום, עם חדשות שליליות על עיכוב בפרויקט, ולכן יש יתרון לשורט.",
               "evidence": [
-                "vsSpyPct -4.28, clearly lagging SPY",
-                "Price 208.23 is 8.37% below SMA200 (227.26)",
-                "Down 4.13% from the open, trading below VWAP 210.69 and EMA20 209.14"
+                "vsSpyPct -3.88, clearly lagging SPY",
+                "Price 208.43 is 8.29% below SMA200 (227.26)",
+                "movePct -4.04 since open, price below VWAP 209.1 and EMA20 208.51"
               ]
             },
             "breakout": {
               "action": "NONE",
               "vote": false,
               "confidence": 8,
-              "why": "המחיר עדיין בתוך טווח הפתיחה (orBreak הוא inside) ולכן אין פריצה כלפי מטה ואין סיגנל שורט.",
+              "why": "המחיר עדיין בתוך טווח הפתיחה ולא שבר מתחת ל-orLow, ולכן אין סיגנל שורט.",
               "evidence": [
-                "orBreak is \"inside\" (price 208.23 between orLow 207.28 and orHigh 218.2)",
-                "barsSinceOpen 20 is fine but no breakdown below orLow 207.28 has occurred",
-                "relVol 0.76 shows weak volume"
+                "orBreak is \"inside\", not \"below\"",
+                "price 208.43 is within the opening range 207.28–218.2",
+                "barsSinceOpen is 56, so the range is complete, but there is no breakdown"
               ]
             },
             "volume": {
               "action": "NONE",
               "vote": false,
-              "confidence": 2,
-              "why": "אין נפח חריג (relVol 0.76) ולכן הירידה חלשה ואינה מהווה סיגnal לשורט, ולכן NONE.",
+              "confidence": 3,
+              "why": "הנפח היחסי נמוך (1.27) ואין אישור חזק לשורט, והמחיר כבר ליד התמיכה ולכן עדיף לא לפעול.",
               "evidence": [
-                "relVol 0.76 is below normal, so there is no unusual volume",
-                "Price is down 4.13% since the open, but on weak volume",
-                "Price is below VWAP (210.69) and EMA20 (209.14), but sits just above prevLow (208.44) and inside the"
+                "relVol 1.27 is only slightly above normal, so the volume is not unusual",
+                "Price is down 4.04% since the open and 3.88% below SPY, which is weak but not on strong volume",
+                "Price 208.43 sits just above the prior low 208.44 and near the opening range low 207.28, with the mo"
               ]
             }
           },
@@ -853,7 +854,7 @@
   "dayStartEquity": 10002.85,
   "halted": false,
   "mark": {
-    "ts": 1797877897,
+    "ts": 1797879670,
     "equity": 10002.85,
     "dayPct": 0
   }

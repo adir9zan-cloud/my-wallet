@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-21 13:31 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-21 14:01 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 1.5% · daily loss limit 5% · max 8 trades a day · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position cap 30%
@@ -10,7 +10,7 @@ Value $10002.85 (+0.03% since the start) · cash $10002.85 · realized $2.85 · 
 This week: +0.12% · SPY +2.93%
 Max drawdown: -0.09% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -5%) · 0/8 trades · 130 AI calls
+Today: +0% (limit -5%) · 0/8 trades · 136 AI calls
 
 ## Open positions (0)
 none
@@ -67,6 +67,15 @@ Lessons:
 - all time, judge: 4 graded, 2 would have won, 2 lost, average +0.28R
 
 ## Last 40 decisions (newest first)
+- 2026-12-21 BE PASS · screen 7 · midday
+  agents: momentum NONE 3, levels SHORT 5, news SHORT 5, strength SHORT 6, breakout NONE 8, volume NONE 3
+  - momentum: המחיר עדיין מעל ממוצע 50 ובתוך טווח הפתיחה, אין שבירה נקיה של מגמת ירידה, ולכן אין כניסה לשורט.
+  - levels: מחיר פרץ מתחת ל-prevLow ולפתיחה ונמצא מתחת ל-VWAP, עם יחס סיכוי-סיכון טוב עד ה-sma50, אבל הפריצה גבולית והסטופ הדוק ולכן הביטחון בינוני.
+  - news: יש חדשות שליליות על עיכוב בפרויקט, והמחיר ירד רק כ-4% ולכן עדיין לא תומחר במלואו, עם חולשה יחסית מול השוק.
+  - strength: המניה חלשה בבירור מול SPY (-3.88%) ונסחרת מתחת לממוצע 200 יום, עם חדשות שליליות על עיכוב בפרויקט, ולכן יש יתרון לשורט.
+  - breakout: המחיר עדיין בתוך טווח הפתיחה ולא שבר מתחת ל-orLow, ולכן אין סיגנל שורט.
+  - volume: הנפח היחסי נמוך (1.27) ואין אישור חזק לשורט, והמחיר כבר ליד התמיכה ולכן עדיף לא לפעול.
+  gate: BE: PASS
 - 2026-12-21 NOW PASS · judge PASS 4 · screen 7 · midday
   agents: momentum SHORT 6, levels NONE 3, news NONE 8, strength SHORT 6, breakout NONE 8, volume NONE 3
   - momentum: המניה בדאון-טרנד ברור מתחת לממוצעי 50 ו-200, נחלשת מאז הפתיחה ומתחת ל-VWAP, ולכן שורט להמשך המגמה עם סטופ מעל השיא הקודם.
@@ -341,16 +350,6 @@ Lessons:
   - volume: נפח חריג פי 7 עם תנועה חזקה באותו כיוון, פריצה מעל טווח הפתיחה ו-VWAP אחרי דוחות מצוינים, ולכן יש תמיכה בעסקת לונג.
   judge: פריצת טווח פתיחה מעל VWAP בנפח חריג אחרי דוחות חזקים, עם חוזק יחסי מול SPY, מגמה מעל הממוצעים ושוק תומך, אבל המחיר צמוד ל-VWAP ולממוצע 20 והמהלך כבר מתומחר בחלקו, ולכן הביטחון מתון והסטופ מתחת ל-VWAP ולגבול הטווח.
   gate: KMX: blocked, confidence 6
-- 2026-12-17 TEM 🔥 PASS · judge PASS 4 · screen 9 · midday · price by close +0.67% · shadow (simulated): flat +0.13R
-  agents: momentum NONE 6, levels NONE 3, news NONE 7, strength LONG 6, breakout LONG 6, volume LONG 6
-  - momentum: אין המשך מגמה נקי: המחיר עדיין מתחת לממוצע 50 יום והמניה רחוקה מהשיא, ולכן זו קפיצה בתוך מגמה שבורה ולא כניסה בטוחה.
-  - levels: אין כאן הקמה נקייה: המחיר צמוד להתנגדות של sma50 בגובה 66.42, הפריצה באה אחרי גאפ מורחב בלי טווח הדוק או ריטסט, והפוטנציאל עד היעד קטן.
-  - news: אין קטליזטור חדש וחשוב בכותרות, והמניה כבר זזה חזק (גאפ של 8% ועלייה של 3.45%), ולכן אין יתרון לכניסה.
-  - strength: המניה מובילה בבירור מול SPY, נמצאת מעל SMA200, פרצה מעל טווח הפתיחה עם נפח גבוה, ולכן יש יתרון ללונג.
-  - breakout: המחיר פרץ מעל גבוה טווח הפתיחה (64.6) אחרי טווח שהושלם, מעל VWAP ועם נפח גבוה, והסטופ הצמוד מתחת לפריצה מגביל את הסיכון, אך SMA50 קרוב מעל מגביל את הפוטנציאל.
-  - volume: נפח חריג של 2.3 פעמים הרגיל עם עלייה במחיר, פריצה מעל טווח הפתיחה ומעל VWAP תומכים בעסקת לונג, אך ההתנגדות ליד SMA50 ב-66.42 מגבילה את הביטחון.
-  judge: הפריצה מעל טווח הפתיחה עם נפח גבוה וחוזק מול SPY אמיתית, אבל אחרי גאפ של 8% המחיר כבר מתוח ונמצא רק כ-1.2 דולר מתחת ל-SMA50 היורד (66.42), כך שעם סטופ הגיוני מתחת ל-VWAP הרווח הצפוי קטן מהסיכון.
-  gate: TEM: PASS
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -358,7 +357,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (16 runs)
+## Today's reports (17 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -793,4 +792,31 @@ Breadth: 55% of S&P stocks up today, 53% up since the open, median +0.14%
 🎯 Near misses: AGLT🔥🌐 (screen score 6 (needs 7))
 
 Data: snapshot of 508 stocks OK + 73 market-wide movers · Yahoo requests this scan: 19 · newest price 13:31 NY
+```
+
+### 14:01 NY · scan (scan-14:00)
+```
+🟢 AUTO ON · risk 1.5% · daily limit 5% · trades 0/8
+Scan 14:01 NY 2026-12-21 (simulated, sp500)
+🔥 Hot movers: U🌐 (volume x1.82, +6.14% from open, gap 3.12%), AGLT🌐 (volume x1.69, +5.66% from open, gap 6.71%), HSAI🌐 (volume x1.87, +2.31% from open, gap 6.51%)
+
+Screen (midday: needs 7+): ASTS🌐 8, OKLO🌐 8, NOW 7, BE 7, U🔥🌐 7, AGLT🔥🌐 7, HSAI🔥🌐 7, VST 6, ORCL 6, GOOGL 5, GOOG 5, CEG 4, OKTA 4, AMZN 4, XPEV🌐 4, BSY🌐 3, TWST🌐 3, CNP 2
+
+ASTS🌐: no clear trend (price 32.83, EMA20 32.73, VWAP 33.37)
+
+OKLO🌐: below trend, cannot be shorted (S&P 500, SPY and QQQ only) (price 22.13, EMA20 22.27, VWAP 22.86)
+
+🔻 NOW: below trend, short candidate (price 78.94, EMA20 79.07, VWAP 79.17)
+
+🔻 BE: below trend, short candidate (price 208.45, EMA20 208.51, VWAP 209.1)
+
+Market (view from 30 min ago): NEUTRAL. Both SPY and QQQ sit slightly below their 200-day averages and are trading flat inside the opening range near VWAP, while breadth is mildly positive (55% of stocks up, median +0.14%), so neither longs nor shorts get a clear edge.
+
+🔻 NOW: PASS (verdict from the last 30 min)
+למרות מגמת ירידה ברורה וחולשה מול SPY, המחיר עדיין בתוך טווח הפתיחה וצמוד ל-VWAP, תמיכת השפל הקודם 78.21 נמצאת ממש מתחת לכניסה, והסטופ ההדוק (80.71) קטן מחצי ATR בשוק ניטרלי, ולכן עדיף להמתין לשבירה מאושרת מתחת ל-78.65.
+
+🔻 BE: PASS
+1 of 6 agents for it
+
+Data: snapshot of 508 stocks OK + 74 market-wide movers · Yahoo requests this scan: 13 · newest price 14:01 NY
 ```
