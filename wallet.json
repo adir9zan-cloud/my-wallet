@@ -323,22 +323,6 @@
     "items": [
       {
         "date": "2026-12-04",
-        "ts": 1796407258,
-        "symbol": "VSXY",
-        "src": "global",
-        "stage": "screen",
-        "check": "screen score 6 (needs 7)",
-        "entry": 76.27,
-        "stop": 70.39,
-        "target": 88.03,
-        "plan": "standard",
-        "status": "done",
-        "result": "flat",
-        "r": -0.12,
-        "at": 1796417438
-      },
-      {
-        "date": "2026-12-04",
         "ts": 1796409050,
         "symbol": "COHR",
         "src": "hot",
@@ -2693,6 +2677,20 @@
         "entry": 79.36,
         "stop": 76.62,
         "target": 84.84,
+        "plan": "standard",
+        "status": "open",
+        "side": "long"
+      },
+      {
+        "date": "2026-12-21",
+        "ts": 1797877890,
+        "symbol": "AGLT",
+        "src": "hot",
+        "stage": "screen",
+        "check": "screen score 6 (needs 7)",
+        "entry": 14.93,
+        "stop": 13.96,
+        "target": 16.88,
         "plan": "standard",
         "status": "open",
         "side": "long"
