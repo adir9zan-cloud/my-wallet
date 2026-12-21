@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-21 10:41 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-21 10:50 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 1.5% · daily loss limit 5% · max 8 trades a day · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position cap 30%
@@ -348,7 +348,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (8 runs)
+## Today's reports (9 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -567,4 +567,27 @@ VST: blocked, confidence 6
 🎯 Near misses: AMZN (screen score 4 (needs 5)), VST (judge confidence 6 (needs 7))
 
 Data: snapshot of 509 stocks OK + 70 market-wide movers · Yahoo requests this scan: 11 · newest price 10:41 NY
+```
+
+### 10:50 NY · scan (scan-10:50)
+```
+🟢 AUTO ON · risk 1.5% · daily limit 5% · trades 0/8
+Scan 10:50 NY 2026-12-21 (simulated, sp500)
+🔥 Hot movers: AGLT🌐 (volume x3.51, +3.02% from open, gap 6.71%), HSAI🌐 (volume x3.16, +2.52% from open, gap 6.51%), U🌐 (volume x2.42, +3.62% from open, gap 3.12%)
+
+Screen: BE 9, ASTS🌐 9, HSAI🔥🌐 8, U🔥🌐 8, VST 7, GOOGL 7, OKLO🌐 7, AGLT🔥🌐 7, ORCL 6, NOW 6, GOOG 6, XPEV🌐 6, OKTA 5, BSY🌐 5, TWST🌐 5, AMZN 4, CEG 3, CNP 2
+
+🔻 BE: below trend, short candidate (price 208.6, EMA20 209.58, VWAP 210.79)
+
+ASTS🌐: above trend (price 34.57, EMA20 33.24, VWAP 34.31)
+
+Market (view from 30 min ago): NEUTRAL. SPY and QQQ are inside the opening range and slightly below VWAP, SPY is below its 50-day and 200-day averages and QQQ is below its 200-day, and breadth is mixed (47% of stocks up, median change -0.06%, 8% down more than 2% against 5% up), so the picture is neither bullish nor clearly bearish.
+
+🔻 BE: PASS (verdict from the last 30 min)
+1 of 6 agents for it
+
+🌐 ASTS: PASS (verdict from the last 30 min)
+1 of 6 agents for it
+
+Data: snapshot of 509 stocks OK + 69 market-wide movers · Yahoo requests this scan: 11 · newest price 10:50 NY
 ```
