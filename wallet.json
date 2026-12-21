@@ -2688,6 +2688,20 @@
         "result": "flat",
         "r": -0.1,
         "at": 1797627071
+      },
+      {
+        "date": "2026-12-21",
+        "ts": 1797864092,
+        "symbol": "NKE",
+        "src": "hot",
+        "stage": "trend",
+        "check": "above the short line by 0.13%",
+        "entry": 31.77,
+        "stop": 32.63,
+        "target": 30.06,
+        "plan": "standard",
+        "status": "open",
+        "side": "short"
       }
     ],
     "totals": {
@@ -2716,5 +2730,8 @@
         "sumR": 1.14
       }
     }
+  },
+  "notices": {
+    "shorts": "2026-12-21"
   }
 }
