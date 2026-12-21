@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-21 12:31 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-21 13:01 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 1.5% · daily loss limit 5% · max 8 trades a day · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position cap 30%
@@ -10,7 +10,7 @@ Value $10002.85 (+0.03% since the start) · cash $10002.85 · realized $2.85 · 
 This week: +0.12% · SPY +2.93%
 Max drawdown: -0.09% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -5%) · 0/8 trades · 106 AI calls
+Today: +0% (limit -5%) · 0/8 trades · 121 AI calls
 
 ## Open positions (0)
 none
@@ -59,12 +59,32 @@ Lessons:
 - GOOG · screen score 4 (needs 5) · plan 287.94/281.76/300.3 (standard) · open
 - BSY 🌐 · screen score 4 (needs 5) · plan 38.79/37.89/40.59 (standard) · open
 - TWST 🌐 · screen score 4 (needs 5) · plan 138.66/131.9/152.19 (standard) · open
+- NOW · screen score 6 (needs 7) · plan 79.36/76.62/84.84 (standard) · open
 - all time, screen: 102 graded, 50 would have won, 51 lost, average -0.04R
 - all time, trend: 26 graded, 7 would have won, 19 lost, average -0.13R
 - all time, agents: 16 graded, 6 would have won, 10 lost, average -0.12R
 - all time, judge: 4 graded, 2 would have won, 2 lost, average +0.28R
 
 ## Last 40 decisions (newest first)
+- 2026-12-21 U 🔥 PASS · judge PASS 6 · screen 8 · midday
+  agents: momentum LONG 7, levels NONE 6, news NONE 8, strength LONG 7, breakout NONE 7, volume LONG 6
+  - momentum: המניה במגמת עלייה ברורה מעל ממוצעי 50 ו-200, פורצת מעל טווח הפתיחה בנפח גבוה וקרובה לשיא שנתי, ולכן נכנסים לונג בהמשך מגמה.
+  - levels: הפריצה כבר קרתה והמחיר מתוח רחוק מהרמה, אז אין כניסה נקייה עם סטופ קרוב ויחס סיכון-סיכוי טוב.
+  - news: אין כותרת חשובה על החברה עצמה, המחיר כבר זינק כ-6.8% והדוחות רחוקים, ולכן אין קטליזטור שטרם תומחר.
+  - strength: המניה חזקה בהרבה מ-SPY היום, במגמת עלייה ברורה מעל ממוצעים ו-VWAP עם נפח גבוה, אך היא קרובה להתנגדות של שיא 52 שבועות ולכן הפוטנציאל מוגבל.
+  - breakout: הפריצה אמנם תקפה, אבל המחיר כבר רחוק מדי מעל ה-orHigh, הסטופ רחב מהטווח והיחס סיכוי/סיכון לא משתלם ולכן אין כניסה.
+  - volume: נפח חריג של פי 2.91 מלווה בעלייה של 6.76% מעל טווח הפתיחה ו-VWAP, כך שהנפח מאשר את התנועה, אך המחיר קרוב לשיא של 52 שבועות ולכן הביטחון בינוני.
+  judge: שלושת הקולות נשענים על אותן עובדות של מגמה, פריצה ונפח, והכותרות עוסקות ב-AppLovin ולא ב-U, כך שאין קטליזטור ייחודי; המחיר מתוח כ-2 ATR מעל סגירת אתמול ונמצא רק 1.23 מתחת לשיא 52 השבועות מול סיכון של 1.92 עד VWAP, ולכן יחס הסיכוי-סיכון שלילי בשוק ניטרלי ועדיף להמתין לפריצה מאושרת מעל 56.21 או לתיקון ל-VWAP.
+  gate: U: PASS
+- 2026-12-21 HSAI 🔥 PASS · screen 8 · midday
+  agents: momentum NONE 7, levels NONE 3, news NONE 3, strength NONE 7, breakout NONE 8, volume NONE 4
+  - momentum: המחיר עדיין מתחת לממוצע 200 יום ובתוך טווח הפתיחה, ולכן אין המשך מגמה מאושר ועדיף להמתין לפריצה מעל 17.66.
+  - levels: אין תבנית נקה: המחיר בתוך טווח הפתיחה, צמוד להתנגדות ב-SMA200 (17.66), והרמות הקודמות רחוקות מדי כדי לשים סטופ הגיוני.
+  - news: הכתבה החשובה היחידה (הסכם עם Sharpa) כבר תומחרה בגאפ של 6.5% ובעלייה של 3.2%, והמחיר עדיין בתוך טווח הפתיחה מתחת ל-SMA200, ולכן אין יתרון ברור.
+  - strength: המניה חזקה מ-SPY היום, אבל היא עדיין מתחת ל-SMA200 ובתוך טווח הפתיחה, ולכן אין מגמת עלייה מאושרת ואין כניסה ל-LONG.
+  - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל 17.66, ולכן אין כניסה ל-LONG.
+  - volume: הנפח גבוה והמחיר עולה, אבל המחיר עדיין בתוך טווח הפתיחה ומתחת להתנגדות SMA200 ב-17.66, ולכן אין פריצה מאושרת ואין יתרון ברור לכניסה.
+  gate: HSAI: PASS
 - 2026-12-21 AGLT 🔥 BLOCKED · judge BUY 6 · screen 8 · midday
   agents: momentum LONG 6, levels LONG 6, news NONE 7, strength LONG 7, breakout LONG 6, volume LONG 6
   - momentum: המניה בטרנד עולה ברור מעל ממוצעי 50 ו-200, פרצה מעל טווח הפתיחה עם נפח גבוה, ויש מקום עד שיא 52 שבועות, אך היא מתוחה ולכן הביטחון בינוני.
@@ -330,25 +350,6 @@ Lessons:
   - volume: LONG: נפח חריג פי 8 עם עלייה של כמעט 7% מהפתיחה, פריצה מעל טווח הפתיחה ומעל VWAP לאחר דוחות חזקים, ולכן המומנטום נתמך.
   judge: זרז דוחות חזק עם נפח חריג, מבנה תוך-יומי מעל טווח הפתיחה ו-VWAP, מגמה מעל הממוצעים וחוזק יחסי מול SPY בשוק תומך מצדיקים כניסה, אבל המהלך כבר מתוח (כ-14.6% מסגירת אתמול) והכרית מעל VWAP דקה, ולכן הביטחון מתון והסטופ הדוק מתחת ל-orHigh.
   gate: KMX: blocked, confidence 6
-- 2026-12-17 ONTO 🌐 PASS · judge PASS 4 · screen 8 · midday · price by close -1.27% · shadow (simulated): stop -1R
-  agents: momentum NONE 8, levels NONE 6, news NONE 3, strength NONE 7, breakout LONG 6, volume LONG 6
-  - momentum: המניה מתחת לממוצעים של 50 ו-200 יום, ולכן זו קפיצה בתוך מגמת ירידה ולא המשך מגמה עולה, ולכן אין כניסה.
-  - levels: אין טווח הדוק או ריטסט נקי של רמה שהחזיקה, המחיר כבר רחוק מהגאפ ונצמד לרמת הפריצה, ו-sma50 קרוב מעל כהתנגדות, ולכן עדיף לא להיכנס.
-  - news: אין קטליזטור חדש ומשמעותי, והמחיר כבר זז חזק (גאפ 5% ונפח פי 7), לכן אין יתרון בכניסה עכשיו.
-  - strength: המניה מובילה בבירור מול SPY היום, אבל היא נמצאת במגמת ירידה (24% מתחת ל-SMA200 ומתחת ל-SMA50), ולכן אין כאן תנאי מגמת עלייה ל-LONG.
-  - breakout: המחיר פרץ מעל גבול הטווח העליון אחרי שהטווח הושלם, עם נפח חריג ומעל VWAP, והסטופ הדוק ממש מתחת לפריצה.
-  - volume: נפח חריג של פי 7 לצד עלייה של 5.5% ופריצה מעל טווח הפתיחה תומכים בלונג, אם כי המניה עדיין מתחת ל-SMA50 ול-SMA200, ולכן הביטחון בינוני.
-  judge: שתי ההצבעות נשענות על אותן עובדות (פריצת טווח הפתיחה, נפח פי 7, מיקום מעל VWAP), כך שיש בפועל רק כשלוש ראיות נפרדות, והיחס סיכון-סיכוי חלש: הסטופ ההגיוני ב-188.5 מסכן כ-6.5 דולר מול כ-9.4 דולר עד ההתנגדות ב-SMA50 (כ-1.4R), כשהמחיר רק בקושי מעל גבול הטווח ובתוך מגמת ירידה עמוקה מתחת ל-SMA200, ולכן לא מצדיק כניסה למרות השוק התומך.
-  gate: ONTO: PASS
-- 2026-12-17 LEN PASS · screen 10 · midday · price by close -2.96% · shadow (simulated): stop -1R
-  agents: momentum NONE 8, levels NONE 3, news NONE 7, strength NONE 8, breakout LONG 5, volume LONG 5
-  - momentum: אין מגמת עלייה: המניה מתחת לממוצעים של 50 ו-200 יום, קרוב לשפל שנתי אחרי דוח מאכזב, והעלייה היום היא רק קפיצה מהפער למטה ולא המשך מגמה.
-  - levels: המחיר עדיין מתחת לרמת prevLow ‏68.74 שהפכה להתנגדות, במגמת ירידה חזקה אחרי דוחות חלשים, ואין פריצה או ריטסט מאושר, ולכן אין עסקה.
-  - news: הדוח כבר תומחר בגאפ של -7.5% והמניה בטרנד ירידה, והעלייה היום נובעת בעיקר מראלי שוק רחב ולא מקטליזטור חדש.
-  - strength: המניה אמנם חזקה מ-SPY היום, אבל היא במגמת ירידה ברורה (20% מתחת ל-SMA200) אחרי פספוס דוחות, ולכן אין לונג.
-  - breakout: המחיר פרץ מעל טווח הפתיחה עם נפח חריג ומעל VWAP, אבל המגמה הכללית שלילית אחרי דוחות חלשים ולכן הביטחון בינוני והיעד הוא סגירת הגאפ ב-69.93.
-  - volume: נפח חריג פי 4.28 עם עלייה של 5.67% מהפתיחה ופריצה מעל טווח הפתיחה ו-VWAP תומכים בקנייה, אך המגמה הכללית שלילית ולכן הביטחון בינוני.
-  gate: LEN: PASS
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -356,7 +357,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (14 runs)
+## Today's reports (15 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -736,4 +737,32 @@ Breadth: 54% of S&P stocks up today, 53% up since the open, median +0.08%
 המניה פורצת את טווח הפתיחה מעל VWAP, בנפח יחסי של פי 2.27, בחוזק בולט מול SPY, במגמה עולה ועם קטליזטור של הזמנות בהיקף 300 מיליון דולר, ולכן כדאי לקנות. אמנם היא מתוחה מאוד מעל ממוצע 50 והשוק ניטרלי, אבל סטופ מתחת ל-VWAP ויעד של 16.7 נותנים יחס סיכוי-סיכון של כ-2:1.
 
 Data: snapshot of 509 stocks OK + 76 market-wide movers · Yahoo requests this scan: 21 · newest price 12:31 NY
+```
+
+### 13:01 NY · scan (scan-13:00)
+```
+🟢 AUTO ON · risk 1.5% · daily limit 5% · trades 0/8
+Scan 13:01 NY 2026-12-21 (simulated, sp500)
+🔥 Hot movers: HSAI🌐 (volume x2.13, +3.22% from open, gap 6.51%), U🌐 (volume x2.06, +6.76% from open, gap 3.12%), AGLT🌐 (volume x1.99, +5.68% from open, gap 6.71%)
+
+Screen (midday: needs 7+): OKLO🌐 9, HSAI🔥🌐 8, U🔥🌐 8, VST 7, BE 7, AGLT🔥🌐 7, ORCL 6, NOW 6, ASTS🌐 6, XPEV🌐 5, GOOGL 4, CEG 4, OKTA 4, GOOG 4, AMZN 4, BSY🌐 4, TWST🌐 4, CNP 2
+
+OKLO🌐: below trend, cannot be shorted (S&P 500, SPY and QQQ only) (price 22.34, EMA20 22.37, VWAP 22.89)
+
+HSAI🔥🌐: above trend (price 17.58, EMA20 17.5, VWAP 17.39)
+
+U🔥🌐: above trend (price 54.98, EMA20 54.55, VWAP 53.06)
+
+Market: NEUTRAL. SPY and QQQ are both trading inside the opening range near VWAP and slightly below their 200-day averages, with SPY under its 50-day, but breadth is decent (59% of stocks up, median +0.26%), so the picture is mixed and neither long nor short is clearly favored.
+Breadth: 59% of S&P stocks up today, 58% up since the open, median +0.26%
+
+🔥🌐 HSAI: PASS
+0 of 6 agents for it
+
+🔥🌐 U: PASS
+שלושת הקולות נשענים על אותן עובדות של מגמה, פריצה ונפח, והכותרות עוסקות ב-AppLovin ולא ב-U, כך שאין קטליזטור ייחודי; המחיר מתוח כ-2 ATR מעל סגירת אתמול ונמצא רק 1.23 מתחת לשיא 52 השבועות מול סיכון של 1.92 עד VWAP, ולכן יחס הסיכוי-סיכון שלילי בשוק ניטרלי ועדיף להמתין לפריצה מאושרת מעל 56.21 או לתיקון ל-VWAP.
+
+🎯 Near misses: NOW (screen score 6 (needs 7))
+
+Data: snapshot of 509 stocks OK + 74 market-wide movers · Yahoo requests this scan: 20 · newest price 13:01 NY
 ```

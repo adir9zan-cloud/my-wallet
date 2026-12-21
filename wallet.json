@@ -323,22 +323,6 @@
     "items": [
       {
         "date": "2026-12-04",
-        "ts": 1796403661,
-        "symbol": "VEEV",
-        "src": "hot",
-        "stage": "trend",
-        "check": "below trend by 0.14%",
-        "entry": 269.46,
-        "stop": 262.15,
-        "target": 284.07,
-        "plan": "standard",
-        "status": "done",
-        "result": "flat",
-        "r": 0.67,
-        "at": 1796417439
-      },
-      {
-        "date": "2026-12-04",
         "ts": 1796407258,
         "symbol": "VSXY",
         "src": "global",
@@ -2695,6 +2679,20 @@
         "entry": 138.66,
         "stop": 131.9,
         "target": 152.19,
+        "plan": "standard",
+        "status": "open",
+        "side": "long"
+      },
+      {
+        "date": "2026-12-21",
+        "ts": 1797876064,
+        "symbol": "NOW",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 6 (needs 7)",
+        "entry": 79.36,
+        "stop": 76.62,
+        "target": 84.84,
         "plan": "standard",
         "status": "open",
         "side": "long"

@@ -14,21 +14,22 @@
     "scan-11:20",
     "scan-11:40",
     "scan-12:00",
-    "scan-12:30"
+    "scan-12:30",
+    "scan-13:00"
   ],
-  "aiCalls": 106,
+  "aiCalls": 121,
   "aiLimitHits": 0,
   "market": {
     "stance": "NEUTRAL",
-    "reason": "SPY and QQQ trade slightly below their opens, VWAP and 200-day averages (SPY also below its 50-day) and sit inside the opening range, but breadth is balanced (54% up, median +0.08%, equal 7% tails), so neither longs nor shorts have a clear edge.",
-    "ts": 1797874260,
+    "reason": "SPY and QQQ are both trading inside the opening range near VWAP and slightly below their 200-day averages, with SPY under its 50-day, but breadth is decent (59% of stocks up, median +0.26%), so the picture is mixed and neither long nor short is clearly favored.",
+    "ts": 1797876065,
     "breadth": {
       "stocks": 502,
-      "upTodayPct": 54,
-      "upSinceOpenPct": 53,
-      "medianChangePct": 0.08,
-      "downMoreThan2Pct": 7,
-      "upMoreThan2Pct": 7
+      "upTodayPct": 59,
+      "upSinceOpenPct": 58,
+      "medianChangePct": 0.26,
+      "downMoreThan2Pct": 6,
+      "upMoreThan2Pct": 10
     }
   },
   "memory": {
@@ -567,16 +568,16 @@
       }
     },
     "U": {
-      "ts": 1797874260,
-      "price": 54.62,
+      "ts": 1797876065,
+      "price": 54.98,
       "decision": {
         "action": "PASS",
         "confidence": 6,
-        "entry": 54.62,
-        "stop": 52.38,
+        "entry": 54.98,
+        "stop": 53.06,
         "target": 56.21,
         "independent": 3,
-        "reason": "שלושת הקולות נשענים על אותן עובדות (מגמה מעל הממוצעים, פריצת טווח הפתיחה וה-VWAP, ונפח חריג), אך אין קטליזטור ייחודי למניה, השוק ניטרלי, והמרחק להתנגדות בשיא 52 השבועות (56.21, כ-1.6) קטן מהסיכון לסטופ (כ-2.2), כך שיחס הסיכוי-סיכון נמוך מ-1 ומדובר ברדיפה אחרי מהלך מתוח.",
+        "reason": "שלושת הקולות נשענים על אותן עובדות של מגמה, פריצה ונפח, והכותרות עוסקות ב-AppLovin ולא ב-U, כך שאין קטליזטור ייחודי; המחיר מתוח כ-2 ATR מעל סגירת אתמול ונמצא רק 1.23 מתחת לשיא 52 השבועות מול סיכון של 1.92 עד VWAP, ולכן יחס הסיכוי-סיכון שלילי בשוק ניטרלי ועדיף להמתין לפריצה מאושרת מעל 56.21 או לתיקון ל-VWAP.",
         "agents": [
           "momentum",
           "strength",
@@ -588,77 +589,77 @@
             "momentum": {
               "action": "LONG",
               "vote": true,
-              "confidence": 6,
-              "why": "המניה במגמת עלייה ברורה מעל ממוצעי 50 ו-200, מעל VWAP ופריצת טווח הפתיחה עם נפח חריג, ולכן המשך מגמה לונג הגיוני, אך ההתנגדות ב-56.21 מגבילה את הביטחון.",
+              "confidence": 7,
+              "why": "המניה במגמת עלייה ברורה מעל ממוצעי 50 ו-200, פורצת מעל טווח הפתיחה בנפח גבוה וקרובה לשיא שנתי, ולכן נכנסים לונג בהמשך מגמה.",
               "evidence": [
-                "Price 54.62 is above the SMA50 (46.81) and SMA200 (35.35), 54.5% over the 200-day",
-                "Price is above the VWAP (52.72) and EMA20 (54.23), and above the opening-range high (52.38)",
-                "The move is +6.06% from the open, +6.32% vs SPY, on 3.44x relative volume"
+                "Price 54.98 above SMA50 46.81 and SMA200 35.35",
+                "Above opening range high 52.38, up 6.76% from open",
+                "Above VWAP 53.06 and EMA20 54.55"
               ]
             },
             "levels": {
               "action": "NONE",
               "vote": false,
-              "confidence": 3,
-              "why": "המחיר כבר מתוח הרבה מעל הרמות ומעל VWAP, הסיכוי מול הסיכון גרוע (עד שיא 52 שבועות רק 1.59 מול סטופ של כ-2.24), ואין טווח צפוף או ריטסט, ולכן לא נכנסים.",
+              "confidence": 6,
+              "why": "הפריצה כבר קרתה והמחיר מתוח רחוק מהרמה, אז אין כניסה נקייה עם סטופ קרוב ויחס סיכון-סיכוי טוב.",
               "evidence": [
-                "Price 54.62 is already 4.47 above prevHigh 50.15 and 2.24 above the opening-range high 52.38, so the",
-                "Only 1.59 of room to the 52-week high of 56.21, against a logical stop beyond the 52.38 level (about",
-                "Price is 1.90 above VWAP 52.72 and close to ema20 54.23, with relVol 3.44 and a 6.06% move, so it is"
+                "Price 54.98 is already extended: +6.76% on the day, about 4.1 above the open range high of 52.38",
+                "The breakout above prevHigh 50.15 and orHigh 52.38 has already happened, so there is no tight-range ",
+                "Price is 1.9 above VWAP 53.06 and near the 52-week high of 56.21, leaving little room to the target"
               ]
             },
             "news": {
               "action": "NONE",
               "vote": false,
               "confidence": 8,
-              "why": "אין קטליסט אמיתי למניה U בכותרות, והמחיר כבר זז חזק, ולכן אין סיבה להיכנס.",
+              "why": "אין כותרת חשובה על החברה עצמה, המחיר כבר זינק כ-6.8% והדוחות רחוקים, ולכן אין קטליזטור שטרם תומחר.",
               "evidence": [
-                "The headlines concern AppLovin and general stock lists, not symbol U",
-                "No company-specific catalyst for U; next earnings are on 2027-02-10, far away",
-                "Price already moved +6.06% on the day, with a +3.12% gap and relVol of 3.44"
+                "The headlines concern AppLovin and general stock lists, not Unity (U), so there is no company-specif",
+                "The price is already up 6.76% on the day with a 3.12% gap and relative volume of 2.91, so any move h",
+                "The next earnings report is 2027-02-10, too far away to count as a catalyst"
               ]
             },
             "strength": {
               "action": "LONG",
               "vote": true,
               "confidence": 7,
-              "why": "המניה מנצחת בבירור את SPY, במגמת עלייה חזקה, עם נפח גבוה ופריצה מעל טווח הפתיחה, ולכן LONG.",
+              "why": "המניה חזקה בהרבה מ-SPY היום, במגמת עלייה ברורה מעל ממוצעים ו-VWAP עם נפח גבוה, אך היא קרובה להתנגדות של שיא 52 שבועות ולכן הפוטנציאל מוגבל.",
               "evidence": [
-                "vsSpyPct 6.32 – clearly beats SPY today",
-                "movePct 6.06 with relVol 3.44",
-                "aboveSma200Pct 54.52, price above sma50 46.81 and sma200 35.35"
+                "vsSpyPct 6.82 – clearly beats SPY today",
+                "movePct 6.76 with relVol 2.91",
+                "aboveSma200Pct 55.53, price above sma50 46.81 and sma200 35.35"
               ]
             },
             "breakout": {
               "action": "NONE",
               "vote": false,
-              "confidence": 6,
-              "why": "הפריצה תקפה, אבל המחיר כבר רחוק מדי מעל orHigh ולכן סטופ ברמת orHigh רחב מטווח הפתיחה, ולכן לא נכנסים.",
+              "confidence": 7,
+              "why": "הפריצה אמנם תקפה, אבל המחיר כבר רחוק מדי מעל ה-orHigh, הסטופ רחב מהטווח והיחס סיכוי/סיכון לא משתלם ולכן אין כניסה.",
               "evidence": [
-                "orBreak above, barsSinceOpen 37, so the setup is valid",
-                "Range 1.94 (52.38-50.44), price 54.62 is 2.24 above orHigh",
-                "A stop at orHigh would be wider than the range, which breaks the rule"
+                "orBreak above, barsSinceOpen 44 - the setup technically qualifies",
+                "Price 54.98 is 2.60 above orHigh 52.38, more than the 1.94 range, so the move is extended",
+                "A stop at orHigh 52.38 is 2.60 from entry, wider than the range"
               ]
             },
             "volume": {
               "action": "LONG",
               "vote": true,
               "confidence": 6,
-              "why": "LONG: נפח חריג גבוה (3.44x) מלווה בעלייה של 6% מעל טווח הפתיחה וה-VWAP, כלומר הנפח והמחיר מאשרים זה את זה, אך המחיר קרוב לשיא 52 השבועות ולכן הביטחון בינוני.",
+              "why": "נפח חריג של פי 2.91 מלווה בעלייה של 6.76% מעל טווח הפתיחה ו-VWAP, כך שהנפח מאשר את התנועה, אך המחיר קרוב לשיא של 52 שבועות ולכן הביטחון בינוני.",
               "evidence": [
-                "relVol 3.44 with price up 6.06% since open, volume confirms the move",
-                "Gap up 3.12% and price above the opening range high 52.38",
-                "Price 54.62 above VWAP 52.72, EMA20 54.23, SMA50 46.81 and SMA200 35.35"
+                "relVol 2.91 with price up 6.76% since open, volume confirms move",
+                "Gap +3.12% held and extended; price above opening range high 52.38",
+                "Price 54.98 above VWAP 53.06 and EMA20 54.55; above SMA50 and SMA200"
               ]
             }
           },
           "support": 3,
           "needed": 2,
-          "bear": "**Bear case:** The entry is a chase near the top of an extended move. Price is 54.62, only about 3% below the 52-week high of 56.21, after a 6% day. It sits roughly 1.9 ATR above VWAP (52.72) and 16.7% above the 50-day SMA, so a mean-reversion pullback toward 52.7 is likely. Stop distance is about 2.9 (1 ATR), which is a large loss against thin room to resistance at 56.21 (about 1.6 away, roughly 0.5 ATR). Relative volume of 3.44 with no cited catalyst looks like a short-covering or momentum spike, and the headlines are about other stocks. The result is poor reward-to-risk, with a gap-fade ris",
+          "bear": "**Bear case:** The entry is chasing an extended move into resistance.\n\n- Price is 54.98 against a 52-week high of 56.21, only about 2.2% away. That is less than one ATR (2.92) of room before a major ceiling.\n- It's up 6.76% on the day and 10% above the 50-day SMA, with relVol 2.91. That looks like a climactic, exhausted spike.\n- Entry sits about 1.9 above VWAP (53.06) and well above the opening range high (52.38), so the stop must be wide. Risk is roughly 1 ATR or more against under 0.5 ATR of upside.\n- Headlines have no U-specific catalyst; the move looks like sector or momentum-list froth.\n-",
           "judge": {
             "action": "PASS",
             "confidence": 6,
-            "reason": "שלושת הקולות נשענים על אותן עובדות (מגמה מעל הממוצעים, פריצת טווח הפתיחה וה-VWAP, ונפח חריג), אך אין קטליזטור ייחודי למניה, השוק ניטרלי, והמרחק להתנגדות בשיא 52 השבועות (56.21, כ-1.6) קטן מהסיכון לסטופ (כ-2.2), כך שיחס הסיכוי-סיכון נמוך מ-1 ומדובר ברדיפה אחרי מהלך מתוח."
+            "reason": "שלושת הקולות נשענים על אותן עובדות של מגמה, פריצה ונפח, והכותרות עוסקות ב-AppLovin ולא ב-U, כך שאין קטליזטור ייחודי; המחיר מתוח כ-2 ATR מעל סגירת אתמול ונמצא רק 1.23 מתחת לשיא 52 השבועות מול סיכון של 1.92 עד VWAP, ולכן יחס הסיכוי-סיכון שלילי בשוק ניטרלי ועדיף להמתין לפריצה מאושרת מעל 56.21 או לתיקון ל-VWAP."
           }
         }
       }
@@ -761,12 +762,96 @@
           }
         }
       }
+    },
+    "HSAI": {
+      "ts": 1797876065,
+      "price": 17.58,
+      "decision": {
+        "action": "PASS",
+        "reason": "0 of 6 agents for it",
+        "side": "long",
+        "agents": [],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 7,
+              "why": "המחיר עדיין מתחת לממוצע 200 יום ובתוך טווח הפתיחה, ולכן אין המשך מגמה מאושר ועדיף להמתין לפריצה מעל 17.66.",
+              "evidence": [
+                "Price 17.58 is below the 200-day SMA of 17.66 (-0.45%), so the uptrend is not confirmed",
+                "Price is above the 50-day SMA of 13.46, but the 200-day is still overhead resistance",
+                "Price is inside the opening range (17.00-17.66), with no breakout"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "אין תבנית נקה: המחיר בתוך טווח הפתיחה, צמוד להתנגדות ב-SMA200 (17.66), והרמות הקודמות רחוקות מדי כדי לשים סטופ הגיוני.",
+              "evidence": [
+                "Price 17.58 already gapped above prevHigh 16.19 (+6.51%), so the breakout level is far behind and a ",
+                "Price is inside the opening range (orHigh 17.66, orLow 17) with no confirmed break",
+                "Price is 0.45% under sma200 at 17.66, which is overhead resistance right next to the entry"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "הכתבה החשובה היחידה (הסכם עם Sharpa) כבר תומחרה בגאפ של 6.5% ובעלייה של 3.2%, והמחיר עדיין בתוך טווח הפתיחה מתחת ל-SMA200, ולכן אין יתרון ברור.",
+              "evidence": [
+                "The only real catalyst is the expanded Sharpa supply agreement, and the stock already gapped up 6.51",
+                "The other headlines are routine: an EGM notice, ADR market roundups and a valuation article",
+                "Next earnings are 2027-03-23, too far away to matter"
+              ]
+            },
+            "strength": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 7,
+              "why": "המניה חזקה מ-SPY היום, אבל היא עדיין מתחת ל-SMA200 ובתוך טווח הפתיחה, ולכן אין מגמת עלייה מאושרת ואין כניסה ל-LONG.",
+              "evidence": [
+                "vsSpyPct 3.28 beats SPY clearly, movePct 3.22",
+                "aboveSma200Pct -0.45: price is below SMA200 (17.58 vs 17.66), not a confirmed uptrend",
+                "Price inside opening range (orHigh 17.66, orLow 17), no breakout"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 8,
+              "why": "המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל 17.66, ולכן אין כניסה ל-LONG.",
+              "evidence": [
+                "orBreak is \"inside\", not \"above\"",
+                "Price 17.58 is below orHigh 17.66",
+                "barsSinceOpen 44 meets the minimum but the breakout condition fails"
+              ]
+            },
+            "volume": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 4,
+              "why": "הנפח גבוה והמחיר עולה, אבל המחיר עדיין בתוך טווח הפתיחה ומתחת להתנגדות SMA200 ב-17.66, ולכן אין פריצה מאושרת ואין יתרון ברור לכניסה.",
+              "evidence": [
+                "relVol 2.07 is elevated, and price is up 3.22% since the open on a 6.51% gap",
+                "Price 17.58 is above VWAP 17.39 and EMA20 17.5, but still inside the opening range (high 17.66)",
+                "Price sits just below SMA200 17.66, which is overhead resistance"
+              ]
+            }
+          },
+          "support": 0,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
     }
   },
   "dayStartEquity": 10002.85,
   "halted": false,
   "mark": {
-    "ts": 1797874261,
+    "ts": 1797876066,
     "equity": 10002.85,
     "dayPct": 0
   }
