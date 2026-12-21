@@ -2702,6 +2702,20 @@
         "plan": "standard",
         "status": "open",
         "side": "short"
+      },
+      {
+        "date": "2026-12-21",
+        "ts": 1797864646,
+        "symbol": "BE",
+        "src": "morning",
+        "stage": "agents",
+        "check": "agents for it 1 (needs 2)",
+        "entry": 208.32,
+        "stop": 209.9,
+        "target": 202,
+        "plan": "agent",
+        "status": "open",
+        "side": "short"
       }
     ],
     "totals": {

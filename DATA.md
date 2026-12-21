@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-21 09:41 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-21 09:50 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 1.5% · daily loss limit 5% · max 8 trades a day · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position cap 30%
@@ -10,7 +10,7 @@ Value $10002.85 (+0.03% since the start) · cash $10002.85 · realized $2.85 · 
 This week: +0.12% · SPY +2.93%
 Max drawdown: -0.09% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -5%) · 0/8 trades · 8 AI calls
+Today: +0% (limit -5%) · 0/8 trades · 22 AI calls
 
 ## Open positions (0)
 none
@@ -49,12 +49,32 @@ Lessons:
 
 ## Near misses (information only, they never change a threshold)
 - NKE 🔥 · above the short line by 0.13% · plan 31.77/32.63/30.06 (standard) · open
+- BE · agents for it 1 (needs 2) · plan 208.32/209.9/202 (agent) · open
 - all time, screen: 102 graded, 50 would have won, 51 lost, average -0.04R
 - all time, trend: 26 graded, 7 would have won, 19 lost, average -0.13R
 - all time, agents: 16 graded, 6 would have won, 10 lost, average -0.12R
 - all time, judge: 4 graded, 2 would have won, 2 lost, average +0.28R
 
 ## Last 40 decisions (newest first)
+- 2026-12-21 BE PASS · screen 10 · open
+  agents: momentum NONE 3, levels SHORT 5, news NONE 2, strength SHORT 6, breakout NONE 0, volume NONE 8
+  - momentum: המחיר עדיין מעל ממוצע 50 עם נפח נמוך ותנועה קרובה לתמיכה, ולכן אין המשך מגמת ירידה ברורה ועדיף לא לפתוח שורט.
+  - levels: המחיר שבר מתחת ל-prevLow ולפתיחה ומתחת ל-VWAP, עם סטופ קרוב מעל הרמה ויעד ליד sma50, אך הנפח נמוך ולכן הביטחון בינוני.
+  - news: אין קטליזטור שלילי בכותרות (הן דווקא חיוביות לחברה), ולכן אין סיבה לשורט.
+  - strength: המניה חלשה בבירור מול SPY, מתחת לממוצע 200 יום ו-VWAP, ושברה את הנמוך של אתמול אחרי גאפ שנמחק.
+  - breakout: אין טווח פתיחה מוגדר (orBreak ריק ורק 5 ברים מהפתיחה), ולכן אין סיגנל שורט לפי הכללים.
+  - volume: אין נפח חריג (relVol 0.71) ולכן הירידה אינה אות שורט אמין, ולכן עדיף לא לפעול.
+  gate: BE: PASS
+- 2026-12-21 NOW BLOCKED · judge SHORT 5 · screen 10 · open
+  agents: momentum SHORT 6, levels NONE 3, news NONE 2, strength SHORT 6, breakout NONE 0, volume NONE 2
+  - momentum: המניה בטרנד ירידה ברור מתחת ל-50 ול-200 יום, ירדה מהפתיחה אחרי גאפ שנכשל, וממשיכה חלשה מול השוק, אז שורט על המשך מגמה.
+  - levels: אין עדיין שבירה מאושרת מתחת ל-prevLow (78.21), המהלך כבר מתוח וללא נפח חריג, ולכן עדיף להמתין ולא לרדוף.
+  - news: אין קטליסט שלילי ברור בכותרות, והמניה כבר ירדה בחדות ונמצאת קרוב לשפל השנתי, ולכן אין סיבה טובה לשורט.
+  - strength: המניה חלשה בבירור מול SPY ונסחרת הרבה מתחת לממוצע 200 יום, לכן יש הטיה לשורט, אך קרובה לשפל 52 שבועות ולכן הביטחון בינוני.
+  - breakout: אין עסקת שורט כי טווח הפתיחה עדיין לא הושלם, אין פריצה כלפי מטה, ועברו רק 5 נרות במקום 8 לפחות.
+  - volume: אין נפח חריג (relVol 1.03) ולכן אין אות שורט אמין, והמניה כבר קרובה לשפל של 52 שבועות.
+  judge: המגמה יורדת בבירור מתחת לממוצעי 50 ו-200, הגאפ למעלה נכשל והמניה מתחת ל-VWAP וחלשה מול SPY, אבל הקרבה לשפל 52 שבועות, התמיכה ב-78.21 והווליום הרגיל מגבילים את הביטחון, ולכן היעד שמרני ב-75 לפני השפל.
+  gate: NOW: blocked, confidence 5
 - 2026-12-21 MP 🔥 PASS · screen 9 · open
   agents: momentum NONE 8, levels NONE 3, news NONE 8, strength NONE 8, breakout NONE 9, volume NONE 2
   - momentum: המניה מתחת לממוצעים של 50 ו-200 יום ובמגמת ירידה חדה, ולכן העלייה היום היא רק ריבאונד ולא המשך מגמה עולה.
@@ -323,24 +343,6 @@ Lessons:
   - volume: נפח חריג פי 3 יחד עם תנועה באותו כיוון ופריצה מעל טווח הפתיחה תומכים בעסקת לונג, אך ההתנגדות ב-SMA50 סביב 66.42 מגבילה את הביטחון.
   judge: שלוש ההצבעות נשענות על אותן ראיות (פריצת טווח הפתיחה מעל VWAP, נפח יחסי, כוח יחסי מול SPY ומיקום מעל SMA200). אך המניה כבר עלתה כ-11.5% מהסגירה הקודמת, כ-1.7 ATR, בלי קטליזטור ברור ואחרי הורדת יעד של BofA ל-63, וה-SMA50 ב-66.42 קרוב מדי מעל, כך שיחס הסיכוי לסיכון עד ההתנגדות (כ-1.35 רווח מול כ-1.77 סיכון) אינו מצדיק רדיפה אחרי המחיר.
   gate: TEM: PASS
-- 2026-12-17 BE PASS · screen 8 · open · price by close -2.38% · shadow (simulated): flat -0.91R
-  agents: momentum NONE 3, levels LONG 5, news NONE 3, strength NONE 6, breakout LONG 6, volume NONE 3
-  - momentum: המחיר מתחת לממוצע 200 הימים והרחק מהשיא השנתי, כך שזו קפיצה קצרת טווח ולא מגמת עלייה מבוססת, ולכן אין כניסה.
-  - levels: פריצה מעל טווח הפתיחה עם מחיר מעל VWAP ו-sma50, יחס סיכוי/סיכון כ-2:1 עד sma200, אך הנפח חלש והמחיר כבר מורחב אחרי גאפ, לכן ביטחון בינוני.
-  - news: אין קטליזטור ספציפי לחברה, רק מומנטום סקטוריאלי לקראת דוחות מיקרון, והמחיר כבר זינק כ-6% ולכן ההזדמנות כבר מתומחרת.
-  - strength: המניה חזקה בבירור מול SPY היום, אבל היא נמצאת מתחת ל-SMA200 (‏-5.34%) ולכן אין מגמת עלייה ארוכת טווח – לא נכנסים ל-LONG.
-  - breakout: המחיר פרץ מעל גבול הטווח העליון אחרי שהטווח הושלם, והוא מעל VWAP והממוצעים, אך נפח יחסי חלש והתנגדות ב-SMA200 מגבילים את הביטחון.
-  - volume: אין התכנסות של נפח חריג (relVol 1.13 בלבד) ולכן התנועה למעלה אינה מאושרת, ולכן עדיף לא להיכנס.
-  gate: BE: PASS
-- 2026-12-17 COHR PASS · screen 8 · open · price by close +2.3% · shadow (simulated): stop -1R
-  agents: momentum NONE 7, levels NONE 4, news NONE 3, strength NONE 7, breakout LONG 5, volume NONE 8
-  - momentum: המחיר עדיין מתחת לממוצע 200 יום והנפח חלש, ולכן זו התאוששות ולא מגמת עלייה מאושרת בסגנון מינרביני ואוניל.
-  - levels: הפריצה מעל טווח הפתיחה הגיעה בנפח חלש, ו-sma200 קרוב מעל, ולכן יחס הסיכוי לסיכון לא מספיק טוב לכניסה.
-  - news: אין קטליזטור חדש וחשוב בכותרות, והמחיר כבר זז משמעותית (גאפ של 4% ועלייה של 3%), ולכן אין יתרון ברור לכניסה.
-  - strength: המניה מובילה את SPY היום, אך נמצאת מתחת לממוצע 200 (‎-6.24%) ובנפח נמוך, ולכן אין מגמת עלייה ברורה ואין כניסה ל-LONG.
-  - breakout: הפריצה מעל טווח הפתיחה אושרה אחרי 9 נרות והמחיר מעל VWAP, אבל הנפח נמוך והמחיר מתחת ל-SMA200, ולכן הביטחון בינוני.
-  - volume: אין נפח חריג (relVol 0.84), ולכן העלייה אינה נתמכת בנפח ואין סיבה להיכנס לעסקה.
-  gate: COHR: PASS
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -348,7 +350,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (2 runs)
+## Today's reports (3 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -406,4 +408,29 @@ Breadth: 59% of S&P stocks up today, 68% up since the open, median +0.2%
 Data: snapshot of 509 stocks OK + 74 market-wide movers · Yahoo requests this scan: 41 · newest price 09:41 NY
 ---
 🔻 Short trades are on (automatic, like longs) · risk 1.5% · daily loss 5% · position cap 30%
+```
+
+### 09:50 NY · scan (scan-09:50)
+```
+🟢 AUTO ON · risk 1.5% · daily limit 5% · trades 0/8
+Scan 09:50 NY 2026-12-21 (simulated, sp500)
+🔥 Hot movers: TEM🌐 (volume x4.3, +2.88% from open, gap 3.26%), HSAI🌐 (volume x6.59, +1.46% from open, gap 6.51%), MP🌐 (volume x4.14, +2.47% from open, gap 1.65%)
+
+Screen: NOW 10, BE 10, ASTS🌐 10, ORCL 9, TEM🔥🌐 8, GOOGL 7, OKTA 7, AMZN 7, TWST🌐 7, OKLO🌐 7, HSAI🔥🌐 7, MP🔥🌐 7, VST 6, CEG 6, GOOG 6, XPEV🌐 6, BSY🌐 2, CNP 1
+
+🔻 NOW: below trend, short candidate (price 78.96, EMA20 79.21, VWAP 80.14)
+
+🔻 BE: below trend, short candidate (price 208.29, EMA20 211.11, VWAP 212.92)
+
+Market (view from 9 min ago): NEUTRAL. SPY and QQQ sit slightly below their 200-day averages (-0.67% and -1.46%) with SPY under its 50-day and volume light (relVol 0.83 and 0.76), but breadth is healthy (59% of stocks up today, 68% up since open, median +0.2%) and prices are near EMA20, so neither longs nor shorts get a clear edge.
+
+🔻 NOW: blocked, confidence 5
+המגמה יורדת בבירור מתחת לממוצעי 50 ו-200, הגאפ למעלה נכשל והמניה מתחת ל-VWAP וחלשה מול SPY, אבל הקרבה לשפל 52 שבועות, התמיכה ב-78.21 והווליום הרגיל מגבילים את הביטחון, ולכן היעד שמרני ב-75 לפני השפל.
+
+🔻 BE: PASS
+1 of 6 agents for it
+
+🎯 Near misses: BE (agents for it 1 (needs 2))
+
+Data: snapshot of 509 stocks OK + 74 market-wide movers · Yahoo requests this scan: 17 · newest price 09:50 NY
 ```
