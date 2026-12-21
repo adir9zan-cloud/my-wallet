@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-21 14:31 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-21 14:46 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 1.5% · daily loss limit 5% · max 8 trades a day · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position cap 30%
@@ -366,7 +366,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (18 runs)
+## Today's reports (19 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -858,4 +858,31 @@ Breadth: 61% of S&P stocks up today, 58% up since the open, median +0.23%
 🎯 Near misses: XPEV🌐 (screen score 4 (needs 5))
 
 Data: snapshot of 508 stocks OK + 74 market-wide movers · Yahoo requests this scan: 21 · newest price 14:31 NY
+```
+
+### 14:46 NY · scan (scan-14:45)
+```
+🟢 AUTO ON · risk 1.5% · daily limit 5% · trades 0/8
+Scan 14:46 NY 2026-12-21 (simulated, sp500)
+🔥 Hot movers: U🌐 (volume x1.67, +5.24% from open, gap 3.12%), AGLT🌐 (volume x1.56, +7.29% from open, gap 6.71%), HSAI🌐 (volume x1.71, +2.61% from open, gap 6.51%)
+
+Screen: OKLO🌐 9, ASTS🌐 8, ORCL 7, NOW 7, U🔥🌐 7, AGLT🔥🌐 7, HSAI🔥🌐 7, BE 6, VST 5, GOOGL 5, GOOG 5, BSY🌐 5, CEG 4, AMZN 4, XPEV🌐 4, OKTA 3, CNP 3, TWST🌐 3
+
+OKLO🌐: below trend, cannot be shorted (S&P 500, SPY and QQQ only) (price 21.8, EMA20 22.02, VWAP 22.4)
+
+ASTS🌐: no clear trend (price 33.03, EMA20 32.81, VWAP 33.76)
+
+🔻 ORCL: below trend, short candidate (price 121.02, EMA20 121.27, VWAP 122.16)
+
+🔻 NOW: below trend, short candidate (price 78.77, EMA20 78.94, VWAP 79.29)
+
+Market (view from 15 min ago): NEUTRAL. Indices are slightly red, inside the opening range, and sit below the 200-day SMA (SPY -0.73%, QQQ -1.57%) with SPY below its 50-day, but breadth is decent (61% of stocks up, median +0.23%, 10% up more than 2% vs 6% down), so conditions are mixed and neither favor nor block longs.
+
+🔻 ORCL: PASS (verdict from the last 30 min)
+1 of 6 agents for it
+
+🔻 NOW: PASS (verdict from the last 30 min)
+המגמה היורדת והחולשה מול השוק ברורות, אבל המחיר עדיין בתוך טווח הפתיחה וצמוד ל-VWAP, ותמיכת השפל הקודם 78.21 נמצאת כ-0.2 ATR מתחת לכניסה, ולכן עדיף לחכות לשבירה מאושרת מתחת ל-78.21 לפני כניסה לשורט.
+
+Data: snapshot of 508 stocks OK + 75 market-wide movers · Yahoo requests this scan: 11 · newest price 14:46 NY
 ```
