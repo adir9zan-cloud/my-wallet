@@ -323,38 +323,6 @@
     "items": [
       {
         "date": "2026-12-04",
-        "ts": 1796395239,
-        "symbol": "AMAT",
-        "src": "morning",
-        "stage": "screen",
-        "check": "screen score 4 (needs 5)",
-        "entry": 319.59,
-        "stop": 300.28,
-        "target": 358.22,
-        "plan": "standard",
-        "status": "done",
-        "result": "flat",
-        "r": 0.16,
-        "at": 1796417437
-      },
-      {
-        "date": "2026-12-04",
-        "ts": 1796395232,
-        "symbol": "CPRT",
-        "src": "morning",
-        "stage": "screen",
-        "check": "screen score 4 (needs 5)",
-        "entry": 28.84,
-        "stop": 27.98,
-        "target": 30.57,
-        "plan": "standard",
-        "status": "done",
-        "result": "flat",
-        "r": -0.6,
-        "at": 1796417439
-      },
-      {
-        "date": "2026-12-04",
         "ts": 1796395230,
         "symbol": "ECHO",
         "src": "morning",
@@ -2716,6 +2684,34 @@
         "plan": "agent",
         "status": "open",
         "side": "short"
+      },
+      {
+        "date": "2026-12-21",
+        "ts": 1797865851,
+        "symbol": "CEG",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 281.32,
+        "stop": 272.61,
+        "target": 298.75,
+        "plan": "standard",
+        "status": "open",
+        "side": "long"
+      },
+      {
+        "date": "2026-12-21",
+        "ts": 1797865838,
+        "symbol": "OKTA",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 223.44,
+        "stop": 210.41,
+        "target": 249.5,
+        "plan": "standard",
+        "status": "open",
+        "side": "long"
       }
     ],
     "totals": {

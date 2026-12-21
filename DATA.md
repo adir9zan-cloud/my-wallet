@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-21 10:01 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-21 10:10 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 1.5% · daily loss limit 5% · max 8 trades a day · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position cap 30%
@@ -50,12 +50,15 @@ Lessons:
 ## Near misses (information only, they never change a threshold)
 - NKE 🔥 · above the short line by 0.13% · plan 31.77/32.63/30.06 (standard) · open
 - BE · agents for it 1 (needs 2) · plan 208.32/209.9/202 (agent) · open
+- CEG · screen score 4 (needs 5) · plan 281.32/272.61/298.75 (standard) · open
+- OKTA · screen score 4 (needs 5) · plan 223.44/210.41/249.5 (standard) · open
 - all time, screen: 102 graded, 50 would have won, 51 lost, average -0.04R
 - all time, trend: 26 graded, 7 would have won, 19 lost, average -0.13R
 - all time, agents: 16 graded, 6 would have won, 10 lost, average -0.12R
 - all time, judge: 4 graded, 2 would have won, 2 lost, average +0.28R
 
 ## Last 40 decisions (newest first)
+- 2026-12-21 TWST 🌐 NO_TREND · screen 10 · open
 - 2026-12-21 ORCL NO_TREND · screen 9 · open
 - 2026-12-21 BE PASS · screen 10 · open
   agents: momentum NONE 3, levels SHORT 5, news NONE 2, strength SHORT 6, breakout NONE 0, volume NONE 8
@@ -333,7 +336,6 @@ Lessons:
   - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל orHigh, ולכן אין כניסה ל-LONG.
   - volume: נפח חריג של 3.63 יחד עם עלייה של 3.17% מהפתיחה ומעל VWAP תומכים בעסקה, אך המניה עדיין בתוך טווח הפתיחה ומתחת לממוצעים הארוכים ולכן הביטחון בינוני.
   gate: ONTO: PASS
-- 2026-12-17 LEN BELOW_TREND · screen 8 · open · price by close -0.88% · shadow (simulated): flat -0.28R
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -341,7 +343,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (4 runs)
+## Today's reports (5 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -451,4 +453,33 @@ Market (view from 20 min ago): NEUTRAL. SPY and QQQ sit slightly below their 200
 המגמה יורדת בבירור מתחת לממוצעי 50 ו-200, הגאפ למעלה נכשל והמניה מתחת ל-VWAP וחלשה מול SPY, אבל הקרבה לשפל 52 שבועות, התמיכה ב-78.21 והווליום הרגיל מגבילים את הביטחון, ולכן היעד שמרני ב-75 לפני השפל.
 
 Data: snapshot of 509 stocks OK + 73 market-wide movers · Yahoo requests this scan: 12 · newest price 10:01 NY
+```
+
+### 10:10 NY · scan (scan-10:10)
+```
+🟢 AUTO ON · risk 1.5% · daily limit 5% · trades 0/8
+Scan 10:10 NY 2026-12-21 (simulated, sp500)
+🔥 Hot movers: TEM🌐 (volume x3.14, +2.57% from open, gap 3.26%), HSAI🌐 (volume x4.26, +1.34% from open, gap 6.51%), CRWD (volume x3.44, -2.29% from open, gap 0.76%)
+
+Screen: TWST🌐 10, BE 9, ORCL 8, NOW 8, ASTS🌐 8, TEM🔥🌐 8, GOOGL 7, GOOG 7, OKLO🌐 7, HSAI🔥🌐 7, CRWD🔥 7, VST 6, AMZN 6, XPEV🌐 6, CEG 4, OKTA 4, BSY🌐 2, CNP 1
+
+TWST🌐: below trend, cannot be shorted (S&P 500, SPY and QQQ only) (price 133.33, EMA20 133.4, VWAP 138.92)
+
+🔻 BE: below trend, short candidate (price 209.46, EMA20 210.49, VWAP 211.56)
+
+ORCL: no clear trend (price 122.07, EMA20 121.5, VWAP 122.93)
+
+🔻 NOW: below trend, short candidate (price 78.84, EMA20 79.07, VWAP 79.69)
+
+Market (view from 29 min ago): NEUTRAL. SPY and QQQ sit slightly below their 200-day averages (-0.67% and -1.46%) with SPY under its 50-day and volume light (relVol 0.83 and 0.76), but breadth is healthy (59% of stocks up today, 68% up since open, median +0.2%) and prices are near EMA20, so neither longs nor shorts get a clear edge.
+
+🔻 BE: PASS (verdict from the last 30 min)
+1 of 6 agents for it
+
+🔻 NOW: blocked, confidence 5 (verdict from the last 30 min)
+המגמה יורדת בבירור מתחת לממוצעי 50 ו-200, הגאפ למעלה נכשל והמניה מתחת ל-VWAP וחלשה מול SPY, אבל הקרבה לשפל 52 שבועות, התמיכה ב-78.21 והווליום הרגיל מגבילים את הביטחון, ולכן היעד שמרני ב-75 לפני השפל.
+
+🎯 Near misses: CEG (screen score 4 (needs 5)), OKTA (screen score 4 (needs 5))
+
+Data: snapshot of 509 stocks OK + 69 market-wide movers · Yahoo requests this scan: 12 · newest price 10:10 NY
 ```
