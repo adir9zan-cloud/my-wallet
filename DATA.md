@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-21 14:46 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-21 15:01 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 1.5% · daily loss limit 5% · max 8 trades a day · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position cap 30%
@@ -366,7 +366,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (19 runs)
+## Today's reports (20 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -885,4 +885,13 @@ Market (view from 15 min ago): NEUTRAL. Indices are slightly red, inside the ope
 המגמה היורדת והחולשה מול השוק ברורות, אבל המחיר עדיין בתוך טווח הפתיחה וצמוד ל-VWAP, ותמיכת השפל הקודם 78.21 נמצאת כ-0.2 ATR מתחת לכניסה, ולכן עדיף לחכות לשבירה מאושרת מתחת ל-78.21 לפני כניסה לשורט.
 
 Data: snapshot of 508 stocks OK + 75 market-wide movers · Yahoo requests this scan: 11 · newest price 14:46 NY
+```
+
+### 15:01 NY · scan (scan-15:00)
+```
+🟢 AUTO ON · risk 1.5% · daily limit 5% · trades 0/8
+Scan 15:01 NY 2026-12-21 (simulated, sp500)
+No new entries at 15:01 NY (new positions only 09:30-15:00).
+
+Data: snapshot of 508 stocks OK · Yahoo requests this scan: 9 · newest price 15:01 NY
 ```
