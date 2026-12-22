@@ -327,38 +327,6 @@
   "near": {
     "items": [
       {
-        "date": "2026-12-04",
-        "ts": 1796410864,
-        "symbol": "AKAM",
-        "src": "hot",
-        "stage": "screen",
-        "check": "screen score 6 (needs 7)",
-        "entry": 108.71,
-        "stop": 104.91,
-        "target": 116.32,
-        "plan": "standard",
-        "status": "done",
-        "result": "flat",
-        "r": 0.28,
-        "at": 1796417436
-      },
-      {
-        "date": "2026-12-07",
-        "ts": 1796654444,
-        "symbol": "CAT",
-        "src": "morning",
-        "stage": "screen",
-        "check": "screen score 4 (needs 5)",
-        "entry": 567.14,
-        "stop": 548.14,
-        "target": 605.14,
-        "plan": "standard",
-        "status": "done",
-        "result": "flat",
-        "r": -0.21,
-        "at": 1796676633
-      },
-      {
         "date": "2026-12-07",
         "ts": 1796655051,
         "symbol": "KLAC",
@@ -2739,6 +2707,34 @@
         "result": "flat",
         "r": 0.04,
         "at": 1797886250
+      },
+      {
+        "date": "2026-12-22",
+        "ts": 1797950450,
+        "symbol": "KLAC",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 137.74,
+        "stop": 131.43,
+        "target": 150.36,
+        "plan": "standard",
+        "status": "open",
+        "side": "long"
+      },
+      {
+        "date": "2026-12-22",
+        "ts": 1797950447,
+        "symbol": "GEV",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 799.1,
+        "stop": 769.15,
+        "target": 859.01,
+        "plan": "standard",
+        "status": "open",
+        "side": "long"
       }
     ],
     "totals": {

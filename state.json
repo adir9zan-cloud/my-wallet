@@ -1,12 +1,33 @@
 {
   "date": "2026-12-22",
   "slotsDone": [
-    "premarket"
+    "premarket",
+    "scan-09:40"
   ],
-  "aiCalls": 1,
-  "aiLimitHits": 0,
-  "market": null,
+  "aiCalls": 8,
+  "aiLimitHits": 1,
+  "market": {
+    "stance": "NEUTRAL",
+    "reason": "SPY and QQQ are weak, trading below their 20-day, 50-day and 200-day averages and below VWAP on light early volume with chip-led pressure, but breadth is positive (64% of S&P 500 stocks up, median +0.34%), so selective longs and shorts are both reasonable.",
+    "ts": 1797950452,
+    "breadth": {
+      "stocks": 501,
+      "upTodayPct": 64,
+      "upSinceOpenPct": 57,
+      "medianChangePct": 0.34,
+      "downMoreThan2Pct": 9,
+      "upMoreThan2Pct": 2
+    }
+  },
   "memory": {},
   "dayStartEquity": 10002.85,
-  "halted": false
+  "halted": false,
+  "mark": {
+    "ts": 1797950452,
+    "equity": 10002.85,
+    "dayPct": 0
+  },
+  "alerts": {
+    "ai-limit": 1797950452
+  }
 }

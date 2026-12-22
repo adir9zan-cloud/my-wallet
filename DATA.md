@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-22 09:01 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-22 09:40 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 1.5% · daily loss limit 5% · max 8 trades a day · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position cap 30%
@@ -10,7 +10,7 @@ Value $10002.85 (+0.03% since the start) · cash $10002.85 · realized $2.85 · 
 This week: +0.12% · SPY +4.46%
 Max drawdown: -0.09% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: 0/8 trades · 1 AI calls
+Today: +0% (limit -5%) · 0/8 trades · 8 AI calls, AI limit hit 1x
 
 ## Open positions (0)
 none
@@ -51,12 +51,15 @@ Lessons:
 - Exits (110 real + simulated trades): as planned average -0.16R, stop to entry at +1R average -0.15R
 
 ## Near misses (information only, they never change a threshold)
+- KLAC · screen score 4 (needs 5) · plan 137.74/131.43/150.36 (standard) · open
+- GEV · screen score 4 (needs 5) · plan 799.1/769.15/859.01 (standard) · open
 - all time, screen: 111 graded, 53 would have won, 55 lost, average -0.04R
 - all time, trend: 28 graded, 8 would have won, 20 lost, average -0.15R
 - all time, agents: 18 graded, 6 would have won, 12 lost, average -0.22R
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-22 BE NO_TREND · screen 10 · open
 - 2026-12-21 NOW PASS · judge PASS 4 · screen 7 · late · price by close -0.45% · shadow (simulated): flat +0.13R
   agents: momentum SHORT 6, levels NONE 3, news NONE 8, strength SHORT 6, breakout NONE 9, volume SHORT 5
   - momentum: המניה במגמת ירידה ברורה מתחת לממוצעים ה-50 וה-200, נסחרת מתחת ל-VWAP עם חולשה יחסית ונפח גבוה, ולכן יש המשך ירידה לכיוון השפל השנתי.
@@ -347,7 +350,6 @@ Lessons:
   judge: שלושת הקולות נשענים על אותן עובדות, שהן בפועל שלוש ראיות נפרדות: מגמה מעל SMA50/200, גאפ פוסט-דוחות בנפח פי 3, והחזקה מעל VWAP. יחד עם שוק תומך ויחס סיכוי-סיכון של כ-1.9 הן מצדיקות כניסה בביטחון בינוני, אבל המחיר עדיין בתוך טווח הפתיחה ויעד RBC של 59 נמוך מהמחיר, ולכן הביטחון לא גבוה.
   gate: KMX: blocked, confidence 5
 - 2026-12-18 DRI 🌐 BELOW_TREND · screen 8 · open · price by close +0.67% · shadow (simulated): stop -1R
-- 2026-12-18 JPM BELOW_TREND · screen 9 · open · price by close +0.62% · shadow (simulated): flat +0.38R
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -355,7 +357,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (1 runs)
+## Today's reports (2 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -381,4 +383,30 @@ AMRZ (Amrize Ltd): premarket +4.96% · Amrize shares up 4% after Elliott sees ro
 VSNT (Versant Media Group, Inc.): premarket +3.46% · Access Industries Affiliate to Buy BRCC's Versant Stake
 TALO (Talos Energy, Inc.): premarket +3.41% · Talos Energy Raises Borrowing Base to $1 Billion
 NOG (Northern Oil and Gas, Inc.): premarket +3.23% · NOG Eyes Long-Term Growth With Strategic Delaware Basin Deals
+```
+
+### 09:40 NY · scan (scan-09:40)
+```
+🟢 AUTO ON · risk 1.5% · daily limit 5% · trades 0/8
+Scan 09:40 NY 2026-12-22 (simulated, sp500)
+⚠️ AI limit reached, scan skipped (no new orders).
+
+🔥 Hot movers: MRVL (volume x3.6, -1.84% from open, gap -5.94%), AMD (volume x2.74, -2.12% from open, gap -5.08%), HPQ (volume x1.71, +7.29% from open, gap -3.8%)
+
+Screen: BE 10, COHR 8, GILD 7, AMD🔥 7, HPQ🔥 7, AMAT 6, NOG🌐 6, MRVL🔥 6, MP🌐 5, AMRZ🌐 5, TALO🌐 5, KLAC 4, GEV 4, ETN 3, VSNT🌐 3
+
+BE: no clear trend (price 201.56, EMA20 207.59, VWAP 200.39)
+
+COHR: below trend, but no new short (short-sale restriction: down 10%+ today or yesterday)
+
+GILD: above trend (price 162.21, EMA20 157.19, VWAP 161.83)
+
+🔻 AMD🔥: below trend, short candidate (price 469.16, EMA20 491.88, VWAP 471.26)
+
+Market: NEUTRAL. SPY and QQQ are weak, trading below their 20-day, 50-day and 200-day averages and below VWAP on light early volume with chip-led pressure, but breadth is positive (64% of S&P 500 stocks up, median +0.34%), so selective longs and shorts are both reasonable.
+Breadth: 64% of S&P stocks up today, 57% up since the open, median +0.34%
+
+🎯 Near misses: KLAC (screen score 4 (needs 5)), GEV (screen score 4 (needs 5))
+
+Data: snapshot of 508 stocks OK + 60 market-wide movers · Yahoo requests this scan: 36 · newest price 09:40 NY
 ```
