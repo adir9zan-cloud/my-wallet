@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-22 09:50 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-22 10:01 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 1.5% · daily loss limit 5% · max 8 trades a day · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position cap 30%
@@ -10,7 +10,7 @@ Value $10002.85 (+0.03% since the start) · cash $10002.85 · realized $2.85 · 
 This week: +0.12% · SPY +4.46%
 Max drawdown: -0.09% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -5%) · 0/8 trades · 20 AI calls, AI limit hit 1x
+Today: +0% (limit -5%) · 0/8 trades · 26 AI calls, AI limit hit 1x
 
 ## Open positions (0)
 none
@@ -55,12 +55,23 @@ Lessons:
 - GEV · screen score 4 (needs 5) · plan 799.1/769.15/859.01 (standard) · open
 - INTC 🔥 · agents for it 1 (needs 2) · plan 55.79/57.36/52.3 (agent) · open
 - GILD · agents for it 1 (needs 2) · plan 162.07/160.6/164.98 (agent) · open
+- ETN · screen score 4 (needs 5) · plan 329/320.26/346.49 (standard) · open
+- MP 🌐 · agents for it 1 (needs 2) · plan 40.04/38.83/42.62 (agent) · open
 - all time, screen: 111 graded, 53 would have won, 55 lost, average -0.04R
 - all time, trend: 28 graded, 8 would have won, 20 lost, average -0.15R
 - all time, agents: 18 graded, 6 would have won, 12 lost, average -0.22R
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-22 MP 🌐 PASS · screen 8 · open
+  agents: momentum NONE 2, levels NONE 3, news NONE 7, strength NONE 8, breakout NONE 8, volume LONG 6
+  - momentum: אין כניסה ללונג כי המניה עדיין הרבה מתחת לממוצע 200 יום, למרות החוזק התוך-יומי.
+  - levels: NONE כי המחיר עוד לא פרץ את 40.04 ורחוק מדי מהתמיכה ב-37.55, כך שכניסה עכשיו היא רדיפה אחרי המחיר עם סטופ רחב.
+  - news: לא נכנסים, כי המחיר כבר עלה בחדות על הידיעה על המגבלות מסין ואין בכותרות קטליזטור חדש שעוד לא תומחר.
+  - strength: NONE: המניה חזקה בבירור מ-SPY היום, אבל היא נסחרת 21.46% מתחת לממוצע 200 ולכן אינה במגמת עלייה.
+  - breakout: אין כניסה כי המחיר 39.92 עדיין בתוך טווח הפתיחה ולא פרץ את הגבוה 40.04.
+  - volume: נפח חריג ועליית מחיר באותו כיוון תומכים בלונג, אבל רק בפריצה מעל 40.04.
+  gate: MP: PASS
 - 2026-12-22 GILD PASS · screen 7 · open
   agents: momentum NONE 3, levels NONE 3, news NONE 3, strength LONG 6, breakout NONE 0, volume LONG 5
   - momentum: אין כניסה ללונג כי למרות הפער החיובי והנפח הגבוה, המחיר עדיין מתחת לממוצע 50 הימים ולכן המגמה לא עומדת בתנאים.
@@ -349,16 +360,6 @@ Lessons:
   judge: ארבע ראיות נפרדות תומכות בלונג: קטליזטור דוחות עם נפח חריג ופער באותו כיוון, מגמה מעל SMA50 ו-SMA200, חוזק יחסי מול SPY ומחיר מעל VWAP, ובנוסף שוק תומך; אבל הפריצה של טווח הפתיחה טרם אושרה, ולכן הכניסה מעט מעל 31.22 עם סטופ של ATR אחד מתחת ל-VWAP ויעד של כ-2R.
   gate: CCL: blocked, confidence 6
 - 2026-12-18 BB 🔥 BELOW_TREND · screen 8 · late-morning · price by close -1.98% · shadow (simulated): stop -1R
-- 2026-12-18 BB 🔥 PASS · judge PASS 4 · screen 8 · open · price by close -4.1% · shadow (simulated): stop -1R
-  agents: momentum LONG 6, levels NONE 3, news NONE 7, strength LONG 6, breakout NONE 8, volume LONG 6
-  - momentum: המניה במגמת עלייה חזקה מעל ממוצעי 50 ו-200, מעל VWAP, בנפח חריג וקרובה לשיא 52 שבועות, ולכן יש המשך מגמה, אם כי היא מתוחה ולכן הביטחון בינוני.
-  - levels: המניה כבר קפצה 17% אחרי הדוחות, נמצאת בתוך טווח הפתיחה ממש מתחת להתנגדות 13.62, ואין רמה קרובה לסטופ הדוק, ולכן עדיף לא להיכנס.
-  - news: הקטליזטור, דוחות Q3 חזקים עם תחזית מוגברת, כבר תומחר במלואו בעלייה של 17% עם מחזור חריג, והמניה קרובה לשיא של 52 שבועות, ולכן אין יתרון בכניסה.
-  - strength: המניה מכה בבירור את ה-SPY (+16.45%) במגמת עלייה חזקה עם נפח גבוה אחרי דוחות, אבל היא מתוחה ליד שיא 52 שבועות, ולכן הביטחון בינוני.
-  - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל orHigh, ולכן אין כניסה ל-LONG.
-  - volume: נפח חריג פי 7 עם תנועה חזקה באותו כיוון אחרי דוח חזק תומכים בלונג, אך המחיר מתוח ליד שיא השנה ולכן הביטחון בינוני.
-  judge: שלושת הקולות נשענים על אותן עובדות: קטליזטור הדוח עם הנפח החריג, המגמה מעל הממוצעים והחזקה מעל VWAP. המחיר כבר עלה כ-4 ATR היום ונכנס ממש מתחת להתנגדות 13.59-13.62 בלי פריצה מאושרת, ולכן עדיף לחכות לפריצה מעל 13.62 או לתיקון ל-VWAP במקום לרדוף אחרי המהלך.
-  gate: BB: PASS
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -366,7 +367,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (3 runs)
+## Today's reports (4 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -445,4 +446,31 @@ GILD: PASS
 🎯 Near misses: INTC🔥 (agents for it 1 (needs 2)), GILD (agents for it 1 (needs 2))
 
 Data: snapshot of 508 stocks OK + 63 market-wide movers · Yahoo requests this scan: 15 · newest price 09:50 NY
+```
+
+### 10:01 NY · scan (scan-10:00)
+```
+🟢 AUTO ON · risk 1.5% · daily limit 5% · trades 0/8
+Scan 10:01 NY 2026-12-22 (simulated, sp500)
+🔥 Hot movers: MRVL (volume x2.99, -2.27% from open, gap -5.94%), AMD (volume x2.88, -2.66% from open, gap -5.08%), INTC (volume x2.59, -2.56% from open, gap -3.2%)
+
+Screen: INTC🔥 9, BE 8, MP🌐 8, TALO🌐 7, MRVL🔥 7, AMD🔥 7, AMAT 6, COHR 6, GILD 6, AMRZ🌐 6, GEV 5, VSNT🌐 5, KLAC 4, ETN 4, NOG🌐 3
+
+🔻 INTC🔥: below trend, short candidate (price 55.84, EMA20 56.96, VWAP 56.35)
+
+BE: no clear trend (price 203.27, EMA20 205.78, VWAP 201.04)
+
+MP🌐: above trend (price 39.92, EMA20 37.91, VWAP 38.83)
+
+Market (view from 20 min ago): NEUTRAL. SPY and QQQ are weak, trading below their 20-day, 50-day and 200-day averages and below VWAP on light early volume with chip-led pressure, but breadth is positive (64% of S&P 500 stocks up, median +0.34%), so selective longs and shorts are both reasonable.
+
+🔻 🔥 INTC: PASS (verdict from the last 30 min)
+1 of 6 agents for it
+
+🌐 MP: PASS
+1 of 6 agents for it
+
+🎯 Near misses: ETN (screen score 4 (needs 5)), MP🌐 (agents for it 1 (needs 2))
+
+Data: snapshot of 508 stocks OK + 66 market-wide movers · Yahoo requests this scan: 12 · newest price 10:01 NY
 ```
