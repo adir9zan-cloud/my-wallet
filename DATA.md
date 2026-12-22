@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-22 12:01 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-22 12:31 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 1.5% · daily loss limit 5% · max 8 trades a day · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position cap 30%
@@ -10,7 +10,7 @@ Value $10002.85 (+0.03% since the start) · cash $10002.85 · realized $2.85 · 
 This week: +0.12% · SPY +4.46%
 Max drawdown: -0.09% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -5%) · 0/8 trades · 75 AI calls, AI limit hit 1x
+Today: +0% (limit -5%) · 0/8 trades · 82 AI calls, AI limit hit 1x
 
 ## Open positions (0)
 none
@@ -63,12 +63,23 @@ Lessons:
 - PAYX 🔥 · above the short line by 0.04% · plan 108.96/111.19/104.51 (standard) · open
 - TALO 🌐 · below trend by 0.28% · plan 14.04/13.62/14.88 (standard) · open
 - AMRZ 🌐 · below trend by 0.29% · plan 45.12/44.11/47.13 (standard) · open
+- LITE 🔥 · screen score 6 (needs 7) · plan 616.79/585.45/679.47 (standard) · open
+- CDNS 🔥 · screen score 6 (needs 7) · plan 282.24/272.77/301.19 (standard) · open
 - all time, screen: 111 graded, 53 would have won, 55 lost, average -0.04R
 - all time, trend: 28 graded, 8 would have won, 20 lost, average -0.15R
 - all time, agents: 18 graded, 6 would have won, 12 lost, average -0.22R
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-22 MP 🌐 ⚡ PASS · screen 8 · midday
+  agents: momentum NONE 3, levels NONE 5, news NONE 3, strength NONE 3, breakout NONE 2, volume NONE 6
+  - momentum: אין כניסה: למרות החוזק והנפח היום, המחיר עדיין מתחת לממוצע 200 הימים ולא פרץ את טווח הפתיחה.
+  - levels: אני אומר NONE כי המחיר עדיין לא פרץ את 40.04, והוא רחוק מדי מהתמיכה שהחזיקה כדי להיכנס עכשיו כשהשוק נגד לונגים.
+  - news: לא נכנסים: הידיעה על התגובה הסינית כבר מגולמת במידה רבה בפער הפתיחה, אין פריצה של טווח הפתיחה והשוק נגד קניות חדשות.
+  - strength: אין כניסה ללונג: המניה חזקה בהרבה מ-SPY היום, אבל היא נמוכה ב-21.36% מממוצע 200 ולכן אינה במגמת עלייה, והשוק נגד לונגים.
+  - breakout: אין כניסה כי המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל 40.04, והשוק נגד קניות היום.
+  - volume: NONE: הנפח והמחיר תומכים בעלייה, אבל אין עדיין פריצה של טווח הפתיחה, וביום שבו השוק נגד קניות זה לא מגיע לרמת ביטחון 8.
+  gate: MP: PASS
 - 2026-12-22 MP 🌐 NO_TREND · screen 7 · midday
 - 2026-12-22 MP 🌐 PASS · screen 8 · late-morning
   agents: momentum NONE 2, levels NONE 3, news NONE 8, strength NONE 8, breakout NONE 9, volume NONE 6
@@ -361,7 +372,6 @@ Lessons:
   - volume: הנפח היחסי נמוך מדי (1.39) ואין אות חריג, והמניה עדיין מתחת לממוצעים הנעים הראשיים בטרנד ירידה, ולכן אין סיבה להיכנס.
   gate: MP: PASS
 - 2026-12-21 ASTS 🌐 NO_TREND · screen 9 · open · price by close -4.82% · shadow (simulated): stop -1R
-- 2026-12-21 NKE 🔥 NO_TREND · screen 10 · open · price by close +2.23% · shadow (simulated): flat +0.84R
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -369,7 +379,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (13 runs)
+## Today's reports (14 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -705,4 +715,31 @@ TALO🌐: below trend, cannot be shorted (S&P 500, SPY and QQQ only) (price 13.9
 No stock with a clear trend (above or below EMA20 and VWAP). No agents were called.
 
 Data: snapshot of 508 stocks OK + 70 market-wide movers · Yahoo requests this scan: 11 · newest price 12:01 NY
+```
+
+### 12:31 NY · scan (scan-12:30)
+```
+🟢 AUTO ON · risk 1.5% · daily limit 5% · trades 0/8
+Scan 12:31 NY 2026-12-22 (simulated, sp500)
+🔥 Hot movers: LITE (volume x1.2, -4.23% from open, gap -6.5%), CDNS (volume x1.25, -10.4% from open, gap -2.3%), MRVL (volume x1.13, -4.07% from open, gap -5.94%)
+
+Screen (midday: needs 7+): COHR 9, MP🌐 8, TALO🌐 7, AMRZ🌐 6, LITE🔥 6, CDNS🔥 6, BE 5, MRVL🔥 5, KLAC 4, GEV 4, NOG🌐 4, AMAT 3, GILD 3, ETN 3, VSNT🌐 3
+
+COHR: below trend, but no new short (short-sale restriction: down 10%+ today or yesterday)
+
+MP🌐: above trend (price 39.97, EMA20 39.83, VWAP 39.87)
+
+TALO🌐: below trend, cannot be shorted (S&P 500, SPY and QQQ only) (price 13.87, EMA20 13.93, VWAP 14.01)
+
+Market: AGAINST_LONG. SPY and QQQ are below VWAP, their opening ranges and their 50- and 200-day averages (QQQ on 2.08x relative volume), and although 54% of S&P 500 stocks are still up on the day, only 27% are up since the open, which shows broad intraday selling.
+Breadth: 54% of S&P stocks up today, 27% up since the open, median +0.17%
+
+Market veto, except strong stocks: MP🌐 +4.78% vs SPY (judge needs 8).
+
+🌐 ⚡ MP: PASS
+0 of 6 agents for it
+
+🎯 Near misses: LITE🔥 (screen score 6 (needs 7)), CDNS🔥 (screen score 6 (needs 7))
+
+Data: snapshot of 508 stocks OK + 76 market-wide movers · Yahoo requests this scan: 18 · newest price 12:31 NY
 ```
