@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-22 11:40 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-22 12:01 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 1.5% · daily loss limit 5% · max 8 trades a day · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position cap 30%
@@ -69,6 +69,7 @@ Lessons:
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-22 MP 🌐 NO_TREND · screen 7 · midday
 - 2026-12-22 MP 🌐 PASS · screen 8 · late-morning
   agents: momentum NONE 2, levels NONE 3, news NONE 8, strength NONE 8, breakout NONE 9, volume NONE 6
   - momentum: לא נכנסים ללונג כי המחיר עדיין הרבה מתחת לממוצע 200 יום ולכן אין מגמת עלייה ברורה, למרות המומנטום היומי.
@@ -361,7 +362,6 @@ Lessons:
   gate: MP: PASS
 - 2026-12-21 ASTS 🌐 NO_TREND · screen 9 · open · price by close -4.82% · shadow (simulated): stop -1R
 - 2026-12-21 NKE 🔥 NO_TREND · screen 10 · open · price by close +2.23% · shadow (simulated): flat +0.84R
-- 2026-12-21 OKLO 🌐 NO_TREND · screen 10 · open · price by close -6.94% · shadow (simulated): stop -1R
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -369,7 +369,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (12 runs)
+## Today's reports (13 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -684,4 +684,25 @@ Breadth: 62% of S&P stocks up today, 40% up since the open, median +0.34%
 🎯 Near misses: AMRZ🌐 (below trend by 0.29%)
 
 Data: snapshot of 508 stocks OK + 70 market-wide movers · Yahoo requests this scan: 20 · newest price 11:40 NY
+```
+
+### 12:01 NY · scan (scan-12:00)
+```
+🟢 AUTO ON · risk 1.5% · daily limit 5% · trades 0/8
+Scan 12:01 NY 2026-12-22 (simulated, sp500)
+🔥 Hot movers: LITE (volume x1.26, -3.74% from open, gap -6.5%), MRVL (volume x1.21, -3.59% from open, gap -5.94%), CDNS (volume x1.31, -9.97% from open, gap -2.3%)
+
+Screen: COHR 9, MP🌐 7, AMRZ🌐 7, TALO🌐 7, LITE🔥 6, MRVL🔥 6, CDNS🔥 6, BE 5, GILD 4, GEV 4, VSNT🌐 4, NOG🌐 4, AMAT 3, KLAC 3, ETN 3
+
+COHR: below trend, but no new short (short-sale restriction: down 10%+ today or yesterday)
+
+MP🌐: below trend, cannot be shorted (S&P 500, SPY and QQQ only) (price 39.38, EMA20 39.69, VWAP 39.88)
+
+AMRZ🌐: below trend, cannot be shorted (S&P 500, SPY and QQQ only) (price 44.96, EMA20 45, VWAP 45.24)
+
+TALO🌐: below trend, cannot be shorted (S&P 500, SPY and QQQ only) (price 13.91, EMA20 13.96, VWAP 14.04)
+
+No stock with a clear trend (above or below EMA20 and VWAP). No agents were called.
+
+Data: snapshot of 508 stocks OK + 70 market-wide movers · Yahoo requests this scan: 11 · newest price 12:01 NY
 ```
