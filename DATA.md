@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-22 10:31 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-22 10:40 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 1.5% · daily loss limit 5% · max 8 trades a day · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position cap 30%
@@ -67,6 +67,7 @@ Lessons:
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-22 TALO 🌐 NO_TREND · screen 7 · open
 - 2026-12-22 MRVL 🔥 BLOCKED · judge SHORT 5 · screen 7 · open
   agents: momentum SHORT 6, levels NONE 3, news NONE 2, strength SHORT 6, breakout SHORT 6, volume NONE 3
   - momentum: SHORT כי המניה במגמת ירידה מתחת לממוצעים ושברה את תחתית טווח הפתיחה, אך הביטחון מתון בגלל נפח רגיל וירידה שכבר מתוחה.
@@ -352,16 +353,6 @@ Lessons:
   - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל orHigh, ולכן אין כניסה ל-LONG.
   - volume: נפח חריג וגאפ גדול אחרי דוחות, אבל המחיר כמעט לא זז מהפתיחה ונשאר בתוך טווח הפתיחה, לכן זו אזהרה ולא איתות כניסה.
   gate: DRI: PASS
-- 2026-12-18 CCL 🔥 BLOCKED · judge BUY 6 · screen 8 · midday · price by close +0.48% · shadow (simulated): flat +0.17R
-  agents: momentum LONG 7, levels NONE 3, news NONE 6, strength LONG 7, breakout LONG 6, volume LONG 6
-  - momentum: המניה במגמת עלייה ברורה מעל ממוצעי 50 ו-200, פרצה את טווח הפתיחה בנפח גבוה ובכוח יחסי, ולכן יש המשך מגמה לונג.
-  - levels: המחיר כבר מתוח הרבה מעל הרמות הרלוונטיות והפריצה של טווח הפתיחה רחבה ולא הדוקה, אז אין כניסה נקייה עם סטופ קרוב.
-  - news: החדשות חיוביות (דוח רבעוני שיא ותחזית חזקה), אבל המניה כבר זזה 4% עם נפח גבוה פי 3.9, ולכן רוב הקטליזטור כבר מתומחר ואין יתרון נקי לכניסה.
-  - strength: המניה מנצחת בבירור את SPY, נמצאת במגמת עלייה ופרצה מעל טווח הפתיחה עם נפח חזק אחרי דוחות מצוינים.
-  - breakout: המחיר פרץ מעל גבול הטווח העליון אחרי שהטווח הושלם, עם נפח יחסי גבוה ומעל VWAP, ולכן יש אות לונג עם סטופ צמוד מתחת ל-orHigh.
-  - volume: הנפח גבוה פי 3.9 והמחיר עלה באותו כיוון, פרץ מעל טווח הפתיחה ומעל VWAP אחרי דוחות חזקים, לכן יש בסיס ללונג.
-  judge: קטליזטור דוחות שיא עם נפח פי 3.9, מגמה עולה מעל SMA50 ו-SMA200, פריצת טווח הפתיחה מעל VWAP, וכוח יחסי מול SPY בשוק תומך הם ארבע ראיות נפרדות; הסיכון לרדיפה אחרי המחיר אמיתי, ולכן הסטופ ב-30.4 כאחד ATR מתחת לכניסה ומתחת ל-VWAP, והיעד ב-33.18 נותן יחס סיכוי-סיכון של כ-2:1.
-  gate: CCL: blocked, confidence 6
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -369,7 +360,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (7 runs)
+## Today's reports (8 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -553,4 +544,31 @@ Market (view from 20 min ago): NEUTRAL. SPY and QQQ are weak (both below their 5
 🎯 Near misses: AMAT (screen score 4 (needs 5)), NOG🌐 (screen score 4 (needs 5)), PAYX🔥 (above the short line by 0.04%)
 
 Data: snapshot of 508 stocks OK + 71 market-wide movers · Yahoo requests this scan: 14 · newest price 10:31 NY
+```
+
+### 10:40 NY · scan (scan-10:40)
+```
+🟢 AUTO ON · risk 1.5% · daily limit 5% · trades 0/8
+Scan 10:40 NY 2026-12-22 (simulated, sp500)
+🔥 Hot movers: MRVL (volume x1.9, -3.5% from open, gap -5.94%), LITE (volume x1.51, -3.33% from open, gap -6.5%), AMD (volume x1.93, -2.28% from open, gap -5.08%)
+
+Screen: COHR 8, MP🌐 8, TALO🌐 7, MRVL🔥 7, BE 6, AMRZ🌐 6, LITE🔥 6, AMD🔥 6, GILD 5, AMAT 4, GEV 4, ETN 4, VSNT🌐 4, NOG🌐 4, KLAC 3
+
+COHR: below trend, but no new short (short-sale restriction: down 10%+ today or yesterday)
+
+MP🌐: above trend (price 40.69, EMA20 39.42, VWAP 39.78)
+
+TALO🌐: no clear trend (price 14.07, EMA20 14.02, VWAP 14.07)
+
+🔻 MRVL🔥: below trend, short candidate (price 158.75, EMA20 162.79, VWAP 161.36)
+
+Market (view from 30 min ago): NEUTRAL. SPY and QQQ are weak (both below their 50- and 200-day averages and VWAP, with chip stocks pressuring QQQ on heavy volume), but breadth is still modestly positive on the day (58% up, median +0.26%) even though only 35% are up since the open, so longs warrant selectivity rather than a blanket block.
+
+🌐 MP: PASS (verdict from the last 30 min)
+1 of 6 agents for it
+
+🔻 🔥 MRVL: blocked, confidence 5 (verdict from the last 30 min)
+שורט בביטחון מתון: המניה חלשה בבירור מול SPY, נמצאת במגמת ירידה מתחת לממוצעים 50 ו-200 ושברה את תחתית טווח הפתיחה מתחת ל-VWAP כשסקטור השבבים לחוץ, אך הנפח הרגיל (1.16), השבירה השולית והירידה של כ-1.46 ATR מהסגירה הקודמת מגבירים את הסיכון לתיקון מעלה.
+
+Data: snapshot of 508 stocks OK + 74 market-wide movers · Yahoo requests this scan: 12 · newest price 10:40 NY
 ```
