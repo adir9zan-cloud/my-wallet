@@ -328,22 +328,6 @@
     "items": [
       {
         "date": "2026-12-07",
-        "ts": 1796662856,
-        "symbol": "BE",
-        "src": "morning",
-        "stage": "screen",
-        "check": "screen score 4 (needs 5)",
-        "entry": 194.86,
-        "stop": 179.12,
-        "target": 226.35,
-        "plan": "standard",
-        "status": "done",
-        "result": "flat",
-        "r": 0.04,
-        "at": 1796676636
-      },
-      {
-        "date": "2026-12-07",
         "ts": 1796664669,
         "symbol": "S",
         "src": "hot",
@@ -2719,6 +2703,20 @@
         "plan": "standard",
         "status": "open",
         "side": "short"
+      },
+      {
+        "date": "2026-12-22",
+        "ts": 1797955257,
+        "symbol": "TALO",
+        "src": "global",
+        "stage": "trend",
+        "check": "below trend by 0.28%",
+        "entry": 14.04,
+        "stop": 13.62,
+        "target": 14.88,
+        "plan": "standard",
+        "status": "open",
+        "side": "long"
       }
     ],
     "totals": {

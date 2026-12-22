@@ -9,9 +9,10 @@
     "scan-10:20",
     "scan-10:30",
     "scan-10:40",
-    "scan-10:50"
+    "scan-10:50",
+    "scan-11:00"
   ],
-  "aiCalls": 60,
+  "aiCalls": 68,
   "aiLimitHits": 1,
   "market": {
     "stance": "NEUTRAL",
@@ -278,16 +279,16 @@
       }
     },
     "MRVL": {
-      "ts": 1797953463,
-      "price": 159.76,
+      "ts": 1797955273,
+      "price": 158.87,
       "decision": {
-        "action": "SHORT",
-        "confidence": 5,
-        "entry": 159.72,
-        "stop": 164.7,
-        "target": 149.8,
-        "independent": 3,
-        "reason": "שורט בביטחון מתון: המניה חלשה בבירור מול SPY, נמצאת במגמת ירידה מתחת לממוצעים 50 ו-200 ושברה את תחתית טווח הפתיחה מתחת ל-VWAP כשסקטור השבבים לחוץ, אך הנפח הרגיל (1.16), השבירה השולית והירידה של כ-1.46 ATR מהסגירה הקודמת מגבירים את הסיכון לתיקון מעלה.",
+        "action": "PASS",
+        "confidence": 4,
+        "entry": 158.93,
+        "stop": 164.62,
+        "target": 148.51,
+        "independent": 2,
+        "reason": "שלושת הקולות נשענים כמעט על אותן עובדות (שבירת תחתית טווח הפתיחה וחולשה מול SPY), והמניה כבר ירדה כ-9% שהם כ-1.5 ATR בנפח רגיל יחסית ובשוק ניטרלי ללא זרז שלילי, כך שהסיכון לתיקון מעלה גבוה מדי ביחס ליתרון בשורט.",
         "agents": [
           "momentum",
           "strength",
@@ -300,73 +301,74 @@
               "action": "SHORT",
               "vote": true,
               "confidence": 6,
-              "why": "SHORT כי המניה במגמת ירידה מתחת לממוצעים ושברה את תחתית טווח הפתיחה, אך הביטחון מתון בגלל נפח רגיל וירידה שכבר מתוחה.",
+              "why": "SHORT כי המניה במגמת ירידה מתחת לממוצעים ושברה את תחתית טווח הפתיחה, אך הביטחון מתון בגלל נפח רגיל יחסית וירידה יומית שכבר מתוחה.",
               "evidence": [
-                "Price 159.72 is below SMA50 177.64 and SMA200 195.78",
-                "Below open 164.51, VWAP 161.5 and opening range low 160.16",
-                "Gap of -5.94% followed by a further -2.91% from the open"
+                "Price 158.93 is below the 50-day average (177.64) and the 200-day average (195.78)",
+                "Down 3.39% since the open after a -5.94% gap",
+                "Broke below the opening range low of 160.16 and trades under VWAP (161.12) and EMA20 (161.34)"
               ]
             },
             "levels": {
               "action": "NONE",
               "vote": false,
               "confidence": 3,
-              "why": "NONE: המחיר כבר התרחק מהפתיחה ומשאר הרמות, ואין ריטסט כושל שמאפשר סטופ צמוד מעל רמה.",
+              "why": "NONE: המגמה חלשה, אבל המחיר כבר התרחק מהפתיחה, כך שסטופ צמוד מעל רמה אינו אפשרי כאן ועדיף להמתין לבדיקה חוזרת שנכשלת.",
               "evidence": [
-                "Price 159.72 is below the open 164.51, prevLow 170.31, sma50 177.64 and VWAP 161.5",
-                "Opening range 160.16-164.62 broke down, but price is already well under the listed levels, with no f"
+                "Price 158.93 is below the open 164.51, prevLow 170.31 and sma50 177.64",
+                "The nearest of your levels above is the open, 5.58 away, so a short here would be chasing",
+                "Opening range 160.16-164.62 has already broken downward, and price is under vwap 161.12"
               ]
             },
             "news": {
               "action": "NONE",
               "vote": false,
-              "confidence": 2,
-              "why": "אין בכותרות זרז שלילי מהותי, וחולשת המחיר לבדה לא מספיקה כדי לפתוח שורט.",
+              "confidence": 1,
+              "why": "אין בכותרות זרז שלילי, והחדשה המרכזית (אישור NIST) היא חיובית, ולכן אין סיבה לשורט.",
               "evidence": [
-                "No negative catalyst in the headlines; the NIST certification news is positive",
-                "Next earnings report is 2027-03-04, so there is no near-term earnings event"
+                "The headlines show positive news (NIST post-quantum certification) and comparison pieces, with no ne",
+                "The price is already down: gapPct -5.94, movePct -3.39"
               ]
             },
             "strength": {
               "action": "SHORT",
               "vote": true,
               "confidence": 6,
-              "why": "שורט, כי המניה חלשה בבירור מול SPY היום, נסחרת מתחת לממוצע 200 יום ושברה את טווח הפתיחה כלפי מטה.",
+              "why": "SHORT כי המניה חלשה בבירור מול SPY, נמצאת מתחת לממוצע 200 הימים ושברה את טווח הפתיחה כלפי מטה.",
               "evidence": [
-                "vsSpyPct is -2.82 and movePct is -2.91 since the open",
-                "Price is 18.42% below the 200 day average (195.78)",
-                "Price 159.72 is below the opening range low 160.16 and VWAP 161.5"
+                "vsSpyPct is -3.19, clearly lagging SPY",
+                "Price is 18.82% below the 200 day average",
+                "Price 158.93 is below the opening range low of 160.16 and VWAP of 161.12"
               ]
             },
             "breakout": {
               "action": "SHORT",
               "vote": true,
               "confidence": 6,
-              "why": "SHORT: המניה שברה את תחתית טווח הפתיחה, נסחרת מתחת ל-VWAP וחלשה מהשוק, אם כי נפח המסחר רק מעט מעל הרגיל.",
+              "why": "SHORT כי המחיר שבר את תחתית טווח הפתיחה, נסחר מתחת ל-VWAP וחלש ביחס ל-SPY, אם כי הנפח רק מעט מעל הרגיל.",
               "evidence": [
-                "Price 159.72 is below orLow 160.16 and VWAP 161.5, with 14 bars since open",
-                "Relative weakness: vsSpyPct -2.82, gapPct -5.94, movePct -2.91",
-                "Price is below ema20 163.32, sma50 177.64 and sma200 195.78; relVol is only 1.16"
+                "orBreak below with 20 bars since open; price 158.93 is under orLow 160.16",
+                "Price is below VWAP 161.12 and EMA20 161.34",
+                "vsSpyPct -3.19 and gapPct -5.94 show weakness"
               ]
             },
             "volume": {
               "action": "NONE",
               "vote": false,
               "confidence": 3,
-              "why": "המחיר חלש, אבל נפח יחסי של 1.16 אינו חריג מספיק כדי לתמוך בשורט.",
+              "why": "המחיר חלש ומתחת ל-VWAP, אבל נפח יחסי של 1.18 אינו חריג מספיק כדי להצדיק שורט.",
               "evidence": [
-                "relVol 1.16 is only slightly above average, not unusual volume",
-                "Gap -5.94% and move since open -2.91%, price 159.72 below VWAP 161.5 and opening range low 160.16"
+                "relVol 1.18 is only slightly above average, not clearly unusual volume",
+                "Price 158.93 is below VWAP 161.12 and the opening range low 160.16, down 3.39% since the open after "
               ]
             }
           },
           "support": 3,
           "needed": 2,
-          "bear": "**Case against shorting at 159.72:**\n\n- **Extended already:** Price is down 8.7% from yesterday's 174.90 close, about 1.45 ATR. Much of today's move may be spent.\n- **Support:** The opening-range low (160.16) has broken only marginally. A reclaim would trap breakdown shorts, squeezing toward VWAP (161.5), EMA20 (163.32), then ORH (164.62).\n- **Weak confirmation:** Relative volume of 1.16 doesn't clearly show heavy institutional selling.\n- **Volatility:** ATR is 10.42, so a routine bounce can hit tight stops.\n- **News:** NIST certification and reported China export openness are supportive. No e",
+          "bear": "**Case against shorting:**\n\n- **Stretched:** Down 9.1% from yesterday's close, about 1.5 ATRs. Much of the move may be spent, inviting a mean-reversion bounce.\n- **Weak conviction:** Relative volume of 1.18 doesn't clearly signal heavy institutional selling.\n- **Failed-breakdown risk:** Price is only $1.23 below the 160.16 opening-range low. Reclaiming it could trigger covering toward VWAP (161.12), EMA20 (161.34), then 164.62.\n- **News:** NIST certification is supportive, though probably minor.\n- **Market risk:** 0.88 SPY correlation means a market rally could lift MRVL sharply.\n- **Stop plac",
           "judge": {
-            "action": "SHORT",
-            "confidence": 5,
-            "reason": "שורט בביטחון מתון: המניה חלשה בבירור מול SPY, נמצאת במגמת ירידה מתחת לממוצעים 50 ו-200 ושברה את תחתית טווח הפתיחה מתחת ל-VWAP כשסקטור השבבים לחוץ, אך הנפח הרגיל (1.16), השבירה השולית והירידה של כ-1.46 ATR מהסגירה הקודמת מגבירים את הסיכון לתיקון מעלה."
+            "action": "PASS",
+            "confidence": 4,
+            "reason": "שלושת הקולות נשענים כמעט על אותן עובדות (שבירת תחתית טווח הפתיחה וחולשה מול SPY), והמניה כבר ירדה כ-9% שהם כ-1.5 ATR בנפח רגיל יחסית ובשוק ניטרלי ללא זרז שלילי, כך שהסיכון לתיקון מעלה גבוה מדי ביחס ליתרון בשורט."
           }
         }
       }
@@ -375,7 +377,7 @@
   "dayStartEquity": 10002.85,
   "halted": false,
   "mark": {
-    "ts": 1797954675,
+    "ts": 1797955272,
     "equity": 10002.85,
     "dayPct": 0
   },
