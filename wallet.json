@@ -328,38 +328,6 @@
     "items": [
       {
         "date": "2026-12-07",
-        "ts": 1796655051,
-        "symbol": "KLAC",
-        "src": "morning",
-        "stage": "screen",
-        "check": "screen score 4 (needs 5)",
-        "entry": 138.98,
-        "stop": 130.7,
-        "target": 155.54,
-        "plan": "standard",
-        "status": "done",
-        "result": "flat",
-        "r": 0.22,
-        "at": 1796676636
-      },
-      {
-        "date": "2026-12-07",
-        "ts": 1796655046,
-        "symbol": "P",
-        "src": "morning",
-        "stage": "screen",
-        "check": "screen score 4 (needs 5)",
-        "entry": 106.16,
-        "stop": 98.84,
-        "target": 120.8,
-        "plan": "standard",
-        "status": "done",
-        "result": "flat",
-        "r": 0.27,
-        "at": 1796676635
-      },
-      {
-        "date": "2026-12-07",
         "ts": 1796655044,
         "symbol": "CON",
         "src": "global",
@@ -2733,6 +2701,34 @@
         "stop": 769.15,
         "target": 859.01,
         "plan": "standard",
+        "status": "open",
+        "side": "long"
+      },
+      {
+        "date": "2026-12-22",
+        "ts": 1797951052,
+        "symbol": "INTC",
+        "src": "hot",
+        "stage": "agents",
+        "check": "agents for it 1 (needs 2)",
+        "entry": 55.79,
+        "stop": 57.36,
+        "target": 52.3,
+        "plan": "agent",
+        "status": "open",
+        "side": "short"
+      },
+      {
+        "date": "2026-12-22",
+        "ts": 1797951049,
+        "symbol": "GILD",
+        "src": "morning",
+        "stage": "agents",
+        "check": "agents for it 1 (needs 2)",
+        "entry": 162.07,
+        "stop": 160.6,
+        "target": 164.98,
+        "plan": "agent",
         "status": "open",
         "side": "long"
       }

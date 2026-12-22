@@ -2,9 +2,10 @@
   "date": "2026-12-22",
   "slotsDone": [
     "premarket",
-    "scan-09:40"
+    "scan-09:40",
+    "scan-09:50"
   ],
-  "aiCalls": 8,
+  "aiCalls": 20,
   "aiLimitHits": 1,
   "market": {
     "stance": "NEUTRAL",
@@ -19,11 +20,181 @@
       "upMoreThan2Pct": 2
     }
   },
-  "memory": {},
+  "memory": {
+    "INTC": {
+      "ts": 1797951052,
+      "price": 55.79,
+      "decision": {
+        "action": "PASS",
+        "reason": "1 of 6 agents for it",
+        "side": "short",
+        "agents": [
+          "momentum"
+        ],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "SHORT",
+              "vote": true,
+              "confidence": 6,
+              "why": "SHORT כי המגמה יורדת והמחיר שבר את השפל של אתמול ונסחר מתחת ל-VWAP למרות חדשות חיוביות, אך הביטחון מתון כי עדיין מוקדם ביום.",
+              "evidence": [
+                "Price 55.79 is below the 50-day (67.49), 200-day (88.65) and EMA20 (57.36)",
+                "Price is below the open (57.31), VWAP (56.45) and previous low (56.35)",
+                "Gap of -3.2% and weaker than SPY by 2.42%, with relative volume 1.27"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 4,
+              "why": "לא לשורט כרגע: יש שבירה מתחת לנמוך של אתמול, אבל רוב תנועת ה-ATR כבר נוצלה והחדשות החיוביות על אינטל מסכנות בהיפוך כלפי מעלה.",
+              "evidence": [
+                "Price 55.79 is below prevLow 56.35, open 57.31, VWAP 56.45 and SMA50 67.49",
+                "The drop from prevClose 59.2 to 55.79 is already close to one ATR (3.49)",
+                "Headlines report up to $22 billion in China AI chip commitments for Intel, which works against a sho"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "NONE, כי החדשות על אינטל בעיקר חיוביות, והסיכון מחוק הייצוא עדיין לא מאושר כזרז שלילי ברור.",
+              "evidence": [
+                "Headlines report up to $22 billion in China AI chip commitments to Intel, which is positive for the ",
+                "The export bill headline is about Nvidia and the chip sector; the risk to Intel's orders is only a p",
+                "movePct -2.64 and gapPct -3.2, with relVol 1.27"
+              ]
+            },
+            "strength": {
+              "action": "SHORT",
+              "vote": false,
+              "confidence": 5,
+              "why": "SHORT כי המניה מפגרת בבירור אחרי SPY ונמצאת מתחת לממוצע 200 יום, אך הביטחון בינוני בגלל החדשות החיוביות על הזמנות מסין.",
+              "evidence": [
+                "vsSpyPct -2.42: lags SPY clearly since the open",
+                "Price 55.79 is 37.07% below the 200 day average (88.65)",
+                "Price is below VWAP 56.45 and previous low 56.35"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 0,
+              "why": "אין שורט כי טווח הפתיחה עדיין לא הושלם ועברו רק 5 נרות מאז הפתיחה.",
+              "evidence": [
+                "barsSinceOpen is 5, below the required 8",
+                "orHigh, orLow and orBreak are null"
+              ]
+            },
+            "volume": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "המחיר יורד, אבל הנפח אינו חריג מספיק והחדשות החיוביות על אינטל מסכנות שורט.",
+              "evidence": [
+                "relVol 1.27 is only moderately above average",
+                "Price 55.79 is below VWAP 56.45 and previous low 56.35, down 2.64% since the open",
+                "Company headline reports up to $22 billion in China AI chip commitments, which works against a short"
+              ]
+            }
+          },
+          "support": 1,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
+    },
+    "GILD": {
+      "ts": 1797951052,
+      "price": 162.07,
+      "decision": {
+        "action": "PASS",
+        "reason": "1 of 6 agents for it",
+        "side": "long",
+        "agents": [
+          "strength"
+        ],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "אין כניסה ללונג כי למרות הפער החיובי והנפח הגבוה, המחיר עדיין מתחת לממוצע 50 הימים ולכן המגמה לא עומדת בתנאים.",
+              "evidence": [
+                "Price 162.07 is below the 50-day average of 164.98",
+                "Price is above the 200-day average of 144.12",
+                "Gap of 3.18% with relative volume of 2.27, up 0.91% since the open"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "NONE כי המחיר עדיין מתחת ל-sma50 ב-164.98, אין טווח צר מאושר, ו-prevHigh ב-156.38 רחוק מדי לסטופ צמוד.",
+              "evidence": [
+                "Price 162.07 is below sma50 at 164.98, which is overhead resistance",
+                "Price is well above prevHigh 156.38, with no retest of that level in the facts",
+                "orHigh and orLow are null, so no tight range is confirmed"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "אישור ה-FDA הוא חדשה משמעותית, אבל המחיר כבר עלה בחדות מאז הסגירה הקודמת, ולכן אין כניסה.",
+              "evidence": [
+                "FDA accelerated approval of Zenddmya is in the headlines",
+                "Price 162.07 vs prevClose 155.66, about 1.6 times ATR 3.97",
+                "gapPct 3.18, movePct 0.91, relVol 2.27"
+              ]
+            },
+            "strength": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 6,
+              "why": "LONG כי המניה חזקה מ-SPY היום, במגמת עלייה מעל הממוצע ל-200 יום ועם נפח גבוה, אך הביטחון מתון בגלל ההתנגדות בממוצע ל-50 יום.",
+              "evidence": [
+                "vsSpyPct +1.13 with movePct +0.91 since the open",
+                "Price is 12.45% above the 200-day SMA",
+                "relVol 2.27 with FDA approval headlines"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 0,
+              "why": "אין כניסה כי טווח הפתיחה עדיין לא הושלם, אין פריצה, ועברו רק 5 נרות מתוך 8 הנדרשים.",
+              "evidence": [
+                "barsSinceOpen is 5, below the required 8",
+                "orHigh, orLow and orBreak are all null"
+              ]
+            },
+            "volume": {
+              "action": "LONG",
+              "vote": false,
+              "confidence": 5,
+              "why": "נפח חריג עם עלייה מאז הפתיחה בעקבות אישור ה-FDA תומך בלונג, אך הביטחון בינוני כי המסחר רק התחיל וממוצע 50 מעל המחיר.",
+              "evidence": [
+                "relVol 2.27 with a 3.18% gap up and a further 0.91% rise since the open",
+                "Price 162.07 is above VWAP 161.92 and the open 160.6, with FDA approval headlines"
+              ]
+            }
+          },
+          "support": 1,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
+    }
+  },
   "dayStartEquity": 10002.85,
   "halted": false,
   "mark": {
-    "ts": 1797950452,
+    "ts": 1797951052,
     "equity": 10002.85,
     "dayPct": 0
   },
