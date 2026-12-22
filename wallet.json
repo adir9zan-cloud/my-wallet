@@ -328,22 +328,6 @@
     "items": [
       {
         "date": "2026-12-07",
-        "ts": 1796655050,
-        "symbol": "SHOP",
-        "src": "hot",
-        "stage": "agents",
-        "check": "agents for it 1 (needs 2)",
-        "entry": 153.49,
-        "stop": 148.5,
-        "target": 161.5,
-        "plan": "agent",
-        "status": "done",
-        "result": "stop",
-        "r": -1,
-        "at": 1796668800
-      },
-      {
-        "date": "2026-12-07",
         "ts": 1796656237,
         "symbol": "VERX",
         "src": "global",
@@ -2725,6 +2709,20 @@
         "stop": 38.83,
         "target": 42.62,
         "plan": "agent",
+        "status": "open",
+        "side": "long"
+      },
+      {
+        "date": "2026-12-22",
+        "ts": 1797952860,
+        "symbol": "VSNT",
+        "src": "global",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 40.34,
+        "stop": 39.31,
+        "target": 42.4,
+        "plan": "standard",
         "status": "open",
         "side": "long"
       }

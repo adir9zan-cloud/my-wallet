@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-22 10:11 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-22 10:21 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 1.5% · daily loss limit 5% · max 8 trades a day · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position cap 30%
@@ -10,7 +10,7 @@ Value $10002.85 (+0.03% since the start) · cash $10002.85 · realized $2.85 · 
 This week: +0.12% · SPY +4.46%
 Max drawdown: -0.09% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -5%) · 0/8 trades · 27 AI calls, AI limit hit 1x
+Today: +0% (limit -5%) · 0/8 trades · 39 AI calls, AI limit hit 1x
 
 ## Open positions (0)
 none
@@ -57,12 +57,31 @@ Lessons:
 - GILD · agents for it 1 (needs 2) · plan 162.07/160.6/164.98 (agent) · open
 - ETN · screen score 4 (needs 5) · plan 329/320.26/346.49 (standard) · open
 - MP 🌐 · agents for it 1 (needs 2) · plan 40.04/38.83/42.62 (agent) · open
+- VSNT 🌐 · screen score 4 (needs 5) · plan 40.34/39.31/42.4 (standard) · open
 - all time, screen: 111 graded, 53 would have won, 55 lost, average -0.04R
 - all time, trend: 28 graded, 8 would have won, 20 lost, average -0.15R
 - all time, agents: 18 graded, 6 would have won, 12 lost, average -0.22R
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-22 MP 🌐 PASS · screen 8 · open
+  agents: momentum NONE 8, levels NONE 3, news NONE 7, strength NONE 7, breakout NONE 6, volume LONG 6
+  - momentum: NONE, כי למרות המומנטום התוך-יומי החזק המחיר עדיין מתחת לממוצע 200 הימים ואין מגמת עלייה ברורה להמשך.
+  - levels: לא נכנסים כי המחיר כבר התרחק מדי מרמת הפריצה, ועדיף לחכות לבדיקה חוזרת של הרמה שתחזיק.
+  - news: NONE, כי המחיר כבר זז חזק על הידיעה על המגבלות מסין ואין בכותרות זרז חדש שעוד לא תומחר.
+  - strength: NONE: המניה חזקה בבירור מול SPY היום, אבל נסחרת 18.56% מתחת לממוצע 200 יום ולכן אינה במגמת עלייה.
+  - breakout: הפריצה תקפה, אבל המחיר כבר התרחק מ-orHigh ורדיפה אחריו נותנת יחס סיכוי-סיכון חלש, ולכן עדיף להמתין לבדיקה חוזרת של 40.04.
+  - volume: LONG כי נפח חריג מלווה בעלייה ופריצה מעל טווח הפתיחה וה-VWAP, אך הביטחון מתון בגלל מהלך מתוח ומחיר מתחת לממוצע 200.
+  gate: MP: PASS
+- 2026-12-22 INTC 🔥 PASS · screen 9 · open
+  agents: momentum NONE 5, levels NONE 4, news NONE 7, strength SHORT 6, breakout NONE 0, volume NONE 3
+  - momentum: NONE: המגמה יורדת, אבל המחיר עדיין בתוך טווח הפתיחה, ולכן ממתינים לשבירה של 55.53 כאישור להמשך הירידה.
+  - levels: NONE: המחיר מתחת לנמוך של אתמול אך עדיין בתוך טווח הפתיחה, בלי כישלון מאושר בבדיקה חוזרת, ויחס הסיכוי לסיכון עד 55.53 חלש.
+  - news: NONE, כי המניה כבר ירדה בחדות בעקבות הידיעה על מגבלות הייצוא לסין, והמחיר עדיין בתוך טווח הפתיחה ללא שבירה.
+  - strength: SHORT כי המניה מפגרת בבירור אחרי SPY ונמצאת הרבה מתחת לממוצע 200 יום, אך הביטחון בינוני כי עדיין לא נשבר הטווח הפותח.
+  - breakout: המחיר עדיין בתוך טווח הפתיחה ולא שבר את הנמוך, ולכן אין כניסה לשורט.
+  - volume: המחיר יורד, אבל הנפח קרוב לממוצע וטווח הפתיחה לא נשבר, ולכן אין איתות לשורט.
+  gate: INTC: PASS
 - 2026-12-22 MP 🌐 PASS · screen 8 · open
   agents: momentum NONE 2, levels NONE 3, news NONE 7, strength NONE 8, breakout NONE 8, volume LONG 6
   - momentum: אין כניסה ללונג כי המניה עדיין הרבה מתחת לממוצע 200 יום, למרות החוזק התוך-יומי.
@@ -349,17 +368,6 @@ Lessons:
   - volume: נפח חריג גבוה מאוד עם עלייה חזקה אחרי דוחות טובים והמחיר מעל VWAP, אבל המחיר קרוב להתנגדות של שיא 52 שבועות ולכן הביטחון בינוני.
   judge: שלושת הקולות נשענים על אותן עובדות, ובפועל יש שלוש ראיות נפרדות: מגמה מעל הממוצעים, נפח חריג עם חוזק יחסי מול SPY, וקטליזטור דוחות עם תחזית מועלית, והשוק תומך; אך המחיר מורחב ונמצא ממש מתחת להתנגדות 13.59-13.62 בתוך טווח הפתיחה, ולכן הביטחון מוגבל והעדיף להוסיף רק בפריצה מעל 13.62.
   gate: BB: blocked, confidence 5
-- 2026-12-18 CCL 🔥 BLOCKED · judge BUY 6 · screen 8 · late-morning · price by close +0.83% · shadow (simulated): flat +0.28R
-  agents: momentum LONG 6, levels NONE 3, news NONE 3, strength LONG 7, breakout NONE 8, volume LONG 6
-  - momentum: המניה במגמת עלייה ברורה מעל ממוצעי 50 ו-200, עם פער חיובי, נפח חריג וחוזק יחסי, ולכן המשך מגמה לונג הגיוני עם סטופ של ATR אחד.
-  - levels: המחיר עדיין בתוך טווח הפתיחה, רחוק מרמות התמיכה, ואין פריצה מאושרת או ריטסט נקי, ולכן עדיף לא להיכנס.
-  - news: הרווחים של קרניבל כבר תומחרו במחיר (פער של 2.59% ותנועה של 3.67% עם מחזור גבוה), ואין פריצה מעל טווח הפתיחה, ולכן אין יתרון ברור לכניסה.
-  - strength: המניה מובילה בבירור מול SPY (+2.53%) עם נפח גבוה אחרי דוחות, ונמצאת במגמת עלייה מעל SMA200 ו-SMA50, ולכן LONG.
-  - breakout: המחיר 31.2 עדיין בתוך טווח הפתיחה ומתחת ל-orHigh 31.22, ולכן אין פריצה מאושרת ואין כניסה.
-  - volume: נפח חריג פי 4.27 אחרי דוחות חיוביים, והמחיר עולה באותו כיוון מעל VWAP ו-EMA20, ולכן יש תמיכה בעסקת לונג.
-  judge: ארבע ראיות נפרדות תומכות בלונג: קטליזטור דוחות עם נפח חריג ופער באותו כיוון, מגמה מעל SMA50 ו-SMA200, חוזק יחסי מול SPY ומחיר מעל VWAP, ובנוסף שוק תומך; אבל הפריצה של טווח הפתיחה טרם אושרה, ולכן הכניסה מעט מעל 31.22 עם סטופ של ATR אחד מתחת ל-VWAP ויעד של כ-2R.
-  gate: CCL: blocked, confidence 6
-- 2026-12-18 BB 🔥 BELOW_TREND · screen 8 · late-morning · price by close -1.98% · shadow (simulated): stop -1R
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -367,7 +375,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (5 runs)
+## Today's reports (6 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -497,4 +505,29 @@ Breadth: 58% of S&P stocks up today, 35% up since the open, median +0.26%
 1 of 6 agents for it
 
 Data: snapshot of 508 stocks OK + 67 market-wide movers · Yahoo requests this scan: 15 · newest price 10:11 NY
+```
+
+### 10:21 NY · scan (scan-10:20)
+```
+🟢 AUTO ON · risk 1.5% · daily limit 5% · trades 0/8
+Scan 10:21 NY 2026-12-22 (simulated, sp500)
+🔥 Hot movers: MRVL (volume x2.28, -2.23% from open, gap -5.94%), AMD (volume x2.22, -2.04% from open, gap -5.08%), INTC (volume x2, -2.22% from open, gap -3.2%)
+
+Screen: INTC🔥 9, MP🌐 8, COHR 7, BE 7, TALO🌐 7, MRVL🔥 7, AMD🔥 7, AMRZ🌐 6, AMAT 5, GILD 5, GEV 4, ETN 4, VSNT🌐 4, KLAC 3, NOG🌐 3
+
+🔻 INTC🔥: below trend, short candidate (price 56.03, EMA20 56.59, VWAP 56.21)
+
+MP🌐: above trend (price 41.41, EMA20 39.1, VWAP 39.55)
+
+Market (view from 10 min ago): NEUTRAL. SPY and QQQ are weak (both below their 50- and 200-day averages and VWAP, with chip stocks pressuring QQQ on heavy volume), but breadth is still modestly positive on the day (58% up, median +0.26%) even though only 35% are up since the open, so longs warrant selectivity rather than a blanket block.
+
+🔻 🔥 INTC: PASS
+1 of 6 agents for it
+
+🌐 MP: PASS
+1 of 6 agents for it
+
+🎯 Near misses: VSNT🌐 (screen score 4 (needs 5))
+
+Data: snapshot of 508 stocks OK + 70 market-wide movers · Yahoo requests this scan: 13 · newest price 10:21 NY
 ```
