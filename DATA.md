@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-22 14:45 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-22 15:01 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 1.5% · daily loss limit 5% · max 8 trades a day · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position cap 30%
@@ -405,7 +405,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (19 runs)
+## Today's reports (20 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -887,4 +887,13 @@ Breadth: 54% of S&P stocks up today, 34% up since the open, median +0.15%
 0 of 6 agents for it
 
 Data: snapshot of 508 stocks OK + 72 market-wide movers · Yahoo requests this scan: 19 · newest price 14:45 NY
+```
+
+### 15:01 NY · scan (scan-15:00)
+```
+🟢 AUTO ON · risk 1.5% · daily limit 5% · trades 0/8
+Scan 15:01 NY 2026-12-22 (simulated, sp500)
+No new entries at 15:01 NY (new positions only 09:30-15:00).
+
+Data: snapshot of 508 stocks OK · Yahoo requests this scan: 6 · newest price 15:01 NY
 ```
