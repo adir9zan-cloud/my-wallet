@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-22 10:01 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-22 10:11 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 1.5% · daily loss limit 5% · max 8 trades a day · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position cap 30%
@@ -10,7 +10,7 @@ Value $10002.85 (+0.03% since the start) · cash $10002.85 · realized $2.85 · 
 This week: +0.12% · SPY +4.46%
 Max drawdown: -0.09% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -5%) · 0/8 trades · 26 AI calls, AI limit hit 1x
+Today: +0% (limit -5%) · 0/8 trades · 27 AI calls, AI limit hit 1x
 
 ## Open positions (0)
 none
@@ -367,7 +367,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (4 runs)
+## Today's reports (5 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -473,4 +473,28 @@ Market (view from 20 min ago): NEUTRAL. SPY and QQQ are weak, trading below thei
 🎯 Near misses: ETN (screen score 4 (needs 5)), MP🌐 (agents for it 1 (needs 2))
 
 Data: snapshot of 508 stocks OK + 66 market-wide movers · Yahoo requests this scan: 12 · newest price 10:01 NY
+```
+
+### 10:11 NY · scan (scan-10:10)
+```
+🟢 AUTO ON · risk 1.5% · daily limit 5% · trades 0/8
+Scan 10:11 NY 2026-12-22 (simulated, sp500)
+🔥 Hot movers: MRVL (volume x2.58, -3.13% from open, gap -5.94%), AMD (volume x2.45, -3.17% from open, gap -5.08%), INTC (volume x2.26, -2.83% from open, gap -3.2%)
+
+Screen: INTC🔥 9, MP🌐 8, COHR 7, BE 7, TALO🌐 7, MRVL🔥 7, AMD🔥 7, GILD 6, AMRZ🌐 6, AMAT 5, GEV 4, KLAC 3, ETN 3, VSNT🌐 3, NOG🌐 3
+
+🔻 INTC🔥: below trend, short candidate (price 55.68, EMA20 56.7, VWAP 56.25)
+
+MP🌐: above trend (price 40.9, EMA20 38.53, VWAP 39.14)
+
+Market: NEUTRAL. SPY and QQQ are weak (both below their 50- and 200-day averages and VWAP, with chip stocks pressuring QQQ on heavy volume), but breadth is still modestly positive on the day (58% up, median +0.26%) even though only 35% are up since the open, so longs warrant selectivity rather than a blanket block.
+Breadth: 58% of S&P stocks up today, 35% up since the open, median +0.26%
+
+🔻 🔥 INTC: PASS (verdict from the last 30 min)
+1 of 6 agents for it
+
+🌐 MP: PASS (verdict from the last 30 min)
+1 of 6 agents for it
+
+Data: snapshot of 508 stocks OK + 67 market-wide movers · Yahoo requests this scan: 15 · newest price 10:11 NY
 ```

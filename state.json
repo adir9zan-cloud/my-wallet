@@ -4,21 +4,22 @@
     "premarket",
     "scan-09:40",
     "scan-09:50",
-    "scan-10:00"
+    "scan-10:00",
+    "scan-10:10"
   ],
-  "aiCalls": 26,
+  "aiCalls": 27,
   "aiLimitHits": 1,
   "market": {
     "stance": "NEUTRAL",
-    "reason": "SPY and QQQ are weak, trading below their 20-day, 50-day and 200-day averages and below VWAP on light early volume with chip-led pressure, but breadth is positive (64% of S&P 500 stocks up, median +0.34%), so selective longs and shorts are both reasonable.",
-    "ts": 1797950452,
+    "reason": "SPY and QQQ are weak (both below their 50- and 200-day averages and VWAP, with chip stocks pressuring QQQ on heavy volume), but breadth is still modestly positive on the day (58% up, median +0.26%) even though only 35% are up since the open, so longs warrant selectivity rather than a blanket block.",
+    "ts": 1797952275,
     "breadth": {
       "stocks": 501,
-      "upTodayPct": 64,
-      "upSinceOpenPct": 57,
-      "medianChangePct": 0.34,
-      "downMoreThan2Pct": 9,
-      "upMoreThan2Pct": 2
+      "upTodayPct": 58,
+      "upSinceOpenPct": 35,
+      "medianChangePct": 0.26,
+      "downMoreThan2Pct": 10,
+      "upMoreThan2Pct": 4
     }
   },
   "memory": {
@@ -281,7 +282,7 @@
   "dayStartEquity": 10002.85,
   "halted": false,
   "mark": {
-    "ts": 1797951663,
+    "ts": 1797952275,
     "equity": 10002.85,
     "dayPct": 0
   },
