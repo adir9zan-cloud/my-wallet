@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-22 14:01 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-22 14:31 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 1.5% · daily loss limit 5% · max 8 trades a day · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position cap 30%
@@ -389,7 +389,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (17 runs)
+## Today's reports (18 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -824,4 +824,27 @@ Breadth: 60% of S&P stocks up today, 40% up since the open, median +0.29%
 🎯 Near misses: COHR (screen score 6 (needs 7))
 
 Data: snapshot of 508 stocks OK + 72 market-wide movers · Yahoo requests this scan: 19 · newest price 14:01 NY
+```
+
+### 14:31 NY · scan (scan-14:30)
+```
+🟢 AUTO ON · risk 1.5% · daily limit 5% · trades 0/8
+Scan 14:31 NY 2026-12-22 (simulated, sp500)
+🔥 Hot movers: PAYX (volume x1.61, -2.53% from open, gap 2.91%), EC🌐 (volume x2.39, +1.25% from open, gap 1.25%), LITE (volume x1.06, -2.22% from open, gap -6.5%)
+
+Screen: MP🌐 8, PAYX🔥 8, EC🔥🌐 8, TALO🌐 7, COHR 6, BE 5, VSNT🌐 5, AMAT 4, GEV 4, ETN 4, AMRZ🌐 4, NOG🌐 4, LITE🔥 4, KLAC 3, GILD 3
+
+MP🌐: above trend (price 42.13, EMA20 41.45, VWAP 40.25)
+
+🔻 PAYX🔥: below trend, short candidate (price 107.79, EMA20 108.35, VWAP 110.1)
+
+Market (view from 30 min ago): NEUTRAL. SPY and QQQ are below their 50- and 200-day averages, gapped down on heavy relative volume and remain inside their opening ranges, but they are slightly above VWAP and breadth is mixed (60% of S&P stocks up on the day with a +0.29% median, yet only 40% up since the open), so the tape neither clearly supports nor rules out new longs.
+
+🌐 MP: PASS (verdict from the last 30 min)
+הפריצה והנפח החריג (פי 8.29) אמיתיים, אך שתי ההצבעות נשענות כמעט על אותן עובדות, והמניה כבר עלתה כ-16% מהסגירה הקודמת (כ-2.2 ATR), מתחת לממוצע 200 ובשוק ניטרלי, כך שיחס סיכוי-סיכון של כ-1.5 אינו מצדיק כניסה מאוחרת.
+
+🔻 🔥 PAYX: PASS (verdict from the last 30 min)
+1 of 6 agents for it
+
+Data: snapshot of 508 stocks OK + 71 market-wide movers · Yahoo requests this scan: 9 · newest price 14:31 NY
 ```
