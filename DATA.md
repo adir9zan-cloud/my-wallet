@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-22 11:21 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-22 11:40 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 1.5% · daily loss limit 5% · max 8 trades a day · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position cap 30%
@@ -10,7 +10,7 @@ Value $10002.85 (+0.03% since the start) · cash $10002.85 · realized $2.85 · 
 This week: +0.12% · SPY +4.46%
 Max drawdown: -0.09% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -5%) · 0/8 trades · 68 AI calls, AI limit hit 1x
+Today: +0% (limit -5%) · 0/8 trades · 75 AI calls, AI limit hit 1x
 
 ## Open positions (0)
 none
@@ -62,12 +62,22 @@ Lessons:
 - NOG 🌐 · screen score 4 (needs 5) · plan 20.78/20.14/22.07 (standard) · open
 - PAYX 🔥 · above the short line by 0.04% · plan 108.96/111.19/104.51 (standard) · open
 - TALO 🌐 · below trend by 0.28% · plan 14.04/13.62/14.88 (standard) · open
+- AMRZ 🌐 · below trend by 0.29% · plan 45.12/44.11/47.13 (standard) · open
 - all time, screen: 111 graded, 53 would have won, 55 lost, average -0.04R
 - all time, trend: 28 graded, 8 would have won, 20 lost, average -0.15R
 - all time, agents: 18 graded, 6 would have won, 12 lost, average -0.22R
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-22 MP 🌐 PASS · screen 8 · late-morning
+  agents: momentum NONE 2, levels NONE 3, news NONE 8, strength NONE 8, breakout NONE 9, volume NONE 6
+  - momentum: לא נכנסים ללונג כי המחיר עדיין הרבה מתחת לממוצע 200 יום ולכן אין מגמת עלייה ברורה, למרות המומנטום היומי.
+  - levels: NONE: המחיר עדיין בתוך טווח פתיחה רחב, ללא פריצה של 40.04, ורחוק מדי מהרמה שמתחתיו לכניסה עם סטופ צמוד.
+  - news: המחיר כבר זינק חזק על הידיעות בנושא סין ומתכות נדירות, ולכן אין כאן קטליזטור שעוד לא תומחר.
+  - strength: NONE, כי למרות החוזק הברור מול SPY היום, המניה נמוכה בכ-21% מהממוצע ל-200 יום ולכן אינה במגמת עלייה.
+  - breakout: התשובה היא NONE כי המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל הגבוה 40.04.
+  - volume: הנפח והמחיר תומכים בעלייה, אבל עדיין אין פריצה מעל 40.04 ואין יעד קרוב וריאלי, ולכן כרגע לא נכנסים.
+  gate: MP: PASS
 - 2026-12-22 AMRZ 🌐 NO_TREND · screen 7 · late-morning
 - 2026-12-22 MRVL 🔥 PASS · judge PASS 4 · screen 7 · late-morning
   agents: momentum SHORT 6, levels NONE 3, news NONE 1, strength SHORT 6, breakout SHORT 6, volume NONE 3
@@ -352,16 +362,6 @@ Lessons:
 - 2026-12-21 ASTS 🌐 NO_TREND · screen 9 · open · price by close -4.82% · shadow (simulated): stop -1R
 - 2026-12-21 NKE 🔥 NO_TREND · screen 10 · open · price by close +2.23% · shadow (simulated): flat +0.84R
 - 2026-12-21 OKLO 🌐 NO_TREND · screen 10 · open · price by close -6.94% · shadow (simulated): stop -1R
-- 2026-12-18 KMX 🌐 BLOCKED · judge BUY 5 · screen 6 · late · price by close +0.43% · shadow (simulated): flat +0.1R
-  agents: momentum LONG 6, levels NONE 3, news NONE 7, strength LONG 6, breakout NONE 8, volume LONG 6
-  - momentum: המניה במגמת עלייה ברורה מעל ממוצעי 50 ו-200 עם נפח חריג אחרי דוחות ומחזיקה מעל VWAP, ולכן המשך המגמה סביר, אך היא עדיין בתוך טווח הפתיחה ולכן הביטחון בינוני.
-  - levels: המחיר באמצע טווח הפתיחה, לא פריצה ולא ריטסט נקי של רמה, ולכן אין כניסה עם סטופ הגיוני.
-  - news: הקטליסט (דוחות חזקים ושדרוג UBS) כבר תומחר בגאפ ובעלייה חדה בנפח גבוה, והמחיר בתוך טווח הפתיחה ללא פריצה, ולכן אין יתרון ברור.
-  - strength: המניה חזקה בבירור מול SPY (+2.15%), במגמת עלייה מעל SMA200 ועם נפח גבוה אחרי דוח ושדרוג, ולכן LONG עם סטפ מתחת לטווח הפתיחה.
-  - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל הגבוה, ולכן אין תנאי כניסה ללונג.
-  - volume: נפח גבוה פי 3.5 עם גאפ ותנועה באותו כיוון, המחיר מעל VWAP וכל הממוצעים ויש קטליזטור (שדרוג ודוחות), אז יש תמיכה בלונג, אך עדיין בתוך טווח הפתיחה ולכן הביטחון בינוני.
-  judge: שלושת הקולות נשענים על אותן עובדות, ולכן יש רק שלוש ראיות נפרדות: מגמת עלייה מעל SMA50 ו-SMA200, קטליזטור של דוחות ושדרוג UBS עם נפח חריג פי 3.5, וחוזק יחסי מול SPY בשוק תומך. יחס הסיכוי לסיכון כ-1:2 סביר והסטופ מתחת לאזור מילוי הגאפ, אבל המחיר עדיין תקוע בתוך טווח הפתיחה וצמוד ל-VWAP ללא פריצה, ולכן הביטחון בינוני בלבד.
-  gate: KMX: blocked, confidence 5
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -369,7 +369,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (11 runs)
+## Today's reports (12 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -657,4 +657,31 @@ Market (view from 30 min ago): NEUTRAL. SPY and QQQ are below their 50- and 200-
 1 of 6 agents for it
 
 Data: snapshot of 508 stocks OK + 69 market-wide movers · Yahoo requests this scan: 11 · newest price 11:21 NY
+```
+
+### 11:40 NY · scan (scan-11:40)
+```
+🟢 AUTO ON · risk 1.5% · daily limit 5% · trades 0/8
+Scan 11:40 NY 2026-12-22 (simulated, sp500)
+🔥 Hot movers: MRVL (volume x1.33, -3.51% from open, gap -5.94%), LITE (volume x1.31, -3.82% from open, gap -6.5%), CDNS (volume x1.27, -10.35% from open, gap -2.3%)
+
+Screen: COHR 8, MP🌐 8, TALO🌐 7, AMRZ🌐 6, MRVL🔥 6, LITE🔥 6, CDNS🔥 6, BE 5, GILD 4, GEV 4, ETN 4, VSNT🌐 4, NOG🌐 4, AMAT 3, KLAC 3
+
+COHR: below trend, but no new short (short-sale restriction: down 10%+ today or yesterday)
+
+MP🌐: above trend (price 39.98, EMA20 39.82, VWAP 39.89)
+
+TALO🌐: below trend, cannot be shorted (S&P 500, SPY and QQQ only) (price 13.95, EMA20 13.99, VWAP 14.05)
+
+AMRZ🌐: no clear trend (price 45.12, EMA20 45.01, VWAP 45.25)
+
+Market: NEUTRAL. SPY and QQQ are below their 50- and 200-day averages, with chip-led selling and elevated relative volume, but breadth is positive (62% of S&P stocks up, median +0.34%), though only 40% are up since the open, so the evidence is mixed for both longs and shorts.
+Breadth: 62% of S&P stocks up today, 40% up since the open, median +0.34%
+
+🌐 MP: PASS
+0 of 6 agents for it
+
+🎯 Near misses: AMRZ🌐 (below trend by 0.29%)
+
+Data: snapshot of 508 stocks OK + 70 market-wide movers · Yahoo requests this scan: 20 · newest price 11:40 NY
 ```

@@ -328,22 +328,6 @@
     "items": [
       {
         "date": "2026-12-07",
-        "ts": 1796664669,
-        "symbol": "S",
-        "src": "hot",
-        "stage": "screen",
-        "check": "screen score 6 (needs 7)",
-        "entry": 32.7,
-        "stop": 31.35,
-        "target": 35.4,
-        "plan": "standard",
-        "status": "done",
-        "result": "flat",
-        "r": -0.44,
-        "at": 1796676635
-      },
-      {
-        "date": "2026-12-07",
         "ts": 1796664668,
         "symbol": "SM",
         "src": "hot",
@@ -2714,6 +2698,20 @@
         "entry": 14.04,
         "stop": 13.62,
         "target": 14.88,
+        "plan": "standard",
+        "status": "open",
+        "side": "long"
+      },
+      {
+        "date": "2026-12-22",
+        "ts": 1797957648,
+        "symbol": "AMRZ",
+        "src": "global",
+        "stage": "trend",
+        "check": "below trend by 0.29%",
+        "entry": 45.12,
+        "stop": 44.11,
+        "target": 47.13,
         "plan": "standard",
         "status": "open",
         "side": "long"
