@@ -327,22 +327,6 @@
   "near": {
     "items": [
       {
-        "date": "2026-12-07",
-        "ts": 1796668229,
-        "symbol": "MAT",
-        "src": "hot",
-        "stage": "screen",
-        "check": "screen score 6 (needs 7)",
-        "entry": 14.49,
-        "stop": 14.13,
-        "target": 15.21,
-        "plan": "standard",
-        "status": "done",
-        "result": "flat",
-        "r": 1.03,
-        "at": 1796676636
-      },
-      {
         "date": "2026-12-08",
         "ts": 1796740841,
         "symbol": "APP",
@@ -2708,6 +2692,20 @@
         "entry": 282.24,
         "stop": 272.77,
         "target": 301.19,
+        "plan": "standard",
+        "status": "open",
+        "side": "long"
+      },
+      {
+        "date": "2026-12-22",
+        "ts": 1797966084,
+        "symbol": "COHR",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 6 (needs 7)",
+        "entry": 247.69,
+        "stop": 232.62,
+        "target": 277.83,
         "plan": "standard",
         "status": "open",
         "side": "long"
