@@ -15,9 +15,10 @@
     "scan-11:40",
     "scan-12:00",
     "scan-12:30",
-    "scan-13:00"
+    "scan-13:00",
+    "scan-13:30"
   ],
-  "aiCalls": 91,
+  "aiCalls": 97,
   "aiLimitHits": 1,
   "market": {
     "stance": "NEUTRAL",
@@ -387,12 +388,93 @@
           }
         }
       }
+    },
+    "PAYX": {
+      "ts": 1797964269,
+      "price": 108.66,
+      "decision": {
+        "action": "PASS",
+        "reason": "0 of 6 agents for it",
+        "side": "short",
+        "agents": [],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 8,
+              "why": "אין כרגע מגמת ירידה ברורה: המחיר עדיין מעל ממוצע 200 ומעל הסגירה הקודמת, ולא שבר את תחתית טווח הפתיחה.",
+              "evidence": [
+                "Price 108.66 is below the 50-day average (113.24) but still above the 200-day average (106.12)",
+                "Price is inside the opening range (108-114.82), with no breakdown",
+                "Down 1.75% from the open and below VWAP (110.35), but still above the previous close (107.46)"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "אין כרגע שורט: המחיר עדיין מעל הנמוך של טווח הפתיחה והנמוך של אתמול, ואין טווח צר או כישלון מוכח בבדיקה חוזרת של רמה מלמטה.",
+              "evidence": [
+                "Price 108.66 is below the open 110.59 and VWAP 110.35, but still above orLow 108 and prevLow 106.67",
+                "Opening range 108 to 114.82 is wide, not tight",
+                "Gap up 2.91% after an earnings beat and raised outlook, with relVol 3.35"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "אין זרז שלילי ברור: הדוח עקף את התחזיות והתחזית הועלתה, ולכן הירידה מהפתיחה לבדה לא מצדיקה שורט.",
+              "evidence": [
+                "Headlines report a Q2 earnings beat, revenue up 4.4% and a raised earnings outlook",
+                "The narrowed profit outlook and softer management solutions growth are not a clear negative catalyst",
+                "Price 108.66 is above prevClose 107.46 and inside the opening range of 108 to 114.82"
+              ]
+            },
+            "strength": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 9,
+              "why": "המניה אמנם חלשה מול SPY, אבל היא עדיין מעל ממוצע 200 הימים, ולכן אין תנאי לשורט.",
+              "evidence": [
+                "vsSpyPct is -1.52, so the stock lags SPY today",
+                "Price is 2.39% above the 200 day average (sma200 106.12), so the short condition fails"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 0,
+              "why": "אין כניסה לשורט כי המחיר 108.66 עדיין בתוך טווח הפתיחה ולא שבר את הנמוך 108.",
+              "evidence": [
+                "orBreak is inside",
+                "price 108.66 is above orLow 108"
+              ]
+            },
+            "volume": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 4,
+              "why": "אין שורט כרגע: הנפח הגבוה והירידה תומכים, אבל המחיר לא שבר את 108, הדוח היה חיובי, והיחס בין סיכוי לסיכון עד הממוצע 200 חלש.",
+              "evidence": [
+                "relVol 3.35 with price down 1.75% from the open, below VWAP 110.35",
+                "Still inside the opening range (low 108) and above prevClose 107.46; earnings beat and raised outloo"
+              ]
+            }
+          },
+          "support": 0,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
     }
   },
   "dayStartEquity": 10002.85,
   "halted": false,
   "mark": {
-    "ts": 1797962484,
+    "ts": 1797964268,
     "equity": 10002.85,
     "dayPct": 0
   },
