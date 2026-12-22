@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-22 11:01 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-22 11:21 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 1.5% · daily loss limit 5% · max 8 trades a day · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position cap 30%
@@ -68,6 +68,7 @@ Lessons:
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-22 AMRZ 🌐 NO_TREND · screen 7 · late-morning
 - 2026-12-22 MRVL 🔥 PASS · judge PASS 4 · screen 7 · late-morning
   agents: momentum SHORT 6, levels NONE 3, news NONE 1, strength SHORT 6, breakout SHORT 6, volume NONE 3
   - momentum: SHORT כי המניה במגמת ירידה מתחת לממוצעים ושברה את תחתית טווח הפתיחה, אך הביטחון מתון בגלל נפח רגיל יחסית וירידה יומית שכבר מתוחה.
@@ -361,7 +362,6 @@ Lessons:
   - volume: נפח גבוה פי 3.5 עם גאפ ותנועה באותו כיוון, המחיר מעל VWAP וכל הממוצעים ויש קטליזטור (שדרוג ודוחות), אז יש תמיכה בלונג, אך עדיין בתוך טווח הפתיחה ולכן הביטחון בינוני.
   judge: שלושת הקולות נשענים על אותן עובדות, ולכן יש רק שלוש ראיות נפרדות: מגמת עלייה מעל SMA50 ו-SMA200, קטליזטור של דוחות ושדרוג UBS עם נפח חריג פי 3.5, וחוזק יחסי מול SPY בשוק תומך. יחס הסיכוי לסיכון כ-1:2 סביר והסטופ מתחת לאזור מילוי הגאפ, אבל המחיר עדיין תקוע בתוך טווח הפתיחה וצמוד ל-VWAP ללא פריצה, ולכן הביטחון בינוני בלבד.
   gate: KMX: blocked, confidence 5
-- 2026-12-18 CCL 🔥 BELOW_TREND · screen 8 · late · price by close +0.41% · shadow (simulated): flat +0.19R
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -369,7 +369,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (10 runs)
+## Today's reports (11 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -633,4 +633,28 @@ Market (view from 10 min ago): NEUTRAL. SPY and QQQ are below their 50- and 200-
 🎯 Near misses: TALO🌐 (below trend by 0.28%)
 
 Data: snapshot of 508 stocks OK + 71 market-wide movers · Yahoo requests this scan: 15 · newest price 11:01 NY
+```
+
+### 11:21 NY · scan (scan-11:20)
+```
+🟢 AUTO ON · risk 1.5% · daily limit 5% · trades 0/8
+Scan 11:21 NY 2026-12-22 (simulated, sp500)
+🔥 Hot movers: MRVL (volume x1.46, -3.6% from open, gap -5.94%), LITE (volume x1.37, -3.84% from open, gap -6.5%), INTC (volume x1.26, -3.02% from open, gap -3.2%)
+
+Screen: COHR 9, MP🌐 8, AMRZ🌐 7, TALO🌐 7, INTC🔥 7, MRVL🔥 6, LITE🔥 6, BE 5, GILD 4, GEV 4, VSNT🌐 4, AMAT 3, KLAC 3, ETN 3, NOG🌐 3
+
+COHR: below trend, but no new short (short-sale restriction: down 10%+ today or yesterday)
+
+MP🌐: above trend (price 39.95, EMA20 39.72, VWAP 39.87)
+
+AMRZ🌐: no clear trend (price 45.01, EMA20 45, VWAP 45.27)
+
+TALO🌐: below trend, cannot be shorted (S&P 500, SPY and QQQ only) (price 13.97, EMA20 14.02, VWAP 14.06)
+
+Market (view from 30 min ago): NEUTRAL. SPY and QQQ are below their 50- and 200-day averages, with chip-led selling on heavy QQQ volume, but breadth is moderately positive (61% up, median +0.28%), though only 40% are up since the open and both indexes remain inside their opening ranges, so neither direction has clear support.
+
+🌐 MP: PASS (verdict from the last 30 min)
+1 of 6 agents for it
+
+Data: snapshot of 508 stocks OK + 69 market-wide movers · Yahoo requests this scan: 11 · newest price 11:21 NY
 ```
