@@ -332,22 +332,6 @@
   "near": {
     "items": [
       {
-        "date": "2026-12-08",
-        "ts": 1796760056,
-        "symbol": "GDDY",
-        "src": "hot",
-        "stage": "screen",
-        "check": "screen score 4 (needs 5)",
-        "entry": 101.68,
-        "stop": 98.04,
-        "target": 108.96,
-        "plan": "standard",
-        "status": "done",
-        "result": "flat",
-        "r": -0.38,
-        "at": 1796763040
-      },
-      {
         "date": "2026-12-09",
         "ts": 1796827242,
         "symbol": "APO",
@@ -2730,6 +2714,20 @@
         "entry": 27.7,
         "stop": 27.41,
         "target": 28.29,
+        "plan": "standard",
+        "status": "open",
+        "side": "long"
+      },
+      {
+        "date": "2026-12-23",
+        "ts": 1798052467,
+        "symbol": "APLD",
+        "src": "hot",
+        "stage": "screen",
+        "check": "screen score 6 (needs 7)",
+        "entry": 11.11,
+        "stop": 10.22,
+        "target": 12.9,
         "plan": "standard",
         "status": "open",
         "side": "long"

@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-23 13:31 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-23 14:01 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 1.5% · daily loss limit 5% · max 8 trades a day · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position cap 30%
@@ -64,6 +64,7 @@ Lessons:
 - MP 🌐 · below trend by 0.09% · plan 43.31/41.38/47.18 (standard) · open
 - WH 🌐 · screen score 4 (needs 5) · plan 75.26/73.61/78.56 (standard) · open
 - SGRY 🔥 · below trend by 0.07% · plan 27.7/27.41/28.29 (standard) · open
+- APLD 🔥 · screen score 6 (needs 7) · plan 11.11/10.22/12.9 (standard) · open
 - all time, screen: 120 graded, 57 would have won, 58 lost, average -0.03R
 - all time, trend: 31 graded, 9 would have won, 22 lost, average -0.18R
 - all time, agents: 21 graded, 7 would have won, 14 lost, average -0.22R
@@ -371,7 +372,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (16 runs)
+## Today's reports (17 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -813,6 +814,25 @@ Breadth: 78% of S&P stocks up today, 60% up since the open, median +0.5%
 🎯 Near misses: SGRY🔥🌐 (below trend by 0.07%)
 
 Data: snapshot of 508 stocks OK + 74 market-wide movers · Yahoo requests this scan: 17 · newest price 13:31 NY
+
+ANT: skipped, less than a year of price history
+```
+
+### 14:01 NY · scan (scan-14:00)
+```
+🟢 AUTO ON · risk 1.5% · daily limit 5% · trades 0/8
+Scan 14:01 NY 2026-12-23 (simulated, sp500)
+🔥 Hot movers: ANT🌐 (volume x0.89, +7.94% from open, gap 1.93%), COHR (volume x0.8, +4.95% from open, gap -2.19%), APLD🌐 (volume x0.66, +5.71% from open, gap -1.59%)
+
+Screen (midday: needs 7+): MP🌐 8, BKR 6, APLD🔥🌐 6, NXPI 5, ON 5, BE 5, COHR🔥 5, CSGP 4, WH🌐 4, MRP🌐 4, AMGN 3, MRVL 3, ALB 3, DLTR 2, ALL 2, TDC🌐 2, LTH🌐 2
+
+MP🌐: no clear trend (price 44.49, EMA20 44.66, VWAP 43.87)
+
+No stock with a clear trend (above or below EMA20 and VWAP). No agents were called.
+
+🎯 Near misses: APLD🔥🌐 (screen score 6 (needs 7))
+
+Data: snapshot of 508 stocks OK + 76 market-wide movers · Yahoo requests this scan: 10 · newest price 14:01 NY
 
 ANT: skipped, less than a year of price history
 ```
