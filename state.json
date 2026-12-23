@@ -14,21 +14,22 @@
     "scan-11:20",
     "scan-11:40",
     "scan-12:00",
-    "scan-12:30"
+    "scan-12:30",
+    "scan-13:00"
   ],
-  "aiCalls": 86,
+  "aiCalls": 101,
   "aiLimitHits": 0,
   "market": {
     "stance": "NEUTRAL",
-    "reason": "SPY and QQQ are below their 50- and 200-day averages and still inside their opening ranges, which argues against broad long support, but breadth is solid (72% of S&P 500 stocks up, median +0.32%) and both indexes have recovered from the open to sit slightly above VWAP, so neither side has a clear edge.",
-    "ts": 1798045269,
+    "reason": "Breadth is solid (73% of S&P 500 stocks up, median +0.35%) and QQQ has broken above its opening range and VWAP on heavy volume, but SPY and QQQ remain below their 50- and 200-day averages, SPY's volume is light and it is still inside its opening range, and only 50% of stocks are up since the open amid rate-hike worries.",
+    "ts": 1798048863,
     "breadth": {
       "stocks": 501,
-      "upTodayPct": 72,
+      "upTodayPct": 73,
       "upSinceOpenPct": 50,
-      "medianChangePct": 0.32,
+      "medianChangePct": 0.35,
       "downMoreThan2Pct": 1,
-      "upMoreThan2Pct": 2
+      "upMoreThan2Pct": 3
     }
   },
   "memory": {
@@ -462,93 +463,104 @@
       }
     },
     "MP": {
-      "ts": 1798045269,
-      "price": 44.52,
+      "ts": 1798048863,
+      "price": 44.98,
       "decision": {
         "action": "PASS",
-        "reason": "1 of 6 agents for it",
-        "side": "long",
+        "confidence": 6,
+        "entry": 44.98,
+        "stop": 43.6,
+        "target": 47.8,
+        "independent": 2,
+        "reason": "שתי ההצבעות נשענות כמעט על אותן עובדות (גאפ חדשותי בנפח חריג ופריצת טווח הפתיחה), והמחיר כבר מתוח כ-3.5 ATR מעל הסגירה הקודמת, עם פריצה שולית של 0.42 בלבד, מתחת לממוצע 200 ובשוק ניטרלי, ולכן יחס הסיכוי לסיכון אינו משכנע מספיק לכניסה.",
         "agents": [
+          "breakout",
           "volume"
         ],
+        "side": "long",
         "votes": {
           "agents": {
             "momentum": {
               "action": "NONE",
               "vote": false,
-              "confidence": 3,
-              "why": "אין כניסה ללונג כי המחיר עדיין מתחת לממוצע 200 הימים ולא פרץ את טווח הפתיחה, למרות המומנטום החזק.",
+              "confidence": 8,
+              "why": "NONE כי למרות המומנטום התוך-יומי החזק, המחיר עדיין מתחת לממוצע 200 הימים ולכן אין מגמת עלייה ברורה.",
               "evidence": [
-                "Price 44.52 is above the 50-day average (37.55) but below the 200-day average (50.82), so the uptren",
-                "Gap of 20.04% with relVol 4.87 and a 3.51% move since the open shows strong momentum",
-                "Price is still inside the opening range (42.29-44.56), with no breakout yet"
+                "Price 44.98 is below the 200-day average of 50.82 (-11.49%), though above the 50-day average of 37.5",
+                "Intraday strength: +4.58% since the 43.01 open, above VWAP 43.78 and the opening range high of 44.56",
+                "Gap of 20.04% from the 35.83 previous close leaves the move extended"
               ]
             },
             "levels": {
               "action": "NONE",
               "vote": false,
               "confidence": 2,
-              "why": "אין כניסה: המחיר רחוק מאוד מ-prevHigh ומ-sma50 אחרי גאפ גדול, ואין טווח צר שנפרץ או ריטסט של רמה שהחזיקה.",
+              "why": "NONE: אחרי גאפ של 20% המחיר רחוק מרמות התמיכה, ואין פריצה מטווח צר או בדיקה חוזרת של רמה שהחזיקה.",
               "evidence": [
-                "Price 44.52 is far above prevHigh 37.37 and sma50 37.55 after a 20.04% gap, with no retest of either",
-                "Opening range 42.29-44.56 is wide against ATR 2.58, price is still inside it, and orLow is below the"
+                "Price 44.98 is far above prevHigh 37.37 and sma50 37.55, so there is no nearby retest of either",
+                "Gap of 20.04% with no tight range shown before the breakout",
+                "Price is 1.97 above the open of 43.01, so it is not retesting the open"
               ]
             },
             "news": {
               "action": "NONE",
               "vote": false,
               "confidence": 8,
-              "why": "לא נכנסים, כי החדשות על מגבלות הייצוא מסין כבר גרמו לזינוק חד במחיר והסיכון לרדוף אחריו גבוה.",
+              "why": "NONE, כי הזרז של איומי הייצוא מסין כבר מגולם ברובו במחיר אחרי פער של 20.04% ועלייה נוספת, ולכן הכניסה כעת היא מרדף.",
               "evidence": [
-                "The price gapped 20.04% from a previous close of 35.83 and is now 44.52, with another 3.51% move sin",
-                "The China export control headlines appear to be already priced in, and one headline cites a 33% week",
-                "The price is still inside the opening range (42.29-44.56) and 12.4% below the 200-day average"
+                "Gap of 20.04% and a further 4.58% move, price 44.98 vs previous close 35.83",
+                "Headlines on possible China export controls are significant, but the price has already reacted sharp",
+                "Price is still below the 200-day average of 50.82"
               ]
             },
             "strength": {
               "action": "NONE",
               "vote": false,
               "confidence": 7,
-              "why": "NONE, כי למרות שהמניה חזקה בבירור מ-SPY היום, היא עדיין 12.4% מתחת לממוצע 200 ולכן אינה במגמת עלייה.",
+              "why": "המניה חזקה בבירור מ-SPY היום, אבל היא עדיין מתחת לממוצע 200 ולכן אינה במגמת עלייה.",
               "evidence": [
-                "vsSpyPct 3.29 and movePct 3.51: clearly stronger than SPY today",
-                "aboveSma200Pct -12.4: price 44.52 is below sma200 50.82, so no long-term uptrend",
-                "gapPct 20.04 and relVol 4.87: large news-driven gap, price still inside the opening range 42.29-44.5"
+                "vsSpyPct is 4.19 and movePct is 4.58, clearly stronger than SPY",
+                "aboveSma200Pct is -11.49: price 44.98 is below sma200 50.82, so no confirmed long-term uptrend",
+                "gapPct is 20.04, so the stock is already extended from prevClose 35.83"
               ]
             },
             "breakout": {
-              "action": "NONE",
-              "vote": false,
-              "confidence": 9,
-              "why": "אין כניסה כי המחיר 44.52 עדיין בתוך טווח הפתיחה ולא פרץ מעל 44.56.",
+              "action": "LONG",
+              "vote": true,
+              "confidence": 6,
+              "why": "לונג כי המחיר פרץ מעל טווח הפתיחה עם נפח יחסי גבוה וחוזקה מול SPY, אך הסטופ צמוד.",
               "evidence": [
-                "orBreak is inside",
-                "price 44.52 is below orHigh 44.56",
-                "barsSinceOpen 32 and relVol 4.87 meet the timing condition and show heavy volume"
+                "orBreak above: price 44.98 is over orHigh 44.56, 44 bars since open",
+                "relVol 4.88, gapPct 20.04, price above vwap 43.78, vsSpyPct 4.19",
+                "Risk: price is below sma200 50.82 and the stop is tight against atr 2.58"
               ]
             },
             "volume": {
               "action": "LONG",
               "vote": true,
               "confidence": 6,
-              "why": "לונג רק בפריצה מעל 44.56, כי נפח חריג מלווה בעליית מחיר מעל ה-VWAP, אך הגאפ הגדול והמחיר מתחת ל-SMA200 מגבילים את הביטחון.",
+              "why": "לונג כי נפח חריג מלווה בעליית מחיר ובפריצת טווח הפתיחה, אבל הביטחון מתון בגלל הגאפ הגדול והמחיר שמתחת לממוצע 200.",
               "evidence": [
-                "relVol 4.87 with a 20.04% gap",
-                "Price up 3.51% since the open, confirming the volume",
-                "Price 44.52 is above VWAP 43.64 and EMA20 44.1"
+                "relVol 4.88 with price up 4.58% since the open",
+                "Gap of 20.04% held, with price above VWAP 43.78",
+                "Opening range broken upward: price 44.98 above orHigh 44.56"
               ]
             }
           },
-          "support": 1,
+          "support": 2,
           "needed": 2,
-          "bear": null,
-          "judge": null
+          "bear": "**Bear case:** this is a headline-driven gap (+20%) on a threat China is only \"weighing,\" and much of the move may already be spent. Price sits about 7 ATRs above the previous close minus one day's normal range, and remains 11% under its falling-trend proxy, the 200-day SMA (50.82), with that average below which trapped holders can sell. The opening-range break is marginal: 44.98 versus a 44.56 high, just 0.28 above EMA20. A slip back under 44.56 turns it into a failed breakout, with VWAP 43.78 and the 42.29 range low next. Holiday-week liquidity can exaggerate reversals.",
+          "judge": {
+            "action": "PASS",
+            "confidence": 6,
+            "reason": "שתי ההצבעות נשענות כמעט על אותן עובדות (גאפ חדשותי בנפח חריג ופריצת טווח הפתיחה), והמחיר כבר מתוח כ-3.5 ATR מעל הסגירה הקודמת, עם פריצה שולית של 0.42 בלבד, מתחת לממוצע 200 ובשוק ניטרלי, ולכן יחס הסיכוי לסיכון אינו משכנע מספיק לכניסה."
+          }
         }
       }
     },
     "SGRY": {
-      "ts": 1798045269,
-      "price": 27.71,
+      "ts": 1798048863,
+      "price": 27.75,
       "decision": {
         "action": "PASS",
         "reason": "0 of 6 agents for it",
@@ -560,62 +572,63 @@
               "action": "NONE",
               "vote": false,
               "confidence": 7,
-              "why": "המגמה חזקה, אבל לפי הכותרות נראה שיש עסקת רכישה תלויה ועומדת שעלולה להגביל את העלייה, ולכן אין כאן עסקת המשך מגמה.",
+              "why": "אני אומר NONE כי למרות המגמה החזקה, הכותרות מרמזות על עסקת רכישה שעשויה להגביל את העלייה, ותנאי העסקה אינם ידועים.",
               "evidence": [
-                "Price 27.71 is above the 50-day (23.52), 200-day (16.55), VWAP (27.57), opening range high (27.62) a",
-                "Headlines show a definitive proxy and special stockholder meeting for a proposed HealthSpan acquisit"
+                "Trend is strong: price 27.75 is above SMA50 23.52, SMA200 16.55, VWAP 27.6 and opening range high 27",
+                "Headlines cite a definitive proxy and special stockholder meeting for a proposed HealthSpan acquisit"
               ]
             },
             "levels": {
               "action": "NONE",
               "vote": false,
-              "confidence": 3,
-              "why": "לא נכנסים: יש פריצה מעל הגבוה של אתמול, אבל הליך הרכישה עלול להגביל את העלייה, ומחיר העסקה לא ידוע.",
+              "confidence": 7,
+              "why": "NONE: יש פריצה מעל 27.44 בנפח גבוה, אבל ייתכן שהמניה מוגבלת על ידי עסקת רכישה, ואין בנתונים מחיר עסקה או רמת יעד מעל המחיר.",
               "evidence": [
-                "Price 27.71 is above prevHigh 27.44 and orHigh 27.62, with relVol 2.77 and vwap 27.57",
-                "Headlines cite a definitive proxy and special meeting for the proposed HealthSpan acquisition, so a ",
-                "prevHigh to prevLow is 27.10-27.44, a narrow range against ATR 0.39, but one day alone does not show"
+                "Price 27.75 is above prevHigh and high52 at 27.44, with relVol 2.75",
+                "Previous day range 27.10-27.44 was tighter than ATR 0.39",
+                "Headlines point to a proxy and stockholder vote on an acquisition, so SGRY may be the target and ups"
               ]
             },
             "news": {
               "action": "NONE",
               "vote": false,
               "confidence": 2,
-              "why": "אין קטליזטור חדש: הכותרות הן צעדים פרוצדורליים בעסקת רכישה שכבר הוצעה ובאג\"ח, ולכן אין סיבה ברורה לכניסה ללונג.",
+              "why": "NONE, כי הכותרות הן עדכונים פרוצדורליים על עסקה מוצעת ועל אג\"ח, בלי זרז חדש ומשמעותי למחיר.",
               "evidence": [
-                "The proxy filing and special meeting date are procedural steps in an already proposed HealthSpan acq",
-                "The consent solicitation concerns the 7.250% senior notes and gives no new equity catalyst"
+                "Headlines are procedural: definitive proxy and special meeting for the proposed HealthSpan acquisiti",
+                "No headline gives new deal terms, earnings or guidance; nextEarnings is unknown",
+                "movePct 1.2 with ATR 0.39, relVol 2.75"
               ]
             },
             "strength": {
               "action": "NONE",
               "vote": false,
-              "confidence": 4,
-              "why": "NONE: המניה חזקה מ-SPY, אבל נראה שיש עסקת רכישה תלויה ועומדת שעלולה להגביל את המשך העלייה, ולכן החוזק היחסי לבדו לא מספיק.",
+              "confidence": 3,
+              "why": "NONE: למרות החוזק מול SPY, ייתכן שמדובר ביעד לרכישה שמחירו מוגבל לפי תנאי העסקה, ולכן החוזק היחסי אינו איתות אמין.",
               "evidence": [
-                "vsSpyPct 0.84 and movePct 1.06, with price 27.71 above the opening range high of 27.62 and 67.43% ab",
-                "Headlines cite a definitive proxy and stockholder meeting for a proposed HealthSpan acquisition, whi"
+                "vsSpyPct +0.81 with movePct 1.2, relVol 2.75 and price 67.67% above SMA200",
+                "Headlines cite a proxy and stockholder meeting for a proposed HealthSpan acquisition, so the price m"
               ]
             },
             "breakout": {
               "action": "NONE",
               "vote": false,
-              "confidence": 7,
-              "why": "הפריצה תקינה טכנית, אבל נראה שיש עסקת רכישה תלויה ועומדת שעלולה להגביל את העלייה, ולכן לא נכנסים.",
+              "confidence": 3,
+              "why": "NONE: למרות הפריצה מעל טווח הפתיחה, הכותרות מצביעות על עסקת רכישה ממתינה שככל הנראה מגבילה את פוטנציאל העלייה.",
               "evidence": [
-                "Breakout conditions are met: price 27.71 is above orHigh 27.62, with barsSinceOpen 32 and relVol 2.7",
-                "Headlines cite a definitive proxy and stockholder meeting for the proposed HealthSpan acquisition, w",
-                "atrPct is only 1.42, so expected movement is small"
+                "Price 27.75 is above orHigh 27.62, with barsSinceOpen 44 and relVol 2.75",
+                "Headlines cite a definitive proxy and stockholder meeting for a proposed HealthSpan acquisition, whi",
+                "The deal price is not in the facts, so a realistic target cannot be set"
               ]
             },
             "volume": {
               "action": "NONE",
               "vote": false,
               "confidence": 3,
-              "why": "NONE כי הכותרות מצביעות על עסקת רכישה ממתינה שכנראה מגבילה את העלייה, ולכן הנפח הגבוה אינו איתות אמין להמשך.",
+              "why": "למרות נפח גבוה ופריצה כלפי מעלה, הליך הרכישה עלול להגביל את העלייה, ומחיר העסקה לא ידוע.",
               "evidence": [
-                "relVol 2.77 with movePct 1.06, price 27.71 above vwap 27.57 and orHigh 27.62",
-                "Headlines cite a definitive proxy and special meeting for a proposed HealthSpan acquisition, which l"
+                "relVol 2.75 with movePct 1.2; price 27.75 is above VWAP 27.6 and the opening range high 27.62",
+                "Headlines report a definitive proxy for a proposed HealthSpan acquisition, so deal terms may limit u"
               ]
             }
           },
@@ -630,7 +643,7 @@
   "dayStartEquity": 10002.85,
   "halted": false,
   "mark": {
-    "ts": 1798047060,
+    "ts": 1798048864,
     "equity": 10002.85,
     "dayPct": 0
   }
