@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-23 09:40 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-23 09:50 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 1.5% · daily loss limit 5% · max 8 trades a day · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position cap 30%
@@ -54,6 +54,10 @@ Lessons:
 - NXPI · screen score 4 (needs 5) · plan 262.23/252.41/281.87 (standard) · open
 - CSGP · screen score 4 (needs 5) · plan 31.9/30.78/34.14 (standard) · open
 - TDC 🌐 · screen score 4 (needs 5) · plan 32.3/31.14/34.61 (standard) · open
+- DLTR · screen score 4 (needs 5) · plan 146.45/142.45/154.46 (standard) · open
+- ALB · screen score 4 (needs 5) · plan 84.26/81.94/88.91 (standard) · open
+- BKR · screen score 4 (needs 5) · plan 47.87/46.72/50.17 (standard) · open
+- MRP 🌐 · screen score 4 (needs 5) · plan 23.62/23.07/24.73 (standard) · open
 - all time, screen: 120 graded, 57 would have won, 58 lost, average -0.03R
 - all time, trend: 31 graded, 9 would have won, 22 lost, average -0.18R
 - all time, agents: 21 graded, 7 would have won, 14 lost, average -0.22R
@@ -376,7 +380,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (2 runs)
+## Today's reports (3 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -435,6 +439,33 @@ BE: PASS
 🎯 Near misses: NXPI (screen score 4 (needs 5)), CSGP (screen score 4 (needs 5)), TDC🌐 (screen score 4 (needs 5))
 
 Data: snapshot of 508 stocks OK + 76 market-wide movers · Yahoo requests this scan: 43 · newest price 09:40 NY
+
+ANT: skipped, less than a year of price history
+```
+
+### 09:50 NY · scan (scan-09:50)
+```
+🟢 AUTO ON · risk 1.5% · daily limit 5% · trades 0/8
+Scan 09:50 NY 2026-12-23 (simulated, sp500)
+🔥 Hot movers: AGLT🌐 (volume x4.95, +7.81% from open, gap 1.58%), ANT🌐 (volume x3.12, +4.54% from open, gap 1.93%), COHR (volume x2.9, +3.94% from open, gap -2.19%)
+
+Screen: BE 8, AGLT🔥🌐 7, COHR🔥 7, MP🌐 6, MRVL 5, NXPI 4, CSGP 4, DLTR 4, ALB 4, BKR 4, MRP🌐 4, ON 3, ALL 3, WH🌐 3, AMGN 2, TDC🌐 2, LTH🌐 2
+
+BE: above trend (price 209.2, EMA20 205.7, VWAP 204.67)
+
+AGLT🔥🌐: above trend (price 17.33, EMA20 16.39, VWAP 16.81)
+
+Market (view from 10 min ago): NEUTRAL. Breadth is solid (78% of S&P 500 stocks up, 64% up since the open) and SPY and QQQ are holding above VWAP, but both remain below their 50- and 200-day averages after gapping down, and light relative volume (0.41 SPY, 0.51 QQQ) gives the bounce little confirmation.
+
+BE: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+🔥🌐 AGLT: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+🎯 Near misses: DLTR (screen score 4 (needs 5)), ALB (screen score 4 (needs 5)), BKR (screen score 4 (needs 5)), MRP🌐 (screen score 4 (needs 5))
+
+Data: snapshot of 508 stocks OK + 72 market-wide movers · Yahoo requests this scan: 10 · newest price 09:50 NY
 
 ANT: skipped, less than a year of price history
 ```
