@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-23 11:01 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-23 11:20 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 1.5% · daily loss limit 5% · max 8 trades a day · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position cap 30%
@@ -10,7 +10,7 @@ Value $10002.85 (+0.03% since the start) · cash $10002.85 · realized $2.85 · 
 This week: +0% · SPY +5.38%
 Max drawdown: -0.09% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -5%) · 0/8 trades · 60 AI calls
+Today: +0% (limit -5%) · 0/8 trades · 73 AI calls
 
 ## Open positions (0)
 none
@@ -69,6 +69,24 @@ Lessons:
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-23 SGRY 🔥 PASS · screen 7 · late-morning
+  agents: momentum NONE 6, levels NONE 3, news NONE 2, strength NONE 4, breakout NONE 6, volume NONE 3
+  - momentum: המגמה נראית חזקה, אבל ייתכן שעסקת הרכישה המוצעת מגבילה את המשך העלייה, ולכן אין כניסה.
+  - levels: NONE: הפריצה מעל 27.44 כבר התרחקה מהרמה בלי בדיקה חוזרת, וייתכן שעסקת הרכישה התלויה מגבילה את פוטנציאל העלייה.
+  - news: NONE, כי הכותרות הן עדכונים פרוצדורליים על עסקה ואג"ח ואין בהן קטליזטור חדש ומשמעותי.
+  - strength: המניה חזקה מ-SPY ובמגמת עלייה, אבל נראה שיש עסקת רכישה תלויה שעלולה להגביל את העלייה, ותנאיה לא מופיעים בנתונים.
+  - breakout: למרות פריצה תקינה מעל טווח הפתיחה, הליך העסקה מול HealthSpan עלול להגביל את העלייה והתנודתיות נמוכה, ולכן אין כניסה.
+  - volume: למרות הנפח הגבוה והפריצה, נראה שמדובר בעסקת רכישה שעשויה להגביל את העלייה, ומחיר העסקה אינו ידוע, ולכן אין כניסה.
+  gate: SGRY: PASS
+- 2026-12-23 MP 🌐 PASS · screen 7 · late-morning
+  agents: momentum NONE 3, levels NONE 8, news NONE 2, strength NONE 7, breakout NONE 9, volume NONE 4
+  - momentum: NONE, כי המניה עדיין מתחת לממוצע 200 יום ולא פרצה את טווח הפתיחה, ולכן אין המשך מגמת עלייה ברורה.
+  - levels: אין כניסה כרגע: המחיר עדיין בתוך טווח הפתיחה, והרמות prevHigh ו-sma50 רחוקות מדי כדי לשמש לריטסט או לסטופ.
+  - news: NONE כי החדשות על איסור אפשרי מצד סין כבר גרמו לקפיצה חדה במחיר, ולכן אין כאן כניסה טובה.
+  - strength: NONE: המניה חזקה היום מול SPY, אבל היא עדיין 13.21% מתחת לממוצע 200 ולכן אינה במגמת עלייה ברורה.
+  - breakout: NONE כי המחיר 44.1 עדיין בתוך טווח הפתיחה ולא פרץ מעל 44.56.
+  - volume: הנפח והמחיר תומכים, אבל אחרי גאפ של 20.04% ובלי פריצה מעל 44.56 עדיף להמתין.
+  gate: MP: PASS
 - 2026-12-23 SGRY 🔥 PASS · screen 7 · open
   agents: momentum NONE 3, levels NONE 3, news NONE 2, strength NONE 3, breakout NONE 7, volume NONE 3
   - momentum: המגמה והפריצה חיוביות, אבל נראה שעסקת הרכישה המוצעת עלולה להגביל את העלייה, ובלי תנאי העסקה אין בסיס להמשך מגמה.
@@ -345,17 +363,6 @@ Lessons:
   - breakout: המחיר עדיין בתוך טווח הפתיחה ולא שבר מתחת ל-orLow, ולכן אין סיגנל שורט.
   - volume: הנפח היחסי נמוך (1.27) ואין אישור חזק לשורט, והמחיר כבר ליד התמיכה ולכן עדיף לא לפעול.
   gate: BE: PASS
-- 2026-12-21 NOW PASS · judge PASS 4 · screen 7 · midday · price by close -0.53% · shadow (simulated): flat +0.24R
-  agents: momentum SHORT 6, levels NONE 3, news NONE 8, strength SHORT 6, breakout NONE 8, volume NONE 3
-  - momentum: המניה בדאון-טרנד ברור מתחת לממוצעי 50 ו-200, נחלשת מאז הפתיחה ומתחת ל-VWAP, ולכן שורט להמשך המגמה עם סטופ מעל השיא הקודם.
-  - levels: המחיר עדיין בתוך טווח הפתיחה ומעל prevLow ו-orLow, אין פריצה מאושרת ואין ניסיון רטסט כושל, ולכן אין כניסה נקייה לשורט.
-  - news: אין קטליזטור שלילי אמיתי בכותרות, והמניה כבר נמכרה חזק ונמצאת קרוב לשפל השנתי, ולכן אין סיבה לשורט.
-  - strength: המניה חלשה בבירור מול SPY, נסחרת מתחת ל-SMA200 ומתחת ל-VWAP, ולכן יש יתרון לשורט.
-  - breakout: אין כניסה לשורט כי המחיר עדיין בתוך טווח הפתיחה ולא שבר מתחת ל-orLow.
-  - volume: הנפח היחסי רק בינוני, המחיר עדיין בתוך טווח הפתיחה וקרוב ל-VWAP, ואין פריצה ברורה כלפי מטה ולכן אין איתות שורט מספק.
-  judge: למרות מגמת ירידה ברורה וחולשה מול SPY, המחיר עדיין בתוך טווח הפתיחה וצמוד ל-VWAP, תמיכת השפל הקודם 78.21 נמצאת ממש מתחת לכניסה, והסטופ ההדוק (80.71) קטן מחצי ATR בשוק ניטרלי, ולכן עדיף להמתין לשבירה מאושרת מתחת ל-78.65.
-  gate: NOW: PASS
-- 2026-12-21 BE NO_TREND · screen 7 · midday · price by close +0.38% · shadow (simulated): flat +0.07R
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -363,7 +370,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (10 runs)
+## Today's reports (11 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -652,6 +659,32 @@ Market (view from 20 min ago): NEUTRAL. SPY and QQQ are below their 50- and 200-
 🎯 Near misses: WH🌐 (screen score 4 (needs 5))
 
 Data: snapshot of 508 stocks OK + 68 market-wide movers · Yahoo requests this scan: 9 · newest price 11:01 NY
+
+ANT: skipped, less than a year of price history
+```
+
+### 11:20 NY · scan (scan-11:20)
+```
+🟢 AUTO ON · risk 1.5% · daily limit 5% · trades 0/8
+Scan 11:20 NY 2026-12-23 (simulated, sp500)
+🔥 Hot movers: SGRY🌐 (volume x3.19, +1.17% from open, gap 1.52%), ANT🌐 (volume x1.56, +6.96% from open, gap 1.93%), PNW (volume x2.16, -2.07% from open, gap 0.35%)
+
+Screen: MP🌐 7, SGRY🔥🌐 7, PNW🔥 6, NXPI 5, BE 5, CSGP 4, DLTR 4, ALB 4, BKR 4, WH🌐 4, MRVL 3, ON 3, ALL 3, MRP🌐 3, AMGN 2, TDC🌐 2, LTH🌐 2
+
+MP🌐: above trend (price 44.11, EMA20 43.47, VWAP 43.47)
+
+SGRY🔥🌐: above trend (price 27.74, EMA20 27.63, VWAP 27.55)
+
+Market: NEUTRAL. SPY and QQQ are below their 50- and 200-day averages and still inside their opening ranges, but breadth is modestly positive on the day (62% up, median +0.17%) though only 41% of stocks are up since the open, so the evidence is mixed and favors neither blocking longs nor backing them strongly.
+Breadth: 62% of S&P stocks up today, 41% up since the open, median +0.17%
+
+🌐 MP: PASS
+0 of 6 agents for it
+
+🔥🌐 SGRY: PASS
+0 of 6 agents for it
+
+Data: snapshot of 508 stocks OK + 70 market-wide movers · Yahoo requests this scan: 20 · newest price 11:20 NY
 
 ANT: skipped, less than a year of price history
 ```
