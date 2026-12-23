@@ -4,21 +4,22 @@
     "premarket",
     "scan-09:40",
     "scan-09:50",
-    "scan-10:00"
+    "scan-10:00",
+    "scan-10:10"
   ],
-  "aiCalls": 20,
+  "aiCalls": 27,
   "aiLimitHits": 0,
   "market": {
     "stance": "NEUTRAL",
-    "reason": "Breadth is solid (78% of S&P 500 stocks up, 64% up since the open) and SPY and QQQ are holding above VWAP, but both remain below their 50- and 200-day averages after gapping down, and light relative volume (0.41 SPY, 0.51 QQQ) gives the bounce little confirmation.",
-    "ts": 1798036855,
+    "reason": "SPY and QQQ are below their 50- and 200-day averages and still inside their opening ranges amid rate-hike worries, but both have bounced from the open and hold above VWAP, while breadth is mildly positive on the day (66% up) yet soft since the open (43% up) on light volume, so neither direction has a clear edge.",
+    "ts": 1798038655,
     "breadth": {
       "stocks": 501,
-      "upTodayPct": 78,
-      "upSinceOpenPct": 64,
-      "medianChangePct": 0.33,
-      "downMoreThan2Pct": 0,
-      "upMoreThan2Pct": 0
+      "upTodayPct": 66,
+      "upSinceOpenPct": 43,
+      "medianChangePct": 0.19,
+      "downMoreThan2Pct": 1,
+      "upMoreThan2Pct": 1
     }
   },
   "memory": {
@@ -105,8 +106,8 @@
       }
     },
     "BE": {
-      "ts": 1798036855,
-      "price": 205.41,
+      "ts": 1798038655,
+      "price": 209.6,
       "decision": {
         "action": "PASS",
         "reason": "0 of 6 agents for it",
@@ -117,66 +118,67 @@
             "momentum": {
               "action": "NONE",
               "vote": false,
-              "confidence": 8,
-              "why": "אין לונג כי המחיר מתחת לממוצע 200 הימים, נפח המסחר חלש והתנועה מאז הפתיחה זניחה.",
+              "confidence": 2,
+              "why": "המניה עדיין מתחת לממוצע 200 יום, והעלייה היום בנפח חלש ובלי פריצה של טווח הפתיחה, ולכן אין המשך מגמה מאושר.",
               "evidence": [
-                "Price 205.51 is below the 200-day average of 227.64 (-9.72%), so there is no clear uptrend",
-                "Price is above the 50-day average of 200.17 and VWAP of 203.7",
-                "Relative volume is only 0.48"
+                "Price 209.6 is below the 200-day average of 227.64 (-7.92%), so there is no confirmed uptrend",
+                "Price is above the 50-day average (200.17), VWAP (206.32) and today's open (204.16)",
+                "Relative volume is only 0.63 and price is still inside the opening range (high 210.38)"
               ]
             },
             "levels": {
               "action": "NONE",
               "vote": false,
-              "confidence": 2,
-              "why": "אין כניסה כי המחיר עדיין מתחת לנמוך של אתמול, הנפח חלש ואין פריצה אחרי טווח צר או בדיקה חוזרת של רמה שהחזיקה.",
+              "confidence": 3,
+              "why": "אין כניסה כרגע, כי המחיר עדיין בתוך טווח הפתיחה, נפח המסחר חלש ולא נראה מבחן חוזר ברור של רמה.",
               "evidence": [
-                "Price 205.51 is still below prevLow 206.46 after a gap of -2.7%, so that level has not held",
-                "relVol is 0.48, only 3 bars have passed since the open, and no opening range is set",
-                "Price is above the open 205.03 and sma50 200.17, but neither has had a confirmed retest"
+                "Price 209.6 is still inside the opening range of 201.08-210.38",
+                "Price reclaimed prevLow 206.46 after opening below it at 204.16, but the facts show no retest of tha",
+                "relVol is 0.63, so volume does not support a breakout"
               ]
             },
             "news": {
               "action": "NONE",
               "vote": false,
               "confidence": 2,
-              "why": "NONE, כי אין בכותרות אירוע חדש ומהותי של החברה שיכול לשמש קטליזטור.",
+              "why": "אין קטליזטור חדש ומשמעותי: הכותרות הן בעיקר פרשנות, המניה כבר עלתה 16% בשבוע לפי הכותרת, ונפח המסחר חלש.",
               "evidence": [
-                "Headlines are general sector, market and past-performance articles, with no clear new company-specif",
-                "relVol 0.48 and movePct 0.23 show no notable market reaction",
-                "Next report is 2027-02-04, so there is no near-term earnings catalyst"
+                "No headline reports a new company-specific event such as an order, contract or earnings",
+                "One headline says BE is already up 16% in a week and mentions a 3-month slip in Oracle's Jupiter pip",
+                "relVol is 0.63 and price is still inside the opening range (201.08-210.38)"
               ]
             },
             "strength": {
               "action": "NONE",
               "vote": false,
-              "confidence": 9,
-              "why": "NONE, כי המניה כמעט לא מנצחת את SPY היום והיא נסחרת מתחת לממוצע 200 הימים.",
+              "confidence": 7,
+              "why": "NONE: המניה חזקה מ-SPY היום, אבל היא עדיין מתחת לממוצע 200 ולכן אינה במגמת עלייה.",
               "evidence": [
-                "vsSpyPct is 0.06, close to zero",
-                "aboveSma200Pct is -9.72, so no uptrend",
-                "movePct is 0.23 and relVol is 0.48"
+                "vsSpyPct +2.43 and movePct +2.66: the stock is clearly beating SPY today",
+                "aboveSma200Pct -7.92: price 209.6 is below sma200 227.64, so there is no long-term uptrend",
+                "relVol 0.63 and orBreak inside: low volume and no opening range breakout"
               ]
             },
             "breakout": {
               "action": "NONE",
               "vote": false,
-              "confidence": 0,
-              "why": "טווח הפתיחה עדיין לא הושלם, ולכן אין פריצה לסחור בה.",
+              "confidence": 9,
+              "why": "אין כניסה, כי המחיר 209.6 עדיין בתוך טווח הפתיחה ולא פרץ את 210.38.",
               "evidence": [
-                "barsSinceOpen is 3, below the required 8",
-                "orHigh, orLow and orBreak are all null"
+                "orBreak is inside: price 209.6 has not broken orHigh 210.38",
+                "barsSinceOpen is 9, so the timing condition is met",
+                "relVol is 0.63"
               ]
             },
             "volume": {
               "action": "NONE",
               "vote": false,
               "confidence": 2,
-              "why": "NONE כי המחזור נמוך (relVol 0.48) והמחיר כמעט לא זז מאז הפתיחה, כך שאין אישור לעסקה.",
+              "why": "אין כניסה כי נפח המסחר היחסי נמוך (0.63) ולכן העלייה מהפתיחה לא נתמכת בנפח חריג.",
               "evidence": [
-                "relVol 0.48, well below normal volume",
-                "movePct 0.23 since the open, almost no movement",
-                "gapPct -2.7, price 205.51 still below prevClose 210.72"
+                "relVol is 0.63, so there is no unusual volume to support the move",
+                "Price is up 2.66% since the open after a -3.11% gap, still below the prevClose of 210.72",
+                "Price 209.6 is above VWAP 206.32 but still inside the opening range (orHigh 210.38)"
               ]
             }
           },
@@ -274,7 +276,7 @@
   "dayStartEquity": 10002.85,
   "halted": false,
   "mark": {
-    "ts": 1798038072,
+    "ts": 1798038655,
     "equity": 10002.85,
     "dayPct": 0
   }
