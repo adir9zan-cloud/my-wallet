@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-23 14:31 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-23 14:45 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 1.5% · daily loss limit 5% · max 8 trades a day · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position cap 30%
@@ -10,7 +10,7 @@ Value $10002.85 (+0.03% since the start) · cash $10002.85 · realized $2.85 · 
 This week: +0% · SPY +5.38%
 Max drawdown: -0.09% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -5%) · 0/8 trades · 123 AI calls
+Today: +0% (limit -5%) · 0/8 trades · 129 AI calls
 
 ## Open positions (0)
 none
@@ -71,6 +71,15 @@ Lessons:
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-23 BE PASS · screen 6 · late
+  agents: momentum NONE 3, levels NONE 3, news NONE 2, strength NONE 7, breakout NONE 6, volume NONE 3
+  - momentum: NONE כי למרות החוזק התוך-יומי, המחיר עדיין מתחת לממוצע 200 יום והנפח לא מאשר המשך מגמה.
+  - levels: אין כניסה כי המחיר עדיין מתחת לשיא של אתמול (218.2) ואין בנתונים ריטסט שהחזיק ברמה.
+  - news: אין בכותרות קטליזטור חדש ומהותי לחברה, והמניה כבר עלתה בחדות, ולכן אין עסקה.
+  - strength: NONE, כי למרות שהמניה חזקה בבירור מול SPY היום, היא עדיין מתחת לממוצע 200 ולכן אינה במגמת עלייה.
+  - breakout: אין כניסה: הפריצה תקפה, אבל נפח המסחר לא מאשר אותה והמרחב עד השיא של אתמול קטן ביחס לסיכון.
+  - volume: NONE, כי למרות העלייה מהפתיחה, נפח המסחר רגיל (relVol 0.94) ולא מאשר את התנועה.
+  gate: BE: PASS
 - 2026-12-23 BKR PASS · screen 6 · late
   agents: momentum NONE 9, levels NONE 3, news NONE 6, strength NONE 8, breakout NONE 7, volume NONE 2
   - momentum: אין כניסה ללונג, כי המחיר מתחת לממוצעים של 50 ו-200 יום ונפח המסחר חלש, כך שהעלייה היום אינה המשך מגמת עלייה.
@@ -357,15 +366,6 @@ Lessons:
   judge: שורט בביטחון מתון: המניה חלשה בבירור מול SPY, נמצאת במגמת ירידה מתחת לממוצעים 50 ו-200 ושברה את תחתית טווח הפתיחה מתחת ל-VWAP כשסקטור השבבים לחוץ, אך הנפח הרגיל (1.16), השבירה השולית והירידה של כ-1.46 ATR מהסגירה הקודמת מגבירים את הסיכון לתיקון מעלה.
   gate: MRVL: blocked, confidence 5
 - 2026-12-22 PAYX 🔥 NO_TREND · screen 10 · open · price by close +0.5% · shadow (simulated): flat +0.25R
-- 2026-12-22 MP 🌐 PASS · screen 8 · open · price by close -1.2% · shadow (simulated): stop -1R
-  agents: momentum NONE 8, levels NONE 3, news NONE 7, strength NONE 7, breakout NONE 6, volume LONG 6
-  - momentum: NONE, כי למרות המומנטום התוך-יומי החזק המחיר עדיין מתחת לממוצע 200 הימים ואין מגמת עלייה ברורה להמשך.
-  - levels: לא נכנסים כי המחיר כבר התרחק מדי מרמת הפריצה, ועדיף לחכות לבדיקה חוזרת של הרמה שתחזיק.
-  - news: NONE, כי המחיר כבר זז חזק על הידיעה על המגבלות מסין ואין בכותרות זרז חדש שעוד לא תומחר.
-  - strength: NONE: המניה חזקה בבירור מול SPY היום, אבל נסחרת 18.56% מתחת לממוצע 200 יום ולכן אינה במגמת עלייה.
-  - breakout: הפריצה תקפה, אבל המחיר כבר התרחק מ-orHigh ורדיפה אחריו נותנת יחס סיכוי-סיכון חלש, ולכן עדיף להמתין לבדיקה חוזרת של 40.04.
-  - volume: LONG כי נפח חריג מלווה בעלייה ופריצה מעל טווח הפתיחה וה-VWAP, אך הביטחון מתון בגלל מהלך מתוח ומחיר מתחת לממוצע 200.
-  gate: MP: PASS
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -373,7 +373,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (18 runs)
+## Today's reports (19 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -860,6 +860,31 @@ BKR: PASS
 0 of 6 agents for it
 
 Data: snapshot of 508 stocks OK + 75 market-wide movers · Yahoo requests this scan: 19 · newest price 14:31 NY
+
+ANT: skipped, less than a year of price history
+```
+
+### 14:45 NY · scan (scan-14:45)
+```
+🟢 AUTO ON · risk 1.5% · daily limit 5% · trades 0/8
+Scan 14:45 NY 2026-12-23 (simulated, sp500)
+🔥 Hot movers: AXTI🌐 (volume x0.63, +5.34% from open, gap -3.12%), SGRY🌐 (volume x1.89, +1.15% from open, gap 1.52%), ANT🌐 (volume x0.81, +8.17% from open, gap 1.93%)
+
+Screen: MP🌐 8, BE 6, BKR 6, SGRY🔥🌐 6, NXPI 5, ON 5, AXTI🔥🌐 5, CSGP 4, MRVL 4, WH🌐 4, AMGN 3, ALL 3, ALB 3, MRP🌐 3, DLTR 2, LTH🌐 2, TDC🌐 1
+
+MP🌐: above trend (price 45.02, EMA20 44.98, VWAP 43.96)
+
+BE: above trend (price 214.03, EMA20 213.69, VWAP 210.39)
+
+Market (view from 15 min ago): NEUTRAL. Intraday action is constructive (76% of S&P 500 stocks up, SPY and QQQ above VWAP and their opening ranges after recovering from gap-downs), but both indexes remain below their 50- and 200-day averages and rate-hike fears persist, so the market neither clearly supports new longs nor argues against them.
+
+🌐 MP: blocked, confidence 6 (verdict from the last 30 min)
+קנייה בביטחון מתון: פריצה מעל טווח הפתיחה שמחזיקה מעל ה-VWAP, נפח חריג פי 4.4 וקטליזטור ענפי של מגבלות יצוא מסין תומכים בהמשך, עם סטופ מתחת ל-VWAP ויחס סיכוי-סיכון של כ-2, אך הגאפ החריג, היעדר איסור רשמי והמחיר שמתחת לממוצע 200 מגבילים את הביטחון.
+
+BE: PASS
+0 of 6 agents for it
+
+Data: snapshot of 508 stocks OK + 76 market-wide movers · Yahoo requests this scan: 13 · newest price 14:45 NY
 
 ANT: skipped, less than a year of price history
 ```
