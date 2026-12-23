@@ -6,9 +6,10 @@
     "scan-09:50",
     "scan-10:00",
     "scan-10:10",
-    "scan-10:20"
+    "scan-10:20",
+    "scan-10:30"
   ],
-  "aiCalls": 35,
+  "aiCalls": 41,
   "aiLimitHits": 0,
   "market": {
     "stance": "NEUTRAL",
@@ -367,12 +368,96 @@
           }
         }
       }
+    },
+    "KBH": {
+      "ts": 1798039863,
+      "price": 39.57,
+      "decision": {
+        "action": "PASS",
+        "reason": "0 of 6 agents for it",
+        "side": "long",
+        "agents": [],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 9,
+              "why": "אין כאן המשך מגמה: למרות הקפיצה בנפח גבוה, המחיר עדיין הרבה מתחת לממוצעי 50 ו-200 ימים, כך שזה תיקון בתוך מגמת ירידה.",
+              "evidence": [
+                "Price 39.57 is below the 50-day average (46.06) and the 200-day average (51.03), 22.46% under the 20",
+                "Short-term strength only: above VWAP 39.09 and opening-range high 39.53, relVol 6.06",
+                "52-week low is 37.44, the same as the previous day's low, so this is a bounce inside a downtrend"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "אין כניסה כי הפריצה מעל 39.5 עדיין זעירה, לא קדם לה טווח צר ולא נראה מבחן חוזר, והמניה במגמת ירידה.",
+              "evidence": [
+                "Price 39.57 is only 0.07 above prevHigh 39.5 and 0.04 above orHigh 39.53",
+                "Previous day's range 37.44-39.5 is wider than ATR 1.76, so this is not a tight-range breakout",
+                "No retest of 39.5 holding is shown in the facts"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 8,
+              "why": "NONE, כי הכותרות המהותיות שליליות ואין קטליזטור חיובי שתומך בלונג, למרות הפריצה ונפח המסחר הגבוה.",
+              "evidence": [
+                "Headline: KB Home warns of weak start to 2027 as housing demand deteriorates",
+                "Headline: Truist says a fiscal first-quarter profit is unlikely",
+                "Price 39.57 is below sma50 46.06 and sma200 51.03"
+              ]
+            },
+            "strength": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 1,
+              "why": "NONE: המניה אמנם חזקה היום מול SPY, אבל היא לא במגמת עלייה ונסחרת הרבה מתחת לממוצע 200.",
+              "evidence": [
+                "aboveSma200Pct is -22.46 and price 39.57 is below sma50 46.06, so there is no uptrend",
+                "vsSpyPct is 1.32 with relVol 6.06 and an opening range break above",
+                "Headline says KB Home warns of a weak start to 2027"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 4,
+              "why": "לא נכנסים: הפריצה מעל טווח הפתיחה שולית, והיא מתרחשת מול חדשות שליליות ובמגמת ירידה.",
+              "evidence": [
+                "Price 39.57 is only marginally above orHigh 39.53, with 13 bars since open",
+                "relVol 6.06, price above VWAP 39.09 and vsSpyPct 1.32 support the breakout",
+                "Headlines warn of a weak start to 2027 and a likely unprofitable fiscal first quarter"
+              ]
+            },
+            "volume": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 4,
+              "why": "NONE: הנפח גבוה והמחיר עולה, אבל הפריצה שולית מאוד, החדשות שליליות והמגמה הארוכה יורדת.",
+              "evidence": [
+                "relVol 6.06 with gap 3.47% and move 1.44% since open, price above VWAP 39.09",
+                "Price 39.57 is barely above the opening range high 39.53 and previous high 39.5",
+                "Headlines warn of a weak start to 2027, and price is below SMA50 46.06 and SMA200 51.03"
+              ]
+            }
+          },
+          "support": 0,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
     }
   },
   "dayStartEquity": 10002.85,
   "halted": false,
   "mark": {
-    "ts": 1798039253,
+    "ts": 1798039863,
     "equity": 10002.85,
     "dayPct": 0
   }

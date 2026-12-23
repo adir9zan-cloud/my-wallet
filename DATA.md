@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-23 10:20 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-23 10:31 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 1.5% · daily loss limit 5% · max 8 trades a day · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position cap 30%
@@ -10,7 +10,7 @@ Value $10002.85 (+0.03% since the start) · cash $10002.85 · realized $2.85 · 
 This week: +0% · SPY +5.38%
 Max drawdown: -0.09% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -5%) · 0/8 trades · 35 AI calls
+Today: +0% (limit -5%) · 0/8 trades · 41 AI calls
 
 ## Open positions (0)
 none
@@ -67,6 +67,15 @@ Lessons:
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-23 KBH 🔥 PASS · screen 7 · open
+  agents: momentum NONE 9, levels NONE 3, news NONE 8, strength NONE 1, breakout NONE 4, volume NONE 4
+  - momentum: אין כאן המשך מגמה: למרות הקפיצה בנפח גבוה, המחיר עדיין הרבה מתחת לממוצעי 50 ו-200 ימים, כך שזה תיקון בתוך מגמת ירידה.
+  - levels: אין כניסה כי הפריצה מעל 39.5 עדיין זעירה, לא קדם לה טווח צר ולא נראה מבחן חוזר, והמניה במגמת ירידה.
+  - news: NONE, כי הכותרות המהותיות שליליות ואין קטליזטור חיובי שתומך בלונג, למרות הפריצה ונפח המסחר הגבוה.
+  - strength: NONE: המניה אמנם חזקה היום מול SPY, אבל היא לא במגמת עלייה ונסחרת הרבה מתחת לממוצע 200.
+  - breakout: לא נכנסים: הפריצה מעל טווח הפתיחה שולית, והיא מתרחשת מול חדשות שליליות ובמגמת ירידה.
+  - volume: NONE: הנפח גבוה והמחיר עולה, אבל הפריצה שולית מאוד, החדשות שליליות והמגמה הארוכה יורדת.
+  gate: KBH: PASS
 - 2026-12-23 CSGP PASS · judge PASS 4 · screen 5 · open
   agents: momentum NONE 3, levels NONE 4, news NONE 2, strength SHORT 6, breakout SHORT 6, volume NONE 3
   - momentum: אין שורט כרגע: החולשה היום נראית כתיקון אחרי זינוק של 8.77% אתמול, בלי נפח חזק ובלי שבירה של השפל של אתמול ב-30.45.
@@ -347,16 +356,6 @@ Lessons:
   - volume: נפח חריג של פי 2.27 עם תנועה חזקה באותו כיוון ופריצה מעל טווח הפתיחה ו-VWAP תומכים בלונג, אך המחיר כבר התרחק מהפתיחה ולכן הביטחון בינוני.
   judge: המניה פורצת את טווח הפתיחה מעל VWAP, בנפח יחסי של פי 2.27, בחוזק בולט מול SPY, במגמה עולה ועם קטליזטור של הזמנות בהיקף 300 מיליון דולר, ולכן כדאי לקנות. אמנם היא מתוחה מאוד מעל ממוצע 50 והשוק ניטרלי, אבל סטופ מתחת ל-VWAP ויעד של 16.7 נותנים יחס סיכוי-סיכון של כ-2:1.
   gate: AGLT: blocked, confidence 6
-- 2026-12-21 U 🔥 PASS · judge PASS 6 · screen 8 · midday · price by close -0.84% · shadow (simulated): flat -0.21R
-  agents: momentum LONG 6, levels NONE 3, news NONE 8, strength LONG 7, breakout NONE 6, volume LONG 6
-  - momentum: המניה במגמת עלייה ברורה מעל ממוצעי 50 ו-200, מעל VWAP ופריצת טווח הפתיחה עם נפח חריג, ולכן המשך מגמה לונג הגיוני, אך ההתנגדות ב-56.21 מגבילה את הביטחון.
-  - levels: המחיר כבר מתוח הרבה מעל הרמות ומעל VWAP, הסיכוי מול הסיכון גרוע (עד שיא 52 שבועות רק 1.59 מול סטופ של כ-2.24), ואין טווח צפוף או ריטסט, ולכן לא נכנסים.
-  - news: אין קטליסט אמיתי למניה U בכותרות, והמחיר כבר זז חזק, ולכן אין סיבה להיכנס.
-  - strength: המניה מנצחת בבירור את SPY, במגמת עלייה חזקה, עם נפח גבוה ופריצה מעל טווח הפתיחה, ולכן LONG.
-  - breakout: הפריצה תקפה, אבל המחיר כבר רחוק מדי מעל orHigh ולכן סטופ ברמת orHigh רחב מטווח הפתיחה, ולכן לא נכנסים.
-  - volume: LONG: נפח חריג גבוה (3.44x) מלווה בעלייה של 6% מעל טווח הפתיחה וה-VWAP, כלומר הנפח והמחיר מאשרים זה את זה, אך המחיר קרוב לשיא 52 השבועות ולכן הביטחון בינוני.
-  judge: שלושת הקולות נשענים על אותן עובדות (מגמה מעל הממוצעים, פריצת טווח הפתיחה וה-VWAP, ונפח חריג), אך אין קטליזטור ייחודי למניה, השוק ניטרלי, והמרחק להתנגדות בשיא 52 השבועות (56.21, כ-1.6) קטן מהסיכון לסטופ (כ-2.2), כך שיחס הסיכוי-סיכון נמוך מ-1 ומדובר ברדיפה אחרי מהלך מתוח.
-  gate: U: PASS
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -364,7 +363,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (6 runs)
+## Today's reports (7 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -542,4 +541,31 @@ Data: snapshot of 508 stocks OK + 71 market-wide movers · Yahoo requests this s
 ANT: skipped, less than a year of price history
 
 SPCX: skipped, less than a year of price history
+```
+
+### 10:31 NY · scan (scan-10:30)
+```
+🟢 AUTO ON · risk 1.5% · daily limit 5% · trades 0/8
+Scan 10:31 NY 2026-12-23 (simulated, sp500)
+🔥 Hot movers: ANT🌐 (volume x2.16, +7.88% from open, gap 1.93%), COHR (volume x1.85, +3.41% from open, gap -2.19%), KBH🌐 (volume x3.96, +1.44% from open, gap 0.8%)
+
+Screen: KBH🔥🌐 7, MP🌐 6, COHR🔥 6, CSGP 5, BE 5, BKR 5, NXPI 4, DLTR 4, MRP🌐 4, AMGN 3, MRVL 3, ON 3, ALB 3, WH🌐 3, ALL 2, TDC🌐 2, LTH🌐 2
+
+KBH🔥🌐: above trend (price 39.57, EMA20 39.03, VWAP 39.09)
+
+MP🌐: no clear trend (price 42.91, EMA20 42.63, VWAP 43.36)
+
+COHR🔥: above trend (price 251.48, EMA20 250.5, VWAP 249.14)
+
+Market (view from 20 min ago): NEUTRAL. SPY and QQQ are below their 50- and 200-day averages and still inside their opening ranges amid rate-hike worries, but both have bounced from the open and hold above VWAP, while breadth is mildly positive on the day (66% up) yet soft since the open (43% up) on light volume, so neither direction has a clear edge.
+
+🔥🌐 KBH: PASS
+0 of 6 agents for it
+
+🔥 COHR: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+Data: snapshot of 508 stocks OK + 70 market-wide movers · Yahoo requests this scan: 12 · newest price 10:31 NY
+
+ANT: skipped, less than a year of price history
 ```
