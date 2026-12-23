@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-23 09:01 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-23 09:40 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 1.5% · daily loss limit 5% · max 8 trades a day · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position cap 30%
@@ -10,7 +10,7 @@ Value $10002.85 (+0.03% since the start) · cash $10002.85 · realized $2.85 · 
 This week: +0% · SPY +5.38%
 Max drawdown: -0.09% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: 0/8 trades · 1 AI calls
+Today: +0% (limit -5%) · 0/8 trades · 14 AI calls
 
 ## Open positions (0)
 none
@@ -51,12 +51,35 @@ Lessons:
 - Exits (118 real + simulated trades): as planned average -0.15R, stop to entry at +1R average -0.16R
 
 ## Near misses (information only, they never change a threshold)
+- NXPI · screen score 4 (needs 5) · plan 262.23/252.41/281.87 (standard) · open
+- CSGP · screen score 4 (needs 5) · plan 31.9/30.78/34.14 (standard) · open
+- TDC 🌐 · screen score 4 (needs 5) · plan 32.3/31.14/34.61 (standard) · open
 - all time, screen: 120 graded, 57 would have won, 58 lost, average -0.03R
 - all time, trend: 31 graded, 9 would have won, 22 lost, average -0.18R
 - all time, agents: 21 graded, 7 would have won, 14 lost, average -0.22R
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-23 BE PASS · screen 7 · open
+  agents: momentum NONE 8, levels NONE 2, news NONE 2, strength NONE 9, breakout NONE 0, volume NONE 2
+  - momentum: אין לונג כי המחיר מתחת לממוצע 200 הימים, נפח המסחר חלש והתנועה מאז הפתיחה זניחה.
+  - levels: אין כניסה כי המחיר עדיין מתחת לנמוך של אתמול, הנפח חלש ואין פריצה אחרי טווח צר או בדיקה חוזרת של רמה שהחזיקה.
+  - news: NONE, כי אין בכותרות אירוע חדש ומהותי של החברה שיכול לשמש קטליזטור.
+  - strength: NONE, כי המניה כמעט לא מנצחת את SPY היום והיא נסחרת מתחת לממוצע 200 הימים.
+  - breakout: טווח הפתיחה עדיין לא הושלם, ולכן אין פריצה לסחור בה.
+  - volume: NONE כי המחזור נמוך (relVol 0.48) והמחיר כמעט לא זז מאז הפתיחה, כך שאין אישור לעסקה.
+  gate: BE: PASS
+- 2026-12-23 AGLT 🔥 PASS · screen 8 · open
+  agents: momentum NONE 6, levels NONE 3, news NONE 2, strength LONG 5, breakout NONE 0, volume NONE 7
+  - momentum: NONE: המחיר חזק מאז הפתיחה, אבל ממוצע 50 עדיין מתחת לממוצע 200 ואין אישור מנפח המסחר, ולכן זו לא המשכיות מגמה מובהקת.
+  - levels: NONE, כי הפריצה מעל 16.25 לא הגיעה אחרי טווח צר, ועדיין לא נראה ריטסט שהחזיק או נפח שמאשר אותה.
+  - news: המניה כבר זינקה בחדות לפי הכותרות, ואין קטליזטור חדש וברור שעדיין לא תומחר.
+  - strength: LONG: המניה עולה בבירור יותר מ-SPY ונמצאת במגמת עלייה, אך הביטחון בינוני בגלל תנודתיות גבוהה ומוקדם ביום המסחר.
+  - breakout: NONE, כי טווח הפתיחה עדיין לא הושלם ולכן אין פריצה לסחור בה.
+  - volume: המחיר עולה יפה, אבל הנפח רגיל (relVol 0.96) ולכן אין אישור של נפח חריג לכניסה.
+  gate: AGLT: PASS
+- 2026-12-23 MP 🌐 NO_TREND · screen 8 · open
+- 2026-12-23 KBH 🔥 NO_TREND · screen 10 · open
 - 2026-12-22 PAYX 🔥 PASS · screen 8 · late · price by close +1.15% · shadow (simulated): flat -0.56R
   agents: momentum NONE 2, levels NONE 3, news NONE 2, strength NONE 8, breakout NONE 0, volume NONE 4
   - momentum: NONE: המניה עדיין מעל ממוצע 200 ובתוך טווח הפתיחה, כך שאין המשך מגמת ירידה מאושר.
@@ -346,43 +369,6 @@ Lessons:
   - breakout: המחיר עדיין בתוך טווח הפתיחה (orBreak הוא inside) ולכן אין פריצה כלפי מטה ואין סיגנל שורט.
   - volume: אין נפח חריג (relVol 0.76) ולכן הירידה חלשה ואינה מהווה סיגnal לשורט, ולכן NONE.
   gate: BE: PASS
-- 2026-12-21 VST BLOCKED · judge BUY 6 · screen 8 · open · price by close -0.7% · shadow (simulated): flat -0.42R
-  agents: momentum LONG 6, levels LONG 6, news NONE 7, strength LONG 6, breakout LONG 6, volume LONG 6
-  - momentum: המניה מעל ממוצעי 50 ו-200, פרצה מעל טווח הפתיחה עם מחזור חריג וחוזק יחסי, ולכן יש המשך מגמה, אך הפריצה מעל ה-200 עדיין צעירה ולכן הביטחון בינוני.
-  - levels: פריצה מעל טווח הפתיחה (149.2) אחרי גאפ חזק עם נפח גבוה, מעל VWAP ו-SMA200, והסטופ צמוד מתחת לרמה.
-  - news: הקטליזטור של אמזון וויסטרה אמיתי, אבל המחיר כבר קפץ בגאפ של 4.74% ועוד 2.03% במהלך היום, ולכן הרווח כבר מתומחר ואין כניסה טובה.
-  - strength: המניה מכה את ה-SPY בבירור (+2.04%), נמצאת מעל SMA200 ו-SMA50, פרצה מעל טווח הפתיחה בנפח גבוה, ולכן LONG, אם כי המרווח מעל SMA200 קטן.
-  - breakout: המחיר פרץ מעל גבוה טווח הפתיחה אחרי 16 נרות, עם נפח חריג, מעל VWAP וממוצעים, ולכן יש אישור ללונג.
-  - volume: נפח חריג פי 3 יחד עם פריצה מעל טווח הפתיחה ותנועה באותו כיוון תומכים בעסקת לונג, עם סיכון מוגדר מתחת ל-EMA20.
-  judge: הגאפ של 4.7% על רקע הקטליזטור של אמזון נשמר והמשיך, עם פריצת טווח פתיחה בנפח פי 3 ומעל VWAP ו-SMA200, אבל חמשת הקולות נשענים על אותן עובדות, השוק ניטרלי והכניסה מתוחה, ולכן סטופ הדוק מתחת ל-VWAP ול-SMA200 נותן יחס סיכוי-סיכון של כ-2.3 בביטחון בינוני בלבד.
-  gate: VST: blocked, confidence 6
-- 2026-12-21 ASTS 🌐 PASS · screen 9 · open · price by close -6.09% · shadow (simulated): stop -1R
-  agents: momentum NONE 2, levels NONE 3, news NONE 7, strength NONE 3, breakout NONE 8, volume LONG 6
-  - momentum: המניה נמצאת הרחק מתחת לממוצע 200 יום במגמת ירידה ארוכה, והעלייה היא גאפ של חדשות בלי פריצה, ולכן אין המשכיות מגמה ללונג.
-  - levels: המחיר עדיין בתוך טווח הפתיחה, בלי פריצה ברורה ובלי ריטסט נקי של רמה, ולכן אין סטאפ ברור.
-  - news: הקטליסט כבר מתומחר: המניה קפצה כ-15% בגאפ ועלתה עוד 6%, והמחיר בתוך טווח הפתיחה ללא פריצה, לכן אין יתרון לכניסה כעת.
-  - strength: המניה חזקה מאוד מול SPY, אבל היא נמצאת 47.5% מתחת ל-SMA200 ולכן אין מגמת עלייה, וההזנקה מונעת חדשות ולא טרנד.
-  - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל orHigh, ולכן אין כניסה ל-LONG.
-  - volume: נפח חריג פי 7.44 עם גאפ ותנועה חיובית באותו כיוון וקטליסט ברור, והמחיר מעל VWAP, ולכן יש תמיכה בעסקת לונג.
-  gate: ASTS: PASS
-- 2026-12-21 BE PASS · screen 8 · open · price by close +0.03% · shadow (simulated): flat -0.01R
-  agents: momentum NONE 3, levels NONE 3, news NONE 2, strength SHORT 6, breakout NONE 8, volume NONE 2
-  - momentum: המחיר עדיין מעל ממוצע 50 יום, בתוך טווח הפתיחה ובמחזור חלש, ולכן אין המשך מגמת ירידה ברור ואין כניסה לשורט.
-  - levels: המחיר עדיין לא שבר את prevLow ואת תחתית טווח הפתיחה, הנפח חלש ואין רטסט כושל, ולכן אין כניסה ברורה לשורט.
-  - news: אין חדשות שליליות משמעותיות, הכותרות דווקא חיוביות למניה והמחיר כבר ירד היום, ולכן אין סיבה להיכנס לשורט.
-  - strength: המניה חלשה בבירור מול SPY (‎-3.55%) ונסחרת מתחת לממוצע 200 יום ומתחת ל-VWAP, ולכן שורט הגיוני.
-  - breakout: המחיר עדיין בתוך טווח הפתיחה ולא שבר מתחת ל-orLow, ולכן אין סיגנל שורט.
-  - volume: הנפח היחסי נמוך (0.78) ולכן הירידה אינה מאושרת בנפח חריג, ואין סיגנל לשורט.
-  gate: BE: PASS
-- 2026-12-21 GOOGL PASS · screen 8 · open · price by close -1.67% · shadow (simulated): stop -1R
-  agents: momentum NONE 8, levels NONE 3, news NONE 8, strength NONE 8, breakout NONE 8, volume NONE 3
-  - momentum: המניה מתחת לממוצעים של 50 ו-200 יום ובתוך טווח הפתיחה ללא המשכיות, לכן אין מגמת עלייה ברורה ואין כניסה ללונג.
-  - levels: המחיר עדיין בתוך טווח הפתיחה ומתחת ל-sma50, אין פריצה ברורה ואין ריטסט של רמה שהחזיקה, ולכן אין סטאפ נקי.
-  - news: אין קטליזטור אמיתי ל-GOOGL בכותרות, הדוחות רחוקים, והגאפ של 4.24% כבר קרה, ולכן אין יתרון לכניסה.
-  - strength: אין יתרון יחסי ברור מול SPY (0.35 בלבד) והמניה מתחת ל-SMA200 וב-SMA50, כלומר לא במגמת עלייה, לכן אין עסקה.
-  - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל 296.69, ולכן אין כניסה ללונג.
-  - volume: נפח גבוה אבל המחיר כמעט לא זז מהפתיחה ונמצא בתוך טווח הפתיחה ומתחת לממוצעים, ולכן זו אזהרה ולא איתות.
-  gate: GOOGL: PASS
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -390,7 +376,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (1 runs)
+## Today's reports (2 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -419,4 +405,36 @@ WH (Wyndham Hotels & Resorts, Inc.): premarket +5.96% · The Zacks Analyst Blog 
 TDC (Teradata Corporation): premarket +4.46% · TDC vs. NTAP: Which Stock Should Value Investors Buy Now?
 LTH (Life Time Group Holdings, Inc.): premarket +4.41% · How Russell Index Changes Will Impact Life Time Stock Investors
 MRP (Millrose Properties, Inc.): premarket +3.94% · Millrose Properties Raises Quarterly Dividend to $0.80 a Share, Prioritizes Buybacks
+```
+
+### 09:40 NY · scan (scan-09:40)
+```
+🟢 AUTO ON · risk 1.5% · daily limit 5% · trades 0/8
+Scan 09:40 NY 2026-12-23 (simulated, sp500)
+🔥 Hot movers: KBH🌐 (volume x4.44, +3.23% from open, gap -2.34%), AGLT🌐 (volume x2.65, +4.36% from open, gap 1.58%), ANT🌐 (volume x2.25, +3.54% from open, gap 1.93%)
+
+Screen: KBH🔥🌐 10, MP🌐 8, AGLT🔥🌐 8, BE 7, AMGN 5, MRVL 5, NXPI 4, CSGP 4, TDC🌐 4, ON 3, DLTR 3, ALB 3, BKR 3, WH🌐 3, LTH🌐 3, MRP🌐 3, ALL 2
+
+KBH🔥🌐: no clear trend (price 38.99, EMA20 38.71, VWAP 39.15)
+
+MP🌐: no clear trend (price 42.84, EMA20 41.54, VWAP 43.29)
+
+AGLT🔥🌐: above trend (price 16.77, EMA20 16.13, VWAP 16.48)
+
+BE: above trend (price 205.41, EMA20 204.68, VWAP 203.7)
+
+Market: NEUTRAL. Breadth is solid (78% of S&P 500 stocks up, 64% up since the open) and SPY and QQQ are holding above VWAP, but both remain below their 50- and 200-day averages after gapping down, and light relative volume (0.41 SPY, 0.51 QQQ) gives the bounce little confirmation.
+Breadth: 78% of S&P stocks up today, 64% up since the open, median +0.33%
+
+🔥🌐 AGLT: PASS
+0 of 6 agents for it
+
+BE: PASS
+0 of 6 agents for it
+
+🎯 Near misses: NXPI (screen score 4 (needs 5)), CSGP (screen score 4 (needs 5)), TDC🌐 (screen score 4 (needs 5))
+
+Data: snapshot of 508 stocks OK + 76 market-wide movers · Yahoo requests this scan: 43 · newest price 09:40 NY
+
+ANT: skipped, less than a year of price history
 ```

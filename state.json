@@ -1,12 +1,196 @@
 {
   "date": "2026-12-23",
   "slotsDone": [
-    "premarket"
+    "premarket",
+    "scan-09:40"
   ],
-  "aiCalls": 1,
+  "aiCalls": 14,
   "aiLimitHits": 0,
-  "market": null,
-  "memory": {},
+  "market": {
+    "stance": "NEUTRAL",
+    "reason": "Breadth is solid (78% of S&P 500 stocks up, 64% up since the open) and SPY and QQQ are holding above VWAP, but both remain below their 50- and 200-day averages after gapping down, and light relative volume (0.41 SPY, 0.51 QQQ) gives the bounce little confirmation.",
+    "ts": 1798036855,
+    "breadth": {
+      "stocks": 501,
+      "upTodayPct": 78,
+      "upSinceOpenPct": 64,
+      "medianChangePct": 0.33,
+      "downMoreThan2Pct": 0,
+      "upMoreThan2Pct": 0
+    }
+  },
+  "memory": {
+    "AGLT": {
+      "ts": 1798036855,
+      "price": 16.77,
+      "decision": {
+        "action": "PASS",
+        "reason": "0 of 6 agents for it",
+        "side": "long",
+        "agents": [],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 6,
+              "why": "NONE: המחיר חזק מאז הפתיחה, אבל ממוצע 50 עדיין מתחת לממוצע 200 ואין אישור מנפח המסחר, ולכן זו לא המשכיות מגמה מובהקת.",
+              "evidence": [
+                "Price 16.77 is above the 50-day (9.43), 200-day (11.52), VWAP (16.48) and previous high (16.25), up ",
+                "The 50-day average (9.43) is still below the 200-day (11.52), so the Minervini trend template is not",
+                "Relative volume is 0.96, so volume does not confirm the move, and only 3 bars have passed since the "
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "NONE, כי הפריצה מעל 16.25 לא הגיעה אחרי טווח צר, ועדיין לא נראה ריטסט שהחזיק או נפח שמאשר אותה.",
+              "evidence": [
+                "price 16.77 is above prevHigh 16.25, but the previous day's range (14.21 to 16.25) was wider than AT",
+                "relVol 0.96 and only 3 bars since the open, with no retest of 16.25 shown"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "המניה כבר זינקה בחדות לפי הכותרות, ואין קטליזטור חדש וברור שעדיין לא תומחר.",
+              "evidence": [
+                "Headlines cite a 57% rally in 3 days and a 24% single-day surge, so the news appears largely priced ",
+                "The commercial deployment headline is the only company development, while the others are about the r",
+                "movePct is 4.36, relVol is 0.96 and nextEarnings is unknown"
+              ]
+            },
+            "strength": {
+              "action": "LONG",
+              "vote": false,
+              "confidence": 5,
+              "why": "LONG: המניה עולה בבירור יותר מ-SPY ונמצאת במגמת עלייה, אך הביטחון בינוני בגלל תנודתיות גבוהה ומוקדם ביום המסחר.",
+              "evidence": [
+                "vsSpyPct +4.19 with movePct +4.36",
+                "Price 45.57% above SMA200",
+                "Price 16.77 is above VWAP 16.48, EMA20 16.13 and previous high 16.25"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 0,
+              "why": "NONE, כי טווח הפתיחה עדיין לא הושלם ולכן אין פריצה לסחור בה.",
+              "evidence": [
+                "barsSinceOpen is 3, below the required 8",
+                "orHigh, orLow and orBreak are all null, so the opening range is not complete"
+              ]
+            },
+            "volume": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 7,
+              "why": "המחיר עולה יפה, אבל הנפח רגיל (relVol 0.96) ולכן אין אישור של נפח חריג לכניסה.",
+              "evidence": [
+                "relVol 0.96, so volume is not unusual",
+                "Price up 4.36% since open, at 16.77, above VWAP 16.48 and previous high 16.25",
+                "Gap -0.62%, only 3 bars since open, ATR 8.41% of price"
+              ]
+            }
+          },
+          "support": 0,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
+    },
+    "BE": {
+      "ts": 1798036855,
+      "price": 205.41,
+      "decision": {
+        "action": "PASS",
+        "reason": "0 of 6 agents for it",
+        "side": "long",
+        "agents": [],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 8,
+              "why": "אין לונג כי המחיר מתחת לממוצע 200 הימים, נפח המסחר חלש והתנועה מאז הפתיחה זניחה.",
+              "evidence": [
+                "Price 205.51 is below the 200-day average of 227.64 (-9.72%), so there is no clear uptrend",
+                "Price is above the 50-day average of 200.17 and VWAP of 203.7",
+                "Relative volume is only 0.48"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "אין כניסה כי המחיר עדיין מתחת לנמוך של אתמול, הנפח חלש ואין פריצה אחרי טווח צר או בדיקה חוזרת של רמה שהחזיקה.",
+              "evidence": [
+                "Price 205.51 is still below prevLow 206.46 after a gap of -2.7%, so that level has not held",
+                "relVol is 0.48, only 3 bars have passed since the open, and no opening range is set",
+                "Price is above the open 205.03 and sma50 200.17, but neither has had a confirmed retest"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "NONE, כי אין בכותרות אירוע חדש ומהותי של החברה שיכול לשמש קטליזטור.",
+              "evidence": [
+                "Headlines are general sector, market and past-performance articles, with no clear new company-specif",
+                "relVol 0.48 and movePct 0.23 show no notable market reaction",
+                "Next report is 2027-02-04, so there is no near-term earnings catalyst"
+              ]
+            },
+            "strength": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 9,
+              "why": "NONE, כי המניה כמעט לא מנצחת את SPY היום והיא נסחרת מתחת לממוצע 200 הימים.",
+              "evidence": [
+                "vsSpyPct is 0.06, close to zero",
+                "aboveSma200Pct is -9.72, so no uptrend",
+                "movePct is 0.23 and relVol is 0.48"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 0,
+              "why": "טווח הפתיחה עדיין לא הושלם, ולכן אין פריצה לסחור בה.",
+              "evidence": [
+                "barsSinceOpen is 3, below the required 8",
+                "orHigh, orLow and orBreak are all null"
+              ]
+            },
+            "volume": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "NONE כי המחזור נמוך (relVol 0.48) והמחיר כמעט לא זז מאז הפתיחה, כך שאין אישור לעסקה.",
+              "evidence": [
+                "relVol 0.48, well below normal volume",
+                "movePct 0.23 since the open, almost no movement",
+                "gapPct -2.7, price 205.51 still below prevClose 210.72"
+              ]
+            }
+          },
+          "support": 0,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
+    }
+  },
   "dayStartEquity": 10002.85,
-  "halted": false
+  "halted": false,
+  "mark": {
+    "ts": 1798036855,
+    "equity": 10002.85,
+    "dayPct": 0
+  }
 }
