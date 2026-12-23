@@ -333,22 +333,6 @@
     "items": [
       {
         "date": "2026-12-08",
-        "ts": 1796751051,
-        "symbol": "GLXY",
-        "src": "global",
-        "stage": "screen",
-        "check": "screen score 6 (needs 7)",
-        "entry": 9.7,
-        "stop": 8.66,
-        "target": 11.77,
-        "plan": "standard",
-        "status": "done",
-        "result": "flat",
-        "r": 0.21,
-        "at": 1796763034
-      },
-      {
-        "date": "2026-12-08",
         "ts": 1796751053,
         "symbol": "ATEN",
         "src": "hot",
@@ -2736,6 +2720,20 @@
         "entry": 207.64,
         "stop": 196.95,
         "target": 229.02,
+        "plan": "standard",
+        "status": "open",
+        "side": "long"
+      },
+      {
+        "date": "2026-12-23",
+        "ts": 1798040464,
+        "symbol": "MP",
+        "src": "global",
+        "stage": "trend",
+        "check": "below trend by 0.09%",
+        "entry": 43.31,
+        "stop": 41.38,
+        "target": 47.18,
         "plan": "standard",
         "status": "open",
         "side": "long"

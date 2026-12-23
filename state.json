@@ -7,21 +7,22 @@
     "scan-10:00",
     "scan-10:10",
     "scan-10:20",
-    "scan-10:30"
+    "scan-10:30",
+    "scan-10:40"
   ],
-  "aiCalls": 41,
+  "aiCalls": 48,
   "aiLimitHits": 0,
   "market": {
     "stance": "NEUTRAL",
-    "reason": "SPY and QQQ are below their 50- and 200-day averages and still inside their opening ranges amid rate-hike worries, but both have bounced from the open and hold above VWAP, while breadth is mildly positive on the day (66% up) yet soft since the open (43% up) on light volume, so neither direction has a clear edge.",
-    "ts": 1798038655,
+    "reason": "SPY and QQQ are below their 50- and 200-day averages and still inside their opening ranges near VWAP, which argues against supporting longs, but breadth is mildly positive (61% up on the day, median +0.17%, though only 44% up since the open), so the market is mixed rather than clearly against them.",
+    "ts": 1798040465,
     "breadth": {
       "stocks": 501,
-      "upTodayPct": 66,
-      "upSinceOpenPct": 43,
-      "medianChangePct": 0.19,
-      "downMoreThan2Pct": 1,
-      "upMoreThan2Pct": 1
+      "upTodayPct": 61,
+      "upSinceOpenPct": 44,
+      "medianChangePct": 0.17,
+      "downMoreThan2Pct": 2,
+      "upMoreThan2Pct": 2
     }
   },
   "memory": {
@@ -192,8 +193,8 @@
       }
     },
     "COHR": {
-      "ts": 1798038073,
-      "price": 253.2,
+      "ts": 1798040465,
+      "price": 252.1,
       "decision": {
         "action": "PASS",
         "reason": "0 of 6 agents for it",
@@ -204,66 +205,67 @@
             "momentum": {
               "action": "NONE",
               "vote": false,
-              "confidence": 8,
-              "why": "NONE, כי זו התאוששות בנפח חלש אחרי פער ירידה חד, מתחת לממוצע 200 יום ובלי פריצה של טווח הפתיחה, ולא המשך מגמת עלייה.",
+              "confidence": 2,
+              "why": "NONE, כי המניה מתחת לממוצע 200 אחרי גאפ ירידה חד, והעלייה מהפתיחה בנפח חלש היא ריבאונד ולא המשך מגמה.",
               "evidence": [
-                "Price 253.09 is 14.72% below the 200-day average of 296.76, though above the 50-day average of 233.1",
-                "Gap of -14.53% from the previous close of 284.54, with only a 4.07% move since the open",
-                "Relative volume is 0.69 and price is still inside the opening range of 239.45-253.8"
+                "Price 251.97 is below the 200-day average of 296.76 (-15.09%)",
+                "Gapped down 14.53% from prevClose 284.54",
+                "Up 3.61% since the open and above VWAP 249.31, but still inside the opening range 239.45-253.8"
               ]
             },
             "levels": {
               "action": "NONE",
               "vote": false,
               "confidence": 2,
-              "why": "אין כרגע לונג: המחיר עדיין בתוך טווח הפתיחה הרחב אחרי גאפ ירידה חד, בלי פריצה ובלי בדיקה חוזרת של רמה שהחזיקה, והמחזור חלש.",
+              "why": "אין כרגע פריצה מעל טווח צר ואין בדיקה חוזרת של רמה שהחזיקה, ולכן לא נכנסים לעסקה.",
               "evidence": [
-                "Gap of -14.53% left price 253.09 well below prevLow 279.98",
-                "Price is still inside the opening range 239.45-253.8, with no breakout",
-                "sma50 233.1 has not been retested: orLow was 239.45"
+                "Price 251.97 is still inside the opening range 239.45-253.8, so there is no breakout",
+                "sma50 at 233.1 has not been retested: the opening range low is 239.45",
+                "prevLow 279.98 is far above price after a -14.53% gap"
               ]
             },
             "news": {
               "action": "NONE",
               "vote": false,
-              "confidence": 8,
-              "why": "אין זרז חיובי חדש: הכותרת המהותית היא סיכון אספקה מול סין, וההתאוששות מהפתיחה לבדה אינה סיבה לקנות.",
+              "confidence": 2,
+              "why": "NONE, כי אין בכותרות קטליזטור חיובי חדש, והידיעה המהותית על סיכון מסין שלילית וכנראה כבר באה לידי ביטוי בפער הירידה.",
               "evidence": [
-                "Gap of -14.53% with a headline flagging COHR as most exposed to optical supply curbs",
-                "Price is up 4.07% from the open on relVol 0.69, still inside the opening range (239.45-253.8)",
-                "No clear new positive headline; next report is 2027-02-03"
+                "The only material headline is negative for a long: Rosenblatt flags COHR as the most exposed to opti",
+                "The stock already gapped -14.53% and has moved 3.61 since (movePct), with relVol 0.81 and price insi",
+                "The other COHR headlines show no new positive catalyst, and the next report is only on 2027-02-03"
               ]
             },
             "strength": {
               "action": "NONE",
               "vote": false,
               "confidence": 8,
-              "why": "NONE, כי למרות שהמניה חזקה מ-SPY היום, היא נסחרת כ-14.72% מתחת לממוצע 200 ולכן אינה במגמת עלייה.",
+              "why": "NONE, כי למרות שהמניה חזקה היום מול SPY, היא נסחרת מתחת לממוצע 200 ולכן אינה במגמת עלייה.",
               "evidence": [
-                "vsSpyPct is +3.71 and movePct is +4.07, so it clearly beats SPY today",
-                "Price 253.09 is 14.72% below the 200-day average (296.76), so there is no uptrend",
-                "Gapped down 14.53%, with relVol 0.69 and price still inside the opening range (239.45-253.8)"
+                "vsSpyPct 3.52 and movePct 3.61: stock is beating SPY since the open",
+                "aboveSma200Pct -15.09: price 251.97 is below sma200 296.76, so no uptrend",
+                "gapPct -14.53: price is still below prevClose 284.54, and orBreak is inside"
               ]
             },
             "breakout": {
               "action": "NONE",
               "vote": false,
               "confidence": 9,
-              "why": "אין כניסה כי המחיר 253.09 עדיין בתוך טווח הפתיחה ולא פרץ מעל 253.8.",
+              "why": "אין לונג כי המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל 253.8.",
               "evidence": [
-                "orBreak is inside: price 253.09 is below orHigh 253.8",
-                "barsSinceOpen is 8, so the timing condition is met",
-                "relVol is 0.69"
+                "orBreak is inside",
+                "price 251.97 is below orHigh 253.8",
+                "barsSinceOpen 16 meets the minimum of 8"
               ]
             },
             "volume": {
               "action": "NONE",
               "vote": false,
-              "confidence": 2,
-              "why": "NONE כי העלייה מהפתיחה לא מגובה בנפח חריג (relVol 0.69) והמחיר עדיין בתוך טווח הפתיחה.",
+              "confidence": 3,
+              "why": "NONE כי נפח המסחר היחסי 0.81 נמוך מהרגיל, ולכן העלייה מהפתיחה אינה נתמכת בנפח חריג.",
               "evidence": [
-                "relVol is 0.69, so volume is not unusual",
-                "Price 253.09 is up 4.07% from the open after a -14.53% gap, but is still inside the opening range 23"
+                "relVol 0.81 is below average volume, so there is no unusual-volume signal",
+                "Gap of -14.53% with a 3.61% move up since the open",
+                "Price 251.97 is inside the opening range of 239.45 to 253.8"
               ]
             }
           },
@@ -457,7 +459,7 @@
   "dayStartEquity": 10002.85,
   "halted": false,
   "mark": {
-    "ts": 1798039863,
+    "ts": 1798040465,
     "equity": 10002.85,
     "dayPct": 0
   }
