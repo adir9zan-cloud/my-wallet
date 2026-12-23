@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-23 11:20 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-23 11:40 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 1.5% · daily loss limit 5% · max 8 trades a day · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position cap 30%
@@ -370,7 +370,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (11 runs)
+## Today's reports (12 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -685,6 +685,31 @@ Breadth: 62% of S&P stocks up today, 41% up since the open, median +0.17%
 0 of 6 agents for it
 
 Data: snapshot of 508 stocks OK + 70 market-wide movers · Yahoo requests this scan: 20 · newest price 11:20 NY
+
+ANT: skipped, less than a year of price history
+```
+
+### 11:40 NY · scan (scan-11:40)
+```
+🟢 AUTO ON · risk 1.5% · daily limit 5% · trades 0/8
+Scan 11:40 NY 2026-12-23 (simulated, sp500)
+🔥 Hot movers: ANT🌐 (volume x1.4, +7.24% from open, gap 1.93%), COHR (volume x1.25, +4.3% from open, gap -2.19%), SGRY🌐 (volume x2.84, +0.97% from open, gap 1.52%)
+
+Screen: MP🌐 8, SGRY🔥🌐 7, COHR🔥 6, NXPI 4, CSGP 4, BE 4, BKR 4, WH🌐 4, MRVL 3, ON 3, DLTR 3, ALB 3, MRP🌐 3, AMGN 2, ALL 2, TDC🌐 2, LTH🌐 2
+
+MP🌐: above trend (price 44.72, EMA20 43.82, VWAP 43.54)
+
+SGRY🔥🌐: above trend (price 27.69, EMA20 27.65, VWAP 27.56)
+
+Market (view from 20 min ago): NEUTRAL. SPY and QQQ are below their 50- and 200-day averages and still inside their opening ranges, but breadth is modestly positive on the day (62% up, median +0.17%) though only 41% of stocks are up since the open, so the evidence is mixed and favors neither blocking longs nor backing them strongly.
+
+🌐 MP: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+🔥🌐 SGRY: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+Data: snapshot of 508 stocks OK + 73 market-wide movers · Yahoo requests this scan: 9 · newest price 11:40 NY
 
 ANT: skipped, less than a year of price history
 ```
