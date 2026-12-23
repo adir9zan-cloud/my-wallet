@@ -1,83 +1,89 @@
 {
-  "date": "2026-12-22",
-  "source": "sp500 (503 loaded, 7 chosen by the agent)",
+  "date": "2026-12-23",
+  "source": "sp500 (503 loaded, 10 chosen by the agent)",
   "symbols": [
-    "AMAT",
-    "COHR",
-    "KLAC",
-    "GILD",
+    "NXPI",
+    "CSGP",
+    "AMGN",
+    "MRVL",
+    "ON",
+    "DLTR",
+    "ALL",
     "BE",
-    "GEV",
-    "ETN",
+    "ALB",
+    "BKR",
     "MP",
-    "AMRZ",
-    "VSNT",
-    "TALO",
-    "NOG"
+    "WH",
+    "TDC",
+    "LTH",
+    "MRP"
   ],
   "reasons": {
-    "AMAT": "SHORT: גאפ של 7.08%- על רקע מגבלות הייצוא החדשות לסין, קטליזטור ישיר לציוד שבבים.",
-    "COHR": "SHORT: הגאפ החד ביותר ברשימה, 8.79%-, וכותרות על האטה בראלי האופטיקה.",
-    "KLAC": "SHORT: גאפ של 6.89%- עם ירידות בציוד שבבים בגלל כללי הייצוא לסין.",
-    "GILD": "LONG: אישור מואץ של ה-FDA לטיפול במיאלומה נפוצה, גאפ של 3.28%+ נגד השוק.",
-    "BE": "SHORT: עיכוב של שלושה חודשים בפרויקט תאי דלק מרכזי, גאפ של 5.65%-.",
-    "GEV": "SHORT: גאפ של 4.65%- בתחום תשתיות ה-AI. ללא חדשה שלילית ספציפית, לכן לעקוב אחר המגמה.",
-    "ETN": "SHORT: גאפ של 4.43%- בחשיפה למרכזי נתונים. ללא קטליזטור ישיר בכותרות.",
-    "MP": "🌐 premarket +6.11% · MP Materials Jumps On China’s Mineral Curbs, Then Fades",
-    "AMRZ": "🌐 premarket +4.96% · Amrize shares up 4% after Elliott sees room for sharper focus",
-    "VSNT": "🌐 premarket +3.46% · Access Industries Affiliate to Buy BRCC's Versant Stake",
-    "TALO": "🌐 premarket +3.41% · Talos Energy Raises Borrowing Base to $1 Billion",
-    "NOG": "🌐 premarket +3.23% · NOG Eyes Long-Term Growth With Strategic Delaware Basin Deals"
+    "NXPI": "SHORT: הגאפ השלילי החזק ברשימה (4.2%-), בלי חדשה ספציפית ברורה בכותרות. לעקוב אם החולשה נמשכת.",
+    "CSGP": "LONG: הגאפ החיובי החזק ברשימה (4.11%+). הכותרות לא מציגות זרז מובהק, לכן נדרש אישור מהמגמה.",
+    "AMGN": "LONG: עסקת siRNA בהיקף 7.1 מיליארד דולר ועלייה של 1.4% לפני הפתיחה.",
+    "MRVL": "SHORT: גאפ של 2.13%- על רקע חולשה במניות שבבי ה-AI.",
+    "ON": "SHORT: גאפ של 2.17%-, ירידה של 46% בחצי שנה וחשש ממגבלות ייצוא.",
+    "DLTR": "LONG: גאפ של 2.05%+, ריצה חיובית לאחרונה ודיון בהעלאת התחזית.",
+    "ALL": "SHORT: דיווח לא מאומת על מתקפת סייבר, למרות גאפ של 1.4%+. לחכות לאישור מהמגמה.",
+    "BE": "SHORT: גאפ של 1.45%-, מניית תשתיות AI שעשויה להיות תנודתית.",
+    "ALB": "SHORT: הורדות מחיר יעד מצד JPMorgan ו-RBC, שעשויות להעיב על הגאפ החיובי.",
+    "BKR": "SHORT: גאפ של 1.17%- והורדות מחיר יעד, מנגד חוזה LNG ארוך טווח.",
+    "MP": "🌐 premarket +6.43% · Rare earth stocks rally on China curb fears. Which setups stand out?",
+    "WH": "🌐 premarket +5.96% · The Zacks Analyst Blog Highlights Marriott International, Hyatt Hotels and Wyndham Hotels ",
+    "TDC": "🌐 premarket +4.46% · TDC vs. NTAP: Which Stock Should Value Investors Buy Now?",
+    "LTH": "🌐 premarket +4.41% · How Russell Index Changes Will Impact Life Time Stock Investors",
+    "MRP": "🌐 premarket +3.94% · Millrose Properties Raises Quarterly Dividend to $0.80 a Share, Prioritizes Buybacks"
   },
   "global": [
     {
       "symbol": "MP",
-      "gap": 6.11,
-      "kept": false,
+      "gap": 6.43,
+      "kept": true,
       "sector": "Materials",
       "name": "MP Materials Corp.",
-      "reason": "premarket +6.11% · MP Materials Jumps On China’s Mineral Curbs, Then Fades"
+      "reason": "premarket +6.43% · Rare earth stocks rally on China curb fears. Which setups stand out?"
     },
     {
-      "symbol": "AMRZ",
-      "gap": 4.96,
+      "symbol": "WH",
+      "gap": 5.96,
       "kept": false,
-      "sector": "Materials",
-      "name": "Amrize Ltd",
-      "reason": "premarket +4.96% · Amrize shares up 4% after Elliott sees room for sharper focus"
+      "sector": "Consumer Discretionary",
+      "name": "Wyndham Hotels & Resorts, Inc.",
+      "reason": "premarket +5.96% · The Zacks Analyst Blog Highlights Marriott International, Hyatt Hotels and Wyndham Hotels "
     },
     {
-      "symbol": "VSNT",
-      "gap": 3.46,
+      "symbol": "TDC",
+      "gap": 4.46,
       "kept": false,
-      "sector": "Communication Services",
-      "name": "Versant Media Group, Inc.",
-      "reason": "premarket +3.46% · Access Industries Affiliate to Buy BRCC's Versant Stake"
+      "sector": "Information Technology",
+      "name": "Teradata Corporation",
+      "reason": "premarket +4.46% · TDC vs. NTAP: Which Stock Should Value Investors Buy Now?"
     },
     {
-      "symbol": "TALO",
-      "gap": 3.41,
+      "symbol": "LTH",
+      "gap": 4.41,
       "kept": false,
-      "sector": "Energy",
-      "name": "Talos Energy, Inc.",
-      "reason": "premarket +3.41% · Talos Energy Raises Borrowing Base to $1 Billion"
+      "sector": "Consumer Discretionary",
+      "name": "Life Time Group Holdings, Inc.",
+      "reason": "premarket +4.41% · How Russell Index Changes Will Impact Life Time Stock Investors"
     },
     {
-      "symbol": "NOG",
-      "gap": 3.23,
+      "symbol": "MRP",
+      "gap": 3.94,
       "kept": false,
-      "sector": "Energy",
-      "name": "Northern Oil and Gas, Inc.",
-      "reason": "premarket +3.23% · NOG Eyes Long-Term Growth With Strategic Delaware Basin Deals"
+      "sector": "Real Estate",
+      "name": "Millrose Properties, Inc.",
+      "reason": "premarket +3.94% · Millrose Properties Raises Quarterly Dividend to $0.80 a Share, Prioritizes Buybacks"
     }
   ],
   "requested": [],
   "takenRequests": [],
   "sectors": {
     "MP": "Materials",
-    "AMRZ": "Materials",
-    "VSNT": "Communication Services",
-    "TALO": "Energy",
-    "NOG": "Energy"
+    "WH": "Consumer Discretionary",
+    "TDC": "Information Technology",
+    "LTH": "Consumer Discretionary",
+    "MRP": "Real Estate"
   }
 }
