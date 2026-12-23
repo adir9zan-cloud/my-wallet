@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-23 10:10 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-23 10:20 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 1.5% · daily loss limit 5% · max 8 trades a day · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position cap 30%
@@ -10,7 +10,7 @@ Value $10002.85 (+0.03% since the start) · cash $10002.85 · realized $2.85 · 
 This week: +0% · SPY +5.38%
 Max drawdown: -0.09% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -5%) · 0/8 trades · 27 AI calls
+Today: +0% (limit -5%) · 0/8 trades · 35 AI calls
 
 ## Open positions (0)
 none
@@ -60,12 +60,24 @@ Lessons:
 - MRP 🌐 · screen score 4 (needs 5) · plan 23.62/23.07/24.73 (standard) · open
 - MRVL · screen score 4 (needs 5) · plan 160.73/152.92/176.36 (standard) · open
 - ON · screen score 4 (needs 5) · plan 68.25/65.57/73.61 (standard) · open
+- BE · below trend by 0.18% · plan 207.64/196.95/229.02 (standard) · open
 - all time, screen: 120 graded, 57 would have won, 58 lost, average -0.03R
 - all time, trend: 31 graded, 9 would have won, 22 lost, average -0.18R
 - all time, agents: 21 graded, 7 would have won, 14 lost, average -0.22R
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-23 CSGP PASS · judge PASS 4 · screen 5 · open
+  agents: momentum NONE 3, levels NONE 4, news NONE 2, strength SHORT 6, breakout SHORT 6, volume NONE 3
+  - momentum: אין שורט כרגע: החולשה היום נראית כתיקון אחרי זינוק של 8.77% אתמול, בלי נפח חזק ובלי שבירה של השפל של אתמול ב-30.45.
+  - levels: NONE, כי אמנם המחיר שבר את sma50, אבל אין טווח צר או בדיקה חוזרת כושלת שמאשרים כניסה, והנפח היחסי חלש.
+  - news: אין בכותרות זרז שלילי משמעותי וספציפי לחברה, ולכן הירידה לבדה לא מצדיקה שורט.
+  - strength: שורט כי המניה חלשה בבירור מול SPY ונמצאת מתחת לממוצע 200 יום, אם כי הנפח הנמוך והעלייה החדה אתמול מגבילים את הביטחון.
+  - breakout: שורט כי המחיר שבר את תחתית טווח הפתיחה ונסחר מתחת ל-VWAP בחולשה מול השוק, אך הנפח הנמוך מגביל את הביטחון.
+  - volume: NONE: המחיר יורד, אבל נפח המסחר היחסי (0.86) אינו חריג ולכן אין אישור לשורט.
+  judge: שתי ההצבעות נשענות על אותן עובדות (שבירת תחתית טווח הפתיחה וחולשה מול SPY), הנפח הנמוך (0.86) אינו מאשר את השבירה, הסטופ צר ביחס ל-ATR של 1.49 והיעד בתמיכה 30.45 נותן יחס סיכוי-סיכון של כ-1.6 בלבד בשוק ניטרלי, ולכן עדיף לוותר.
+  gate: CSGP: PASS
+- 2026-12-23 BE NO_TREND · screen 6 · open
 - 2026-12-23 BE PASS · screen 7 · open
   agents: momentum NONE 2, levels NONE 3, news NONE 2, strength NONE 7, breakout NONE 9, volume NONE 2
   - momentum: המניה עדיין מתחת לממוצע 200 יום, והעלייה היום בנפח חלש ובלי פריצה של טווח הפתיחה, ולכן אין המשך מגמה מאושר.
@@ -345,26 +357,6 @@ Lessons:
   - volume: LONG: נפח חריג גבוה (3.44x) מלווה בעלייה של 6% מעל טווח הפתיחה וה-VWAP, כלומר הנפח והמחיר מאשרים זה את זה, אך המחיר קרוב לשיא 52 השבועות ולכן הביטחון בינוני.
   judge: שלושת הקולות נשענים על אותן עובדות (מגמה מעל הממוצעים, פריצת טווח הפתיחה וה-VWAP, ונפח חריג), אך אין קטליזטור ייחודי למניה, השוק ניטרלי, והמרחק להתנגדות בשיא 52 השבועות (56.21, כ-1.6) קטן מהסיכון לסטופ (כ-2.2), כך שיחס הסיכוי-סיכון נמוך מ-1 ומדובר ברדיפה אחרי מהלך מתוח.
   gate: U: PASS
-- 2026-12-21 VST BLOCKED · judge BUY 5 · screen 7 · late-morning · price by close -0.56% · shadow (simulated): flat -0.43R
-  agents: momentum LONG 6, levels LONG 6, news NONE 6, strength LONG 6, breakout LONG 6, volume LONG 6
-  - momentum: המניה מעל ממוצעי 50 ו-200, פרצה את טווח הפתיחה עם נפח גבוה וחוזקה יחסית, ולכן יש המשך מגמה, אך הקרבה לממוצע 200 מגבילה את הביטחון.
-  - levels: פריצה מעל טווח הפתיחה עם נפח גבוה ומעל כל הממוצעים, והסטופ צמוד מתחת ל-VWAP וסמוך לרמת ה-sma200 שנפרצה.
-  - news: הידיעה על אמזון וביסטרה חשובה, אבל המחיר כבר זינק 4.7% בפער ועבר את טווח הפתיחה, ולכן הקטליזטור כבר מתומחר ואין כניסה נקייה.
-  - strength: המניה חזקה בבירור מ-SPY (+2.03%), נמצאת מעל SMA200 ושוברת את טווח הפתיחה בנפח גבוה, אך המגמה העולה רק בתחילתה (1% מעל SMA200) ולכן הביטחון בינוני.
-  - breakout: המחיר פרץ מעל הטווח הפתוח עם נפח גבוה, מעל VWAP והממוצעים, ולכן יש כניסה ללונג, אך הפריצה צרה והסטופ צמוד.
-  - volume: יש נפח חריג פי 2.77 עם תנועה באותו כיוון, פריצה מעל טווח הפתיחה ומעל VWAP וחדשות חיוביות, ולכן יש יתרון ללונג, אך הפער כבר גדול והפריצה עדיין צמודה למחיר.
-  judge: יש שלוש ראיות עצמאיות: קטליזטור אמזון עם נפח חריג, פריצת טווח הפתיחה מעל VWAP, ומגמה מעל ממוצעי 50 ו-200. אבל הפריצה צרה מאוד (5 סנט), המחיר צמוד ל-SMA200 אחרי גאפ גדול והשוק נייטרלי, ולכן הביטחון בינוני והסטופ הדוק מתחת ל-VWAP ול-SMA200, ביחס סיכוי-סיכון של כ-2.4.
-  gate: VST: blocked, confidence 5
-- 2026-12-21 U 🔥 PASS · judge PASS 6 · screen 8 · late-morning · price by close -1.13% · shadow (simulated): flat -0.26R
-  agents: momentum LONG 7, levels NONE 3, news NONE 8, strength LONG 7, breakout NONE 7, volume LONG 6
-  - momentum: המניה במגמת עלייה ברורה מעל ממוצעי 50 ו-200, עם פריצה מעל טווח הפתיחה, נפח חריג וקרבה לשיא שנתי, ולכן לונג על המשך מגמה.
-  - levels: המחיר כבר מתוח הרבה מעל הרמות (פריצה התרחשה), אין טווח הדוק או ריטסט, והיחס סיכון-סיכוי מול שיא 52 שבועות גרוע, לכן אין כניסה.
-  - news: אין קטליזטור משמעותי בכותרות, והמחיר כבר זז חזק (6.37%) ולכן אין יתרון לכניסה.
-  - strength: המניה חזקה בהרבה מ-SPY היום, בנפח גבוה, פרצה מעל טווח הפתיחה ונמצאת במגמת עלייה ברורה מעל SMA200, ולכן LONG.
-  - breakout: הפריצה אמיתית, אבל המחיר כבר רחוק מדי מעל ה-orHigh ולכן סטופ סביר יהיה רחב מטווח הפתיחה, ולכן לא נכנסים.
-  - volume: LONG: נפח חריג פי 2.95 עם עלייה של 6.37% מהפתיחה ופריצה מעל טווח הפתיחה תומכים בעסקה, אבל המחיר קרוב לשיא 52 שבועות ולכן הביטחון בינוני.
-  judge: המגמה, הפריצה מעל טווח הפתיחה והנפח החריג אמיתיים, אבל שלושת הקולות נשענים על אותן עובדות; הכניסה מתוחה כ-0.75 ATR מעל VWAP, והתנגדות השיא השנתי ב-56.21 נותנת רק כ-0.6R מול סטופ ב-52.38, בשוק ניטרלי ועם כותרות שעוסקות ב-AppLovin ולא ב-Unity, ולכן אין יתרון מספק.
-  gate: U: PASS
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -372,7 +364,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (5 runs)
+## Today's reports (6 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -513,6 +505,39 @@ BE: PASS
 0 of 6 agents for it
 
 Data: snapshot of 508 stocks OK + 73 market-wide movers · Yahoo requests this scan: 18 · newest price 10:10 NY
+
+ANT: skipped, less than a year of price history
+
+SPCX: skipped, less than a year of price history
+```
+
+### 10:20 NY · scan (scan-10:20)
+```
+🟢 AUTO ON · risk 1.5% · daily limit 5% · trades 0/8
+Scan 10:20 NY 2026-12-23 (simulated, sp500)
+🔥 Hot movers: ANT🌐 (volume x2.33, +6.82% from open, gap 1.93%), COHR (volume x2.06, +3.81% from open, gap -2.19%), SPCX🌐 (volume x2.06, +2.24% from open, gap 2.42%)
+
+Screen: COHR🔥 7, BE 6, MP🌐 6, CSGP 5, BKR 5, NXPI 4, DLTR 4, MRP🌐 4, MRVL 3, ON 3, ALB 3, WH🌐 3, AMGN 2, ALL 2, TDC🌐 2, LTH🌐 2
+
+COHR🔥: above trend (price 252.46, EMA20 250.16, VWAP 248.81)
+
+BE: no clear trend (price 207.64, EMA20 207.12, VWAP 208.02)
+
+MP🌐: no clear trend (price 42.92, EMA20 42.57, VWAP 43.42)
+
+🔻 CSGP: below trend, short candidate (price 31.28, EMA20 31.78, VWAP 31.68)
+
+Market (view from 10 min ago): NEUTRAL. SPY and QQQ are below their 50- and 200-day averages and still inside their opening ranges amid rate-hike worries, but both have bounced from the open and hold above VWAP, while breadth is mildly positive on the day (66% up) yet soft since the open (43% up) on light volume, so neither direction has a clear edge.
+
+🔥 COHR: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+🔻 CSGP: PASS
+שתי ההצבעות נשענות על אותן עובדות (שבירת תחתית טווח הפתיחה וחולשה מול SPY), הנפח הנמוך (0.86) אינו מאשר את השבירה, הסטופ צר ביחס ל-ATR של 1.49 והיעד בתמיכה 30.45 נותן יחס סיכוי-סיכון של כ-1.6 בלבד בשוק ניטרלי, ולכן עדיף לוותר.
+
+🎯 Near misses: BE (below trend by 0.18%)
+
+Data: snapshot of 508 stocks OK + 71 market-wide movers · Yahoo requests this scan: 13 · newest price 10:20 NY
 
 ANT: skipped, less than a year of price history
 

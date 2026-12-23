@@ -5,9 +5,10 @@
     "scan-09:40",
     "scan-09:50",
     "scan-10:00",
-    "scan-10:10"
+    "scan-10:10",
+    "scan-10:20"
   ],
-  "aiCalls": 27,
+  "aiCalls": 35,
   "aiLimitHits": 0,
   "market": {
     "stance": "NEUTRAL",
@@ -271,12 +272,107 @@
           "judge": null
         }
       }
+    },
+    "CSGP": {
+      "ts": 1798039253,
+      "price": 31.28,
+      "decision": {
+        "action": "PASS",
+        "confidence": 4,
+        "entry": 31.28,
+        "stop": 31.8,
+        "target": 30.45,
+        "independent": 2,
+        "reason": "שתי ההצבעות נשענות על אותן עובדות (שבירת תחתית טווח הפתיחה וחולשה מול SPY), הנפח הנמוך (0.86) אינו מאשר את השבירה, הסטופ צר ביחס ל-ATR של 1.49 והיעד בתמיכה 30.45 נותן יחס סיכוי-סיכון של כ-1.6 בלבד בשוק ניטרלי, ולכן עדיף לוותר.",
+        "agents": [
+          "strength",
+          "breakout"
+        ],
+        "side": "short",
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "אין שורט כרגע: החולשה היום נראית כתיקון אחרי זינוק של 8.77% אתמול, בלי נפח חזק ובלי שבירה של השפל של אתמול ב-30.45.",
+              "evidence": [
+                "Price 31.28 is below SMA50 31.61 and SMA200 32.82, but only slightly below SMA50",
+                "Below open 32.41, VWAP 31.68 and opening range low 31.56",
+                "Previous day rose 8.77%, and price still holds above that day's low of 30.45"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 4,
+              "why": "NONE, כי אמנם המחיר שבר את sma50, אבל אין טווח צר או בדיקה חוזרת כושלת שמאשרים כניסה, והנפח היחסי חלש.",
+              "evidence": [
+                "Price 31.28 is below sma50 31.61, open 32.41, VWAP 31.68 and opening range low 31.56",
+                "No tight range or confirmed failed retest in the facts: previous day ran 30.45 to 33.44 with a 8.77%"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "אין בכותרות זרז שלילי משמעותי וספציפי לחברה, ולכן הירידה לבדה לא מצדיקה שורט.",
+              "evidence": [
+                "No company-specific negative headline; the CSGP headline is positive (AI boom boost)",
+                "Homes.com report on weak home sales is general market data, not a clear CSGP catalyst",
+                "movePct -3.49 comes after prevChgPct +8.77"
+              ]
+            },
+            "strength": {
+              "action": "SHORT",
+              "vote": true,
+              "confidence": 6,
+              "why": "שורט כי המניה חלשה בבירור מול SPY ונמצאת מתחת לממוצע 200 יום, אם כי הנפח הנמוך והעלייה החדה אתמול מגבילים את הביטחון.",
+              "evidence": [
+                "vsSpyPct -3.44: clearly lagging SPY today",
+                "4.69% below the 200 day average",
+                "Below the opening range low 31.56 and VWAP 31.68"
+              ]
+            },
+            "breakout": {
+              "action": "SHORT",
+              "vote": true,
+              "confidence": 6,
+              "why": "שורט כי המחיר שבר את תחתית טווח הפתיחה ונסחר מתחת ל-VWAP בחולשה מול השוק, אך הנפח הנמוך מגביל את הביטחון.",
+              "evidence": [
+                "orBreak below: price 31.28 under orLow 31.56, 11 bars since open",
+                "Below VWAP 31.68 and ema20 31.78, vsSpyPct -3.44",
+                "relVol 0.86, so volume does not strongly confirm the break"
+              ]
+            },
+            "volume": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "NONE: המחיר יורד, אבל נפח המסחר היחסי (0.86) אינו חריג ולכן אין אישור לשורט.",
+              "evidence": [
+                "relVol 0.86, no unusual volume",
+                "movePct -3.49 and price 31.28 below vwap 31.68",
+                "opening range broken below, after prevChgPct 8.77"
+              ]
+            }
+          },
+          "support": 2,
+          "needed": 2,
+          "bear": "**Case against shorting:**\n\n- This looks like digestion after yesterday's +8.77% surge. Relative volume of 0.86 shows no heavy selling.\n- Support at 30.45 (yesterday's low) is only 0.83 below entry, about 0.56 ATR.\n- Price sits just under SMA50 (31.61), VWAP (31.68) and EMA20 (31.78). Reclaiming that cluster could force shorts to cover.\n- A 1.49 ATR makes tight stops vulnerable.\n- AI-boost and multifamily-recovery headlines may attract dip buyers.\n- Holiday-week liquidity could exaggerate reversals. Short interest isn't provided, so squeeze risk is unquantified.\n\n**Counterpoint:** the opening-",
+          "judge": {
+            "action": "PASS",
+            "confidence": 4,
+            "reason": "שתי ההצבעות נשענות על אותן עובדות (שבירת תחתית טווח הפתיחה וחולשה מול SPY), הנפח הנמוך (0.86) אינו מאשר את השבירה, הסטופ צר ביחס ל-ATR של 1.49 והיעד בתמיכה 30.45 נותן יחס סיכוי-סיכון של כ-1.6 בלבד בשוק ניטרלי, ולכן עדיף לוותר."
+          }
+        }
+      }
     }
   },
   "dayStartEquity": 10002.85,
   "halted": false,
   "mark": {
-    "ts": 1798038655,
+    "ts": 1798039253,
     "equity": 10002.85,
     "dayPct": 0
   }
