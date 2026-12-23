@@ -333,22 +333,6 @@
     "items": [
       {
         "date": "2026-12-08",
-        "ts": 1796756441,
-        "symbol": "MOD",
-        "src": "hot",
-        "stage": "agents",
-        "check": "agents for it 1 (needs 2)",
-        "entry": 206.28,
-        "stop": 198.86,
-        "target": 220.45,
-        "plan": "agent",
-        "status": "done",
-        "result": "flat",
-        "r": -0.08,
-        "at": 1796763040
-      },
-      {
-        "date": "2026-12-08",
         "ts": 1796760056,
         "symbol": "GDDY",
         "src": "hot",
@@ -2732,6 +2716,20 @@
         "entry": 75.26,
         "stop": 73.61,
         "target": 78.56,
+        "plan": "standard",
+        "status": "open",
+        "side": "long"
+      },
+      {
+        "date": "2026-12-23",
+        "ts": 1798050627,
+        "symbol": "SGRY",
+        "src": "hot",
+        "stage": "trend",
+        "check": "below trend by 0.07%",
+        "entry": 27.7,
+        "stop": 27.41,
+        "target": 28.29,
         "plan": "standard",
         "status": "open",
         "side": "long"

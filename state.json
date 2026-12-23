@@ -15,21 +15,22 @@
     "scan-11:40",
     "scan-12:00",
     "scan-12:30",
-    "scan-13:00"
+    "scan-13:00",
+    "scan-13:30"
   ],
-  "aiCalls": 101,
+  "aiCalls": 108,
   "aiLimitHits": 0,
   "market": {
     "stance": "NEUTRAL",
-    "reason": "Breadth is solid (73% of S&P 500 stocks up, median +0.35%) and QQQ has broken above its opening range and VWAP on heavy volume, but SPY and QQQ remain below their 50- and 200-day averages, SPY's volume is light and it is still inside its opening range, and only 50% of stocks are up since the open amid rate-hike worries.",
-    "ts": 1798048863,
+    "reason": "Intraday action is constructive (78% of S&P 500 stocks up, SPY and QQQ above VWAP and their opening ranges), but both indexes remain below their 50- and 200-day averages, SPY's volume is light and rate-hike fears persist, so the market neither clearly supports new longs nor argues strongly against them.",
+    "ts": 1798050674,
     "breadth": {
       "stocks": 501,
-      "upTodayPct": 73,
-      "upSinceOpenPct": 50,
-      "medianChangePct": 0.35,
+      "upTodayPct": 78,
+      "upSinceOpenPct": 60,
+      "medianChangePct": 0.5,
       "downMoreThan2Pct": 1,
-      "upMoreThan2Pct": 3
+      "upMoreThan2Pct": 4
     }
   },
   "memory": {
@@ -463,98 +464,87 @@
       }
     },
     "MP": {
-      "ts": 1798048863,
-      "price": 44.98,
+      "ts": 1798050674,
+      "price": 44.9,
       "decision": {
         "action": "PASS",
-        "confidence": 6,
-        "entry": 44.98,
-        "stop": 43.6,
-        "target": 47.8,
-        "independent": 2,
-        "reason": "שתי ההצבעות נשענות כמעט על אותן עובדות (גאפ חדשותי בנפח חריג ופריצת טווח הפתיחה), והמחיר כבר מתוח כ-3.5 ATR מעל הסגירה הקודמת, עם פריצה שולית של 0.42 בלבד, מתחת לממוצע 200 ובשוק ניטרלי, ולכן יחס הסיכוי לסיכון אינו משכנע מספיק לכניסה.",
+        "reason": "1 of 6 agents for it",
+        "side": "long",
         "agents": [
-          "breakout",
           "volume"
         ],
-        "side": "long",
         "votes": {
           "agents": {
             "momentum": {
               "action": "NONE",
               "vote": false,
-              "confidence": 8,
-              "why": "NONE כי למרות המומנטום התוך-יומי החזק, המחיר עדיין מתחת לממוצע 200 הימים ולכן אין מגמת עלייה ברורה.",
+              "confidence": 7,
+              "why": "NONE: למרות המומנטום החזק היום, המחיר עדיין מתחת לממוצע 200 הימים, ולכן אין מגמת עלייה ברורה להמשך.",
               "evidence": [
-                "Price 44.98 is below the 200-day average of 50.82 (-11.49%), though above the 50-day average of 37.5",
-                "Intraday strength: +4.58% since the 43.01 open, above VWAP 43.78 and the opening range high of 44.56",
-                "Gap of 20.04% from the 35.83 previous close leaves the move extended"
+                "Price 44.9 is below the 200-day average of 50.82 (-11.65%), though above the 50-day average of 37.55",
+                "Strong day: 20.04% gap, 4.39% up since the open, relative volume 4.76, above VWAP 43.83 and opening "
               ]
             },
             "levels": {
               "action": "NONE",
               "vote": false,
               "confidence": 2,
-              "why": "NONE: אחרי גאפ של 20% המחיר רחוק מרמות התמיכה, ואין פריצה מטווח צר או בדיקה חוזרת של רמה שהחזיקה.",
+              "why": "אין כניסה: המחיר כבר רחוק מאוד מעל הרמות 37.37 ו-37.55, ולא היה טווח צר או ריטסט שמאפשרים סטופ הגיוני.",
               "evidence": [
-                "Price 44.98 is far above prevHigh 37.37 and sma50 37.55, so there is no nearby retest of either",
-                "Gap of 20.04% with no tight range shown before the breakout",
-                "Price is 1.97 above the open of 43.01, so it is not retesting the open"
+                "Price 44.9 is far above prevHigh 37.37 and sma50 37.55, with ATR 2.58",
+                "Gap of 20.04% and no retest of those levels",
+                "Opening range low 42.29 broke below the open 43.01, and the range 42.29-44.56 is not especially tigh"
               ]
             },
             "news": {
               "action": "NONE",
               "vote": false,
-              "confidence": 8,
-              "why": "NONE, כי הזרז של איומי הייצוא מסין כבר מגולם ברובו במחיר אחרי פער של 20.04% ועלייה נוספת, ולכן הכניסה כעת היא מרדף.",
+              "confidence": 7,
+              "why": "הזרז של איום הייצוא מסין כבר מגולם ברובו במחיר אחרי זינוק חד, ולכן לא רודפים אחריו.",
               "evidence": [
-                "Gap of 20.04% and a further 4.58% move, price 44.98 vs previous close 35.83",
-                "Headlines on possible China export controls are significant, but the price has already reacted sharp",
-                "Price is still below the 200-day average of 50.82"
+                "Gap of 20.04% plus a further 4.39% move, from prevClose 35.83 to 44.9",
+                "The move is about 3.5 times the ATR of 2.58",
+                "Headlines tie the rally to China's threatened rare earth export controls, and one reports a 33% week"
               ]
             },
             "strength": {
               "action": "NONE",
               "vote": false,
               "confidence": 7,
-              "why": "המניה חזקה בבירור מ-SPY היום, אבל היא עדיין מתחת לממוצע 200 ולכן אינה במגמת עלייה.",
+              "why": "המניה חזקה בבירור מול SPY היום, אבל היא עדיין נסחרת מתחת לממוצע 200 ולכן אינה במגמת עלייה.",
               "evidence": [
-                "vsSpyPct is 4.19 and movePct is 4.58, clearly stronger than SPY",
-                "aboveSma200Pct is -11.49: price 44.98 is below sma200 50.82, so no confirmed long-term uptrend",
-                "gapPct is 20.04, so the stock is already extended from prevClose 35.83"
+                "vsSpyPct is 3.85 and movePct is 4.39, so MP clearly beats SPY today",
+                "aboveSma200Pct is -11.65: price 44.9 is below sma200 50.82, so the long-term uptrend condition fails",
+                "gapPct is 20.04 and relVol is 4.76, a large news-driven gap"
               ]
             },
             "breakout": {
               "action": "LONG",
-              "vote": true,
-              "confidence": 6,
-              "why": "לונג כי המחיר פרץ מעל טווח הפתיחה עם נפח יחסי גבוה וחוזקה מול SPY, אך הסטופ צמוד.",
+              "vote": false,
+              "confidence": 5,
+              "why": "לונג כי המחיר פרץ מעל טווח הפתיחה עם נפח יחסי גבוה ומעל ה-VWAP, אך הביטחון בינוני כי הסטופ צמוד מאוד ביחס לתנודתיות והפער בפתיחה כבר גדול.",
               "evidence": [
-                "orBreak above: price 44.98 is over orHigh 44.56, 44 bars since open",
-                "relVol 4.88, gapPct 20.04, price above vwap 43.78, vsSpyPct 4.19",
-                "Risk: price is below sma200 50.82 and the stop is tight against atr 2.58"
+                "orBreak is above: price 44.9 vs orHigh 44.56",
+                "barsSinceOpen is 50, above the minimum of 8",
+                "price is above vwap 43.83 and slightly above ema20 44.84"
               ]
             },
             "volume": {
               "action": "LONG",
               "vote": true,
               "confidence": 6,
-              "why": "לונג כי נפח חריג מלווה בעליית מחיר ובפריצת טווח הפתיחה, אבל הביטחון מתון בגלל הגאפ הגדול והמחיר שמתחת לממוצע 200.",
+              "why": "נפח חריג יחד עם עלייה מאז הפתיחה ופריצה מעל טווח הפתיחה תומכים בלונג, אבל הגאפ הגדול מעלה את הסיכון להיפוך.",
               "evidence": [
-                "relVol 4.88 with price up 4.58% since the open",
-                "Gap of 20.04% held, with price above VWAP 43.78",
-                "Opening range broken upward: price 44.98 above orHigh 44.56"
+                "relVol 4.76 with price up 4.39% since the open",
+                "Price 44.9 is above the opening range high 44.56 and VWAP 43.83",
+                "Gap of 20.04% with China rare earth export headlines"
               ]
             }
           },
-          "support": 2,
+          "support": 1,
           "needed": 2,
-          "bear": "**Bear case:** this is a headline-driven gap (+20%) on a threat China is only \"weighing,\" and much of the move may already be spent. Price sits about 7 ATRs above the previous close minus one day's normal range, and remains 11% under its falling-trend proxy, the 200-day SMA (50.82), with that average below which trapped holders can sell. The opening-range break is marginal: 44.98 versus a 44.56 high, just 0.28 above EMA20. A slip back under 44.56 turns it into a failed breakout, with VWAP 43.78 and the 42.29 range low next. Holiday-week liquidity can exaggerate reversals.",
-          "judge": {
-            "action": "PASS",
-            "confidence": 6,
-            "reason": "שתי ההצבעות נשענות כמעט על אותן עובדות (גאפ חדשותי בנפח חריג ופריצת טווח הפתיחה), והמחיר כבר מתוח כ-3.5 ATR מעל הסגירה הקודמת, עם פריצה שולית של 0.42 בלבד, מתחת לממוצע 200 ובשוק ניטרלי, ולכן יחס הסיכוי לסיכון אינו משכנע מספיק לכניסה."
-          }
+          "bear": null,
+          "judge": null
         }
       }
     },
@@ -643,7 +633,7 @@
   "dayStartEquity": 10002.85,
   "halted": false,
   "mark": {
-    "ts": 1798048864,
+    "ts": 1798050672,
     "equity": 10002.85,
     "dayPct": 0
   }
