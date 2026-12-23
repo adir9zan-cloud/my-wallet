@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-23 10:50 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-23 11:01 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 1.5% · daily loss limit 5% · max 8 trades a day · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position cap 30%
@@ -62,6 +62,7 @@ Lessons:
 - ON · screen score 4 (needs 5) · plan 68.25/65.57/73.61 (standard) · open
 - BE · below trend by 0.18% · plan 207.64/196.95/229.02 (standard) · open
 - MP 🌐 · below trend by 0.09% · plan 43.31/41.38/47.18 (standard) · open
+- WH 🌐 · screen score 4 (needs 5) · plan 75.26/73.61/78.56 (standard) · open
 - all time, screen: 120 graded, 57 would have won, 58 lost, average -0.03R
 - all time, trend: 31 graded, 9 would have won, 22 lost, average -0.18R
 - all time, agents: 21 graded, 7 would have won, 14 lost, average -0.22R
@@ -362,7 +363,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (9 runs)
+## Today's reports (10 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -626,4 +627,31 @@ Data: snapshot of 508 stocks OK + 70 market-wide movers · Yahoo requests this s
 ANT: skipped, less than a year of price history
 
 SPCX: skipped, less than a year of price history
+```
+
+### 11:01 NY · scan (scan-11:00)
+```
+🟢 AUTO ON · risk 1.5% · daily limit 5% · trades 0/8
+Scan 11:01 NY 2026-12-23 (simulated, sp500)
+🔥 Hot movers: SGRY🌐 (volume x3.72, +1.2% from open, gap 1.52%), ANT🌐 (volume x1.75, +6.53% from open, gap 1.93%), COHR (volume x1.54, +3.67% from open, gap -2.19%)
+
+Screen: MP🌐 7, SGRY🔥🌐 7, COHR🔥 6, CSGP 5, BKR 5, NXPI 4, DLTR 4, BE 4, ALB 4, WH🌐 4, MRVL 3, ON 3, MRP🌐 3, AMGN 2, ALL 2, TDC🌐 2, LTH🌐 2
+
+MP🌐: above trend (price 44.01, EMA20 43.2, VWAP 43.4)
+
+SGRY🔥🌐: above trend (price 27.75, EMA20 27.57, VWAP 27.55)
+
+Market (view from 20 min ago): NEUTRAL. SPY and QQQ are below their 50- and 200-day averages and still inside their opening ranges near VWAP, which argues against supporting longs, but breadth is mildly positive (61% up on the day, median +0.17%, though only 44% up since the open), so the market is mixed rather than clearly against them.
+
+🌐 MP: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+🔥🌐 SGRY: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+🎯 Near misses: WH🌐 (screen score 4 (needs 5))
+
+Data: snapshot of 508 stocks OK + 68 market-wide movers · Yahoo requests this scan: 9 · newest price 11:01 NY
+
+ANT: skipped, less than a year of price history
 ```

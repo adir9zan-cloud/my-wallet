@@ -333,22 +333,6 @@
     "items": [
       {
         "date": "2026-12-08",
-        "ts": 1796751053,
-        "symbol": "ATEN",
-        "src": "hot",
-        "stage": "screen",
-        "check": "screen score 6 (needs 7)",
-        "entry": 40.82,
-        "stop": 39.3,
-        "target": 43.87,
-        "plan": "standard",
-        "status": "done",
-        "result": "stop",
-        "r": -1,
-        "at": 1796755500
-      },
-      {
-        "date": "2026-12-08",
         "ts": 1796756441,
         "symbol": "MOD",
         "src": "hot",
@@ -2734,6 +2718,20 @@
         "entry": 43.31,
         "stop": 41.38,
         "target": 47.18,
+        "plan": "standard",
+        "status": "open",
+        "side": "long"
+      },
+      {
+        "date": "2026-12-23",
+        "ts": 1798041510,
+        "symbol": "WH",
+        "src": "global",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 75.26,
+        "stop": 73.61,
+        "target": 78.56,
         "plan": "standard",
         "status": "open",
         "side": "long"
