@@ -8,9 +8,10 @@
     "scan-10:10",
     "scan-10:20",
     "scan-10:30",
-    "scan-10:40"
+    "scan-10:40",
+    "scan-10:50"
   ],
-  "aiCalls": 80,
+  "aiCalls": 86,
   "aiLimitHits": 0,
   "market": {
     "stance": "SUPPORTS_LONG",
@@ -769,12 +770,94 @@
           "judge": null
         }
       }
+    },
+    "ALB": {
+      "ts": 1798127454,
+      "price": 83.1,
+      "decision": {
+        "action": "PASS",
+        "reason": "0 of 6 agents for it",
+        "side": "long",
+        "agents": [],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 9,
+              "why": "אין כניסה ללונג כי המחיר מתחת לממוצעי 50 ו-200 יום, והעלייה היום בנפח חלש אינה המשך מגמה.",
+              "evidence": [
+                "Price 83.1 is below the 50-day average (88.18) and the 200-day average (133.74)",
+                "Relative volume is only 0.56, despite a 2.12% move and a break above the opening range high of 83.03"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 7,
+              "why": "אין כניסה כרגע כי המחיר עדיין מתחת לשיא של אתמול (84.53), לא נראה ריטסט לרמה שהוחזקה והמחזור חלש.",
+              "evidence": [
+                "price 83.1 is still below prevHigh 84.53, so there is no breakout",
+                "open 81.38 was below prevLow 82.39 and price has since reclaimed it, but no retest is shown",
+                "relVol 0.56 is weak"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "אין בכותרות זרז חיובי ברור וחדש, ולכן התנועה מעל טווח הפתיחה בנפח חלש לא מספיקה לכניסה.",
+              "evidence": [
+                "JPMorgan cut its price target to $83 from $140, and the price is 83.1",
+                "The other headlines are commentary or questions, and the battery export curbs headline does not stat",
+                "relVol is 0.56 and the price is below sma50 (88.18) and sma200 (133.74)"
+              ]
+            },
+            "strength": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 8,
+              "why": "המניה חזקה היום מ-SPY, אבל היא לא במגמת עלייה (מתחת לממוצעים 50 ו-200) ומחזור המסחר חלש.",
+              "evidence": [
+                "vsSpyPct 1.67 and movePct 2.12: stronger than SPY today",
+                "aboveSma200Pct -37.86, and price 83.1 is below sma50 88.18: no uptrend",
+                "relVol 0.56: weak volume"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 4,
+              "why": "אין כניסה, כי הפריצה מעל 83.03 זעירה והמחזור היחסי של 0.56 חלש מדי כדי לאשר אותה.",
+              "evidence": [
+                "Price 83.1 is only marginally above orHigh 83.03",
+                "relVol 0.56 shows weak participation in the breakout",
+                "Price is below sma50 88.18 and sma200 133.74"
+              ]
+            },
+            "volume": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 8,
+              "why": "NONE, כי המחיר עולה אבל הנפח היחסי נמוך (0.56) ולכן אין אישור של נפח חריג לפריצה.",
+              "evidence": [
+                "relVol 0.56 is below normal, so there is no unusual volume behind the 2.12% move from the open",
+                "Price 83.1 is just above the opening range high of 83.03 but still below sma50 88.18 and sma200 133."
+              ]
+            }
+          },
+          "support": 0,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
     }
   },
   "dayStartEquity": 100002.85,
   "halted": false,
   "mark": {
-    "ts": 1798126859,
+    "ts": 1798127453,
     "equity": 100002.85,
     "dayPct": 0
   }

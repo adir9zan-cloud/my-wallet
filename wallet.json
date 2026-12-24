@@ -353,22 +353,6 @@
     "items": [
       {
         "date": "2026-12-11",
-        "ts": 1797003055,
-        "symbol": "AAL",
-        "src": "global",
-        "stage": "agents",
-        "check": "agents for it 1 (needs 2)",
-        "entry": 12.97,
-        "stop": 12.7,
-        "target": 13.33,
-        "plan": "agent",
-        "status": "done",
-        "result": "flat",
-        "r": -0.17,
-        "at": 1797022237
-      },
-      {
-        "date": "2026-12-11",
         "ts": 1797003643,
         "symbol": "LI",
         "src": "global",
@@ -2732,6 +2716,20 @@
         "entry": 24.44,
         "stop": 23.91,
         "target": 25.51,
+        "plan": "standard",
+        "status": "open",
+        "side": "long"
+      },
+      {
+        "date": "2026-12-24",
+        "ts": 1798127451,
+        "symbol": "HOOD",
+        "src": "morning",
+        "stage": "trend",
+        "check": "below trend by 0.25%",
+        "entry": 76.43,
+        "stop": 73.72,
+        "target": 81.86,
         "plan": "standard",
         "status": "open",
         "side": "long"
