@@ -64,7 +64,7 @@ function resultOf(e, o, w, bars) {
 
 // opts: { minConfidence, be1R, targetR, veto (false = no against-the-market trades), side ("long" / "short" = that side only), riskPct, days, startCash }
 export function replay(j, opts, { w = null, bars = () => null, today = new Date().toISOString().slice(0, 10) } = {}) {
-  const o = { days: REPLAY.days, startCash: 10000, ...opts };
+  const o = { days: REPLAY.days, startCash: RULES.startingCash, ...opts };
   const since = new Date(Date.parse(today) - o.days * dayMs).toISOString().slice(0, 10);
   const taken = onePerDay(judgedIdeas(j, since).filter((e) => e.judgeConf >= o.minConfidence && (e.traded || e.action === "PROPOSED" || e.action === "TRADE" || onlyConfidence(e)) && !(o.veto === false && e.against) && (!o.side || (shortE(e) ? "short" : "long") === o.side)));
   const rs = [], skipped = { n: 0 };

@@ -16,6 +16,7 @@ import { fetchQuotes, fetchHeadlines } from "./data.mjs";
 import { sendPush } from "./push.mjs";
 import { checkAppChange, bumpCache } from "./appcheck.mjs";
 import { replay, barsReader } from "./replay.mjs";
+import { RULES } from "./rules.mjs";
 
 export const CHAT = { file: "chat.json", keep: 200, history: 16, maxText: 1500, dataChars: 90000 };
 // DATA.md is cut only if it is very long, and then in the middle: the summary is at the top, the newest reports at the bottom.
@@ -317,7 +318,8 @@ export const realIO = {
   replay: (o) => { // the saved history: journal, trades, prices
     const rd = (f, d) => { try { return JSON.parse(fs.readFileSync(f, "utf8")); } catch { return d; } };
     const j = rd("journal.json", { entries: [] }), w = rd("wallet.json", { log: [] }), L = rd("learning.json", {}), s = loadSettings();
-    const now = { minConfidence: L.params?.minConfidence ?? 7, be1R: !!L.params?.be1R, veto: s.vetoException !== false, riskPct: s.risk, days: o.days ?? 30 };
+    // the bar the judge really needs (one less with the lowered bar); dollars only for a small fixed risk (see whatIfTable)
+    const now = { minConfidence: (L.params?.minConfidence ?? 7) - (RULES.confidenceRelief === true ? 1 : 0), be1R: !!L.params?.be1R, veto: s.vetoException !== false, riskPct: s.risk <= 2 ? s.risk : null, days: o.days ?? 30 };
     const opts = { ...now, ...o }, ctx = { w, bars: barsReader(), today: nyDate() };
     return { opts, result: replay(j, opts, ctx), now: replay(j, now, ctx) };
   },

@@ -10,6 +10,15 @@ Written for a reader who has never seen the code. Every number comes from the co
 - **Learning:** default settings, no change made yet.
 - **Settings:** Auto-trade ON, risk **1.5%**, daily loss limit **5%**, position cap **30%**, up to 8 trades a day, short trades **on** (changed 18 Dec; before: 0.75% / 3% / 20% from 7 Dec, 0.5% / 2% before that).
 
+**Review 6 (24 December 2026), bugs found and fixed:**
+- Learning looked at "trades at the bar" with confidence 7 although the lowered bar makes it 6 (and "blocked one below" at 6 instead of 5); its suggestions, the weekly "Now:" line, DATA.md and the app now show and use the bar really in force.
+- The chat's replay "now" used bar 7 and dollars at 10% risk, and the replay's default starting cash was $10,000; fixed (dollars only for a fixed risk of 2% or less).
+- A stock without a quote made 3 extra Yahoo requests each (with 100 stocks a failed snapshot meant ~300 requests and minutes of waiting), though it could not be bought anyway; now skipped at once (held positions, SPY and QQQ still fetched).
+- The base rates for the sizing agent counted a stock twice when it had both a judged and an unjudged setup that day, or a shadow and a real trade; now one per stock, day and side.
+- The weekly "blocked by" count put "AI limit reached before sizing" under "sizing: no edge"; fixed, and stop distance / too few agents / bad levels have their own names. The 90-minute "since the start" line no longer repeats the week's line.
+- App: "Max open positions" showed 3 (it read the shorts limit inside `shorts: {...}`); the rules card said "morning pick of 10", the judge needed 7 and "risk per trade" as if it set the size; all fixed (cache `wallet-v32`).
+- Tests: 273 + app tests 11-22. Simulator seeds 207-210: 0 problems.
+
 **Changed later on 24 December 2026 (owner's answers):**
 - **Lowered judge bar ON** (paper only): 6 normally, 7 at midday or against the market. A trade that passes only because of it (`lowBar`) is sized at most **10%** until 20 of them have closed; then the weekly report asks for the owner's review, and the 10% stays until he decides.
 - **Edge with three outcomes:** the sizing agent now answers P(target first) and P(stop first); the rest is "neither by the close". Edge per $1 risked = P(target) × (reward − costs)/risk + P(neither) × (average raw R of past setups that ended with neither − costs/risk) − P(stop) × (risk + costs)/risk. Costs = fee on both sides + slippage on both sides. The "neither" average and the base rates (shown to the agent) come from the journal's shadow trades and real trades, one per stock, day and side: the judge's ideas once there are 20, else every setup; under 20 "neither" results the average is 0. From 20 closed trades the agent's chances are blended with the real target / stop rates (real weight n ÷ (n + 20)). The calibration table compares the estimated target and stop chances with what happened.

@@ -9,6 +9,8 @@ import { addEntry } from "./journal.mjs";
 import { LEARN, defaultLearning, runLearning, weightFor, lessonsForJudge, recordsForAgents, learningOn, notAppliedNote, loadLearning, saveLearning, undoLast } from "./learn.mjs";
 import { reviewTuning, defaultTuning } from "./tuning.mjs";
 import { stats } from "./wallet.mjs";
+import { RULES } from "./rules.mjs";
+RULES.confidenceRelief = false; // these tests use the 7 bar (the lowered bar is tested in plan24.test.mjs)
 
 let seq = 0;
 function trade(j, { r, conf = 8, band = "open", date = "2026-12-01", votes = ["momentum", "volume"] }) {

@@ -57,7 +57,7 @@ export const saveCache = (c, file = CACHE) => fs.writeFileSync(file, JSON.string
 
 // Stocks for this run: snapshot + cached daily stats. A full per-stock fetch only when the snapshot has no price.
 async function loadStocks(symbols, ctx, quotes) {
-  const stocks = {}, failed = [];
+  const stocks = {}, failed = [], noQuote = [];
   for (const sym of symbols) {
     try {
       const q = quotes?.[sym];
@@ -65,9 +65,11 @@ async function loadStocks(symbols, ctx, quotes) {
         let ds = ctx.cache.stats[sym];
         if (!ds) { ds = await ctx.data.daily(sym, ctx.date); ctx.cache.stats[sym] = ds; ctx.yahoo += 1; }
         stocks[sym] = lightStock(sym, q, ds, ctx.minutesSinceOpen);
-      } else {
+      } else if (ctx.w.positions[sym] || sym === "SPY" || sym === "QQQ") {
         stocks[sym] = await ctx.data.facts(sym, { spyCloses: ctx.cache.stats.SPY?.closes31 });
         ctx.yahoo += 3;
+      } else { // no quote: it could not be bought anyway (report date unknown), so no 3 extra requests for each of 100 stocks
+        noQuote.push(sym); continue;
       }
       stocks[sym].sector = ctx.sectors[sym] ?? ctx.w.positions[sym]?.sector ?? "unknown";
       // report dates from Yahoo's quote; earnings.json is the backup when Yahoo has none
@@ -83,6 +85,7 @@ async function loadStocks(symbols, ctx, quotes) {
       else failed.push(`${sym}: FAILED, ${e.message}`);
     }
   }
+  if (noQuote.length) failed.push(`no quote for ${noQuote.length} stock${noQuote.length > 1 ? "s" : ""} (${noQuote.slice(0, 8).join(", ")}${noQuote.length > 8 ? ", ..." : ""}): skipped this scan`);
   return { stocks, failed };
 }
 

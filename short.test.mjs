@@ -412,7 +412,8 @@ test("scan: when the snapshot fails, no new position is opened (report dates unk
   const ctx = ctxFor(wd);
   const r = await runScan(ctx);
   assert.deepEqual(ctx.w.positions, {}, r.lines.join("\n"));
-  assert.ok(r.lines.some((l) => /📅 Earnings soon, skipped: AAA \(report date unknown \(no quote this scan\)\)/.test(l)), r.lines.join("\n"));
+  // since 24 Dec (100 stocks): a stock without a quote is skipped at once, without 3 extra requests each
+  assert.ok(r.lines.some((l) => /no quote for \d+ stocks? \([^)]*AAA/.test(l)), r.lines.join("\n"));
   assert.ok(!wd.prompts.some((x) => x.includes('"symbol":"AAA"')), "no AI call for it either");
 });
 

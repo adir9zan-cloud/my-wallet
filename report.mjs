@@ -1,7 +1,7 @@
 // Extra lines for the weekly report (owner, 24 Dec 2026): lowered-bar trades, R after fees, win-chance estimates,
 // the 90-minute rule (logged only) and which rules blocked trades.
 import { calibrationLines } from "./sizing.mjs";
-import { timeRuleLines } from "./timerule.mjs";
+import { timeRuleLines, timeRuleSummary } from "./timerule.mjs";
 
 const r2 = (x) => Math.round(x * 100) / 100;
 const sg = (x) => `${x >= 0 ? "+" : ""}${x}R`;
@@ -24,8 +24,8 @@ const gText = (g) => (g.n ? `${g.n} trades, ${g.winRate}% won, ${sg(g.rNet)} aft
 export function blockReason(gate = "") {
   const g = String(gate);
   if (/confidence/.test(g)) return "judge confidence";
+  if (/AI limit/.test(g)) return "AI limit"; // before "sizing": "AI limit reached before sizing"
   if (/sizing/.test(g)) return "sizing: no edge";
-  if (/AI limit/.test(g)) return "AI limit";
   if (/sector/.test(g)) return "1 per sector";
   if (/not enough cash/.test(g)) return "cash";
   if (/too many open/.test(g)) return "max open positions";
@@ -36,7 +36,10 @@ export function blockReason(gate = "") {
   if (/shorts|short-sale|shortable/.test(g)) return "short rules";
   if (/same group/.test(g)) return "same group";
   if (/already held/.test(g)) return "already held";
-  if (/entry far|left the plan|price .* moved/.test(g)) return "price ran away";
+  if (/entry far|left the plan|price .* moved|ran away/.test(g)) return "price ran away";
+  if (/stop distance/.test(g)) return "stop distance";
+  if (/evidence/.test(g)) return "too few agents";
+  if (/bad entry/.test(g)) return "bad levels";
   return "other";
 }
 export function blockLines(journal, since) {
@@ -55,7 +58,8 @@ export function weeklyExtras(w, journal, since) {
     ...(all.filter((x) => x.lowBar).length >= 20 ? ["⬇️ 20 lowered-bar trades have closed: time for your review (keep the 6/7 bar, size them normally, or go back to 7/8). Until you decide they stay at 10%."] : []),
     ...(sized.length ? [`📐 Position sizes so far: ${sized.length} trades, average ${r2(sized.reduce((s, x) => s + x.sizePct, 0) / sized.length)}% of the account (smallest ${Math.min(...sized.map((x) => x.sizePct))}%, largest ${Math.max(...sized.map((x) => x.sizePct))}%)`] : []),
     ...calibrationLines(w),
-    ...timeRuleLines(week, " this week"), ...(week.length !== all.length ? timeRuleLines(all, " since the start") : []),
+    // "since the start" only when it holds more 90-minute records than this week
+    ...timeRuleLines(week, " this week"), ...(timeRuleSummary(all).n > timeRuleSummary(week).n ? timeRuleLines(all, " since the start") : []),
     ...blockLines(journal, since),
   ];
 }

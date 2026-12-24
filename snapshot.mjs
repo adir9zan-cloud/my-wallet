@@ -5,7 +5,7 @@ import { performance, perfLines } from "./perf.mjs";
 import { whatIfLines } from "./replay.mjs";
 import fs from "node:fs";
 import { HISTORY } from "./journal.mjs";
-import { equity, openPnl, needConf } from "./wallet.mjs";
+import { equity, openPnl, needConf, relief } from "./wallet.mjs";
 import { capPct } from "./sizing.mjs";
 import { tradesText } from "./settings.mjs";
 
@@ -31,7 +31,7 @@ export function buildSnapshot({ w, settings, state, journal, learning, date, now
   out.push("", `## Learning`, `${L.trades ?? 0} real closed trades · ${L.graded ?? 0} agent calls graded · updated ${L.updated ?? "-"}`);
   out.push(off ? `NOT STARTED: starts at 30 real closed trades. Everything below is suggested, not applied (${Math.min(L.trades ?? 0, 30)} of 30 trades): every vote weight is 1, no lessons or track records reach the prompts, no setting changes.${L.suggested ? ` Would change: ${L.suggested.param} ${JSON.stringify(L.suggested.from)} → ${JSON.stringify(L.suggested.to)} (${L.suggested.why})` : ""}` : `Started ${L.startedAt}.`);
   const p = L.params || {};
-  out.push(`Now: judge confidence ${p.minConfidence} · screen score ${p.screenMin} · trend margin ${p.trendMarginPct}% · skipping ${p.avoidBands?.length ? p.avoidBands.join(", ") : "nothing"}${L.trial ? ` · on trial since ${L.trial.date}: ${L.trial.param}` : ""}`);
+  out.push(`Now: judge confidence ${p.minConfidence - relief()} · screen score ${p.screenMin} · trend margin ${p.trendMarginPct}% · skipping ${p.avoidBands?.length ? p.avoidBands.join(", ") : "nothing"}${L.trial ? ` · on trial since ${L.trial.date}: ${L.trial.param}` : ""}`);
   out.push(...whatIfLines(L.whatIf));
   if (Object.keys(L.weights || {}).length) out.push(`Vote weights: ${Object.entries(L.weights).map(([a, v]) => Number.isFinite(v) ? `${a} ${v}` : `${a} ${[v?.long != null ? v.long : null, v?.short != null ? `short ${v.short}` : null].filter((x) => x != null).join(" / ")}`).join(", ")}`);
   for (const [a, m] of Object.entries(L.ctxWeights || {})) out.push(`- ${a} by condition: ${Object.entries(m).map(([k, v]) => `${k} ${v}`).join(", ")}`);

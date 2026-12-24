@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import { pathToFileURL } from "node:url";
 import { RULES } from "./rules.mjs";
-import { load, save, tryOrder, fillPending, checkExit, stats, buysToday, applyDeposits, startCashOf } from "./wallet.mjs";
+import { load, save, tryOrder, fillPending, checkExit, stats, buysToday, applyDeposits, startCashOf, relief } from "./wallet.mjs";
 import { weeklyExtras } from "./report.mjs";
 import { fetchBars, fetchHeadlines, fetchPremarket, analyze, addRelative, screen, pool, fetchQuotes, fetchDailyStats, fetchLastPrice, trendFrom } from "./data.mjs";
 import { runMarket, runPipeline, runSelector } from "./agents.mjs";
@@ -119,7 +119,7 @@ export async function morningPick(date, ask, deps = {}) {
   const v = validatePicks([], shortlist);
   const why = Object.fromEntries(shortlist.map((s) => [s.symbol, `pre-market score ${s.score} (gap ${s.gapPct >= 0 ? "+" : ""}${Math.round(s.gapPct * 100) / 100}%, pre-market volume ${s.avgVolume20 ? Math.round((s.pmVolume / s.avgVolume20) * 1000) / 10 : 0}% of a day)`]));
   const top = shortlist.slice(0, 10).map((s) => `${s.symbol} ${s.gapPct >= 0 ? "+" : ""}${Math.round(s.gapPct * 10) / 10}%`).join(", ");
-  return { symbols: v.symbols, reasons: Object.fromEntries(v.symbols.map((s) => [s, why[s]])), brief: `${v.symbols.length} stocks today, picked by code from ${loaded.length} (best pre-market score). Strongest gaps: ${top}.`, source: `sp500 (${loaded.length} loaded, ${v.symbols.length} picked by code)` };
+  return { symbols: v.symbols, reasons: Object.fromEntries(v.symbols.map((s) => [s, why[s]])), brief: `${v.symbols.length} stocks today, picked by code from ${loaded.length} (best pre-market score). Top 10 by score: ${top}.`, source: `sp500 (${loaded.length} loaded, ${v.symbols.length} picked by code)` };
 }
 
 // ---- 4. the modes ----
@@ -326,7 +326,7 @@ async function main() {
       (on ? "" : `Lessons, ${notAppliedNote(learning)}:\n`) +
       (L.lessons.length ? L.lessons.join("\n") : "Not enough results yet.") +
       (on ? "" : `\nSetting change, ${notAppliedNote(learning)}: ${learning.suggested ? describeChange(learning.suggested) : "none"}`) +
-      `\nNow: judge confidence ${p.minConfidence}, screen score ${p.screenMin}, trend margin ${p.trendMarginPct}%${p.avoidBands.length ? `, skipping ${p.avoidBands.join(", ")}` : ""}` +
+      `\nNow: judge confidence ${p.minConfidence - relief()}, screen score ${p.screenMin}, trend margin ${p.trendMarginPct}%${p.avoidBands.length ? `, skipping ${p.avoidBands.join(", ")}` : ""}` +
       (Object.keys(learning.weights).length ? `\nAgent weights${on ? "" : `, ${notAppliedNote(learning)} (all count 1 now)`}: ${weightsText(learning.weights)}` : "") +
       (learning.trial ? `\nOn trial since ${learning.trial.date}: ${learning.trial.param}` : "");
     out_learn = L.messages;

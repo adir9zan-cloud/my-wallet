@@ -57,7 +57,7 @@ test("replay: which ideas a setting would have traded, and their real or simulat
   assert.equal(replay(j, { minConfidence: 8 }, ctx).totalR, 2);
   assert.equal(replay(j, { minConfidence: 7, be1R: true }, ctx).totalR, -1, "A would have been stopped at entry");
   assert.equal(replay(j, { minConfidence: 7, veto: false }, ctx).n, 1, "no against-the-market trades: D drops out");
-  assert.equal(replay(j, { minConfidence: 7, riskPct: 1 }, ctx).usd, 100, "1R at 1% of $10,000 = $100");
+  assert.equal(replay(j, { minConfidence: 7, riskPct: 1, startCash: 10000 }, ctx).usd, 100, "1R at 1% of $10,000 = $100");
   const t = replay(j, { minConfidence: 7, targetR: 1.5 }, ctx); // re-played on the saved prices
   assert.deepEqual([t.n, t.totalR], [2, 3], "A hits 103 (1.5R) and D hits 21.5 (1.5R)");
   assert.equal(replay(j, { minConfidence: 7, targetR: 1.5 }, { ...ctx, bars: () => null }).skipped, 2, "no saved prices: not guessed");

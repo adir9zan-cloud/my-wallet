@@ -55,19 +55,21 @@ export function pctForEdge(ev) {
 // Returns the base rates (target / stop / neither) and the raw average R of those that ended with neither.
 const outcomeOf = (r) => (r === "target" ? "t" : r === "stop" ? "s" : r === "flat" || r === "close" || r === "breakeven" ? "n" : null);
 export function baseRates(j, w) {
-  const seen = new Set(), all = [], judged = [];
+  const real = closedTrades(w), realKey = new Set(real.map((x) => `${x.date}${x.symbol}`));
+  const judged = new Map(), other = new Map(); // one per stock, day and side; a real trade replaces that stock's shadow that day
   for (const e of j?.entries || []) {
     const sh = e.shadow;
-    if (!sh || !Number.isFinite(sh.r) || !outcomeOf(sh.result)) continue;
-    const isJ = e.judgeAction === "BUY" || e.judgeAction === "SHORT", k = `${e.date}${e.symbol}${isShort(e) ? "S" : "L"}${isJ ? "J" : ""}`;
-    if (seen.has(k)) continue; seen.add(k);
-    (isJ ? judged : all).push({ o: outcomeOf(sh.result), r: sh.r });
+    if (!sh || !Number.isFinite(sh.r) || !outcomeOf(sh.result) || realKey.has(`${e.date}${e.symbol}`)) continue;
+    const k = `${e.date}${e.symbol}${isShort(e) ? "S" : "L"}`, isJ = e.judgeAction === "BUY" || e.judgeAction === "SHORT";
+    const m = isJ ? judged : other;
+    if (!m.has(k)) m.set(k, { o: outcomeOf(sh.result), r: sh.r });
   }
-  for (const x of closedTrades(w)) { const o = x.exit === "target" ? "t" : x.exit === "stop" ? "s" : "n"; if (Number.isFinite(x.r)) judged.push({ o, r: x.r }); }
-  const use = judged.length >= S().minNeither ? judged : [...judged, ...all];
+  const mine = [...judged.values(), ...real.filter((x) => Number.isFinite(x.r)).map((x) => ({ o: x.exit === "target" ? "t" : x.exit === "stop" ? "s" : "n", r: x.r }))];
+  const enough = mine.length >= S().minNeither;
+  const use = enough ? mine : [...mine, ...[...other.entries()].filter(([k]) => !judged.has(k)).map(([, v]) => v)];
   const n = use.length, c = (k) => use.filter((x) => x.o === k);
   const flat = c("n");
-  return { n, from: use === judged ? "judge" : "all setups", t: n ? r3(c("t").length / n) : null, s: n ? r3(c("s").length / n) : null,
+  return { n, from: enough ? "judge" : "all setups", t: n ? r3(c("t").length / n) : null, s: n ? r3(c("s").length / n) : null,
     neither: n ? r3(flat.length / n) : null, flatR: flat.length >= S().minNeither ? r2(flat.reduce((a, x) => a + x.r, 0) / flat.length) : 0, flatN: flat.length };
 }
 

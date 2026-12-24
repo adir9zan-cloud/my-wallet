@@ -10,6 +10,9 @@
 //    but no setting changes, every vote weight is 1, and no lesson or track record reaches a prompt.
 import fs from "node:fs";
 import { sourceOf, onePerDay } from "./journal.mjs";
+import { RULES } from "./rules.mjs";
+// the learned bar is stored as before (7 = the normal bar); with the lowered bar on, the judge really needs one less
+const rel = () => (RULES.confidenceRelief === true ? 1 : 0);
 
 export const LEARN = {
   minSamples: 20,        // closed trades a group needs before it counts
@@ -266,9 +269,10 @@ export function proposeChange(j, params, today) {
     const s = S(T.filter((e) => e.band === b));
     if (s.n >= min && s.avgR < -0.2) return { param: "avoidBands", from: [...p.avoidBands], to: [...p.avoidBands, b], why: `${b} scans lose money (${line(b, s)})` };
   }
-  const at = S(T.filter((e) => e.judgeConf === p.minConfidence)), above = S(T.filter((e) => e.judgeConf > p.minConfidence));
+  const bar = p.minConfidence - rel(); // the confidence the judge really needs now
+  const at = S(T.filter((e) => e.judgeConf === bar)), above = S(T.filter((e) => e.judgeConf > bar));
   if (p.minConfidence < LEARN.bounds.minConfidence[1] && at.n >= min && above.n >= 10 && at.avgR < 0 && above.avgR > at.avgR + 0.2)
-    return { param: "minConfidence", from: p.minConfidence, to: p.minConfidence + 1, why: `trades at confidence ${p.minConfidence} lose (${line("at", at)}) while higher confidence does better (${line("above", above)})` };
+    return { param: "minConfidence", from: p.minConfidence, to: p.minConfidence + 1, why: `trades at confidence ${bar} lose (${line("at", at)}) while higher confidence does better (${line("above", above)})` };
   const fin = (k) => (e) => Number.isFinite(e[k]);
   const weak = S(T.filter(fin("emaDistPct")).filter((e) => trendDist(e) < 0.3 + p.trendMarginPct)), strong = S(T.filter(fin("emaDistPct")).filter((e) => trendDist(e) >= 0.3 + p.trendMarginPct));
   if (p.trendMarginPct < LEARN.bounds.trendMarginPct[1] && weak.n >= min && strong.n >= 10 && weak.avgR < 0 && strong.avgR > weak.avgR + 0.2)
@@ -277,22 +281,22 @@ export function proposeChange(j, params, today) {
   if (p.screenMin < LEARN.bounds.screenMin[1] && low.n >= min && high.n >= 10 && low.avgR < 0 && high.avgR > low.avgR + 0.2)
     return { param: "screenMin", from: p.screenMin, to: p.screenMin + 1, why: `low screen scores lose (${line("low", low)}), higher scores do better (${line("high", high)})` };
   // blocked ideas one below the bar (a short idea counts when the price FELL: its move is taken in the trade's favour)
-  const missed = j.entries.filter((e) => !e.traded && judgeGo(e) && e.judgeConf === p.minConfidence - 1 && Number.isFinite(e.follow?.retClose));
+  const missed = j.entries.filter((e) => !e.traded && judgeGo(e) && e.judgeConf === bar - 1 && Number.isFinite(e.follow?.retClose));
   if (p.minConfidence > LEARN.bounds.minConfidence[0] && missed.length >= min) {
     const avg = r2(missed.reduce((s, e) => s + (sideOfE(e) === "short" ? -1 : 1) * e.follow.retClose, 0) / missed.length);
-    if (avg > 0.8) return { param: "minConfidence", from: p.minConfidence, to: p.minConfidence - 1, why: `${missed.length} ${missed.some((e) => sideOfE(e) === "short") ? "BUY/SHORT" : "BUY"} ideas at confidence ${p.minConfidence - 1} were blocked but moved ${avg}% their way on average by the close` };
+    if (avg > 0.8) return { param: "minConfidence", from: p.minConfidence, to: p.minConfidence - 1, why: `${missed.length} ${missed.some((e) => sideOfE(e) === "short") ? "BUY/SHORT" : "BUY"} ideas at confidence ${bar - 1} were blocked but moved ${avg}% their way on average by the close` };
   }
   // market type: the judge's BUYs at the current bar on one type of day (real results, else shadow results)
   for (const g of REGIMES) {
-    const cur = p.minConfBy?.[g] ?? p.minConfidence;
+    const cur = (p.minConfBy?.[g] ?? p.minConfidence) - rel(), raw = cur + rel(); // cur: what the judge really needs
     const judged = onePerDay(j.entries.filter((e) => e.regime === g && judgeGo(e) && Number.isFinite(e.judgeConf)))
       .map((e) => ({ c: e.judgeConf, r: e.outcome && Number.isFinite(e.outcome.r) ? e.outcome.r : e.shadow && Number.isFinite(e.shadow.r) ? e.shadow.r : null })).filter((x) => x.r != null);
     const avg = (xs) => r2(xs.reduce((s, x) => s + x.r, 0) / xs.length);
     const at = judged.filter((x) => x.c === cur), above = judged.filter((x) => x.c > cur), below = judged.filter((x) => x.c === cur - 1);
     if (cur < LEARN.bounds.minConfidence[1] && at.length >= LEARN.regimeMin && above.length >= 8 && avg(at) < -0.15 && avg(above) > avg(at) + 0.2)
-      return { param: "minConfBy", from: { ...p.minConfBy }, to: { ...p.minConfBy, [g]: cur + 1 }, why: `on ${g}-breadth days the judge's ${cur}s lose (${at.length} real + simulated, average ${avg(at)}R) while higher confidence does better (${above.length}, ${avg(above)}R)` };
+      return { param: "minConfBy", from: { ...p.minConfBy }, to: { ...p.minConfBy, [g]: raw + 1 }, why: `on ${g}-breadth days the judge's ${cur}s lose (${at.length} real + simulated, average ${avg(at)}R) while higher confidence does better (${above.length}, ${avg(above)}R)` };
     if (p.minConfBy?.[g] && below.length >= LEARN.regimeMin && avg(below) > 0.3) {
-      const to = { ...p.minConfBy }; if (cur - 1 <= p.minConfidence) delete to[g]; else to[g] = cur - 1;
+      const to = { ...p.minConfBy }; if (raw - 1 <= p.minConfidence) delete to[g]; else to[g] = raw - 1;
       return { param: "minConfBy", from: { ...p.minConfBy }, to, why: `on ${g}-breadth days the judge's ${cur - 1}s would have won (${below.length} simulated, average ${avg(below)}R)` };
     }
   }
@@ -315,8 +319,8 @@ function buildExits(j) {
   const EX = [...closedTrades(j).filter((e) => e.exitSim).map((e) => e.exitSim), ...onePerDay(j.entries.filter((e) => e.shadow && Number.isFinite(e.shadow.r) && Number.isFinite(e.shadow.rBE))).map((e) => ({ r: e.shadow.r, rBE: e.shadow.rBE }))];
   return EX.length ? { n: EX.length, plan: r2(EX.reduce((t, x) => t + x.r, 0) / EX.length), be1R: r2(EX.reduce((t, x) => t + x.rBE, 0) / EX.length) } : null;
 }
-const fmt = (param, v) => param === "minConfBy" ? (Object.keys(v || {}).length ? Object.entries(v).map(([g, c]) => `judge ${c} on ${g}-breadth days`).join(", ") : "the same bar on every market type") : param === "be1R" ? (v ? "stop to entry at +1R" : "exits as planned") : param === "avoidBands" ? (v.length ? `skip ${v.join(", ")}` : "skip nothing")
-  : param === "trendMarginPct" ? `${v}% past the trend lines` : param === "minConfidence" ? `judge confidence ${v}` : `screen score ${v}`;
+const fmt = (param, v) => param === "minConfBy" ? (Object.keys(v || {}).length ? Object.entries(v).map(([g, c]) => `judge ${c - rel()} on ${g}-breadth days`).join(", ") : "the same bar on every market type") : param === "be1R" ? (v ? "stop to entry at +1R" : "exits as planned") : param === "avoidBands" ? (v.length ? `skip ${v.join(", ")}` : "skip nothing")
+  : param === "trendMarginPct" ? `${v}% past the trend lines` : param === "minConfidence" ? `judge confidence ${v - rel()}` : `screen score ${v}`;
 
 // The daily (close) and weekly run. allowChange: only the weekly run may change settings.
 export function runLearning(j, L, today, { allowChange = false } = {}) {

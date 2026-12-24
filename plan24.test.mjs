@@ -210,6 +210,7 @@ test("weekly extras: lowered-bar trades apart, R after fees, sizes, blocks by re
   assert.match(l, /average 27\.5% of the account/);
   assert.match(l, /judge confidence 1 · sizing: no edge 1 · 1 per sector 1/);
   assert.equal(blockReason("X: order cancelled, not enough cash"), "cash");
+  assert.equal(blockReason("X: blocked, AI limit reached before sizing"), "AI limit", "review 6: was counted as 'no edge'");
   assert.deepEqual(group([]), { n: 0, winRate: null, rNet: 0, withR: 0 });
 });
 
@@ -373,4 +374,18 @@ test("deposit: the real wallet file (no deposits list yet) gets the deposit once
   assert.equal(w.equityLog[0].equity, 100002.85);
   const n = fresh(); assert.equal(applyDeposits(n, D).length, 0, "a new wallet starts with 100,000 and gets no second 90,000");
   RULES.deposits = keep;
+});
+
+// ---------- review 6 ----------
+test("review 6: learning judges trades at the bar really used (6 with the lowered bar) and shows it as 6", async () => {
+  const { proposeChange, DEFAULT_PARAMS } = await import("./learn.mjs");
+  const mk = (c, r, i) => ({ id: "e" + i, date: D, symbol: "S" + i, judgeConf: c, judgeAction: "BUY", traded: true, outcome: { r, date: D }, band: "open" });
+  const entries = [...Array.from({ length: 20 }, (_, i) => mk(6, -1, i)), ...Array.from({ length: 20 }, (_, i) => mk(8, 1, 100 + i))];
+  RULES.confidenceRelief = true;
+  const c = proposeChange({ entries }, { ...DEFAULT_PARAMS }, D);
+  assert.ok(c && c.param === "minConfidence" && c.to === 8, JSON.stringify(c));
+  assert.match(c.why, /trades at confidence 6 lose/);
+  RULES.confidenceRelief = false;
+  const c2 = proposeChange({ entries }, { ...DEFAULT_PARAMS }, D);
+  assert.ok(!c2 || !/trades at confidence 6 lose/.test(c2.why), "with the 7 bar, 6s are not 'trades at the bar'");
 });
