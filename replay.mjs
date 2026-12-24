@@ -83,7 +83,7 @@ export function whatIfTable(j, { params, settings, w, bars, today, startCash = 1
   const rows = [["Now", base]];
   for (const c of [6, 7, 8, 9]) if (c !== base.minConfidence) rows.push([`Judge needs ${c}`, { ...base, minConfidence: c }]);
   rows.push([base.be1R ? "Exits as planned" : "Stop to entry at +1R", { ...base, be1R: !base.be1R }]);
-  for (const t of [1.5, 3]) rows.push([`Target ${t}R`, { ...base, targetR: t }]);
+  for (const t of [0.75, 1, 1.5, 3]) rows.push([`Target ${t}R`, { ...base, targetR: t }]);
   if (base.veto) rows.push(["No ⚡ against-market trades", { ...base, veto: false }]);
   rows.push(["Longs only", { ...base, side: "long" }], ["Shorts only", { ...base, side: "short" }]);
   return { date: today, days: REPLAY.days, rows: rows.map(([label, o]) => ({ label, ...replay(j, o, { w, bars, today }) })) };

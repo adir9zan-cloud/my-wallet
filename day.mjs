@@ -4,9 +4,9 @@ import fs from "node:fs";
 import { RULES } from "./rules.mjs";
 import {
   tryOrder, fillPending, checkExit, sellAtClose, cancelPending, equity, recordEquity,
-  propose, expireProposals, decideProposal, moveToBreakeven, buysToday, markPositions, openPnl, opened, sideOf, ssrBlocked, needConf, tradeLimit, applyDeposits,
+  propose, expireProposals, decideProposal, moveToBreakeven, buysToday, markPositions, openPnl, opened, sideOf, ssrBlocked, needConf, tradeLimit, applyDeposits, startCashOf,
 } from "./wallet.mjs";
-import { runSizing } from "./sizing.mjs";
+import { runSizing, baseRates } from "./sizing.mjs";
 import { timeRuleForTrades, timeRuleLines } from "./timerule.mjs";
 import { screen, lightStock, aboveTrend, belowTrend } from "./data.mjs";
 import { runMarket, runPipeline } from "./agents.mjs";
@@ -161,7 +161,8 @@ export function votesLine(v) {
   return `For (${yes.length}/${e.length}): ${yes.join(", ") || "-"} · Against: ${no.join(", ") || "-"}${off.length ? ` · No answer: ${off.join(", ")}` : ""}`;
 }
 
-const sizeLine = (p) => (Number.isFinite(p.sizePct) ? `Size ${p.sizePct}% of the account${Number.isFinite(p.prob?.p) ? ` · win chance ${Math.round(p.prob.p * 100)}% · edge ${p.prob.ev}` : p.prob?.failed ? " (sizing agent failed: smallest size)" : ""}${p.lowBar ? " · ⬇️ passed the lowered bar" : ""}\n` : "");
+const pc = (x) => `${Math.round(x * 100)}%`;
+const sizeLine = (p) => (Number.isFinite(p.sizePct) ? `Size ${p.sizePct}% of the account${Number.isFinite(p.prob?.t) ? ` · target ${pc(p.prob.t)} / stop ${pc(p.prob.s)} / neither ${pc(Math.max(0, 1 - p.prob.t - p.prob.s))} · edge ${p.prob.ev}` : p.prob?.failed ? " (sizing agent failed: smallest size)" : ""}${p.lowBar ? " · ⬇️ passed the lowered bar (max 10%)" : ""}\n` : "");
 export function proposalText(sym, p) {
   if (sideOf(p) === "short") {
     const rr = (p.entry - p.target) / (p.stop - p.entry);
@@ -398,16 +399,19 @@ export async function runScan(ctx) {
     // the sizing agent: chance of winning → size (sizing.mjs). No edge → no trade.
     if (ordered) {
       try {
-        sizing = await runSizing(d.stock, d.decision, d.detail, w, ctx.ask, d.decision.sizingP);
+        ctx.baseRates ??= baseRates(J(ctx), w); // once per scan
+        sizing = await runSizing(d.stock, { ...d.decision, lowBar: !!w.pending[sym]?.lowBar }, d.detail, w, ctx.ask, d.decision.sizingP, { base: ctx.baseRates, closeAt: half ? "12:50" : "15:50" });
         const m = state.memory?.[sym]; // kept with the 30-minute verdict, so a reused verdict reuses the estimate too
-        if (m?.decision && !sizing.reused) m.decision.sizingP = Number.isFinite(sizing.pAi) ? { pAi: sizing.pAi, why: sizing.agentWhy } : { failed: true };
+        if (m?.decision && !sizing.reused) m.decision.sizingP = sizing.qAi ? { q: sizing.qAi, why: sizing.agentWhy } : { failed: true };
       }
       catch (e) { if (!(e instanceof AiLimitError)) throw e; sizing = null; }
       if (!sizing || sizing.skip) {
         delete w.pending[sym]; ordered = false;
         res = `${sym}: blocked, ${sizing ? `sizing: ${sizing.why}` : "AI limit reached before sizing"}`;
       } else {
-        const pr = { pAi: sizing.pAi, p: sizing.p, rr: sizing.rr, ev: sizing.ev, pct: sizing.pct, cap: sizing.cap, ...(sizing.real != null ? { real: sizing.real, weight: sizing.weight } : {}), ...(sizing.failed ? { failed: true } : {}), why: sizing.agentWhy || sizing.why };
+        const pr = sizing.failed ? { failed: true, pct: sizing.pct, cap: sizing.cap, why: sizing.why }
+          : { t: sizing.q.t, s: sizing.q.s, tAi: sizing.qAi.t, sAi: sizing.qAi.s, winR: sizing.winR, lossR: sizing.lossR, flatR: sizing.flatR, costR: sizing.costR, ev: sizing.ev, pct: sizing.pct, cap: sizing.cap,
+            ...(sizing.real ? { real: sizing.real, weight: sizing.weight } : {}), ...(sizing.lowBarCap ? { lowBarCap: true } : {}), why: sizing.agentWhy || sizing.why };
         Object.assign(w.pending[sym], { sizePct: sizing.pct, prob: pr });
         res += ` · size ${sizing.pct}% (${sizing.why})`;
       }
@@ -417,7 +421,7 @@ export async function runScan(ctx) {
       date, ts: nowSec, symbol: sym, cached: !!d.cached, votes: d.votes || [],
       action: d.decision.action !== want ? "PASS" : ordered ? (settings.auto ? "TRADE" : "PROPOSED") : "BLOCKED",
       judgeAction: d.decision.action ?? null, judgeConf: Number.isFinite(d.decision.confidence) ? d.decision.confidence : null, gate: res, detail: d.detail ?? null,
-      ...(sizing ? { sizing: { pAi: sizing.pAi, p: sizing.p, rr: sizing.rr, ev: sizing.ev, pct: sizing.pct, skip: !!sizing.skip } } : {}),
+      ...(sizing ? { sizing: { t: sizing.q?.t ?? null, s: sizing.q?.s ?? null, tAi: sizing.qAi?.t ?? null, sAi: sizing.qAi?.s ?? null, ev: sizing.ev ?? null, pct: sizing.pct, skip: !!sizing.skip } } : {}),
       ...(ordered && w.pending[sym]?.lowBar ? { lowBar: true } : {}),
       ...((ctx.ideas || []).some((i) => i.id === d.decision.idea) ? { idea: d.decision.idea } : {}), // the owner's idea this decision followed
       ...features({ s: d.pick.s, trend: d.pick.trend, score: d.pick.score, hot: hotSet.has(sym), global: globalSet.has(sym), wide: wideSet.has(sym), market, band, slot: ctx.slotId, against: !!d.stock.againstMarket, side: d.pick.side }),
@@ -504,7 +508,7 @@ export async function runClose(ctx) {
   ctx.state.mark = { ts: stocks.SPY?.time ?? ctx.nowSec, equity: eq, dayPct: ds ? r2(((eq - ds) / ds) * 100) : null };
   const first = w.equityLog[0];
   const pct = (a, b) => (b ? `${(((a / b) - 1) * 100).toFixed(2)}%` : "n/a");
-  const startCash = RULES.startingCash; // the wallet started with this; the first saved close is already after day one
+  const startCash = startCashOf(w); // the wallet started with this; the first saved close is already after day one
   const sells = w.log.filter((x) => x.type === "sell" && x.date === date);
   const dayNet = r2(sells.reduce((s, x) => s + (x.pnl || 0), 0));
   updateFollowUps(J(ctx), snap.quotes, ctx.nowSec, { close: true, date });
@@ -519,13 +523,13 @@ export async function runClose(ctx) {
     try { nearBars[sym] = await ctx.data.bars5m(sym); ctx.yahoo += 1; } catch (e) { failed.push(`${sym}: shadow bars FAILED, ${e.message}`); }
   }
   gradeShadows(J(ctx), w, date, nearBars);
-  timeRuleForTrades(w, date, nearBars); // the 90-minute rule, logged only
+  timeRuleForTrades(w, date, nearBars, { half: ctx.half }); // the 90-minute rule, logged only
   if (ctx.saveBars) { try { ctx.saveBars(date, nearBars); } catch (e) { failed.push(`saving today's prices for replays FAILED, ${e.message}`); } } // for what-if replays
   let learnLine = "";
   if (ctx.learning) {
     const l = runLearning(J(ctx), ctx.learning, date, { allowChange: false });
     const L = ctx.learning;
-    L.whatIf = whatIfTable(J(ctx), { params: { ...DEFAULT_PARAMS, ...(L.params || {}) }, settings: ctx.settings, w, bars: ctx.bars || (() => null), today: date, startCash: RULES.startingCash });
+    L.whatIf = whatIfTable(J(ctx), { params: { ...DEFAULT_PARAMS, ...(L.params || {}) }, settings: ctx.settings, w, bars: ctx.bars || (() => null), today: date, startCash: startCashOf(w) });
     const on = learningOn(L);
     learnLine = `🧠 Journal: ${J(ctx).entries.filter((e) => e.date === date).length} decisions today · ${L.trades} closed trades · ${L.graded} agent votes graded` +
       (on ? `. ${l.lessons.length} lessons active.` : `. Learning starts after ${LEARN.startAfterTrades} real trades (${Math.min(L.trades, LEARN.startAfterTrades)} of ${LEARN.startAfterTrades}).`) +

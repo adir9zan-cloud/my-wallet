@@ -18,7 +18,7 @@ import { buildLessons, weightFor, defaultLearning, recordsForAgents } from "./le
 import { defaultTuning, reviewTuning, offSidesOf, activeMethods } from "./tuning.mjs";
 import { replay } from "./replay.mjs";
 
-Object.assign(RULES, {
+Object.assign(RULES, { confidenceRelief: false, // these tests check the 7 / 8 bar (the lowered bar is tested in plan24.test.mjs)
   groups: [], earnings: {}, startingCash: 10000, maxPositionPct: 30, maxOpen: 6, screenMin: 5, screenTop: 2, minAgree: 2,
   minConfidence: 7, minRR: 2, feePerShare: 0.01, feeMin: 2.5, slippagePct: 0.05, maxChasePct: 0.5, flatAtClose: true, riskPct: 0.5,
   maxTradesPerDay: 5, dailyLossPct: 2, shorts: { maxOpen: 3, ssrPct: 10 }, shortsOn: true,

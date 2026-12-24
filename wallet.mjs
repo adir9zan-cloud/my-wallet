@@ -3,8 +3,13 @@ import { RULES } from "./rules.mjs";
 import { capPct } from "./sizing.mjs";
 
 const FILE = "wallet.json";
-export const fresh = () => ({ cash: RULES.startingCash, positions: {}, pending: {}, log: [], equityLog: [] });
-export const load = () => (fs.existsSync(FILE) ? { ...fresh(), ...JSON.parse(fs.readFileSync(FILE, "utf8")) } : fresh());
+// a new wallet already holds every deposit (startingCash includes them)
+export const fresh = () => ({ cash: RULES.startingCash, positions: {}, pending: {}, log: [], equityLog: [], deposits: (RULES.deposits || []).map((d) => ({ id: d.id, date: null, amount: d.amount, note: "included in the starting cash" })) });
+// the money put in so far: startingCash minus deposits not yet applied to this wallet (so a report written before the
+// deposit run never shows the deposit as a loss, and after it never as a profit)
+export const startCashOf = (w) => RULES.startingCash - (RULES.deposits || []).filter((d) => !(w?.deposits || []).some((x) => x.id === d.id)).reduce((a, d) => a + d.amount, 0);
+// an existing wallet without a "deposits" list has had none (it must not inherit fresh()'s "already included" list)
+export const load = (file = FILE) => (fs.existsSync(file) ? { ...fresh(), deposits: [], ...JSON.parse(fs.readFileSync(file, "utf8")) } : fresh());
 export const save = (w) => fs.writeFileSync(FILE, JSON.stringify(w, null, 2));
 
 const r2 = (x) => Math.round(x * 100) / 100;
@@ -74,7 +79,7 @@ export function tryOrder(w, stock, v, date) {
   }
   if (Object.keys(w.positions).length + Object.keys(waiting(w)).length >= RULES.maxOpen) return no("too many open positions");
   if (tradesToday(w, date) >= tradeLimit(RULES.maxTradesPerDay)) return no("daily trade limit");
-  if (realizedToday(w, date) <= -(RULES.startingCash * RULES.dailyLossPct) / 100) return no("daily loss limit");
+  if (realizedToday(w, date) <= -(startCashOf(w) * RULES.dailyLossPct) / 100) return no("daily loss limit");
   w.pending[s] = { side, entry: v.entry, stop: v.stop, target: v.target, date, agents: v.agents || [], reason: v.reason, sector: stock.sector ?? null, ...(stock.againstMarket ? { against: true } : {}), ...(lowBar ? { lowBar: true } : {}), confidence: v.confidence };
   return `${s}: ${short ? "SHORT " : ""}ORDER entry ${v.entry}, stop ${v.stop}, target ${v.target}`;
 }

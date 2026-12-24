@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import { pathToFileURL } from "node:url";
 import { RULES } from "./rules.mjs";
-import { load, save, tryOrder, fillPending, checkExit, stats, buysToday, applyDeposits } from "./wallet.mjs";
+import { load, save, tryOrder, fillPending, checkExit, stats, buysToday, applyDeposits, startCashOf } from "./wallet.mjs";
 import { weeklyExtras } from "./report.mjs";
 import { fetchBars, fetchHeadlines, fetchPremarket, analyze, addRelative, screen, pool, fetchQuotes, fetchDailyStats, fetchLastPrice, trendFrom } from "./data.mjs";
 import { runMarket, runPipeline, runSelector } from "./agents.mjs";
@@ -306,7 +306,7 @@ async function main() {
     const inR = (s) => s.rTrades ? `${sR(s.rTotal)} (average ${sR(s.rAvg)} per trade)` : "no trades";
     const rLines = [`📏 In R (1R = the money risked on a trade; price move only, before fees; compares fairly across risk settings):`, `This week: ${inR(week)} · ${week.net}$`, `Since the start: ${inR(all)} · ${all.net}$`,
       ...(all.bySide?.short ? ["long", "short"].filter((k) => all.bySide[k]).map((k) => `${k === "short" ? "🔻 Shorts" : "Longs"} since the start: ${all.bySide[k].trades} trades, ${sR(all.bySide[k].rTotal)} · ${all.bySide[k].net}$`) : [])];
-    const line = [...perfLines(performance(w, RULES.startingCash)), "", ...rLines, ...weeklyExtras(w, journal, since), "", ...whatIfLines(learning.whatIf)].join("\n"); // the scoreboard and the what-if table
+    const line = [...perfLines(performance(w, startCashOf(w))), "", ...rLines, ...weeklyExtras(w, journal, since), "", ...whatIfLines(learning.whatIf)].join("\n"); // the scoreboard and the what-if table
     const warn = all.trades < 30 ? `Only ${all.trades} closed trades so far. Fewer than 30 is not a conclusion.` : "";
     let review = "";
     const learnOnBefore = learningOn(learning);
@@ -361,7 +361,7 @@ async function main() {
   for (const text of depositLines) messages.push({ text });
   console.log(messages.filter((m) => m.text).map((m) => m.text).join("\n---\n"));
   logRun({ date, ny: now.hm, ts: nowSec, mode, slot, text: messages.filter((m) => m.text).map((m) => m.text).join("\n---\n") }); // every run is kept
-  writeSnapshot({ w, settings, state, journal, learning, date, now: now.hm, startCash: RULES.startingCash }); // DATA.md: everything in one file
+  writeSnapshot({ w, settings, state, journal, learning, date, now: now.hm, startCash: startCashOf(w) }); // DATA.md: everything in one file
   const telegramErrors = await deliver(messages, w);
   if (telegramErrors.length && mode !== "settings") { state.telegramError = { ts: nowSec, ny: now.hm, mode, text: telegramErrors[0].slice(0, 200) }; saveState(state); } // kept so the cause can be checked later (no token in it)
   // the same events as app notifications: buys, sells, proposals, daily loss limit

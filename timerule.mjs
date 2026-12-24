@@ -10,11 +10,13 @@ const r2 = (x) => Math.round(x * 100) / 100;
 const isShort = (x) => String(x?.side ?? "").toLowerCase() === "short";
 const T = () => ({ minutes: 90, halfway: 0.5, followMin: 60, ...(RULES.timeRule || {}) });
 
-// When the trading day ends for this rule (15:50 New York), from any bar's timestamp
-function dayEnd(ts) {
+// When the trading day ends for this rule: the close run, 10 minutes before the real close (15:50, or 12:50 on a
+// half day such as 24 December), from any bar's timestamp
+function dayEnd(ts, endHm = "15:50") {
   const ny = new Date(new Date(ts * 1000).toLocaleString("en-US", { timeZone: "America/New_York" }));
   const off = new Date(ts * 1000).getTime() - ny.getTime(); // New York offset in ms
-  ny.setHours(15, 50, 0, 0);
+  const [H, M] = endHm.split(":").map(Number);
+  ny.setHours(H, M, 0, 0);
   return Math.floor((ny.getTime() + off) / 1000);
 }
 
@@ -34,7 +36,7 @@ export function timeRule(trade, bars, opts = {}) {
   const risk = k * (entry - stop);
   if (!(risk > 0) || !(k * (target - entry) > 0) || !Number.isFinite(trade.openTs) || !bars?.length) return null;
   const R = (px) => r2((k * (px - entry)) / risk);
-  const end = dayEnd(trade.openTs), mark = trade.openTs + o.minutes * 60;
+  const end = dayEnd(trade.openTs, o.endHm), mark = trade.openTs + o.minutes * 60;
   const day = bars.filter((b) => b.t > trade.openTs && b.t < end);
   const first = day.filter((b) => b.t + 300 <= mark); // bars that ended by the 90-minute mark
   const plan = { entry, stop, target, short };
@@ -59,12 +61,12 @@ export function timeRule(trade, bars, opts = {}) {
 }
 
 // At the close: the rule for every trade closed today (the sell row gets "time90"). Returns how many were checked.
-export function timeRuleForTrades(w, date, barsBy) {
+export function timeRuleForTrades(w, date, barsBy, { half = false } = {}) {
   let n = 0;
   for (const s of (w.log || []).filter((x) => x.type === "sell" && x.date === date && !x.time90)) {
     const bars = barsBy?.[s.symbol];
     if (!bars) continue;
-    const t = timeRule({ entry: s.entry, initStop: s.initStop, target: s.target, side: s.side, openTs: s.openTs }, bars);
+    const t = timeRule({ entry: s.entry, initStop: s.initStop, target: s.target, side: s.side, openTs: s.openTs }, bars, { endHm: half ? "12:50" : "15:50" });
     if (!t) continue;
     s.time90 = { ...t, actualR: s.r ?? null };
     n++;

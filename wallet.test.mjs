@@ -7,7 +7,7 @@ import { parseJson, validVote, runPipeline } from "./agents.mjs";
 import { scanDay } from "./agent.mjs";
 
 // The tests use their own fixed rules, so changing yours never breaks them.
-Object.assign(RULES, {
+Object.assign(RULES, { confidenceRelief: false, // these tests check the 7 / 8 bar (the lowered bar is tested in plan24.test.mjs)
   groups: [["NVDA", "AMD"]], earnings: { NVDA: "2027-02-24" }, startingCash: 10000, riskPct: 1, maxPositionPct: 25,
   maxOpen: 3, maxTradesPerDay: 3, dailyLossPct: 3, flatAtClose: true, screenMin: 5, screenTop: 2,
   minAgree: 2, minConfidence: 7, minRR: 2, feePerShare: 0.01, feeMin: 2.5, slippagePct: 0.05, maxChasePct: 0.5,

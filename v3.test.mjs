@@ -11,7 +11,7 @@ import { fresh, tryOrder, sizeFor, propose, decideProposal, expireProposals, mov
 import { runScan, runManage, runClose, runApprove, runSettings, applySettings } from "./day.mjs";
 import { ema, trendFrom, aboveTrend } from "./data.mjs";
 
-Object.assign(RULES, {
+Object.assign(RULES, { confidenceRelief: false, // these tests check the 7 / 8 bar (the lowered bar is tested in plan24.test.mjs)
   groups: [], earnings: {}, startingCash: 10000, maxPositionPct: 20, maxOpen: 6, screenMin: 5, screenTop: 2, minAgree: 2,
   minConfidence: 7, minRR: 2, feePerShare: 0.01, feeMin: 2.5, slippagePct: 0.05, maxChasePct: 0.5, flatAtClose: true,
   liquidity: { minAvgVolume: 1500000, minPrice: 10 }, midday: { screenMin: 7, minConfidence: 8 },

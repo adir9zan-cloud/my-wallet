@@ -51,7 +51,8 @@ export function weeklyExtras(w, journal, since) {
   const sized = all.filter((x) => Number.isFinite(x.sizePct));
   return [
     `💵 R after fees: this week ${gText(group(week))} · since the start ${gText(group(all))}`,
-    `⬇️ Trades that passed only because of the lowered judge bar: this week ${gText(group(week.filter((x) => x.lowBar)))} · since the start ${gText(group(all.filter((x) => x.lowBar)))}`,
+    `⬇️ Trades that passed only because of the lowered judge bar (max 10% size): this week ${gText(group(week.filter((x) => x.lowBar)))} · since the start ${gText(group(all.filter((x) => x.lowBar)))}`,
+    ...(all.filter((x) => x.lowBar).length >= 20 ? ["⬇️ 20 lowered-bar trades have closed: time for your review (keep the 6/7 bar, size them normally, or go back to 7/8). Until you decide they stay at 10%."] : []),
     ...(sized.length ? [`📐 Position sizes so far: ${sized.length} trades, average ${r2(sized.reduce((s, x) => s + x.sizePct, 0) / sized.length)}% of the account (smallest ${Math.min(...sized.map((x) => x.sizePct))}%, largest ${Math.max(...sized.map((x) => x.sizePct))}%)`] : []),
     ...calibrationLines(w),
     ...timeRuleLines(week, " this week"), ...(week.length !== all.length ? timeRuleLines(all, " since the start") : []),

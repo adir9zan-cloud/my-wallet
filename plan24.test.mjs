@@ -9,7 +9,7 @@ import { clean, applyInputs, header, OPTIONS } from "./settings.mjs";
 import { fresh, tryOrder, sizeFor, fillPending, sellAtClose, needConf, tradeLimit, applyDeposits, propose } from "./wallet.mjs";
 import { runScan, proposalText } from "./day.mjs";
 import { defaultLearning } from "./learn.mjs";
-import { pctForEdge, netRR, edgeOf, decideSize, capPct, blendInfo, runSizing, calibration, sizingPrompt } from "./sizing.mjs";
+import { calibrationLines, pctForEdge, netRR, edgeOf, decideSize, capPct, blendInfo, runSizing, calibration, sizingPrompt, baseRates, readQ } from "./sizing.mjs";
 import { timeRule, timeRuleForTrades, timeRuleSummary, timeRuleLines } from "./timerule.mjs";
 import { blockReason, weeklyExtras, group } from "./report.mjs";
 
@@ -31,52 +31,76 @@ const withTrades = (w, n, wins) => { for (let i = 0; i < n; i++) w.log.push({ ty
 test("sizing: edge bands → size (straight line inside each band, 50% at most)", () => {
   assert.deepEqual([0, -0.1, 0.1, 0.2, 0.35, 0.5, 0.75, 1, 2].map(pctForEdge), [0, 0, 15, 20, 27.5, 35, 42.5, 50, 50]);
 });
-test("sizing: reward/risk after fees and slippage; edge = p × R − (1 − p)", () => {
-  const n = netRR({ entry: 100, stop: 98, target: 104 }); // cost 0.02 + 0.05 = 0.07 per share
-  assert.equal(n.cost, 0.07); assert.equal(n.rr, Math.round(((4 - 0.07) / (2 + 0.07)) * 100) / 100);
-  const s = netRR({ entry: 100, stop: 102, target: 96, side: "short" });
-  assert.equal(s.rr, n.rr, "mirrored for a short");
+test("sizing: costs per share = fee both sides + slippage both sides; win, loss and costs in R", () => {
+  const n = netRR({ entry: 100, stop: 98, target: 104 }); // cost 0.02 + 2 × 0.05 = 0.12 per share
+  assert.equal(n.cost, 0.12); assert.equal(n.costR, 0.06); assert.equal(n.winR, 1.94); assert.equal(n.lossR, 1.06); assert.equal(n.rr, 2);
+  assert.deepEqual(netRR({ entry: 100, stop: 102, target: 96, side: "short" }), n, "mirrored for a short");
   assert.equal(netRR({ entry: 100, stop: 101, target: 104 }), null, "a long with the stop above is invalid");
-  assert.equal(edgeOf(0.5, 2), 0.5); assert.equal(edgeOf(1 / 3, 2), 0);
+});
+test("edge with three outcomes: target × win R + neither × (its average R − costs) − stop × loss R", () => {
+  const n = netRR({ entry: 100, stop: 98, target: 104 });
+  // the owner's case: 25 of 30 ended with neither
+  assert.equal(edgeOf({ t: 0.1, s: 0.15 }, n, 0), Math.round((0.1 * 1.94 + 0.75 * -0.06 - 0.15 * 1.06) * 1000) / 1000);
+  assert.equal(edgeOf({ t: 0.1, s: 0.15 }, n, 0.1), Math.round((0.1 * 1.94 + 0.75 * 0.04 - 0.15 * 1.06) * 1000) / 1000, "a positive average for 'neither' helps");
+  assert.ok(edgeOf({ t: 0.4, s: 0.6 }, n) < edgeOf({ t: 0.4, s: 0.2 }, n), "the same target chance with fewer stops is better");
 });
 test("sizing: no edge → skip; capped at 30% before 20 closed trades, 50% after; a failed agent → 10%", () => {
   const w = fresh();
-  assert.equal(decideSize(buy, 0.3, w).skip, true); // 0.3 × 1.9 − 0.7 < 0
-  const d = decideSize(buy, 0.6, w); // edge ≈ 0.6 × 1.9 − 0.4 = 0.74 → about 42%
-  assert.equal(d.skip, false); assert.ok(d.want > 40 && d.want < 45, String(d.want)); assert.equal(d.pct, 30); assert.equal(capPct(w), 30);
+  assert.equal(decideSize(buy, { t: 0.1, s: 0.4 }, w).skip, true);
+  const d = decideSize(buy, { t: 0.55, s: 0.15 }, w); // edge 1.067 - 0.018 - 0.159 = 0.89 → 46.7%
+  assert.equal(d.skip, false); assert.ok(d.want > 45 && d.want < 48, String(d.want)); assert.equal(d.pct, 30); assert.equal(capPct(w), 30);
   withTrades(w, 20, 12);
   assert.equal(capPct(w), 50);
   const f = decideSize(buy, null, w); assert.equal(f.failed, true); assert.equal(f.pct, 10); assert.equal(f.skip, false);
 });
-test("sizing: the AI's chance is blended with the real win rate from 20 closed trades (half and half at 20)", () => {
-  const w = withTrades(fresh(), 19, 5);
-  assert.equal(blendInfo(w).weight, 0); assert.equal(decideSize(buy, 0.6, w).p, 0.6);
-  w.log.push({ type: "sell", date: "2026-12-01", pnl: 5, r: 0.5 }); // 20 trades, 6 won = 30%
-  const b = blendInfo(w); assert.equal(b.weight, 0.5); assert.equal(b.real, 0.3);
-  assert.equal(decideSize(buy, 0.6, w).p, 0.45);
-  withTrades(w, 30, 0); // 50 trades: real weight 50/70
-  assert.equal(blendInfo(w).weight, Math.round((50 / 70) * 1000) / 1000);
+test("sizing: a lowered-bar trade is at most 10%, even after 20 lowered-bar trades (until the owner reviews)", () => {
+  const w = withTrades(fresh(), 20, 12);
+  assert.equal(decideSize({ ...buy, lowBar: true }, { t: 0.55, s: 0.15 }, w).pct, 10);
+  for (let i = 0; i < 20; i++) w.log.push({ type: "sell", date: D, pnl: 1, lowBar: true, exit: "close" });
+  assert.equal(decideSize({ ...buy, lowBar: true }, { t: 0.55, s: 0.15 }, w).pct, 10);
+  assert.equal(decideSize(buy, { t: 0.55, s: 0.15 }, w).pct > 10, true, "other trades are not affected");
+});
+test("sizing: the AI's chances are blended with the real target / stop rates from 20 closed trades (half and half at 20)", () => {
+  const w = fresh();
+  for (let i = 0; i < 19; i++) w.log.push({ type: "sell", date: D, pnl: 1, exit: i < 2 ? "target" : i < 6 ? "stop" : "close", r: 0 });
+  assert.equal(blendInfo(w).weight, 0); assert.deepEqual(decideSize(buy, { t: 0.5, s: 0.2 }, w).q, { t: 0.5, s: 0.2 });
+  w.log.push({ type: "sell", date: D, pnl: 1, exit: "close", r: 0 }); // 20 trades: target 10%, stop 20%
+  const b = blendInfo(w); assert.equal(b.weight, 0.5); assert.deepEqual(b.real, { t: 0.1, s: 0.2 });
+  assert.deepEqual(decideSize(buy, { t: 0.5, s: 0.2 }, w).q, { t: 0.3, s: 0.2 });
+});
+test("base rates and the 'neither' average come from past setups (judge's ideas once there are 20, else all)", () => {
+  const e = (i, judge, result, r) => ({ date: D, symbol: "S" + i, judgeAction: judge ? "BUY" : "PASS", shadow: { result, r } });
+  const j = { entries: [] };
+  for (let i = 0; i < 30; i++) j.entries.push(e(i, false, i < 3 ? "target" : i < 9 ? "stop" : "flat", i < 3 ? 2 : i < 9 ? -1 : 0.1));
+  let b = baseRates(j, fresh());
+  assert.equal(b.n, 30); assert.equal(b.from, "all setups"); assert.deepEqual([b.t, b.s, b.neither], [0.1, 0.2, 0.7]); assert.equal(b.flatR, 0.1);
+  j.entries.push(e(0, false, "flat", 5)); // the same stock and day again: counted once
+  assert.equal(baseRates(j, fresh()).n, 30);
+  for (let i = 0; i < 20; i++) j.entries.push(e(100 + i, true, "flat", -0.2));
+  b = baseRates(j, fresh()); assert.equal(b.from, "judge"); assert.equal(b.flatR, -0.2); assert.equal(b.neither, 1);
+  const few = { entries: j.entries.slice(0, 10) }; assert.equal(baseRates(few, fresh()).flatR, 0, "under 20 'neither' results: 0");
 });
 test("sizing: the size decides the shares; never above the cash; the 10% risk setting stays a ceiling", () => {
   const w = fresh(); w.cash = 100000;
   assert.equal(sizeFor(w, 100, 98, 30), 300);   // 30% of 100,000 at $100
   assert.equal(sizeFor(w, 100, 98, 80), 500);   // never above 50%
-  RULES.riskPct = 1; assert.equal(sizeFor(w, 100, 98, 30), 500 > 300 ? 300 : 0); // 1% risk = 500 shares: 30% binds
   RULES.riskPct = 0.25; assert.equal(sizeFor(w, 100, 98, 30), 125, "a small risk setting binds first"); RULES.riskPct = 10;
   w.cash = 5000; assert.ok(sizeFor(w, 100, 98, 30) * 100 <= 5000, "never above the free cash");
   assert.equal(sizeFor(fresh(), 100, 98), Math.floor((100000 * 0.3) / 100), "no size given: the highest allowed now (30%)");
 });
-test("sizing agent: answer parsed and clamped, failure → smallest size, a limit error stops the scan, reuse makes no call", async () => {
+test("sizing agent: three chances parsed (scaled down if over 1), failure → smallest size, a limit error stops the scan, reuse makes no call", async () => {
   const w = fresh(); let calls = 0;
-  const r = await runSizing(stk(), buy, null, w, async (p, m) => { calls++; assert.equal(m, "sonnet"); assert.match(p, /probability/); return '{"p":0.99,"why":"strong"}'; });
-  assert.equal(r.pAi, 0.95); assert.equal(r.agentWhy, "strong");
+  const r = await runSizing(stk(), buy, null, w, async (p, m) => { calls++; assert.equal(m, "sonnet"); assert.match(p, /Three outcomes/); assert.match(p, /closed at 12:50/); return '{"target":0.8,"stop":0.4,"why":"strong"}'; }, null, { closeAt: "12:50" });
+  assert.deepEqual(r.qAi, { t: 0.667, s: 0.333 }); assert.equal(r.agentWhy, "strong");
+  assert.equal(readQ({ target: 1.2, stop: 0 }), null); assert.deepEqual(readQ({ target: 0.99, stop: 0 }), { t: 0.95, s: 0 });
   const f = await runSizing(stk(), buy, null, w, async () => "nonsense"); assert.equal(f.failed, true); assert.equal(f.pct, 10);
   await assert.rejects(runSizing(stk(), buy, null, w, async () => { throw new AiLimitError("limit"); }), AiLimitError);
-  const again = await runSizing(stk(), buy, null, w, async () => { calls++; return "{}"; }, { pAi: 0.5 });
+  const again = await runSizing(stk(), buy, null, w, async () => { calls++; return "{}"; }, { q: { t: 0.5, s: 0.2 } });
   assert.equal(again.reused, true); assert.equal(calls, 1);
-  const s = await runSizing(stk({ side: "short" }), { ...buy, action: "SHORT", stop: 102, target: 96 }, null, w, async () => '{"p":0.5}');
+  const s = await runSizing(stk({ side: "short" }), { ...buy, action: "SHORT", stop: 102, target: 96 }, null, w, async () => '{"target":0.5,"stop":0.2}');
   assert.equal(s.skip, false, "a short is measured on its own side");
-  assert.match(sizingPrompt(stk(), buy, { answers: { momentum: { action: "LONG", confidence: 8, why: "up" } } }, w), /momentum: LONG 8\/10/);
+  const pr = sizingPrompt(stk(), buy, { answers: { momentum: { action: "LONG", confidence: 8, why: "up" } } }, w, { base: { n: 40, from: "judge", t: 0.1, s: 0.2, neither: 0.7 } });
+  assert.match(pr, /momentum: LONG 8\/10/); assert.match(pr, /target first 10%, stop first 20%, neither by the close 70%/);
 });
 
 // ---------- the judge bar ----------
@@ -96,12 +120,12 @@ test("judge bar: 7 / 8 (midday, against) now; with the switch on 6 / 7 and such 
 test("the mark and the size travel from the order to the position and the closed trade (R after fees too)", () => {
   const w = fresh(); RULES.confidenceRelief = true;
   tryOrder(w, stk(), { ...buy, confidence: 6 }, D);
-  Object.assign(w.pending.AAA, { sizePct: 20, prob: { pAi: 0.55, p: 0.55, ev: 0.2, pct: 20 } });
+  Object.assign(w.pending.AAA, { sizePct: 20, prob: { t: 0.4, s: 0.2, ev: 0.2, pct: 20 } });
   fillPending(w, "AAA", 100, D, 100);
-  const p = w.positions.AAA; assert.equal(p.sizePct, 20); assert.equal(p.lowBar, true); assert.equal(p.prob.p, 0.55);
+  const p = w.positions.AAA; assert.equal(p.sizePct, 20); assert.equal(p.lowBar, true); assert.equal(p.prob.t, 0.4);
   assert.equal(p.qty, Math.floor(20000 / 100.05));
   sellAtClose(w, "AAA", 102, D, 200);
-  const s = w.log.at(-1); assert.equal(s.lowBar, true); assert.equal(s.prob.p, 0.55); assert.equal(s.sizePct, 20); assert.equal(s.confidence, 6);
+  const s = w.log.at(-1); assert.equal(s.lowBar, true); assert.equal(s.prob.t, 0.4); assert.equal(s.sizePct, 20); assert.equal(s.confidence, 6);
   assert.equal(s.rNet, Math.round((s.pnl / ((s.entry - s.initStop) * s.qty)) * 100) / 100);
   RULES.confidenceRelief = false;
 });
@@ -134,7 +158,7 @@ test("deposit: applied once, cash +90,000, older equity rows move up (original k
 test("deposit: the real rules list holds exactly one deposit of 90,000 and the start is 100,000", async () => {
   const { RULES: R0 } = await import(`./rules.mjs?fresh=${Date.now()}`);
   assert.equal(R0.startingCash, 100000); assert.equal(R0.deposits.length, 1); assert.equal(R0.deposits[0].amount, 90000);
-  assert.equal(R0.screenTop, 3); assert.equal(R0.pick.size, 100); assert.equal(R0.timeRule.live, false); assert.equal(R0.confidenceRelief, false);
+  assert.equal(R0.screenTop, 3); assert.equal(R0.pick.size, 100); assert.equal(R0.timeRule.live, false); assert.equal(R0.confidenceRelief, true, "owner, 24 Dec: on (paper only)"); assert.equal(R0.sizing.lowBarCapPct, 10);
 });
 
 // ---------- the 90-minute rule (logged only) ----------
@@ -169,18 +193,19 @@ test("90-minute rule: the close stores it on today's closed trades; the summary 
 });
 
 // ---------- the reports ----------
-test("calibration: estimates grouped and compared with real wins", () => {
+test("calibration: estimated target / stop chances against what really happened", () => {
   const w = fresh();
-  for (const [p, pnl] of [[0.45, 10], [0.45, -5], [0.62, 10], [0.65, 10], [0.68, -3]]) w.log.push({ type: "sell", date: D, pnl, prob: { p } });
-  const c = calibration(w); assert.equal(c.n, 5);
-  assert.deepEqual(c.rows.map((r) => [r.n, r.won]), [[2, 0.5], [3, 0.67]]);
+  for (const [t, sp, exit, pnl] of [[0.3, 0.2, "target", 10], [0.3, 0.2, "close", -1], [0.25, 0.3, "stop", -10], [0.6, 0.1, "target", 10]]) w.log.push({ type: "sell", date: D, pnl, exit, prob: { t, s: sp } });
+  const c = calibration(w); assert.equal(c.n, 4);
+  assert.deepEqual(c.rows.map((r) => [r.n, r.gotT, r.gotS]), [[3, 0.33, 0.33], [1, 1, 0]]);
+  assert.match(calibrationLines(w).join("\n"), /said target 20%-35%: 3 trades · target said 28%, got 33% · stop said 23%, got 33%/);
 });
 test("weekly extras: lowered-bar trades apart, R after fees, sizes, blocks by reason", () => {
   const w = fresh();
   w.log.push({ type: "sell", date: D, pnl: 20, rNet: 1.2, lowBar: true, sizePct: 25 }, { type: "sell", date: D, pnl: -10, rNet: -1.05, sizePct: 30 });
   const j = { entries: [{ date: D, action: "BLOCKED", gate: "AAA: blocked, confidence 6" }, { date: D, action: "BLOCKED", gate: "BBB: blocked, sizing: no edge" }, { date: D, action: "BLOCKED", gate: "CCC: blocked, sector Tech already has 1 open" }] };
   const l = weeklyExtras(w, j, "2026-12-01").join("\n");
-  assert.match(l, /lowered judge bar: this week 1 trades, 100% won, \+1\.2R after fees/);
+  assert.match(l, /lowered judge bar \(max 10% size\): this week 1 trades, 100% won, \+1\.2R after fees/);
   assert.match(l, /R after fees: this week 2 trades, 50% won, \+0\.15R/);
   assert.match(l, /average 27\.5% of the account/);
   assert.match(l, /judge confidence 1 · sizing: no edge 1 · 1 per sector 1/);
@@ -208,7 +233,7 @@ function world({ stance = "AGAINST_LONG", trend = {}, quotes: extra = {} } = {})
     lastPrice: async (sym) => ({ price: quotes[sym].price, time: NOW }),
   };
   const prompts = [];
-  let sizeAnswer = '{"p":0.6,"why":"good"}';
+  let sizeAnswer = '{"target":0.55,"stop":0.15,"why":"good"}';
   const base = async (p) => {
     prompts.push(p);
     if (p.includes("market-context")) return JSON.stringify({ stance, reason: "x" });
@@ -216,7 +241,7 @@ function world({ stance = "AGAINST_LONG", trend = {}, quotes: extra = {} } = {})
     if (p.includes("You are the critic") || p.includes("You are the bear")) return "against";
     if (p.includes('"symbol":"AAA"') && (p.includes("momentum and trend") || p.includes("unusual volume")))
       return JSON.stringify(p.includes('"side":"SHORT"') ? { action: "SHORT", confidence: 8, evidence: ["e"], entry: 100, stop: 101.5, target: 97 } : { action: "LONG", confidence: 8, evidence: ["e"], entry: 100, stop: 98.5, target: 103.5 });
-    if (p.includes("probability that one approved day trade wins")) return sizeAnswer;
+    if (p.includes("how one approved day trade will end")) return sizeAnswer;
     return '{"action":"NONE","confidence":0}';
   };
   return { quotes, data, base, prompts, setSize: (x) => { sizeAnswer = x; } };
@@ -242,15 +267,15 @@ test("scan: the judge approves → the sizing agent sizes the trade (30% now), a
   const r = await runScan(ctx);
   const p = ctx.w.positions.AAA;
   assert.ok(p, r.lines.join("\n"));
-  assert.equal(p.sizePct, 30); assert.equal(p.prob.pAi, 0.6);
+  assert.equal(p.sizePct, 30); assert.equal(p.prob.tAi, 0.55); assert.equal(p.prob.sAi, 0.15);
   assert.ok(p.qty * p.entry <= 30000 + 1 && p.qty * p.entry > 29000, String(p.qty * p.entry));
-  assert.ok(wd.prompts.some((x) => x.includes("probability that one approved day trade wins")));
+  assert.ok(wd.prompts.some((x) => x.includes("how one approved day trade will end")));
   const e = ctx.journal.entries.find((x) => x.symbol === "AAA" && x.action === "TRADE");
-  assert.equal(e.sizing.pAi, 0.6); assert.equal(e.sizing.pct, 30);
+  assert.equal(e.sizing.tAi, 0.55); assert.equal(e.sizing.pct, 30);
   assert.ok(r.lines.some((l) => /size 30%/.test(l)));
 });
 test("scan: no edge → no trade, recorded as BLOCKED 'sizing: no edge'", async () => {
-  const wd = world(); wd.setSize('{"p":0.2,"why":"weak"}'); const ctx = ctx24(wd);
+  const wd = world(); wd.setSize('{"target":0.1,"stop":0.5,"why":"weak"}'); const ctx = ctx24(wd);
   const r = await runScan(ctx);
   assert.ok(!ctx.w.positions.AAA && !ctx.w.pending.AAA, r.lines.join("\n"));
   const e = ctx.journal.entries.find((x) => x.symbol === "AAA");
@@ -261,7 +286,7 @@ test("scan: Auto-trade OFF → the proposal shows the size and the win chance", 
   const r = await runScan(ctx);
   const a = r.alerts.find((x) => x.proposal);
   assert.ok(a, r.lines.join("\n"));
-  assert.match(a.text, /Size 30% of the account · win chance 60%/);
+  assert.match(a.text, /Size 30% of the account · target 55% \/ stop 15% \/ neither 30%/);
   assert.equal(ctx.w.proposals.AAA.sizePct, 30);
 });
 
@@ -292,4 +317,60 @@ test("close: no price at all → the position stays, and an alert says so (never
   const r = await runClose(ctx);
   assert.equal(r.noData, true); assert.ok(ctx.w.positions.AAA);
   assert.ok(r.alerts.some((a) => /positions still open: AAA/.test(a.text)), JSON.stringify(r.alerts));
+});
+
+// ---------- half days (24 Dec: the market closes at 13:00) ----------
+test("half day: 24 Dec is a half day (backup list); entries stop at 12:00, management 12:30, close 12:50", async () => {
+  const { sessionFromMeta, daySlots, scanRules } = await import("./schedule.mjs");
+  assert.deepEqual(sessionFromMeta("2026-12-24", null), { open: true, half: true, source: "backup list" });
+  const meta = { currentTradingPeriod: { regular: { start: Date.UTC(2026, 11, 24, 14, 30) / 1000, end: Date.UTC(2026, 11, 24, 18, 0) / 1000 } } };
+  assert.equal(sessionFromMeta("2026-12-24", meta).half, true, "the exchange's own session times say 13:00");
+  const s = daySlots(true);
+  assert.equal(s.find((x) => x.mode === "close").t, "12:50"); assert.equal(s.find((x) => x.mode === "manage").t, "12:30");
+  assert.ok(!s.some((x) => x.mode === "scan" && x.t > "12:00"));
+  assert.equal(scanRules(at("12:00"), true).entries, true); assert.equal(scanRules(at("12:10"), true).entries, false);
+});
+test("half day: the 90-minute log ends at 12:50, not 15:50", () => {
+  const t0 = Date.UTC(2026, 11, 24, 16, 30) / 1000; // 11:30 NY
+  const b = [[85, 100.5, 101, 100.2, 100.8], [100, 100.8, 101, 100.5, 100.9]].map(([m, o, h, l, c]) => ({ t: t0 + m * 60, o, h, l, c }));
+  assert.equal(timeRule({ entry: 100, initStop: 98, target: 104, openTs: t0 }, b).at90, "exit", "a normal day: checked at 13:00");
+  assert.equal(timeRule({ entry: 100, initStop: 98, target: 104, openTs: t0 }, b, { endHm: "12:50" }).at90, "done", "a half day: the close at 12:50 comes first");
+});
+
+// ---------- the Claude usage limit never stops exits ----------
+test("AI limit: a scan still sells at the stop (exits come before any AI call) and places nothing new", async () => {
+  const wd = world(); const ctx = ctx24(wd);
+  const { ask, ctl } = makeAsk(ctx.state, async () => { throw new Error("usage limit reached"); });
+  Object.assign(ctx, { ask, ctl });
+  ctx.w.positions.BBB = { side: "long", qty: 10, entry: 52, stop: 51, initStop: 51, target: 55, date: D, buyFee: 2.5, checkedTs: NOW - 900, last: 52, lastTs: NOW - 900, openTs: NOW - 900, src: "morning" };
+  ctx.w.cash -= 522.5;
+  wd.data.bars5m = async (sym) => (sym === "BBB" ? [{ t: NOW - 300, o: 51.5, h: 51.6, l: 50.8, c: 50.9 }] : []);
+  const r = await runScan(ctx);
+  assert.ok(!ctx.w.positions.BBB, r.lines.join("\n"));
+  assert.equal(ctx.w.log.at(-1).exit, "stop");
+  assert.ok(r.lines.some((l) => /AI limit reached, scan skipped/.test(l)), r.lines.join("\n"));
+  assert.ok(!ctx.w.positions.AAA && !Object.keys(ctx.w.pending).length);
+});
+test("AI limit: the close sells everything without asking the AI", async () => {
+  const { runClose } = await import("./day.mjs");
+  const wd = world(); const ctx = ctx24(wd);
+  let asked = 0;
+  const { ask, ctl } = makeAsk(ctx.state, async () => { asked++; throw new Error("usage limit reached"); });
+  Object.assign(ctx, { ask, ctl, now: at("15:50") });
+  ctx.w.positions.AAA = { side: "long", qty: 10, entry: 100, stop: 98, initStop: 98, target: 104, date: D, buyFee: 2.5, checkedTs: NOW, last: 100, lastTs: NOW, openTs: NOW, src: "morning" };
+  const r = await runClose(ctx);
+  assert.ok(!ctx.w.positions.AAA, r.lines.join("\n")); assert.equal(asked, 0);
+});
+test("deposit: the real wallet file (no deposits list yet) gets the deposit once; a brand-new wallet already has it", async () => {
+  const fs = await import("node:fs"), os = await import("node:os"), path = await import("node:path");
+  const { load, startCashOf } = await import("./wallet.mjs");
+  const keep = RULES.deposits; RULES.deposits = [{ id: "dep-x", amount: 90000 }];
+  const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "w-")), "wallet.json");
+  fs.writeFileSync(f, JSON.stringify({ cash: 10002.85, positions: {}, pending: {}, log: [], equityLog: [{ date: "2026-12-23", equity: 10002.85, spy: 1 }] }));
+  const w = load(f);
+  assert.deepEqual(w.deposits, []); assert.equal(startCashOf(w), 10000, "before the deposit: the start is still 10,000 (no fake loss)");
+  assert.equal(applyDeposits(w, D).length, 1); assert.equal(w.cash, 100002.85); assert.equal(startCashOf(w), 100000, "after: 100,000 (no fake profit)");
+  assert.equal(w.equityLog[0].equity, 100002.85);
+  const n = fresh(); assert.equal(applyDeposits(n, D).length, 0, "a new wallet starts with 100,000 and gets no second 90,000");
+  RULES.deposits = keep;
 });

@@ -35,7 +35,7 @@ export const RULES = {
   // Position size (owner, 24 Dec): after the judge approves, the sizing agent estimates the chance of winning and code turns it
   // into a size (see sizing.mjs). maxPositionPct is the absolute cap; earlyCapPct applies until earlyTrades closed trades.
   maxPositionPct: 50,
-  sizing: { earlyCapPct: 30, earlyTrades: 20, blendAfter: 20, failPct: 10 },
+  sizing: { earlyCapPct: 30, earlyTrades: 20, blendAfter: 20, failPct: 10, lowBarCapPct: 10, lowBarReview: 20, minNeither: 20 },
   // Short selling (owner, 18 Dec). Only S&P 500 stocks plus SPY and QQQ can be shorted (hard to borrow / squeeze risk otherwise).
   // ssrPct: Rule 201, no new short in a stock down >= 10% today or that fell >= 10% yesterday. The settings switch "shorts" turns them off.
   shorts: { maxOpen: 3, ssrPct: 10 },
@@ -55,10 +55,10 @@ export const RULES = {
   // The agents and the gate.
   minAgree: 2,           // method agents that must say LONG (confidence 6+) before the bear is called
   minConfidence: 7,      // the judge's confidence needed to place an order
-  // Owner, 24 Dec: "lower the bar by 1" (6 normally, 7 at midday or against the market). Waiting for the owner's final yes:
-  // the replay of the blocked trades showed the extra trades would have lost slightly (-0.33R over 6). true = on.
-  // Trades that pass only because of this are marked lowBar and reported separately every week.
-  confidenceRelief: false,
+  // Owner, 24 Dec: "lower the bar by 1" (6 normally, 7 at midday or against the market), paper only. Turned ON by the
+  // owner after seeing the replay (the 6 extra trades would have lost -0.33R). Trades that pass only because of this are
+  // marked lowBar, sized at most 10% until 20 of them have closed (then the owner reviews them), reported apart weekly.
+  confidenceRelief: true,
   // On an AGAINST_LONG market day new buys are vetoed, except a stock that beats SPY by this much since the open
   // (and is above trend). Such a trade needs the higher judge confidence and is tagged "against the market".
   // Set on: false to turn the exception off.

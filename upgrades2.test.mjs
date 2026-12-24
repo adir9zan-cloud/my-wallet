@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { RULES } from "./rules.mjs";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -64,8 +65,12 @@ test("replay: which ideas a setting would have traded, and their real or simulat
 });
 test("replay: the what-if table and its lines", () => {
   const { j, w } = hist();
+  RULES.confidenceRelief = false; // this table is checked at the 7 bar ("Now"); with the lowered bar "Now" is 6
   const t = whatIfTable(j, { params: { ...DEFAULT_PARAMS }, settings: { ...DEFAULTS }, w, bars, today: "2026-12-05" });
-  assert.deepEqual(t.rows.map((r) => r.label), ["Now", "Judge needs 6", "Judge needs 8", "Judge needs 9", "Stop to entry at +1R", "Target 1.5R", "Target 3R", "No ⚡ against-market trades", "Longs only", "Shorts only"]);
+  RULES.confidenceRelief = true;
+  assert.equal(whatIfTable(j, { params: { ...DEFAULT_PARAMS }, settings: { ...DEFAULTS }, w, bars, today: "2026-12-05" }).rows[1].label, "Judge needs 7");
+  RULES.confidenceRelief = false;
+  assert.deepEqual(t.rows.map((r) => r.label), ["Now", "Judge needs 6", "Judge needs 8", "Judge needs 9", "Stop to entry at +1R", "Target 0.75R", "Target 1R", "Target 1.5R", "Target 3R", "No ⚡ against-market trades", "Longs only", "Shorts only"]);
   assert.equal(t.rows.at(-2).n, t.rows[0].n, "no shorts yet: longs only = now"); assert.equal(t.rows.at(-1).n, 0);
   assert.equal(t.rows[0].usd, 50, "1R at the default 0.5% risk of $10,000 = $50");
   const L = whatIfLines(t);

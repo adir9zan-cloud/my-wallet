@@ -12,7 +12,7 @@ import { parseConstituents } from "./update-universe.mjs";
 import { defaultTuning, loadTuning, saveTuning, activeMethods, dueForReview, reviewTuning , offSidesOf } from "./tuning.mjs";
 import { scanDay, morningPick, symbolsForToday, loadEarnings, staleEarnings } from "./agent.mjs";
 
-Object.assign(RULES, {
+Object.assign(RULES, { confidenceRelief: false, // these tests check the 7 / 8 bar (the lowered bar is tested in plan24.test.mjs)
   universe: "sp500", symbols: ["SPY", "AAA", "BBB", "CCC"], reserve: ["RR1", "RR2"], groups: [],
   earnings: {}, startingCash: 10000, riskPct: 1, maxPositionPct: 25, maxOpen: 3, maxTradesPerDay: 3, dailyLossPct: 3,
   maxOpenPerSector: 1, minAgree: 2, minConfidence: 7, minRR: 2, feePerShare: 0.01, feeMin: 2.5, slippagePct: 0.05, maxChasePct: 0.5,
