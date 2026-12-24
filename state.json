@@ -5,21 +5,22 @@
     "scan-09:40",
     "scan-09:50",
     "scan-10:00",
-    "scan-10:10"
+    "scan-10:10",
+    "scan-10:20"
   ],
-  "aiCalls": 55,
+  "aiCalls": 62,
   "aiLimitHits": 0,
   "market": {
     "stance": "SUPPORTS_LONG",
-    "reason": "Breadth is strong (92% of S&P 500 stocks up, 80% up since the open) and SPY and QQQ are both above VWAP, the 20-day EMA and yesterday's high, though thin holiday volume, SPY sitting just under its 50-day average and QQQ below its 200-day average temper conviction.",
-    "ts": 1798123256,
+    "reason": "Breadth is strong (91% of S&P 500 stocks up, 80% up since the open) and SPY has broken above its opening range while holding above VWAP, the prior high and both its 50- and 200-day averages, though thin holiday volume (relVol 0.6) and QQQ still below its 200-day average temper conviction.",
+    "ts": 1798125655,
     "breadth": {
       "stocks": 501,
-      "upTodayPct": 92,
+      "upTodayPct": 91,
       "upSinceOpenPct": 80,
-      "medianChangePct": 0.46,
+      "medianChangePct": 0.65,
       "downMoreThan2Pct": 0,
-      "upMoreThan2Pct": 2
+      "upMoreThan2Pct": 4
     }
   },
   "memory": {
@@ -685,12 +686,95 @@
           "judge": null
         }
       }
+    },
+    "IREN": {
+      "ts": 1798125655,
+      "price": 13.33,
+      "decision": {
+        "action": "PASS",
+        "reason": "0 of 6 agents for it",
+        "side": "long",
+        "agents": [],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "NONE, כי למרות העוצמה היום המניה נמצאת הרבה מתחת לממוצעי 50 ו-200 הימים, ולכן אין מגמת עלייה להמשיך.",
+              "evidence": [
+                "Price 13.33 is below the 50-day average (18.67) and the 200-day average (38.64), 65.5% under the 200",
+                "Intraday strength: up 6.29%, above VWAP 13.11 and the opening range high 13.29",
+                "Relative volume is only 0.81"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 4,
+              "why": "NONE: הפריצה מעל 12.7 כבר התרחקה מהרמה בנפח חלש ובמגמה יורדת, ולכן עדיף לחכות לבדיקה חוזרת של 12.7 שתחזיק.",
+              "evidence": [
+                "price 13.33 is above prevHigh 12.7 and orHigh 13.29",
+                "prior day range 11.84-12.7 is narrow relative to atr 1.36",
+                "relVol 0.81 does not show strong volume behind the breakout"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "אין בכותרות קטליזטור ברור ומשמעותי, והמניה כבר עלתה היום בנפח מסחר נמוך מהרגיל.",
+              "evidence": [
+                "Headlines are mostly opinion and commentary; the AI cloud launch item is a question with no details",
+                "movePct is 6.29 and relVol is 0.81",
+                "Price 13.33 is below sma50 18.67 and sma200 38.64"
+              ]
+            },
+            "strength": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 8,
+              "why": "NONE: המניה חזקה בבירור מ-SPY היום, אבל היא אינה במגמת עלייה, כי היא נסחרת הרבה מתחת לממוצע 200 ומתחת לממוצע 50.",
+              "evidence": [
+                "vsSpyPct 5.91 and movePct 6.29 show clear strength against SPY today",
+                "aboveSma200Pct -65.5, and price 13.33 is below sma50 18.67 and sma200 38.64, so there is no uptrend",
+                "relVol 0.81"
+              ]
+            },
+            "breakout": {
+              "action": "LONG",
+              "vote": false,
+              "confidence": 5,
+              "why": "לונג בביטחון בינוני: יש פריצה מעל טווח הפתיחה והמחיר מעל VWAP, אבל הנפח היחסי חלש.",
+              "evidence": [
+                "orBreak above: price 13.33 is just over orHigh 13.29, with barsSinceOpen 11",
+                "Price is above vwap 13.11 and ema20 12.99, vsSpyPct 5.91",
+                "Weak points: relVol 0.81, price below sma50 18.67, holiday-eve session"
+              ]
+            },
+            "volume": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "אין כניסה: למרות העלייה של 6.29% ופריצת טווח הפתיחה, הנפח היחסי (0.81) אינו חריג ולכן לא תומך בעסקה.",
+              "evidence": [
+                "relVol 0.81 is not unusual volume, despite movePct 6.29 since the open",
+                "Price 13.33 is above orHigh 13.29 and vwap 13.11, but below sma50 18.67 and sma200 38.64"
+              ]
+            }
+          },
+          "support": 0,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
     }
   },
   "dayStartEquity": 100002.85,
   "halted": false,
   "mark": {
-    "ts": 1798125048,
+    "ts": 1798125654,
     "equity": 100002.85,
     "dayPct": 0
   }

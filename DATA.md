@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-24 10:10 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-24 10:20 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 7 (8 midday/against)
@@ -10,7 +10,7 @@ Value $100002.85 (+0% since the start) · cash $100002.85 · realized $2.85 · 2
 This week: +0% · SPY +5.28%
 Max drawdown: -0.01% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -50%) · 0/∞ trades · 55 AI calls
+Today: +0% (limit -50%) · 0/∞ trades · 62 AI calls
 
 ## Open positions (0)
 none
@@ -70,12 +70,26 @@ Lessons:
 - FANG · screen score 4 (needs 5) · plan 174.63/171.22/181.46 (standard) · open
 - FIS · screen score 4 (needs 5) · plan 25.04/24.4/26.33 (standard) · open
 - AGLT 🌐 · agents for it 1 (needs 2) · plan 17.73/17.03/19.69 (agent) · open
+- EOG · screen score 4 (needs 5) · plan 148.04/145.48/153.16 (standard) · open
+- OXY · screen score 4 (needs 5) · plan 52.38/51.44/54.26 (standard) · open
+- KMI · screen score 4 (needs 5) · plan 33.84/33.32/34.88 (standard) · open
+- PAYX · screen score 4 (needs 5) · plan 112.71/110.29/117.54 (standard) · open
+- TSCO · screen score 4 (needs 5) · plan 36.34/35.42/38.19 (standard) · open
 - all time, screen: 131 graded, 66 would have won, 60 lost, average -0.02R
 - all time, trend: 34 graded, 12 would have won, 22 lost, average -0.13R
 - all time, agents: 21 graded, 7 would have won, 14 lost, average -0.22R
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-24 IREN 🔥 PASS · screen 7 · open
+  agents: momentum NONE 2, levels NONE 4, news NONE 2, strength NONE 8, breakout LONG 5, volume NONE 2
+  - momentum: NONE, כי למרות העוצמה היום המניה נמצאת הרבה מתחת לממוצעי 50 ו-200 הימים, ולכן אין מגמת עלייה להמשיך.
+  - levels: NONE: הפריצה מעל 12.7 כבר התרחקה מהרמה בנפח חלש ובמגמה יורדת, ולכן עדיף לחכות לבדיקה חוזרת של 12.7 שתחזיק.
+  - news: אין בכותרות קטליזטור ברור ומשמעותי, והמניה כבר עלתה היום בנפח מסחר נמוך מהרגיל.
+  - strength: NONE: המניה חזקה בבירור מ-SPY היום, אבל היא אינה במגמת עלייה, כי היא נסחרת הרבה מתחת לממוצע 200 ומתחת לממוצע 50.
+  - breakout: לונג בביטחון בינוני: יש פריצה מעל טווח הפתיחה והמחיר מעל VWAP, אבל הנפח היחסי חלש.
+  - volume: אין כניסה: למרות העלייה של 6.29% ופריצת טווח הפתיחה, הנפח היחסי (0.81) אינו חריג ולכן לא תומך בעסקה.
+  gate: IREN: PASS
 - 2026-12-24 MSTR 🌐 PASS · screen 7 · open
   agents: momentum NONE 2, levels NONE 3, news NONE 7, strength NONE 8, breakout LONG 5, volume NONE 3
   - momentum: אין כניסה ללונג: למרות החוזק היום, המחיר הרבה מתחת לממוצעים של 50 ו-200 יום, ולכן זו לא מגמת עלייה.
@@ -358,15 +372,6 @@ Lessons:
   - breakout: הפריצה תקפה, אבל המניה כבר מתוחה ורחוקה מ-orHigh בשעה מאוחרת ביום, ולכן לא רודפים אחריה.
   - volume: LONG כי נפח חריג מאוד מלווה בעליית מחיר ופריצה מעל טווח הפתיחה, אבל הביטחון בינוני כי המניה כבר מתוחה מאוד.
   gate: MP: PASS
-- 2026-12-22 🔻PAYX 🔥 PASS · screen 8 · midday · price by close +1.54% · shadow (simulated): stop -1R
-  agents: momentum NONE 3, levels NONE 3, news NONE 2, strength NONE 8, breakout SHORT 6, volume NONE 4
-  - momentum: אין כניסה לשורט: למרות החולשה מאז הפתיחה, המחיר עדיין מעל ממוצע 200 הימים ומעל הסגירה הקודמת, כך שאין מגמת ירידה ברורה.
-  - levels: אין כרגע שורט: prevLow לא נשבר, הטווח לא היה צר, והתמיכה ב-sma200 קרובה מדי ביחס לסיכון.
-  - news: אין קטליזטור שלילי ברור: הדוח עקף את הציפיות והתחזית הועלתה, ולכן חולשת המחיר לבדה לא מצדיקה שורט.
-  - strength: המניה אמנם חלשה מהשוק היום, אבל היא עדיין מעל ממוצע 200 הימים ולכן תנאי השורט לא מתקיים.
-  - breakout: שורט כי המניה שברה את תחתית טווח הפתיחה בנפח גבוה ומחקה את הגאפ אחרי הדוח, אך השבירה עדיין קטנה והחדשות חיוביות, ולכן הביטחון בינוני.
-  - volume: NONE: הנפח והירידה תומכים בשורט, אבל התמיכות הקרובות מתחת למחיר לא מצדיקות את הסיכון עד לסטופ מעל ה-VWAP.
-  gate: PAYX: PASS
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -374,7 +379,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (5 runs)
+## Today's reports (6 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -543,4 +548,41 @@ HOOD: PASS
 Data: snapshot of 508 stocks OK + 68 market-wide movers · Yahoo requests this scan: 19 · newest price 10:10 NY
 
 HONA: skipped, less than a year of price history
+```
+
+### 10:20 NY · scan (scan-10:20)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 10:20 NY 2026-12-24 (simulated, sp500)
+🔥 Hot movers: IREN🌐 (volume x2.03, +6.29% from open, gap -0.87%), TPR (volume x1.51, +3.87% from open, gap 1.51%), XE🌐 (volume x1.59, +9.29% from open, gap -0.6%)
+
+Screen, 105 stocks: HOOD 10, AGLT🌐 10, HSAI🌐 7, IREN🔥🌐 7, SNDK 6, MSTR🌐 6, TPR🔥 6, DELL 5, ALB 5, COHR 5, VLO 5, HPQ 5, NVDA 5, MRVL 4, DASH 4, EOG 4, OXY 4, TER 4, FIS 4, KMI 4, PAYX 4, TSCO 4 · 83 more below 4
+
+HOOD: no clear trend (price 76.56, EMA20 76.18, VWAP 76.61)
+
+AGLT🌐: above trend (price 17.42, EMA20 16.46, VWAP 17.11)
+
+HSAI🌐: above trend (price 18.06, EMA20 17.68, VWAP 18.04)
+
+IREN🔥🌐: above trend (price 13.33, EMA20 12.99, VWAP 13.11)
+
+Market: SUPPORTS_LONG. Breadth is strong (91% of S&P 500 stocks up, 80% up since the open) and SPY has broken above its opening range while holding above VWAP, the prior high and both its 50- and 200-day averages, though thin holiday volume (relVol 0.6) and QQQ still below its 200-day average temper conviction.
+Breadth: 91% of S&P stocks up today, 80% up since the open, median +0.65%
+
+🌐 AGLT: PASS (verdict from the last 30 min)
+1 of 6 agents for it
+
+🌐 HSAI: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+🔥🌐 IREN: PASS
+0 of 6 agents for it
+
+🎯 Near misses: EOG (screen score 4 (needs 5)), OXY (screen score 4 (needs 5)), KMI (screen score 4 (needs 5)), PAYX (screen score 4 (needs 5)), TSCO (screen score 4 (needs 5))
+
+Data: snapshot of 508 stocks OK + 67 market-wide movers · Yahoo requests this scan: 20 · newest price 10:20 NY
+
+HONA: skipped, less than a year of price history
+
+XE: skipped, less than a year of price history
 ```
