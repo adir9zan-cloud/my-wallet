@@ -415,3 +415,31 @@ test("scan: when the snapshot fails, no new position is opened (report dates unk
   assert.ok(r.lines.some((l) => /📅 Earnings soon, skipped: AAA \(report date unknown \(no quote this scan\)\)/.test(l)), r.lines.join("\n"));
   assert.ok(!wd.prompts.some((x) => x.includes('"symbol":"AAA"')), "no AI call for it either");
 });
+
+// ---------- review 5 ----------
+import { notesFromRun } from "./push.mjs";
+import { proposeChange, DEFAULT_PARAMS } from "./learn.mjs";
+test("review 5: phone notifications say Shorted / Covered / SHORT proposal", () => {
+  const before = fresh(), after = fresh();
+  after.log.push({ type: "buy", side: "short", symbol: "A", qty: 3, price: 10 }, { type: "sell", side: "short", symbol: "B", qty: 2, price: 9, pnl: 4, why: "target" });
+  after.proposals = { C: { id: "C~1", side: "short", qty: 5, entry: 20, stop: 21, target: 18 } };
+  const n = notesFromRun(before, after);
+  assert.deepEqual(n.map((x) => x.title), ["🔻 Shorted A", "✅ Covered B (target)", "🟡 SHORT proposal: C"]);
+  assert.match(n[2].body, /^sell short 5 shares/);
+});
+test("review 5: a short proposal approved after shorts were switched off is cancelled", () => {
+  const w = fresh(); tryOrder(w, stock(), sell, D);
+  const p = propose(w, "AAA", 100, 5000);
+  const r = decideProposal(w, p.id, "approve", 100, 5100, D, { shortsOff: true });
+  assert.equal(r.ok, false); assert.match(r.text, /short trades were switched off, cancelled/); assert.deepEqual(w.positions, {});
+});
+test("review 5: trend distance is measured in each trade's own direction (shorts are not 'weak trend' longs)", () => {
+  const j = { entries: [] };
+  const add = (n, r, side, ema) => { for (let i = 0; i < n; i++) { const id = addEntry(j, { date: "2026-12-01", ts: 3e9 + seq++, symbol: "T" + seq, action: "TRADE", judgeConf: 8, judgeAction: side === "short" ? "SHORT" : "BUY", band: "open", votes: [], emaDistPct: ema, screen: 9, price: 100, side }); j.entries.find((x) => x.id === id).outcome = { date: "2026-12-01", r }; } };
+  add(20, -0.5, "short", -1.5); // clearly below the trend: a strong short trend, losing
+  add(10, 0.8, "long", 1.5);
+  const c = proposeChange(j, { ...DEFAULT_PARAMS }, "2026-12-05");
+  assert.notEqual(c?.param, "trendMarginPct", "a losing short far below the lines is not a 'just past trend' trade");
+  const b = buildLessons(j);
+  assert.ok(b.lines.some((l) => /^Short, Trend strength far past trend \(>1%\): 20 trades/.test(l)), b.lines.join("\n"));
+});

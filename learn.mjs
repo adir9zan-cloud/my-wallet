@@ -93,7 +93,9 @@ export function summarize(list) {
 const trades = (n) => `${n} trade${n === 1 ? "" : "s"}`;
 const line = (label, s) => `${label}: ${trades(s.n)}, ${s.winRate}% wins, average ${s.avgR >= 0 ? "+" : ""}${s.avgR}R`;
 const confBucket = (c) => (!Number.isFinite(c) ? null : c >= 9 ? "9-10" : String(c));
-const trendBucket = (d) => (!Number.isFinite(d) ? null : d < 0.3 ? "just above trend (<0.3%)" : d < 1 ? "clearly above trend (0.3-1%)" : "far above trend (>1%)");
+// distance from EMA20 in the trade's own direction (above it for a long, below it for a short), so both sides share one scale
+const trendDist = (e) => (Number.isFinite(e?.emaDistPct) ? (String(e.side ?? "").toLowerCase() === "short" ? -e.emaDistPct : e.emaDistPct) : null);
+const trendBucket = (d) => (!Number.isFinite(d) ? null : d < 0.3 ? "just past trend (<0.3%)" : d < 1 ? "clearly past trend (0.3-1%)" : "far past trend (>1%)");
 const screenBucket = (s) => (!Number.isFinite(s) ? null : s <= 6 ? "5-6" : s <= 8 ? "7-8" : "9-10");
 
 function groups(T) {
@@ -103,7 +105,7 @@ function groups(T) {
     "Time of day": by((e) => e.band),
     "Source": by((e) => sourceOf(e)),
     "Market view": by((e) => e.market),
-    "Trend strength": by((e) => trendBucket(e.emaDistPct)),
+    "Trend strength": by((e) => trendBucket(trendDist(e))),
     "Screen score": by((e) => screenBucket(e.screen)),
   };
 }
@@ -188,8 +190,10 @@ export function buildLessons(j) {
   }
   const skipped = j.entries.filter((e) => !e.traded && Number.isFinite(e.follow?.retClose));
   if (skipped.length >= min) {
-    const up = skipped.filter((e) => e.follow.retClose > 1).length;
-    lines.push(`Skipped ideas: ${skipped.length}, ${Math.round((up / skipped.length) * 100)}% rose more than 1% by the close (average ${r2(skipped.reduce((s, e) => s + e.follow.retClose, 0) / skipped.length)}%)`);
+    // each idea's move in its own direction (a skipped short "won" if the price fell); long-only text stays as before
+    const anyS = skipped.some((e) => sideOfE(e) === "short"), mv = (e) => (sideOfE(e) === "short" ? -1 : 1) * e.follow.retClose;
+    const up = skipped.filter((e) => mv(e) > 1).length;
+    lines.push(`Skipped ideas: ${skipped.length}, ${Math.round((up / skipped.length) * 100)}% ${anyS ? "moved more than 1% their way" : "rose more than 1%"} by the close (average ${r2(skipped.reduce((s, e) => s + mv(e), 0) / skipped.length)}%)`);
   }
   // shadow trades: every idea not taken, played out with its plan (simulated, labeled so)
   const SH = onePerDay(j.entries.filter((e) => e.shadow && Number.isFinite(e.shadow.r))), sh = (list) => summarize(list.map((e) => ({ outcome: { r: e.shadow.r } })));
@@ -266,9 +270,9 @@ export function proposeChange(j, params, today) {
   if (p.minConfidence < LEARN.bounds.minConfidence[1] && at.n >= min && above.n >= 10 && at.avgR < 0 && above.avgR > at.avgR + 0.2)
     return { param: "minConfidence", from: p.minConfidence, to: p.minConfidence + 1, why: `trades at confidence ${p.minConfidence} lose (${line("at", at)}) while higher confidence does better (${line("above", above)})` };
   const fin = (k) => (e) => Number.isFinite(e[k]);
-  const weak = S(T.filter(fin("emaDistPct")).filter((e) => e.emaDistPct < 0.3 + p.trendMarginPct)), strong = S(T.filter(fin("emaDistPct")).filter((e) => e.emaDistPct >= 0.3 + p.trendMarginPct));
+  const weak = S(T.filter(fin("emaDistPct")).filter((e) => trendDist(e) < 0.3 + p.trendMarginPct)), strong = S(T.filter(fin("emaDistPct")).filter((e) => trendDist(e) >= 0.3 + p.trendMarginPct));
   if (p.trendMarginPct < LEARN.bounds.trendMarginPct[1] && weak.n >= min && strong.n >= 10 && weak.avgR < 0 && strong.avgR > weak.avgR + 0.2)
-    return { param: "trendMarginPct", from: p.trendMarginPct, to: p.trendMarginPct + LEARN.step.trendMarginPct, why: `trades just above the trend lines lose (${line("weak", weak)}), clearer trends do better (${line("strong", strong)})` };
+    return { param: "trendMarginPct", from: p.trendMarginPct, to: p.trendMarginPct + LEARN.step.trendMarginPct, why: `trades just past the trend lines lose (${line("weak", weak)}), clearer trends do better (${line("strong", strong)})` };
   const low = S(T.filter(fin("screen")).filter((e) => e.screen <= p.screenMin + 1)), high = S(T.filter(fin("screen")).filter((e) => e.screen > p.screenMin + 1));
   if (p.screenMin < LEARN.bounds.screenMin[1] && low.n >= min && high.n >= 10 && low.avgR < 0 && high.avgR > low.avgR + 0.2)
     return { param: "screenMin", from: p.screenMin, to: p.screenMin + 1, why: `low screen scores lose (${line("low", low)}), higher scores do better (${line("high", high)})` };
@@ -312,7 +316,7 @@ function buildExits(j) {
   return EX.length ? { n: EX.length, plan: r2(EX.reduce((t, x) => t + x.r, 0) / EX.length), be1R: r2(EX.reduce((t, x) => t + x.rBE, 0) / EX.length) } : null;
 }
 const fmt = (param, v) => param === "minConfBy" ? (Object.keys(v || {}).length ? Object.entries(v).map(([g, c]) => `judge ${c} on ${g}-breadth days`).join(", ") : "the same bar on every market type") : param === "be1R" ? (v ? "stop to entry at +1R" : "exits as planned") : param === "avoidBands" ? (v.length ? `skip ${v.join(", ")}` : "skip nothing")
-  : param === "trendMarginPct" ? `${v}% above trend` : param === "minConfidence" ? `judge confidence ${v}` : `screen score ${v}`;
+  : param === "trendMarginPct" ? `${v}% past the trend lines` : param === "minConfidence" ? `judge confidence ${v}` : `screen score ${v}`;
 
 // The daily (close) and weekly run. allowChange: only the weekly run may change settings.
 export function runLearning(j, L, today, { allowChange = false } = {}) {

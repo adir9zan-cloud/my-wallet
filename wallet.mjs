@@ -226,7 +226,7 @@ export function expireProposals(w, nowSec, graceSec = 0) {
 }
 // Approve or reject one proposal. price = the latest price when the answer arrives.
 // tapSec = when you tapped the button (from Telegram). The run may start later if it waited behind a scan.
-export function decideProposal(w, id, decision, price, nowSec, date, { halted = false, tapSec } = {}) {
+export function decideProposal(w, id, decision, price, nowSec, date, { halted = false, tapSec, shortsOff = false } = {}) {
   const symbol = Object.keys(w.proposals || {}).find((k) => w.proposals[k].id === id);
   if (!symbol) return { ok: false, text: "That proposal is no longer open (already answered or expired)." };
   const p = w.proposals[symbol];
@@ -236,6 +236,7 @@ export function decideProposal(w, id, decision, price, nowSec, date, { halted = 
   const answered = Number.isFinite(tapSec) && tapSec <= nowSec && tapSec >= p.created - 60 ? tapSec : nowSec;
   if (answered - p.created > APPROVE_SEC) return { ...base, ok: false, text: `⌛ ${symbol}: approved after 10 minutes, cancelled.` };
   if (halted) return { ...base, ok: false, text: `🛑 ${symbol}: daily loss limit reached today, cancelled.` };
+  if (shortsOff && sideOf(p) === "short") return { ...base, ok: false, text: `${symbol}: short trades were switched off, cancelled.` };
   if (!Number.isFinite(price)) return { ...base, ok: false, text: `${symbol}: no fresh price, cancelled.` };
   const moved = Math.abs(price / p.entry - 1) * 100;
   if (moved > APPROVE_MOVE_PCT) return { ...base, ok: false, text: `${symbol}: price ${price} moved ${moved.toFixed(2)}% from the proposed entry ${p.entry}, cancelled.` };

@@ -73,12 +73,13 @@ export function notesFromRun(before, after, { halted } = {}) {
   const notes = [];
   const n0 = before.log.length;
   for (const x of after.log.slice(n0)) {
-    if (x.type === "buy") notes.push({ title: `🟢 Bought ${x.symbol}`, body: `${x.qty} shares at $${x.price}${after.positions[x.symbol] ? ` · stop ${after.positions[x.symbol].stop} · target ${after.positions[x.symbol].target}` : ""}`, tag: `buy-${x.symbol}` });
-    if (x.type === "sell") notes.push({ title: `${x.pnl >= 0 ? "✅" : "🔻"} Sold ${x.symbol} (${x.why})`, body: `${x.qty} shares at $${x.price} · ${x.pnl >= 0 ? "+" : ""}$${x.pnl}`, tag: `sell-${x.symbol}` });
+    const sh = x.side === "short";
+    if (x.type === "buy") notes.push({ title: sh ? `🔻 Shorted ${x.symbol}` : `🟢 Bought ${x.symbol}`, body: `${x.qty} shares at $${x.price}${after.positions[x.symbol] ? ` · stop ${after.positions[x.symbol].stop} · target ${after.positions[x.symbol].target}` : ""}`, tag: `buy-${x.symbol}` });
+    if (x.type === "sell") notes.push({ title: `${x.pnl >= 0 ? "✅" : "❌"} ${sh ? "Covered" : "Sold"} ${x.symbol} (${x.why})`, body: `${x.qty} shares at $${x.price} · ${x.pnl >= 0 ? "+" : ""}$${x.pnl}`, tag: `sell-${x.symbol}` });
   }
   for (const [sym, p] of Object.entries(after.proposals || {})) {
     if (before.proposals?.[sym]?.id === p.id) continue;
-    notes.push({ title: `🟡 Trade proposal: ${sym}`, body: `${p.qty} shares at ~$${p.entry} · stop ${p.stop} · target ${p.target}. Approve or reject in Telegram within 10 minutes.`, tag: `prop-${sym}` });
+    notes.push({ title: `🟡 ${p.side === "short" ? "SHORT proposal" : "Trade proposal"}: ${sym}`, body: `${p.side === "short" ? "sell short " : ""}${p.qty} shares at ~$${p.entry} · stop ${p.stop} · target ${p.target}. Approve or reject in Telegram within 10 minutes.`, tag: `prop-${sym}` });
   }
   if (halted) notes.push({ title: "🛑 Daily loss limit reached", body: "Auto-trade is OFF. No new trades today.", tag: "halt" });
   return notes;

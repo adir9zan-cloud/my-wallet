@@ -132,7 +132,7 @@ function markAndCheck(ctx, stocks, lines, alerts) {
 export function openLine(w) {
   const pos = Object.entries(w.positions);
   if (!pos.length) return null;
-  return "Open: " + pos.map(([sym, p]) => { const o = openPnl(p); return `${sym} ${o.usd >= 0 ? "+" : ""}${o.usd}$${o.r != null ? ` (${o.r >= 0 ? "+" : ""}${o.r}R)` : ""}`; }).join(", ");
+  return "Open: " + pos.map(([sym, p]) => { const o = openPnl(p); return `${p.side === "short" ? "🔻" : ""}${sym} ${o.usd >= 0 ? "+" : ""}${o.usd}$${o.r != null ? ` (${o.r >= 0 ? "+" : ""}${o.r}R)` : ""}`; }).join(", ");
 }
 
 function expire(ctx, lines, alerts) {
@@ -530,7 +530,7 @@ export async function runApprove(ctx, id) {
     let price = NaN;
     const proposed = Object.values(ctx.w.proposals || {}).find((p) => p.id === pid);
     if (act === "ap") { try { price = (await ctx.data.lastPrice(sym)).price; } catch {} }
-    const r = decideProposal(ctx.w, pid, act === "ap" ? "approve" : "reject", price, ctx.nowSec, ctx.date, { halted: ctx.state.halted, tapSec: Number(tapAt) });
+    const r = decideProposal(ctx.w, pid, act === "ap" ? "approve" : "reject", price, ctx.nowSec, ctx.date, { halted: ctx.state.halted, tapSec: Number(tapAt), shortsOff: ctx.settings?.shorts === false });
     // remembered at the proposed price, so the same idea is not proposed again for 30 minutes
     if (r.rejected && proposed) remember(ctx.state, sym, proposed.price ?? proposed.entry, { action: "PASS", reason: "rejected by you", side: sideOf(proposed) }, ctx.nowSec);
     const pos = ctx.w.positions[sym];

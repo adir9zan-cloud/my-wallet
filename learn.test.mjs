@@ -174,7 +174,7 @@ test("learning: Undo from the app reverses the newest change", () => {
   assert.match(undoLast(L, "2026-12-05"), /no learned change/);
   L.params.trendMarginPct = 0.25; L.trial = { param: "trendMarginPct" };
   L.history.push({ date: "2026-12-05", type: "changed", param: "trendMarginPct", from: 0, to: 0.25 });
-  assert.match(undoLast(L, "2026-12-06"), /Undone by you: 0.25% above trend → 0% above trend/);
+  assert.match(undoLast(L, "2026-12-06"), /Undone by you: 0.25% past the trend lines → 0% past the trend lines/);
   assert.equal(L.params.trendMarginPct, 0); assert.equal(L.trial, null);
 });
 
@@ -494,7 +494,7 @@ test("push: buys, sells, new proposals and the loss limit become notifications; 
   const after = { log: [...before.log, { type: "buy", symbol: "AAA", qty: 19, price: 100.25 }, { type: "sell", symbol: "BBB", qty: 5, price: 50, pnl: -12.5, why: "stop" }],
     positions: { AAA: { stop: 99.6, target: 101.5 } }, proposals: { KEEP: { id: "K~1" }, CCC: { id: "C~2", qty: 3, entry: 40, stop: 39, target: 42 } } };
   const n = notesFromRun(before, after, { halted: true });
-  assert.deepEqual(n.map((x) => x.title), ["🟢 Bought AAA", "🔻 Sold BBB (stop)", "🟡 Trade proposal: CCC", "🛑 Daily loss limit reached"]);
+  assert.deepEqual(n.map((x) => x.title), ["🟢 Bought AAA", "❌ Sold BBB (stop)", "🟡 Trade proposal: CCC", "🛑 Daily loss limit reached"]);
   assert.match(n[0].body, /19 shares at \$100.25 · stop 99.6 · target 101.5/);
   assert.deepEqual(notesFromRun(after, after, {}), []); // a run that changed nothing sends nothing
 });
