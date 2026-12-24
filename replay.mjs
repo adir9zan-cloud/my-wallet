@@ -4,6 +4,7 @@
 // It only answers questions: nothing here changes a setting.
 import fs from "node:fs";
 import path from "node:path";
+import { RULES } from "./rules.mjs";
 import { simulate } from "./shadow.mjs";
 import { onePerDay } from "./journal.mjs";
 
@@ -75,7 +76,10 @@ export function replay(j, opts, { w = null, bars = () => null, today = new Date(
 
 // The standard what-if table, kept in learning.json (the app and the chat show it).
 export function whatIfTable(j, { params, settings, w, bars, today, startCash = 10000 }) {
-  const base = { minConfidence: params.minConfidence, be1R: !!params.be1R, veto: settings?.vetoException !== false, riskPct: settings?.risk ?? 0.5, startCash };
+  // the bar in use (one less with confidenceRelief); dollars only for small fixed-risk settings (with the sizing agent the
+  // money per R depends on each trade's size, so a 10% setting would overstate it)
+  const risk = settings?.risk ?? 0.5;
+  const base = { minConfidence: params.minConfidence - (RULES.confidenceRelief === true ? 1 : 0), be1R: !!params.be1R, veto: settings?.vetoException !== false, riskPct: risk <= 2 ? risk : null, startCash };
   const rows = [["Now", base]];
   for (const c of [6, 7, 8, 9]) if (c !== base.minConfidence) rows.push([`Judge needs ${c}`, { ...base, minConfidence: c }]);
   rows.push([base.be1R ? "Exits as planned" : "Stop to entry at +1R", { ...base, be1R: !base.be1R }]);

@@ -5,7 +5,9 @@ import { performance, perfLines } from "./perf.mjs";
 import { whatIfLines } from "./replay.mjs";
 import fs from "node:fs";
 import { HISTORY } from "./journal.mjs";
-import { equity, openPnl } from "./wallet.mjs";
+import { equity, openPnl, needConf } from "./wallet.mjs";
+import { capPct } from "./sizing.mjs";
+import { tradesText } from "./settings.mjs";
 
 const money = (x) => (Number.isFinite(x) ? `$${x.toFixed(2)}` : "-");
 const signed = (x) => (Number.isFinite(x) ? `${x >= 0 ? "+" : ""}${x}` : "-");
@@ -15,10 +17,10 @@ export function buildSnapshot({ w, settings, state, journal, learning, date, now
   const sells = w.log.filter((x) => x.type === "sell"), realized = sells.reduce((s, x) => s + (x.pnl || 0), 0);
   const value = equity(w); // positions at their last scan price
   out.push(`# Paper wallet: all data`, `Updated ${date} ${now} New York time. Rewritten after every run. Full record: the history/ folder.`, "");
-  out.push(`## Settings`, `Auto-trade ${settings.auto ? "ON" : "OFF"} · risk ${settings.risk}% · daily loss limit ${settings.loss}% · max ${settings.trades} trades a day · short trades ${settings.shorts === false ? "OFF" : "ON (S&P 500 + SPY/QQQ, max 3 open)"} · position cap ${RULES.maxPositionPct}%`, "");
+  out.push(`## Settings`, `Auto-trade ${settings.auto ? "ON" : "OFF"} · risk ${settings.risk}% · daily loss limit ${settings.loss}% · trades a day: ${tradesText(settings.trades)} · short trades ${settings.shorts === false ? "OFF" : "ON (S&P 500 + SPY/QQQ, max 3 open)"} · position size: sizing agent, 10-${RULES.maxPositionPct}% (max ${capPct(w)}% now) · judge bar ${needConf(false)} (${needConf(true)} midday/against)${RULES.confidenceRelief ? ", lowered by 1" : ""}`, "");
   out.push(`## Wallet`, `Value ${money(value)} (${signed(Math.round((value / startCash - 1) * 10000) / 100)}% since the start) · cash ${money(w.cash)} · realized ${money(realized)} · ${sells.length} closed trades, ${sells.filter((x) => x.pnl > 0).length} wins`);
   out.push(...perfLines(performance(w, startCash)));
-  if (state) out.push(`Today: ${state.mark?.dayPct != null ? `${signed(state.mark.dayPct)}% (limit -${settings.loss}%) · ` : ""}${w.log.filter((x) => x.type === "buy" && x.date === state.date).length}/${settings.trades} trades · ${state.aiCalls || 0} AI calls${state.aiLimitHits ? `, AI limit hit ${state.aiLimitHits}x` : ""}${state.halted ? ", daily loss limit reached" : ""}`);
+  if (state) out.push(`Today: ${state.mark?.dayPct != null ? `${signed(state.mark.dayPct)}% (limit -${settings.loss}%) · ` : ""}${w.log.filter((x) => x.type === "buy" && x.date === state.date).length}/${settings.trades > 0 ? settings.trades : "∞"} trades · ${state.aiCalls || 0} AI calls${state.aiLimitHits ? `, AI limit hit ${state.aiLimitHits}x` : ""}${state.halted ? ", daily loss limit reached" : ""}`);
   const pos = Object.entries(w.positions);
   out.push("", `## Open positions (${pos.length})`, ...(pos.length ? pos.map(([s, p]) => { const o = openPnl(p); return `- ${p.side === "short" ? "🔻 SHORT " : ""}${s}: ${p.qty} @ ${p.entry} · now ${p.last ?? p.entry}${p.lastTs ? ` (${new Intl.DateTimeFormat("en-GB", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit" }).format(new Date(p.lastTs * 1000))} NY)` : ""} · open ${money(o.usd)}${o.r != null ? ` ${signed(o.r)}R` : ""} · stop ${p.stop} · target ${p.target} · agents ${(p.agents || []).join(", ")}`; }) : ["none"]));
   const props = Object.entries(w.proposals || {});

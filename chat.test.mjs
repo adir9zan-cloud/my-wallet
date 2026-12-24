@@ -57,7 +57,7 @@ test("chat: values outside the app's buttons are refused; live trading or bigger
   assert.equal(m.card, undefined); assert.match(m.text, /could not prepare that change: risk: 3 is not one of 0.25, 0.5, 0.75, 1, 1.5/);
   assert.equal(makeCard({ kind: "live_trading" }, { settings: DEFAULTS, ideas: [] }), null);
   assert.equal(makeCard({ kind: "settings", maxPositionPct: 50 }, { settings: DEFAULTS, ideas: [] }), null, "only the app's settings exist");
-  assert.match(chatPrompt({ text: "x", history: [], data: "", settings: DEFAULTS, ideas: [], requests: {} }), /Never propose: live trading, removing stops, raising the 30% position cap/);
+  assert.match(chatPrompt({ text: "x", history: [], data: "", settings: DEFAULTS, ideas: [], requests: {} }), /Never propose: live trading, removing stops, raising the position-size limits \(max 50%, 30% until 20 closed trades\)/);
 });
 test("chat: No cancels; an old card cannot be confirmed after a newer message", async () => {
   const c = chat(), x = io([{ reply: "a", proposal: { kind: "idea", text: "prefer stocks above the 200-day" } }, { reply: "b", proposal: null }]);

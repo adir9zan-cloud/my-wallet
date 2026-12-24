@@ -10,6 +10,18 @@ Written for a reader who has never seen the code. Every number comes from the co
 - **Learning:** default settings, no change made yet.
 - **Settings:** Auto-trade ON, risk **1.5%**, daily loss limit **5%**, position cap **30%**, up to 8 trades a day, short trades **on** (changed 18 Dec; before: 0.75% / 3% / 20% from 7 Dec, 0.5% / 2% before that).
 
+**Changed on 24 December 2026: the owner's plan for the current wallet**
+- **Balance:** a **$90,000 deposit** (`RULES.deposits`, applied once by `applyDeposits` at the first run that saves the wallet): cash +$90,000, every saved equity row moves up by $90,000 (the original value is kept as `before`), so "since the start" stays continuous. `startingCash` is now 100,000. History, journal and learning are kept; learning compares trades in % and R, never in dollars.
+- **Stocks:** **100 a day**, chosen by code only (no AI pick): the liquid S&P 500 stocks with the best pre-market score (gap + pre-market volume), so the list changes daily. 🌐, 👤 and 🔥 stocks are added as before. Premarket fetches and caches each stock's daily stats (one request each) so the first scan is fast. Every scan screens all of them; up to **6** trend checks (was 4), and the best **3** with a clear trend go to the agents (`screenTop` 3, was 2). Telegram lists only stocks within 1 point of the screen.
+- **Position size (`sizing.mjs`):** after the judge approves and the gate accepts, the **sizing agent** (sonnet, one call) estimates the chance the trade reaches its target before its stop, from the votes, the bear case, the news, volatility, open positions and past results. From 20 closed trades the estimate is blended with the real win rate (real weight n ÷ (n + 20): half at 20). Code: reward/risk after fees and slippage (cost per share = 2 × $0.01 + 0.05% of the entry, added to the risk, taken from the reward), edge = p × R − (1 − p). Edge ≤ 0 → **no trade** (journal: BLOCKED "sizing: no edge"); up to 0.2 → 10–20%; 0.2–0.5 → 20–35%; above 0.5 → 35–50% of the account (straight line inside each band). Never above 50% or the free cash; **never above 30% until 20 closed trades**. If the agent fails, the smallest size (10%). The estimate is reused with the 30-minute verdict memory.
+- **Risk 10%, daily loss 50%, no daily trade limit** (new options 10 / 50 / 0 = no limit, in the app and the chat). The 10% risk is a ceiling that should never bind: a 50% position with a 4% stop risks 2%. Fee unchanged (per share).
+- **Judge bar:** the owner asked to lower it by 1 (6, or 7 at midday / against the market). A replay of the 30 trades the old bar blocked showed the 6 extra trades would have lost slightly (−0.33R after fees: 2 won, 4 lost; none reached its target the same day). So the switch `RULES.confidenceRelief` is built but **off** until the owner confirms. Trades that pass only because of it are marked `lowBar` and reported separately every week.
+- **Logs:** every trade keeps its estimate (`prob`: AI chance, blended chance, R after fees, edge, size) and its R after fees (`rNet`). The weekly report adds: R after fees, the lowered-bar trades apart, average size, a calibration table ("said 60-70%: N trades, won X%"), and how many approved ideas each rule blocked.
+- **90-minute rule, logged only** (`timerule.mjs`, `RULES.timeRule.live = false`): at the close each trade is replayed on its 5-minute bars. At exactly 90 minutes: stop or target already hit → not used; under halfway to the target → would have been closed at that price; halfway or more → kept with the stop at the entry (target unchanged). It also records what the price did in the next 60 minutes (end, best, worst, which of target/stop it touched). Close and weekly reports compare the rule with what really happened and say whether 90 minutes looks too short or too long (from 10 time exits).
+- **Close fix (found by the simulator):** if SPY's price fails at the 15:50 close, the prices are fetched once more, and positions with their own fresh price are closed anyway (before, a failed SPY download meant "no trading data" and positions stayed open overnight). A position with no price at all stays open with a Telegram alert.
+- **Tests:** 264 in 10 files (new: `plan24.test.mjs`, 22 tests). Simulator: 4 seeds (201-204, normal, busy, tight stops, 8% failing requests), 0 problems. App cache `wallet-v30`.
+- **Not changed:** the entry rules (reward ≥ 2× risk, agents, bear, judge), max 6 open, 1 per sector, 3 shorts, stops on every order, paper only. With 30–50% positions, cash allows only 2–3 positions at once, so "max 6 open" will rarely be reached.
+
 **Changed on 18 December 2026: short selling (owner's spec)**
 - **Side everywhere:** every position, waiting order, proposal, log row, journal entry, near miss and shadow trade has `side: "long"` or `"short"`; old records without one are long. In the log, `type: "buy"` opens a trade and `"sell"` closes it (for a short: sell short, then cover).
 - **Who decides the side:** the trend filter, before any AI. Above both EMA20 and VWAP (plus the learned margin) → long candidate; below both (minus the margin) → short candidate; in between → `NO_TREND` (the journal's old name `BELOW_TREND` is still read).
@@ -359,6 +371,8 @@ There are **15**: the earnings check has a Yahoo part and a backup part.
 ## C. Risk
 
 ### 14. Position sizing (`sizeFor`)
+
+> **Since 24 December 2026 the size comes from the sizing agent and the edge bands (see the top of this file). The text below describes the old 30% cap.**
 
 **The formula:**
 - `account` = cash + open positions at their buy price.

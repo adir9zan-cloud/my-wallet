@@ -2,7 +2,9 @@
 // Only allowed values are accepted; anything else falls back to the safe defaults.
 import fs from "node:fs";
 
-export const OPTIONS = { risk: [0.25, 0.5, 0.75, 1, 1.5], loss: [1, 2, 3, 5], trades: [3, 5, 8, 10] };
+// trades 0 = no limit (owner, 24 Dec). risk 10 and loss 50 added the same day.
+export const OPTIONS = { risk: [0.25, 0.5, 0.75, 1, 1.5, 10], loss: [1, 2, 3, 5, 50], trades: [3, 5, 8, 10, 0] };
+export const tradesText = (n) => (Number(n) > 0 ? String(n) : "no limit");
 export const DEFAULTS = { auto: false, risk: 0.5, loss: 2, trades: 5, vetoException: true, shorts: true };
 // shorts: on = short trades allowed (they follow Auto-trade exactly like longs); off = no new shorts at all.
 // vetoException: on an AGAINST_LONG day, stocks beating SPY by 3%+ may still go to the agents (changed from the app chat)
@@ -49,5 +51,5 @@ export function applyInputs(cur, inp) {
 }
 
 export const header = (s, used) =>
-  `${s.auto ? "🟢 AUTO ON" : "⚪ AUTO OFF"} · risk ${s.risk}% · daily limit ${s.loss}% · trades ${used}/${s.trades}${s.shorts === false ? " · shorts off" : ""}`;
+  `${s.auto ? "🟢 AUTO ON" : "⚪ AUTO OFF"} · risk ${s.risk}% · daily limit ${s.loss}% · trades ${used}/${s.trades > 0 ? s.trades : "∞"}${s.shorts === false ? " · shorts off" : ""}`;
 export const lowLimitWarning = (s) => s.loss < 2 * s.risk;

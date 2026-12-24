@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import { RULES } from "./rules.mjs";
+import { capPct } from "./sizing.mjs";
 
 const FILE = "wallet.json";
 export const fresh = () => ({ cash: RULES.startingCash, positions: {}, pending: {}, log: [], equityLog: [] });
@@ -25,6 +26,11 @@ export function ssrBlocked(stock, pct = RULES.shorts?.ssrPct ?? 10) {
   const today = Number.isFinite(stock?.price) && Number.isFinite(stock?.prevClose) && stock.prevClose > 0 ? r2((stock.price / stock.prevClose - 1) * 100) : null; // rounded: exactly -10% counts
   return (today != null && today <= -pct) || (Number.isFinite(stock?.prevChgPct) && stock.prevChgPct <= -pct);
 }
+// The judge's confidence needed: 7 (or the learned value), 8 at midday or against the market; one less with confidenceRelief.
+export const relief = () => (RULES.confidenceRelief === true ? 1 : 0);
+export const needConf = (against = false) => (against ? Math.max(RULES.minConfidence, RULES.marketException?.minConfidence ?? 8) : RULES.minConfidence) - relief();
+// trades per day: 0 = no limit
+export const tradeLimit = (n) => (Number(n) > 0 ? Number(n) : Infinity);
 export const fee = (qty, price) => r2(Math.min(Math.max(qty * RULES.feePerShare, RULES.feeMin), qty * price * 0.02));
 const dayBefore = (d) => new Date(Date.parse(d) - 864e5).toISOString().slice(0, 10);
 const realizedToday = (w, date) => w.log.filter((x) => x.type === "sell" && x.date === date).reduce((s, x) => s + x.pnl, 0);
@@ -38,8 +44,9 @@ export function tryOrder(w, stock, v, date) {
   const no = (why) => `${s}: blocked, ${why}`;
   const side = sideOf(stock), short = side === "short";
   if (v.action !== (short ? "SHORT" : "BUY")) return `${s}: PASS`; // an answer for the other side counts as PASS
-  const minConf = stock.againstMarket ? Math.max(RULES.minConfidence, RULES.marketException?.minConfidence ?? 8) : RULES.minConfidence;
+  const minConf = needConf(!!stock.againstMarket);
   if (!Number.isFinite(v.confidence) || v.confidence < minConf) return no(`confidence ${v.confidence}${stock.againstMarket ? ` (market against, needs ${minConf})` : ""}`);
+  const lowBar = relief() > 0 && v.confidence < minConf + relief(); // passed only because the bar was lowered
   if (![v.entry, v.stop, v.target].every(Number.isFinite) || !(short ? v.stop > v.entry && v.entry > v.target : v.stop < v.entry && v.entry < v.target)) return no("bad entry, stop or target");
   const rr = short ? (v.entry - v.target) / (v.stop - v.entry) : (v.target - v.entry) / (v.entry - v.stop);
   if (rr < RULES.minRR) return no(`reward/risk ${rr.toFixed(2)}`);
@@ -66,18 +73,20 @@ export function tryOrder(w, stock, v, date) {
     if (same >= RULES.maxOpenPerSector) return no(`sector ${sector} already has ${same} open`);
   }
   if (Object.keys(w.positions).length + Object.keys(waiting(w)).length >= RULES.maxOpen) return no("too many open positions");
-  if (tradesToday(w, date) >= RULES.maxTradesPerDay) return no("daily trade limit");
+  if (tradesToday(w, date) >= tradeLimit(RULES.maxTradesPerDay)) return no("daily trade limit");
   if (realizedToday(w, date) <= -(RULES.startingCash * RULES.dailyLossPct) / 100) return no("daily loss limit");
-  w.pending[s] = { side, entry: v.entry, stop: v.stop, target: v.target, date, agents: v.agents || [], reason: v.reason, sector: stock.sector ?? null, ...(stock.againstMarket ? { against: true } : {}) };
+  w.pending[s] = { side, entry: v.entry, stop: v.stop, target: v.target, date, agents: v.agents || [], reason: v.reason, sector: stock.sector ?? null, ...(stock.againstMarket ? { against: true } : {}), ...(lowBar ? { lowBar: true } : {}), confidence: v.confidence };
   return `${s}: ${short ? "SHORT " : ""}ORDER entry ${v.entry}, stop ${v.stop}, target ${v.target}`;
 }
 
 // The account = cash plus open positions at cost. Risk per trade and the position cap are measured on it.
 export const accountValue = (w) => w.cash + Object.values(w.positions).reduce((s, p) => s + p.qty * p.entry, 0);
-// Shares so that a stop-out loses about riskPct of the account, never more than maxPositionPct of it, never more than the cash.
-export function sizeFor(w, px, stop) {
+// Shares: pct % of the account (the sizing agent's size; without one, the highest size allowed now), never more than the cash,
+// and never so many that a stop-out loses more than riskPct of the account (the 10% risk setting is this ceiling).
+export function sizeFor(w, px, stop, pct) {
   const acct = accountValue(w);
-  let qty = Math.min(Math.floor((acct * RULES.riskPct / 100) / Math.abs(px - stop)), Math.floor((acct * RULES.maxPositionPct / 100) / px));
+  const cap = Number.isFinite(pct) && pct > 0 ? Math.min(pct, RULES.maxPositionPct ?? 50) : capPct(w);
+  let qty = Math.min(Math.floor((acct * RULES.riskPct / 100) / Math.abs(px - stop)), Math.floor((acct * cap / 100) / px));
   while (qty > 0 && qty * px + fee(qty, px) > w.cash) qty--;
   return Math.max(0, qty);
 }
@@ -91,12 +100,13 @@ export function fillPending(w, symbol, price, date, ts) {
   // slippage works against us: a buy fills higher, a short sale lower
   const px = r2(price * (1 + (short ? -1 : 1) * RULES.slippagePct / 100));
   if (short ? px < p.entry * (1 - RULES.maxChasePct / 100) || px >= p.stop : px > p.entry * (1 + RULES.maxChasePct / 100) || px <= p.stop) return `${symbol}: order cancelled, price ${px} left the plan`;
-  let qty = sizeFor(w, px, p.stop);
+  let qty = sizeFor(w, px, p.stop, p.sizePct);
   if (qty < 1) return `${symbol}: order cancelled, not enough cash`;
+  const extra = { ...(p.prob ? { prob: p.prob } : {}), ...(Number.isFinite(p.sizePct) ? { sizePct: p.sizePct } : {}), ...(p.lowBar ? { lowBar: true } : {}), ...(Number.isFinite(p.confidence) ? { confidence: p.confidence } : {}) };
   const f = fee(qty, px);
   w.cash = r2(w.cash - qty * px - f);
-  w.positions[symbol] = { side: sideOf(p), qty, entry: px, stop: p.stop, initStop: p.stop, jid: p.jid ?? null, target: p.target, date, agents: p.agents, buyFee: f, checkedTs: ts, sector: p.sector ?? null, last: px, lastTs: ts, openTs: ts, src: p.src ?? "morning", votes: p.votes ?? null, ...(p.against ? { against: true } : {}), ...(p.wide ? { wide: true } : {}), ...(RULES.be1R ? { be1R: true } : {}) };
-  w.log.push({ date, type: "buy", side: sideOf(p), symbol, qty, price: px, fee: f, agents: p.agents, reason: p.reason, ts, jid: p.jid ?? null, src: p.src ?? "morning", stop: p.stop, target: p.target, votes: p.votes ?? null, ...(p.against ? { against: true } : {}), ...(p.wide ? { wide: true } : {}) });
+  w.positions[symbol] = { side: sideOf(p), qty, entry: px, stop: p.stop, initStop: p.stop, jid: p.jid ?? null, target: p.target, date, agents: p.agents, buyFee: f, checkedTs: ts, sector: p.sector ?? null, last: px, lastTs: ts, openTs: ts, src: p.src ?? "morning", votes: p.votes ?? null, ...(p.against ? { against: true } : {}), ...(p.wide ? { wide: true } : {}), ...(RULES.be1R ? { be1R: true } : {}), ...extra };
+  w.log.push({ date, type: "buy", side: sideOf(p), symbol, qty, price: px, fee: f, agents: p.agents, reason: p.reason, ts, jid: p.jid ?? null, src: p.src ?? "morning", stop: p.stop, target: p.target, votes: p.votes ?? null, ...(p.against ? { against: true } : {}), ...(p.wide ? { wide: true } : {}), ...extra });
   return `${short ? "SHORTED" : "BOUGHT"} ${qty} ${symbol} at ${px}, fee ${f}`;
 }
 
@@ -114,7 +124,9 @@ function sell(w, symbol, px, date, why, ts) {
     exit: why === "stop" && (short ? p.stop <= p.entry : p.stop >= p.entry) ? "breakeven" : why, entry: p.entry, initStop: p.initStop ?? p.stop, target: p.target ?? null,
     r: risk > 0 ? r2((k * (px - p.entry)) / risk) : null, ts: Number.isFinite(ts) ? ts : null, openTs: opened,
     heldMin: Number.isFinite(ts) && Number.isFinite(opened) ? Math.max(0, Math.round((ts - opened) / 60)) : null,
-    src: p.src ?? "morning", jid: p.jid ?? null, ...(p.against ? { against: true } : {}), ...(p.wide ? { wide: true } : {}) });
+    rNet: risk > 0 ? r2(pnl / (risk * p.qty)) : null, // R after both fees
+    src: p.src ?? "morning", jid: p.jid ?? null, ...(p.against ? { against: true } : {}), ...(p.wide ? { wide: true } : {}),
+    ...(p.prob ? { prob: p.prob } : {}), ...(Number.isFinite(p.sizePct) ? { sizePct: p.sizePct } : {}), ...(p.lowBar ? { lowBar: true } : {}), ...(Number.isFinite(p.confidence) ? { confidence: p.confidence } : {}) });
   return `${short ? "COVERED" : "SOLD"} ${symbol} at ${px} (${why}), net ${pnl}$`;
 }
 
@@ -211,7 +223,7 @@ export function propose(w, symbol, price, nowSec, extra = {}) {
   delete w.pending[symbol];
   w.proposals ||= {};
   const id = `${symbol}~${Math.floor(nowSec).toString(36)}`;
-  w.proposals[symbol] = { ...p, ...extra, id, created: Math.floor(nowSec), price, qty: sizeFor(w, r2(price * (1 + sgn(p) * RULES.slippagePct / 100)), p.stop) }; // sized at the fill price (with slippage), like the fill
+  w.proposals[symbol] = { ...p, ...extra, id, created: Math.floor(nowSec), price, qty: sizeFor(w, r2(price * (1 + sgn(p) * RULES.slippagePct / 100)), p.stop, p.sizePct) }; // sized at the fill price (with slippage), like the fill
   return w.proposals[symbol];
 }
 export const APPROVE_SEC = 600;      // 10 minutes to answer
@@ -253,4 +265,22 @@ export function moveToBreakeven(w, symbol, price) {
   if (!(risk > 0) || k * (p.stop - p.entry) >= 0 || k * (price - p.entry) < risk) return null;
   p.stop = p.entry;
   return `🔒 ${symbol}${k < 0 ? " (short)" : ""}: up ${((k * (price - p.entry)) / risk).toFixed(1)}R, stop moved to breakeven ${p.entry}`;
+}
+
+// ---------- deposits ----------
+// Each deposit in RULES.deposits is applied once: cash goes up, every equity row saved before it moves up by the same
+// amount (the original value is kept as "before"), so returns since the start stay continuous. Returns the lines to report.
+export function applyDeposits(w, date, state = null, list = RULES.deposits || []) {
+  const out = [];
+  w.deposits ||= [];
+  for (const d of list) {
+    if (!d?.id || !(d.amount > 0) || w.deposits.some((x) => x.id === d.id)) continue;
+    w.cash = r2(w.cash + d.amount);
+    for (const row of w.equityLog || []) { if (row.before == null) row.before = row.equity; row.equity = r2(row.equity + d.amount); }
+    if (state && Number.isFinite(state.dayStartEquity)) state.dayStartEquity = r2(state.dayStartEquity + d.amount);
+    if (state?.mark && Number.isFinite(state.mark.equity)) state.mark.equity = r2(state.mark.equity + d.amount);
+    w.deposits.push({ id: d.id, date, amount: d.amount, note: d.note ?? "" });
+    out.push(`💵 Deposit of $${d.amount.toLocaleString("en-US")} added (${d.note ?? ""}). Cash now $${w.cash.toLocaleString("en-US")}. History kept.`);
+  }
+  return out;
 }

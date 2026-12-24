@@ -391,16 +391,16 @@ test("pipeline: an agent whose short side was removed is not asked about shorts,
 // ---------- 7. settings ----------
 test("settings: shorts switch (default on, on/off only), risk 1.5% and daily loss 5% allowed", () => {
   assert.equal(DEFAULTS.shorts, true); assert.equal(clean({}).shorts, true); assert.equal(clean({ shorts: false }).shorts, false);
-  assert.deepEqual(OPTIONS.risk, [0.25, 0.5, 0.75, 1, 1.5]); assert.deepEqual(OPTIONS.loss, [1, 2, 3, 5]);
+  assert.deepEqual(OPTIONS.risk, [0.25, 0.5, 0.75, 1, 1.5, 10]); assert.deepEqual(OPTIONS.loss, [1, 2, 3, 5, 50]); // 10 and 50 added 24 Dec
   assert.equal(clean({ risk: 1.5, loss: 5 }).risk, 1.5); assert.equal(clean({ risk: 1.5, loss: 5 }).loss, 5);
   assert.equal(applyInputs(DEFAULTS, { shorts: "off" }).shorts, false); assert.throws(() => applyInputs(DEFAULTS, { shorts: "maybe" }), /shorts/);
   assert.match(header({ auto: true, risk: 1.5, loss: 5, trades: 8, shorts: false }, 0), /shorts off/);
   applySettings({ ...DEFAULTS, shorts: false }); assert.equal(RULES.shortsOn, false);
   applySettings({ ...DEFAULTS }); assert.equal(RULES.shortsOn, true);
 });
-test("rules: 30% position cap, at most 3 shorts, Rule 201 at 10%; trend helpers mirror each other", async () => {
+test("rules: 50% position cap (30% until 20 trades, sizing agent), at most 3 shorts, Rule 201 at 10%; trend helpers mirror each other", async () => {
   const { RULES: R0 } = await import(`./rules.mjs?fresh=${Date.now()}`);
-  assert.equal(R0.maxPositionPct, 30); assert.deepEqual(R0.shorts, { maxOpen: 3, ssrPct: 10 });
+  assert.equal(R0.maxPositionPct, 50); assert.equal(R0.sizing.earlyCapPct, 30); assert.equal(R0.sizing.earlyTrades, 20); assert.deepEqual(R0.shorts, { maxOpen: 3, ssrPct: 10 });
   assert.ok(belowTrend(97, { ema20: 98, vwap: 99 }) && !belowTrend(98.5, { ema20: 98, vwap: 99 }) && !aboveTrend(97, { ema20: 98, vwap: 99 }));
   assert.ok(!belowTrend(97.9, { ema20: 98, vwap: 99 }, 0.5));
 });

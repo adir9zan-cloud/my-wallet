@@ -4,8 +4,10 @@ import fs from "node:fs";
 import { RULES } from "./rules.mjs";
 import {
   tryOrder, fillPending, checkExit, sellAtClose, cancelPending, equity, recordEquity,
-  propose, expireProposals, decideProposal, moveToBreakeven, buysToday, markPositions, openPnl, opened, sideOf, ssrBlocked,
+  propose, expireProposals, decideProposal, moveToBreakeven, buysToday, markPositions, openPnl, opened, sideOf, ssrBlocked, needConf, tradeLimit, applyDeposits,
 } from "./wallet.mjs";
+import { runSizing } from "./sizing.mjs";
+import { timeRuleForTrades, timeRuleLines } from "./timerule.mjs";
 import { screen, lightStock, aboveTrend, belowTrend } from "./data.mjs";
 import { runMarket, runPipeline } from "./agents.mjs";
 import { pickHotMovers, breadthOf, breadthText } from "./universe.mjs";
@@ -159,16 +161,17 @@ export function votesLine(v) {
   return `For (${yes.length}/${e.length}): ${yes.join(", ") || "-"} · Against: ${no.join(", ") || "-"}${off.length ? ` · No answer: ${off.join(", ")}` : ""}`;
 }
 
+const sizeLine = (p) => (Number.isFinite(p.sizePct) ? `Size ${p.sizePct}% of the account${Number.isFinite(p.prob?.p) ? ` · win chance ${Math.round(p.prob.p * 100)}% · edge ${p.prob.ev}` : p.prob?.failed ? " (sizing agent failed: smallest size)" : ""}${p.lowBar ? " · ⬇️ passed the lowered bar" : ""}\n` : "");
 export function proposalText(sym, p) {
   if (sideOf(p) === "short") {
     const rr = (p.entry - p.target) / (p.stop - p.entry);
     return `🟡 Trade proposal (answer within 10 min)\n${p.hot ? "🔥 hot mover\n" : ""}${p.against ? `⚡ against the market: the market is strong today, this stock lags SPY${Number.isFinite(p.vsSpy) ? ` by ${p.vsSpy}%` : ""}\n` : ""}🔻 SHORT ${sym} · sell short ${p.qty} shares at about ${p.entry} (~$${Math.round(p.qty * p.price)})\n` +
-      `Entry ${p.entry} · Stop ${p.stop} (above the entry) · Target ${p.target}\nRisk ≈ $${Math.round((p.stop - p.price) * p.qty)} · reward/risk ${rr.toFixed(1)}\n` +
+      `Entry ${p.entry} · Stop ${p.stop} (above the entry) · Target ${p.target}\nRisk ≈ $${Math.round((p.stop - p.price) * p.qty)} · reward/risk ${rr.toFixed(1)}\n` + sizeLine(p) +
       `Why: ${p.reason ?? ""}\n${p.votes ? `${votesLine(p.votes)}\nEvery agent's reason: in the app` : `Agents: ${(p.agents || []).join(", ") || "-"}`}`;
   }
   const rr = (p.target - p.entry) / (p.entry - p.stop);
   return `🟡 Trade proposal (answer within 10 min)\n${p.hot ? (p.wide ? "🔥🌐 hot mover from outside the S&P 500\n" : "🔥 hot mover\n") : ""}${p.global ? "🌐 market-wide premarket mover\n" : ""}${p.against ? `⚡ against the market: the market is weak today, this stock beats SPY${Number.isFinite(p.vsSpy) ? ` by ${p.vsSpy}%` : ""}\n` : ""}${sym} · LONG · ${p.qty} shares (~$${Math.round(p.qty * p.price)})\n` +
-    `Entry ${p.entry} · Stop ${p.stop} · Target ${p.target}\nRisk ≈ $${Math.round((p.price - p.stop) * p.qty)} · reward/risk ${rr.toFixed(1)}\n` +
+    `Entry ${p.entry} · Stop ${p.stop} · Target ${p.target}\nRisk ≈ $${Math.round((p.price - p.stop) * p.qty)} · reward/risk ${rr.toFixed(1)}\n` + sizeLine(p) +
     `Why: ${p.reason ?? ""}\n${p.votes ? `${votesLine(p.votes)}\nEvery agent's reason: in the app` : `Agents: ${(p.agents || []).join(", ") || "-"}`}`;
 }
 
@@ -190,7 +193,7 @@ export async function runScan(ctx) {
   // if the market-wide list fails, the S&P 500 alone is used. Only while new entries are possible.
   const uniSet = new Set(ctx.universe.map((u) => u.symbol));
   let wide = {}, wideNote = "";
-  const canEnter = rules.entries && !state.halted && !P.avoidBands.includes(band) && buysToday(w, date) + Object.keys(w.proposals || {}).length < settings.trades;
+  const canEnter = rules.entries && !state.halted && !P.avoidBands.includes(band) && buysToday(w, date) + Object.keys(w.proposals || {}).length < tradeLimit(settings.trades);
   if (snap.quotes && ctx.data.intraday && canEnter) {
     try { const r = await ctx.data.intraday(); ctx.yahoo += r.calls; wide = Object.fromEntries(Object.entries(r.quotes || {}).filter(([s]) => !uniSet.has(s))); }
     catch (e) { wideNote = `market-wide hot list failed (${e.message}), S&P 500 only`; }
@@ -232,16 +235,19 @@ export async function runScan(ctx) {
   if (!rules.entries) { lines.push(`No new entries at ${now.hm} NY (new positions only 09:30-${lastEntry(half)}).`); return finish(); }
   if (state.halted) { lines.push("No new entries: daily loss limit reached today."); return finish(); }
   if (P.avoidBands.includes(band)) { lines.push(`🧠 No new entries: the system learned that ${band} scans lose money.`); return finish(); }
-  if (buysToday(w, date) + Object.keys(w.proposals || {}).length >= settings.trades) { lines.push(`No new entries: max ${settings.trades} new trades today reached.`); return finish(); }
+  if (buysToday(w, date) + Object.keys(w.proposals || {}).length >= tradeLimit(settings.trades)) { lines.push(`No new entries: max ${settings.trades} new trades today reached.`); return finish(); }
 
   // 4. the screen (plain code)
   const busy = (s) => w.positions[s] || w.pending[s] || w.proposals?.[s];
   // no new position in a stock that reports before the next open (or when it is unclear whether today's report happened)
   const soon = tradable.filter((s) => stocks[s]?.earnSoon && !busy(s) && s !== "SPY" && s !== "QQQ");
-  if (soon.length) lines.push("📅 Earnings soon, skipped: " + soon.map((s) => `${s}${mark(s)} (${stocks[s].earnSoon})`).join(", "));
+  if (soon.length) lines.push("📅 Earnings soon, skipped: " + soon.slice(0, 8).map((s) => `${s}${mark(s)} (${stocks[s].earnSoon})`).join(", ") + (soon.length > 8 ? ` +${soon.length - 8} more` : ""));
   const ranked = tradable.filter((s) => stocks[s] && !busy(s) && !stocks[s].earnSoon).map((s) => ({ s: stocks[s], ...screen(stocks[s]) })).sort((a, b) => b.score - a.score);
   if (hot.length) lines.push("🔥 Hot movers: " + hot.map((h) => `${h.symbol}${wideSet.has(h.symbol) ? "🌐" : ""} (volume x${h.rvol}, ${h.move >= 0 ? "+" : ""}${h.move}% from open, gap ${h.gap}%)`).join(", "));
-  lines.push(`Screen${rules.strict ? " (midday: needs 7+)" : ""}: ` + ranked.map((r) => `${r.s.symbol}${mark(r.s.symbol)} ${r.score}`).join(", "));
+  { // 100+ stocks: list only those that passed or came within 1 point (a Telegram message holds about 4,000 characters)
+    const shown = ranked.filter((r) => r.score >= RULES.screenMin - 1).slice(0, 25), rest = ranked.length - shown.length;
+    lines.push(`Screen${rules.strict ? " (midday: needs 7+)" : ""}, ${ranked.length} stocks: ` + (shown.map((r) => `${r.s.symbol}${mark(r.s.symbol)} ${r.score}`).join(", ") || "none close") + (rest > 0 ? ` · ${rest} more below ${RULES.screenMin - 1}` : ""));
+  }
   const passed = ranked.filter((r) => r.score >= RULES.screenMin);
   // near misses: one point short of the screen
   for (const r of ranked.filter((r) => r.score === RULES.screenMin - 1)) near(r.s.symbol, "screen", `screen score ${r.score} (needs ${RULES.screenMin})`, standardPlan(r.s.price, r.s.atr));
@@ -298,7 +304,7 @@ export async function runScan(ctx) {
     }
     // learned: on some market types the judge may need a higher confidence (never lower than everywhere else)
     const regimeNow = regimeOf(market.breadth?.upTodayPct, market.stance), byRegime = P.minConfBy?.[regimeNow];
-    if (Number.isFinite(byRegime) && byRegime > RULES.minConfidence) { RULES.minConfidence = byRegime; lines.push(`Market type ${regimeNow}: the judge needs ${byRegime} today (learned from this market type).`); }
+    if (Number.isFinite(byRegime) && byRegime > RULES.minConfidence) { RULES.minConfidence = byRegime; lines.push(`Market type ${regimeNow}: the judge needs ${needConf(false)} today (learned from this market type).`); }
     // market view by side: longs are blocked on AGAINST_LONG, shorts on SUPPORTS_LONG; each with the ⚡ exception
     // (a stock beating SPY by 3%+ for a long, lagging it by 3%+ for a short; the judge then needs 8)
     const X = RULES.marketException || {};
@@ -320,8 +326,8 @@ export async function runScan(ctx) {
         return finish();
       }
       if (mine.length) lines.push(vetoSide === "long"
-        ? (strong.length ? `Market veto, except strong stocks: ${strong.map((p) => `${p.s.symbol}${mark(p.s.symbol)} ${vs(p.s) >= 0 ? "+" : ""}${vs(p.s)}% vs SPY`).join(", ")} (judge needs ${Math.max(RULES.minConfidence, X.minConfidence)}).` : `Market veto: no new buys.`)
-        : (strong.length ? `Market supports longs, shorts only for weak stocks: ${strong.map((p) => `${p.s.symbol}${mark(p.s.symbol)} ${vs(p.s)}% vs SPY`).join(", ")} (judge needs ${Math.max(RULES.minConfidence, X.minConfidence)}).` : `Market supports longs: no new shorts.`));
+        ? (strong.length ? `Market veto, except strong stocks: ${strong.map((p) => `${p.s.symbol}${mark(p.s.symbol)} ${vs(p.s) >= 0 ? "+" : ""}${vs(p.s)}% vs SPY`).join(", ")} (judge needs ${needConf(true)}).` : `Market veto: no new buys.`)
+        : (strong.length ? `Market supports longs, shorts only for weak stocks: ${strong.map((p) => `${p.s.symbol}${mark(p.s.symbol)} ${vs(p.s)}% vs SPY`).join(", ")} (judge needs ${needConf(true)}).` : `Market supports longs: no new shorts.`));
       for (const p of strong) { p.s.againstMarket = true; p.vsSpy = vs(p.s); }
       picks.splice(0, picks.length, ...picks.filter((p) => other.includes(p) || strong.includes(p)));
     }
@@ -337,8 +343,8 @@ export async function runScan(ctx) {
         const f = await data.facts(s.symbol, { spyCloses: ctx.cache.stats.SPY?.closes31, intra: trend.intra }); ctx.yahoo += trend.intra ? 2 : 3;
         Object.assign(f, { side: pick.side === "short" ? "SHORT" : "LONG", ...(pick.side === "short" ? { shortable: true, prevChgPct: s.prevChgPct ?? null } : {}) });
         if (s.againstMarket) Object.assign(f, { againstMarket: true, marketNote: pick.side === "short"
-          ? `The market SUPPORTS longs today. This short is considered only because the stock lags SPY by ${pick.vsSpy}% since the open. Be strict: a trade needs judge confidence ${Math.max(RULES.minConfidence, RULES.marketException.minConfidence)}.`
-          : `The market is AGAINST new longs today. This stock is considered only because it beats SPY by ${pick.vsSpy}% since the open. Be strict: a trade needs judge confidence ${Math.max(RULES.minConfidence, RULES.marketException.minConfidence)}.` });
+          ? `The market SUPPORTS longs today. This short is considered only because the stock lags SPY by ${pick.vsSpy}% since the open. Be strict: a trade needs judge confidence ${needConf(true)}.`
+          : `The market is AGAINST new longs today. This stock is considered only because it beats SPY by ${pick.vsSpy}% since the open. Be strict: a trade needs judge confidence ${needConf(true)}.` });
         Object.assign(f, { sector: s.sector, nextEarnings: s.nextEarnings, earn: s.earn, earnSoon: s.earnSoon, vsSpyPct: Number.isFinite(spyMove) ? r2(f.movePct - spyMove) : null,
           ema20: trend.ema20, vwap: trend.vwap }); // extra context for the agents
         const r = await runPipeline(f, market, ctx.ask, ctx.methods, learn);
@@ -348,7 +354,7 @@ export async function runScan(ctx) {
         decided.push({ stock: f, decision: r.decision, price: s.price, time: s.time, pick, votes: r.votes.map((v) => v.agent),
           detail: { answers: r.answers, support: r.support, bear: r.bear ? String(r.bear).slice(0, 600) : null,
             judge: r.bear ? { ...r.decision, agents: undefined } : null, market: { stance: market.stance, reason: market.reason },
-            rules: { minConfidence: RULES.minConfidence, screenMin: RULES.screenMin, trendMarginPct: P.trendMarginPct, riskPct: RULES.riskPct, minAgree: RULES.minAgree },
+            rules: { minConfidence: needConf(false), screenMin: RULES.screenMin, trendMarginPct: P.trendMarginPct, riskPct: RULES.riskPct, minAgree: RULES.minAgree },
             facts: { price: f.price, atr: f.atr, relVol: f.relVol, gapPct: f.gapPct, movePct: f.movePct, vsSpyPct: f.vsSpyPct, ema20: f.ema20, vwap: f.vwap, orBreak: f.orBreak, sma50: f.sma50, sma200: f.sma200 } } });
       } catch (e) {
         if (e instanceof AiLimitError || ctx.ctl.hit) throw new AiLimitError(String(e.message));
@@ -379,21 +385,40 @@ export async function runScan(ctx) {
       }
       return;
     }
-    const conf = dec.confidence, need = d.stock.againstMarket ? Math.max(RULES.minConfidence, RULES.marketException.minConfidence) : RULES.minConfidence;
+    const conf = dec.confidence, need = needConf(!!d.stock.againstMarket);
     if (Number.isFinite(conf) && conf < need && conf >= need - 1) near(sym, "judge", `judge confidence ${conf} (needs ${need}${d.stock.againstMarket ? ", market against" : ""})`, judgePlan);
     else if (THRESHOLD_RULES.test(res)) near(sym, "gate", res.replace(`${sym}: blocked, `, ""), judgePlan);
   }
   for (const d of decided) {
     const short = sideOf(d.stock) === "short", want = short ? "SHORT" : "BUY";
     const sym = d.stock.symbol, tag = `${short ? "🔻 " : ""}${mark(sym) ? `${mark(sym)} ` : ""}${d.stock.againstMarket ? "⚡ " : ""}`;
-    const res = tryOrder(w, d.stock, d.decision, date);
+    let res = tryOrder(w, d.stock, d.decision, date);
     const reason = d.decision.reason ?? "";
-    const ordered = /: (SHORT )?ORDER /.test(res);
+    let ordered = /: (SHORT )?ORDER /.test(res), sizing = null;
+    // the sizing agent: chance of winning → size (sizing.mjs). No edge → no trade.
+    if (ordered) {
+      try {
+        sizing = await runSizing(d.stock, d.decision, d.detail, w, ctx.ask, d.decision.sizingP);
+        const m = state.memory?.[sym]; // kept with the 30-minute verdict, so a reused verdict reuses the estimate too
+        if (m?.decision && !sizing.reused) m.decision.sizingP = Number.isFinite(sizing.pAi) ? { pAi: sizing.pAi, why: sizing.agentWhy } : { failed: true };
+      }
+      catch (e) { if (!(e instanceof AiLimitError)) throw e; sizing = null; }
+      if (!sizing || sizing.skip) {
+        delete w.pending[sym]; ordered = false;
+        res = `${sym}: blocked, ${sizing ? `sizing: ${sizing.why}` : "AI limit reached before sizing"}`;
+      } else {
+        const pr = { pAi: sizing.pAi, p: sizing.p, rr: sizing.rr, ev: sizing.ev, pct: sizing.pct, cap: sizing.cap, ...(sizing.real != null ? { real: sizing.real, weight: sizing.weight } : {}), ...(sizing.failed ? { failed: true } : {}), why: sizing.agentWhy || sizing.why };
+        Object.assign(w.pending[sym], { sizePct: sizing.pct, prob: pr });
+        res += ` · size ${sizing.pct}% (${sizing.why})`;
+      }
+    }
     // a verdict reused from the last 30 minutes was already written down; only a new order counts again
     const jid = d.cached && !ordered ? null : addEntry(J(ctx), {
       date, ts: nowSec, symbol: sym, cached: !!d.cached, votes: d.votes || [],
       action: d.decision.action !== want ? "PASS" : ordered ? (settings.auto ? "TRADE" : "PROPOSED") : "BLOCKED",
       judgeAction: d.decision.action ?? null, judgeConf: Number.isFinite(d.decision.confidence) ? d.decision.confidence : null, gate: res, detail: d.detail ?? null,
+      ...(sizing ? { sizing: { pAi: sizing.pAi, p: sizing.p, rr: sizing.rr, ev: sizing.ev, pct: sizing.pct, skip: !!sizing.skip } } : {}),
+      ...(ordered && w.pending[sym]?.lowBar ? { lowBar: true } : {}),
       ...((ctx.ideas || []).some((i) => i.id === d.decision.idea) ? { idea: d.decision.idea } : {}), // the owner's idea this decision followed
       ...features({ s: d.pick.s, trend: d.pick.trend, score: d.pick.score, hot: hotSet.has(sym), global: globalSet.has(sym), wide: wideSet.has(sym), market, band, slot: ctx.slotId, against: !!d.stock.againstMarket, side: d.pick.side }),
     });
@@ -407,8 +432,8 @@ export async function runScan(ctx) {
       const p = w.pending[sym];
       const f = fillPending(w, sym, d.price, date, d.time ?? nowSec);
       if (!opened(f)) { const e = findEntry(J(ctx), jid); if (e) { e.action = "BLOCKED"; e.traded = false; e.gate = f; } }
-      lines.push(`${tag}${f}\n${reason}`);
-      if (opened(f)) alerts.push({ text: `${short ? "🔻 AUTO short placed" : "🟢 AUTO order placed"}\n${tag}${f}\nStop ${p.stop}${short ? " (above the entry)" : ""} · Target ${p.target}\nWhy: ${reason}` });
+      lines.push(`${tag}${f}${opened(f) && sizing ? ` · size ${sizing.pct}% (${sizing.why})` : ""}\n${reason}`);
+      if (opened(f)) alerts.push({ text: `${short ? "🔻 AUTO short placed" : "🟢 AUTO order placed"}\n${tag}${f}\nStop ${p.stop}${short ? " (above the entry)" : ""} · Target ${p.target}\n${sizeLine(p)}Why: ${reason}` });
     } else {
       const p = propose(w, sym, d.price, ctx.clock ? ctx.clock() : nowSec, { hot: hotSet.has(sym), global: globalSet.has(sym), wide: wideSet.has(sym), ...(d.stock.againstMarket ? { vsSpy: d.pick.vsSpy } : {}) }); // the 10 minutes start when it is sent
       if (!p || p.qty < 1) {
@@ -453,20 +478,30 @@ export async function runClose(ctx) {
   for (const [sym, p] of Object.entries(w.proposals || {})) { lines.push(`${sym}: proposal cancelled at the close.`); alerts.push({ removeButtons: p.msgId }); delete w.proposals[sym]; }
   const syms = [...new Set([...Object.keys(w.positions), "SPY"])];
   const journalSyms = [...new Set(J(ctx).entries.filter((e) => e.date === date && !e.traded).map((e) => e.symbol))];
-  const snap = await snapshot(ctx, [...new Set([...syms, ...journalSyms])]);
-  const { stocks, failed: f1 } = await loadStocks(syms, ctx, snap.quotes);
+  let snap = await snapshot(ctx, [...new Set([...syms, ...journalSyms])]);
+  let { stocks, failed: f1 } = await loadStocks(syms, ctx, snap.quotes);
+  const freshPx = (s) => !!s?.time && ctx.nowSec - s.time <= 180 * 60;
+  // a data failure must never leave a position open overnight (positions are up to 50% of the account): try once more,
+  // and if SPY still fails, close every position that has its own fresh price
+  if (!freshPx(stocks.SPY) && Object.keys(w.positions).length) {
+    snap = await snapshot(ctx, [...new Set([...syms, ...journalSyms])]);
+    ({ stocks, failed: f1 } = await loadStocks(syms, ctx, snap.quotes));
+  }
   failed.push(...f1);
-  if (!stocks.SPY?.time || ctx.nowSec - stocks.SPY.time > 180 * 60) return { lines: ["No trading data today (holiday?). Nothing done.", ...failed], alerts, noData: true };
+  const spyOk = freshPx(stocks.SPY);
+  if (!spyOk && !Object.keys(w.positions).some((s) => freshPx(stocks[s]))) return { lines: [Object.keys(w.positions).length ? `⚠️ No prices at the close: ${Object.keys(w.positions).join(", ")} still OPEN. Check them.` : "No trading data today (holiday?). Nothing done.", ...failed], alerts: Object.keys(w.positions).length ? [{ text: `⚠️ Close: no prices, positions still open: ${Object.keys(w.positions).join(", ")}` }] : alerts, noData: true };
+  if (!spyOk) failed.push("SPY price missing at the close: positions were closed at their own prices; today's equity row is not saved.");
   await checkExits(ctx, stocks, lines, failed);
   const beforeFlat = structuredClone(w.positions);
   if (RULES.flatAtClose) for (const sym of Object.keys(w.positions)) { const s = stocks[sym]; if (s) { const c = sellAtClose(w, sym, s.price, date, s.time ?? ctx.nowSec); if (c) lines.push(c); } }
   recordExits(J(ctx), w, beforeFlat, date);
+  if (RULES.flatAtClose && Object.keys(w.positions).length) { const t = `⚠️ No price at the close for ${Object.keys(w.positions).join(", ")}: still OPEN. Check them.`; lines.push(t); alerts.push({ text: t }); }
   cancelPending(w);
   const prices = Object.fromEntries(Object.values(stocks).map((s) => [s.symbol, s.price]));
   const eq = equity(w, prices);
-  recordEquity(w, date, eq, stocks.SPY.price);
+  if (spyOk) recordEquity(w, date, eq, stocks.SPY.price);
   const ds = ctx.state.dayStartEquity;
-  ctx.state.mark = { ts: stocks.SPY.time ?? ctx.nowSec, equity: eq, dayPct: ds ? r2(((eq - ds) / ds) * 100) : null };
+  ctx.state.mark = { ts: stocks.SPY?.time ?? ctx.nowSec, equity: eq, dayPct: ds ? r2(((eq - ds) / ds) * 100) : null };
   const first = w.equityLog[0];
   const pct = (a, b) => (b ? `${(((a / b) - 1) * 100).toFixed(2)}%` : "n/a");
   const startCash = RULES.startingCash; // the wallet started with this; the first saved close is already after day one
@@ -484,6 +519,7 @@ export async function runClose(ctx) {
     try { nearBars[sym] = await ctx.data.bars5m(sym); ctx.yahoo += 1; } catch (e) { failed.push(`${sym}: shadow bars FAILED, ${e.message}`); }
   }
   gradeShadows(J(ctx), w, date, nearBars);
+  timeRuleForTrades(w, date, nearBars); // the 90-minute rule, logged only
   if (ctx.saveBars) { try { ctx.saveBars(date, nearBars); } catch (e) { failed.push(`saving today's prices for replays FAILED, ${e.message}`); } } // for what-if replays
   let learnLine = "";
   if (ctx.learning) {
@@ -501,11 +537,12 @@ export async function runClose(ctx) {
       lines.join("\n") || "Nothing left to sell at the close.",
       `\nToday: ${buysToday(w, date)} new trades, ${sells.length} closed, net ${dayNet}$`,
       `Equity: ${eq}$ (${pct(eq, startCash)} since the start)`,
-      `SPY since the start: ${pct(stocks.SPY.price, first.spy)}`,
+      ...(spyOk && first ? [`SPY since the start: ${pct(stocks.SPY.price, first.spy)}`] : []),
       `AI calls today: ${ctx.state.aiCalls}${ctx.state.aiLimitHits ? ` (AI limit reached ${ctx.state.aiLimitHits}x)` : ""}`,
       ...(learnLine ? [learnLine] : []),
       ...nearLines(w, date),
       ...shadowLines(J(ctx), date),
+      ...timeRuleLines(w.log.filter((x) => x.type === "sell" && x.date === date), " today"),
       ...expiryWarnings(ctx.expiries ?? loadExpiries(), date), // keys that stop working soon
       ...failed,
     ], alerts,

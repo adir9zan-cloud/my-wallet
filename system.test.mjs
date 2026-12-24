@@ -153,12 +153,12 @@ test("selector: parses the answer, drops junk entries, upper-cases symbols", asy
 // ---------- morning pick and the fallback ----------
 const u30 = Array.from({ length: 30 }, (_, i) => ({ symbol: `S${i}`, name: `S${i}`, sector: ["E", "F", "H"][i % 3] }));
 const pm = (sym) => { const i = +sym.slice(1); return { price: 50, prevClose: 49, gapPct: i % 5, pmVolume: 100000 * (i % 4), avgVolume20: 2e6 }; };
-test("morningPick: shortlist goes to the agent, the result is validated", async () => {
-  const ask = async (p) => { assert.match(p, /SHORTLIST/); return '{"picks":[{"symbol":"NOPE","reason":"x"}],"brief":"b"}'; };
-  const r = await morningPick(D, ask, { universe: u30, premarket: async (s) => pm(s), headlines: async () => ["h"] });
-  assert.ok(r.symbols.length >= 1 && r.symbols.length <= 3);
-  assert.ok(!r.symbols.includes("NOPE"));
-  assert.match(r.source, /0 chosen by the agent/);
+test("morningPick: 100 stocks picked by code (best pre-market score), no AI call", async () => {
+  const ask = async () => { throw new Error("no AI call expected"); };
+  const r = await morningPick(D, ask, { universe: u30, premarket: async (s) => pm(s), headlines: async () => { throw new Error("no headlines needed"); } });
+  assert.ok(r.symbols.length >= 1 && r.symbols.length <= 100);
+  assert.match(r.source, /picked by code/);
+  assert.ok(r.symbols.every((s) => /pre-market score/.test(r.reasons[s])));
 });
 test("morningPick: when Yahoo fails for too many stocks it throws, so the caller uses the fixed list", async () => {
   await assert.rejects(morningPick(D, async () => "{}", { universe: u30, premarket: async () => { throw new Error("429"); }, headlines: async () => [] }), /loaded/);

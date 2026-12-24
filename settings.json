@@ -1,9 +1,9 @@
 {
     "auto":  true,
-    "trades":  8,
-    "risk":  1.5,
-    "loss":  5,
+    "trades":  0,
+    "risk":  10,
+    "loss":  50,
     "shorts":  true,
-    "updated":  "2026-12-18T22:41:28.212Z",
-    "why":  "set by the owner: risk 1.5%, daily loss 5%, cap 30%"
+    "updated":  "2026-12-24T13:00:00.000Z",
+    "why":  "set by the owner (24 Dec plan): risk 10% (a ceiling under the sizing agent), daily loss 50%, no daily trade limit"
 }
