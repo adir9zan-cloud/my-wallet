@@ -1,16 +1,16 @@
 # Paper wallet: all data
-Updated 2026-12-24 09:01 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-24 09:40 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 7 (8 midday/against)
 
 ## Wallet
-Value $10002.85 (-90% since the start) · cash $10002.85 · realized $2.85 · 2 closed trades, 1 wins
-📈 Since the start: -90% (-89997.15$) · SPY -0.74% · 15 trading days (1 up, 2 down)
+Value $100002.85 (+0% since the start) · cash $100002.85 · realized $2.85 · 2 closed trades, 1 wins
+📈 Since the start: +0% (+2.85$) · SPY -0.74% · 15 trading days (1 up, 1 down)
 This week: +0% · SPY +5.28%
-Max drawdown: -90.01% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -90000$ (2026-12-03)
+Max drawdown: -0.01% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: 0/∞ trades · 0 AI calls
+Today: +0% (limit -50%) · 0/∞ trades · 19 AI calls
 
 ## Open positions (0)
 none
@@ -52,12 +52,47 @@ Lessons:
 - Exits (126 real + simulated trades): as planned average -0.13R, stop to entry at +1R average -0.13R
 
 ## Near misses (information only, they never change a threshold)
+- MRVL · screen score 4 (needs 5) · plan 163.43/155.5/179.29 (standard) · open
+- CCL · screen score 4 (needs 5) · plan 30.77/30.03/32.26 (standard) · open
+- DASH · screen score 4 (needs 5) · plan 176.86/172.05/186.48 (standard) · open
+- MU · screen score 4 (needs 5) · plan 773.02/729.84/859.38 (standard) · open
+- RCL · screen score 4 (needs 5) · plan 311.65/303.7/327.55 (standard) · open
 - all time, screen: 131 graded, 66 would have won, 60 lost, average -0.02R
 - all time, trend: 34 graded, 12 would have won, 22 lost, average -0.13R
 - all time, agents: 21 graded, 7 would have won, 14 lost, average -0.22R
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-24 DELL PASS · screen 7 · open
+  agents: momentum NONE 2, levels NONE 7, news NONE 8, strength NONE 2, breakout NONE 10, volume NONE 2
+  - momentum: אין לונג כי המחיר עדיין מתחת לממוצעים של 50 ו-200 יום והנפח חלש, כך שאין מגמת עלייה ברורה להמשך.
+  - levels: אני אומר NONE כי הפריצה מעל 361 מגיעה בנפח חלש וללא טווח צר לפניה, וההתנגדות ב-370.73 קרובה מדי ביחס לסיכון.
+  - news: אין בכותרות זרז חדש ומהותי ל-DELL, ולכן אין סיבה לעסקה.
+  - strength: אין עסקה: המניה מתחת לממוצעים 50 ו-200, היתרון מול SPY צנוע ומחזור המסחר חלש.
+  - breakout: אין כניסה כי טווח הפתיחה עוד לא הושלם ועברו רק 3 נרות מתוך 8 לפחות שנדרשים.
+  - volume: המחיר עולה מאז הפתיחה, אבל הנפח היחסי נמוך מאוד (0.26) ולכן אין אישור של נפח חריג לעסקה.
+  gate: DELL: PASS
+- 2026-12-24 BE PASS · screen 8 · open
+  agents: momentum NONE 2, levels NONE 3, news NONE 2, strength NONE 1, breakout NONE 0, volume NONE 2
+  - momentum: אין כניסת LONG כי המחיר עדיין מתחת לממוצע 200 הימים והנפח חלש, ולכן המשך המגמה לא מאושר.
+  - levels: NONE: המחיר פרץ את השיא של אתמול, אך בלי טווח צר לפני הפריצה, בלי בדיקה חוזרת של הרמה ועם נפח יחסי חלש.
+  - news: אין בכותרות אף אירוע מהותי על החברה שיכול לשמש זרז, ולכן לא נכנסים.
+  - strength: המניה כמעט לא שונה מ-SPY היום ונמצאת מתחת לממוצע 200, ולכן אין כניסה ללונג.
+  - breakout: אין כניסה, כי טווח הפתיחה עדיין לא הושלם ועברו רק 3 נרות מתוך 8 לפחות שנדרשים.
+  - volume: אין כניסה כי הנפח היחסי רק 0.43, ולכן העלייה במחיר לא נתמכת בנפח חריג.
+  gate: BE: PASS
+- 2026-12-24 AGLT 🌐 PASS · screen 9 · open
+  agents: momentum NONE 4, levels NONE 2, news NONE 8, strength LONG 5, breakout NONE 0, volume NONE 4
+  - momentum: NONE: המומנטום חזק, אבל המחיר עדיין לא פרץ את השיא של אתמול, הנפח מתון וממוצע 50 עדיין מתחת לממוצע 200.
+  - levels: אין כרגע כניסה, כי המחיר עדיין מתחת לשיא של אתמול, לא קדם לכך טווח צר ולא נראה ריטסט של רמה שהחזיקה.
+  - news: NONE, כי המניה כבר זינקה חזק ורוב הכותרות עוסקות בעלייה עצמה ולא בזרז חדש שטרם תומחר.
+  - strength: LONG כי המניה חזקה בבירור מ-SPY ונמצאת במגמת עלייה, אך הביטחון בינוני בגלל התנודתיות הגבוהה והראלי החד לאחרונה.
+  - breakout: טווח הפתיחה עדיין לא הושלם (3 נרות בלבד, פחות מ-8) ואין פריצה, ולכן אין כניסה.
+  - volume: NONE: המחיר עולה, אבל הנפח גבוה רק במידה מתונה, והכניסה אחרי זינוק חד קרוב לשיא של אתמול מציעה יחס סיכוי-סיכון חלש.
+  gate: AGLT: PASS
+- 2026-12-24 CRCL 🔥 NO_TREND · screen 9 · open
+- 2026-12-24 COHR NO_TREND · screen 9 · open
+- 2026-12-24 HOOD NO_TREND · screen 10 · open
 - 2026-12-23 BE PASS · screen 6 · late · price by close +0.54% · shadow (simulated): flat +0.11R
   agents: momentum NONE 3, levels NONE 3, news NONE 2, strength NONE 7, breakout NONE 6, volume NONE 3
   - momentum: NONE כי למרות החוזק התוך-יומי, המחיר עדיין מתחת לממוצע 200 יום והנפח לא מאשר המשך מגמה.
@@ -313,46 +348,6 @@ Lessons:
   - volume: הנפח והמחיר תומכים בעלייה, אבל עדיין אין פריצה מעל 40.04 ואין יעד קרוב וריאלי, ולכן כרגע לא נכנסים.
   gate: MP: PASS
 - 2026-12-22 AMRZ 🌐 NO_TREND · screen 7 · late-morning · price by close +0.44% · shadow (simulated): flat +0.19R
-- 2026-12-22 🔻MRVL 🔥 PASS · judge PASS 4 · screen 7 · late-morning · price by close +1.02% · shadow (simulated): flat -0.28R
-  agents: momentum SHORT 6, levels NONE 3, news NONE 1, strength SHORT 6, breakout SHORT 6, volume NONE 3
-  - momentum: SHORT כי המניה במגמת ירידה מתחת לממוצעים ושברה את תחתית טווח הפתיחה, אך הביטחון מתון בגלל נפח רגיל יחסית וירידה יומית שכבר מתוחה.
-  - levels: NONE: המגמה חלשה, אבל המחיר כבר התרחק מהפתיחה, כך שסטופ צמוד מעל רמה אינו אפשרי כאן ועדיף להמתין לבדיקה חוזרת שנכשלת.
-  - news: אין בכותרות זרז שלילי, והחדשה המרכזית (אישור NIST) היא חיובית, ולכן אין סיבה לשורט.
-  - strength: SHORT כי המניה חלשה בבירור מול SPY, נמצאת מתחת לממוצע 200 הימים ושברה את טווח הפתיחה כלפי מטה.
-  - breakout: SHORT כי המחיר שבר את תחתית טווח הפתיחה, נסחר מתחת ל-VWAP וחלש ביחס ל-SPY, אם כי הנפח רק מעט מעל הרגיל.
-  - volume: המחיר חלש ומתחת ל-VWAP, אבל נפח יחסי של 1.18 אינו חריג מספיק כדי להצדיק שורט.
-  judge: שלושת הקולות נשענים כמעט על אותן עובדות (שבירת תחתית טווח הפתיחה וחולשה מול SPY), והמניה כבר ירדה כ-9% שהם כ-1.5 ATR בנפח רגיל יחסית ובשוק ניטרלי ללא זרז שלילי, כך שהסיכון לתיקון מעלה גבוה מדי ביחס ליתרון בשורט.
-  gate: MRVL: PASS
-- 2026-12-22 🔻INTC 🔥 PASS · screen 8 · open · price by close +0.97% · shadow (simulated): flat -0.21R
-  agents: momentum NONE 6, levels NONE 4, news NONE 7, strength NONE 4, breakout NONE 0, volume NONE 3
-  - momentum: NONE: המגמה יורדת, אבל המחיר עדיין לא שבר את שפל טווח הפתיחה ב-55.53, ולכן אין עדיין אישור להמשך ירידה.
-  - levels: NONE: המחיר מתחת לשפל של אתמול, אבל אין אישור לטווח צר או לבדיקה חוזרת שנכשלה, והיעד הקרוב (שפל טווח הפתיחה) לא מצדיק את הסיכון.
-  - news: הזרז השלילי אמיתי, אבל המניה כבר ירדה הרבה בגללו, ולכן אין כניסה לשורט.
-  - strength: המניה חלשה מהשוק, אבל עדיין לא שברה את תחתית טווח הפתיחה, ויחס הסיכוי לסיכון עד לרמה הקרובה גרוע.
-  - breakout: אין שורט כי המחיר עדיין בתוך טווח הפתיחה ולא נשבר מתחת ל-55.53.
-  - volume: אין SHORT כי הנפח היחסי (1.1) קרוב לרגיל והמחיר עדיין לא שבר את טווח הפתיחה, למרות הירידה.
-  gate: INTC: PASS
-- 2026-12-22 MP 🌐 PASS · screen 8 · open · price by close +1.05% · shadow (simulated): stop -1R
-  agents: momentum NONE 3, levels NONE 4, news NONE 7, strength NONE 7, breakout LONG 6, volume LONG 5
-  - momentum: לא נכנסים ללונג: למרות התנופה החזקה היום, המחיר עדיין הרבה מתחת לממוצע 200 ימים ולכן אין מגמת עלייה ברורה להמשך.
-  - levels: NONE כי הפריצה כבר התרחקה מדי מהרמה, ועדיף לחכות לבדיקה חוזרת של אזור 37.55 שתחזיק.
-  - news: NONE, כי הזרז הסיני כבר מגולם במידה רבה במחיר אחרי פער ועלייה חדים, והכותרות מתארות הימור על תגובה סינית ודעיכה של הזינוק.
-  - strength: NONE: המניה חזקה בבירור מ-SPY היום, אבל היא נסחרת הרבה מתחת לממוצע 200 ולכן אינה במגמת עלייה.
-  - breakout: לונג: פריצה מעל טווח הפתיחה בנפח גבוה ובעוצמה מול SPY, אך המניה כבר מתוחה ולכן הביטחון בינוני.
-  - volume: LONG כי נפח חריג מאוד תומך בעליית המחיר ובפריצה מעל טווח הפתיחה, אך הביטחון בינוני בגלל המגמה הארוכה החלשה והסיכון לדעיכה.
-  gate: MP: PASS
-- 2026-12-22 TALO 🌐 NO_TREND · screen 7 · open · price by close -1.92% · shadow (simulated): flat -0.64R
-- 2026-12-22 🔻MRVL 🔥 BLOCKED · judge SHORT 5 · screen 7 · open · price by close +0.46% · shadow (simulated): flat -0.15R
-  agents: momentum SHORT 6, levels NONE 3, news NONE 2, strength SHORT 6, breakout SHORT 6, volume NONE 3
-  - momentum: SHORT כי המניה במגמת ירידה מתחת לממוצעים ושברה את תחתית טווח הפתיחה, אך הביטחון מתון בגלל נפח רגיל וירידה שכבר מתוחה.
-  - levels: NONE: המחיר כבר התרחק מהפתיחה ומשאר הרמות, ואין ריטסט כושל שמאפשר סטופ צמוד מעל רמה.
-  - news: אין בכותרות זרז שלילי מהותי, וחולשת המחיר לבדה לא מספיקה כדי לפתוח שורט.
-  - strength: שורט, כי המניה חלשה בבירור מול SPY היום, נסחרת מתחת לממוצע 200 יום ושברה את טווח הפתיחה כלפי מטה.
-  - breakout: SHORT: המניה שברה את תחתית טווח הפתיחה, נסחרת מתחת ל-VWAP וחלשה מהשוק, אם כי נפח המסחר רק מעט מעל הרגיל.
-  - volume: המחיר חלש, אבל נפח יחסי של 1.16 אינו חריג מספיק כדי לתמוך בשורט.
-  judge: שורט בביטחון מתון: המניה חלשה בבירור מול SPY, נמצאת במגמת ירידה מתחת לממוצעים 50 ו-200 ושברה את תחתית טווח הפתיחה מתחת ל-VWAP כשסקטור השבבים לחוץ, אך הנפח הרגיל (1.16), השבירה השולית והירידה של כ-1.46 ATR מהסגירה הקודמת מגבירים את הסיכון לתיקון מעלה.
-  gate: MRVL: blocked, confidence 5
-- 2026-12-22 PAYX 🔥 NO_TREND · screen 10 · open · price by close +0.5% · shadow (simulated): flat +0.25R
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -360,7 +355,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (1 runs)
+## Today's reports (2 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -382,4 +377,45 @@ STGW (Stagwell Inc.): premarket +3.74% · Stagwell Establishes AI-Agent Advertis
 
 
 daily stats: 1 of 106 failed (the scans retry them)
+```
+
+### 09:40 NY · scan (scan-09:40)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 09:40 NY 2026-12-24 (simulated, sp500)
+🔥 Hot movers: CRCL🌐 (volume x2.84, +3.14% from open, gap -1.3%), COIN (volume x2.2, -0.55% from open, gap 3.03%), IREN🌐 (volume x1.54, +3.03% from open, gap -0.87%)
+
+Screen, 106 stocks: HOOD 10, COHR 9, AGLT🌐 9, CRCL🔥🌐 9, BE 8, DELL 7, ANET 7, CAT 7, GLW 7, HPE 7, SNDK 7, LUV 7, VRT 7, HSAI🌐 7, MSTR🌐 7, COIN🔥 7, APTV 6, DVN 6, EOG 6, HAL 6, OKE 6, SLB 6, CARR 6, ETN 6, KMI 6 · 81 more below 4
+
+HOOD: no clear trend (price 75.88, EMA20 75.68, VWAP 76.9)
+
+COHR: no clear trend (price 258.32, EMA20 258.6, VWAP 256.39)
+
+AGLT🌐: above trend (price 16.88, EMA20 15.12, VWAP 16.02)
+
+CRCL🔥🌐: no clear trend (price 47.65, EMA20 46.82, VWAP 47.68)
+
+BE: above trend (price 220.23, EMA20 216.14, VWAP 217.69)
+
+DELL: above trend (price 364.87, EMA20 360.68, VWAP 362.65)
+
+Market: SUPPORTS_LONG. Breadth is strong (92% of S&P 500 stocks up, 80% up since the open) and SPY and QQQ are both above VWAP, the 20-day EMA and yesterday's high, though thin holiday volume, SPY sitting just under its 50-day average and QQQ below its 200-day average temper conviction.
+Breadth: 92% of S&P stocks up today, 80% up since the open, median +0.46%
+
+🌐 AGLT: PASS
+0 of 6 agents for it
+
+BE: PASS
+0 of 6 agents for it
+
+DELL: PASS
+0 of 6 agents for it
+
+🎯 Near misses: MRVL (screen score 4 (needs 5)), CCL (screen score 4 (needs 5)), DASH (screen score 4 (needs 5)), MU (screen score 4 (needs 5)), RCL (screen score 4 (needs 5))
+
+Data: snapshot of 508 stocks OK + 73 market-wide movers · Yahoo requests this scan: 30 · newest price 09:40 NY
+
+HONA: skipped, less than a year of price history
+---
+💵 Deposit of $90,000 added (owner: balance to $100,000). Cash now $100,002.85. History kept.
 ```
