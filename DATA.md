@@ -374,7 +374,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (23 runs)
+## Today's reports (24 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -958,4 +958,13 @@ Scan 21:18 NY 2026-12-23 (simulated, sp500)
 No fresh market data (market closed or data delayed). Nothing done.
 
 Data: snapshot of 508 stocks OK · Yahoo requests this scan: 8 · newest price 16:00 NY
+```
+
+### 21:18 NY · scan
+```
+🟢 AUTO ON · risk 1.5% · daily limit 5% · trades 0/8
+Scan 21:18 NY 2026-12-23 (simulated, sp500)
+No fresh market data (market closed or data delayed). Nothing done.
+
+Data: snapshot of 508 stocks OK · Yahoo requests this scan: 6 · newest price 16:00 NY
 ```
