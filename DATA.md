@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-24 09:40 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-24 09:51 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 7 (8 midday/against)
@@ -10,7 +10,7 @@ Value $100002.85 (+0% since the start) · cash $100002.85 · realized $2.85 · 2
 This week: +0% · SPY +5.28%
 Max drawdown: -0.01% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -50%) · 0/∞ trades · 19 AI calls
+Today: +0% (limit -50%) · 0/∞ trades · 31 AI calls
 
 ## Open positions (0)
 none
@@ -57,12 +57,35 @@ Lessons:
 - DASH · screen score 4 (needs 5) · plan 176.86/172.05/186.48 (standard) · open
 - MU · screen score 4 (needs 5) · plan 773.02/729.84/859.38 (standard) · open
 - RCL · screen score 4 (needs 5) · plan 311.65/303.7/327.55 (standard) · open
+- LITE · screen score 4 (needs 5) · plan 642.11/610.19/705.95 (standard) · open
+- AMD · screen score 4 (needs 5) · plan 489.54/465.34/537.95 (standard) · open
+- BE · screen score 4 (needs 5) · plan 215.75/204.82/237.62 (standard) · open
+- INTC · screen score 4 (needs 5) · plan 57.92/55.33/63.11 (standard) · open
+- TER · screen score 4 (needs 5) · plan 224.57/212.78/248.15 (standard) · open
 - all time, screen: 131 graded, 66 would have won, 60 lost, average -0.02R
 - all time, trend: 34 graded, 12 would have won, 22 lost, average -0.13R
 - all time, agents: 21 graded, 7 would have won, 14 lost, average -0.22R
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-24 SNDK PASS · screen 7 · open
+  agents: momentum NONE 9, levels NONE 3, news NONE 2, strength NONE 8, breakout NONE 0, volume NONE 2
+  - momentum: אין כניסה ללונג כי המחיר נמצא הרבה מתחת לממוצעים של 50 ו-200 יום, והעלייה היום בנפח חלש ועדיין בתוך טווח הפתיחה.
+  - levels: NONE: הפריצה מעל 87.91 קרתה בנפח חלש וללא בדיקה חוזרת של הרמה, ולכן עדיף לא לרדוף אחרי המחיר.
+  - news: אין בכותרות קטליזטור חדש ומהותי, רק מאמרי דעה וניתוח, והמחיר כבר עלה בלי חדשה ברורה שתצדיק כניסה.
+  - strength: NONE: המניה חזקה היום בבירור מול SPY, אבל היא אינה במגמת עלייה כי היא נסחרת הרבה מתחת לממוצע 200.
+  - breakout: אין כניסה, כי המחיר עדיין בתוך טווח הפתיחה ומספר הנרות מאז הפתיחה הוא 6 בלבד, פחות מ-8 הנדרשים.
+  - volume: NONE: המחיר עלה מהפתיחה, אבל בנפח נמוך (relVol 0.6) ובלי פריצה של טווח הפתיחה, ולכן אין אישור לעסקה.
+  gate: SNDK: PASS
+- 2026-12-24 COHR PASS · screen 7 · open
+  agents: momentum NONE 9, levels NONE 2, news NONE 2, strength NONE 2, breakout NONE 10, volume NONE 2
+  - momentum: אין כניסה ללונג כי המחיר מתחת לממוצע 200 יום, הנפח חלש ואין פריצה של טווח הפתיחה.
+  - levels: NONE, כי המחיר עדיין מתחת לשיא של אתמול (262), הנפח חלש ואין פריצה מטווח צר או בדיקה חוזרת של רמה שהחזיקה.
+  - news: NONE כי הכותרות הן בעיקר דעות ופרשנות של אנליסטים בלי אירוע חדש ומשמעותי בחברה, והמסחר דל.
+  - strength: אין כניסה ללונג, כי היתרון על SPY קטן והמניה עדיין מתחת לממוצע 200 ולכן אינה במגמת עלייה לפי הכלל.
+  - breakout: אין כניסה כי המחיר עדיין בתוך טווח הפתיחה ומספר הנרות מאז הפתיחה נמוך מ-8.
+  - volume: NONE, כי הנפח נמוך מהרגיל (0.55) והמחיר עדיין בתוך טווח הפתיחה, כך שאין איתות של נפח חריג.
+  gate: COHR: PASS
 - 2026-12-24 DELL PASS · screen 7 · open
   agents: momentum NONE 2, levels NONE 7, news NONE 8, strength NONE 2, breakout NONE 10, volume NONE 2
   - momentum: אין לונג כי המחיר עדיין מתחת לממוצעים של 50 ו-200 יום והנפח חלש, כך שאין מגמת עלייה ברורה להמשך.
@@ -338,16 +361,6 @@ Lessons:
   - volume: NONE: הנפח והמחיר תומכים בעלייה, אבל אין עדיין פריצה של טווח הפתיחה, וביום שבו השוק נגד קניות זה לא מגיע לרמת ביטחון 8.
   gate: MP: PASS
 - 2026-12-22 MP 🌐 NO_TREND · screen 7 · midday · price by close +3.9% · shadow (simulated): flat +0.8R
-- 2026-12-22 MP 🌐 PASS · screen 8 · late-morning · price by close +2.34% · shadow (simulated): flat +0.48R
-  agents: momentum NONE 2, levels NONE 3, news NONE 8, strength NONE 8, breakout NONE 9, volume NONE 6
-  - momentum: לא נכנסים ללונג כי המחיר עדיין הרבה מתחת לממוצע 200 יום ולכן אין מגמת עלייה ברורה, למרות המומנטום היומי.
-  - levels: NONE: המחיר עדיין בתוך טווח פתיחה רחב, ללא פריצה של 40.04, ורחוק מדי מהרמה שמתחתיו לכניסה עם סטופ צמוד.
-  - news: המחיר כבר זינק חזק על הידיעות בנושא סין ומתכות נדירות, ולכן אין כאן קטליזטור שעוד לא תומחר.
-  - strength: NONE, כי למרות החוזק הברור מול SPY היום, המניה נמוכה בכ-21% מהממוצע ל-200 יום ולכן אינה במגמת עלייה.
-  - breakout: התשובה היא NONE כי המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל הגבוה 40.04.
-  - volume: הנפח והמחיר תומכים בעלייה, אבל עדיין אין פריצה מעל 40.04 ואין יעד קרוב וריאלי, ולכן כרגע לא נכנסים.
-  gate: MP: PASS
-- 2026-12-22 AMRZ 🌐 NO_TREND · screen 7 · late-morning · price by close +0.44% · shadow (simulated): flat +0.19R
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -355,7 +368,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (2 runs)
+## Today's reports (3 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -418,4 +431,40 @@ Data: snapshot of 508 stocks OK + 73 market-wide movers · Yahoo requests this s
 HONA: skipped, less than a year of price history
 ---
 💵 Deposit of $90,000 added (owner: balance to $100,000). Cash now $100,002.85. History kept.
+```
+
+### 09:51 NY · scan (scan-09:50)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 09:51 NY 2026-12-24 (simulated, sp500)
+🔥 Hot movers: TPR (volume x2.33, +2.23% from open, gap 1.51%), IREN🌐 (volume x2.06, +3.79% from open, gap -0.87%), CRCL🌐 (volume x3.49, -1.55% from open, gap 3.51%)
+
+Screen, 106 stocks: HOOD 10, AGLT🌐 9, CRCL🔥🌐 8, COHR 7, SNDK 7, HSAI🌐 7, MSTR🌐 7, TPR🔥 7, IREN🔥🌐 7, NVDA 6, DELL 5, ALB 5, MU 5, LITE 4, MRVL 4, AMD 4, BE 4, DASH 4, INTC 4, TER 4, VLO 4, HPQ 4, TSCO 4, GLNG🌐 4 · 82 more below 4
+
+HOOD: no clear trend (price 75.91, EMA20 75.76, VWAP 76.58)
+
+AGLT🌐: above trend (price 17.06, EMA20 15.6, VWAP 16.39)
+
+CRCL🔥🌐: no clear trend (price 47.7, EMA20 47.06, VWAP 47.7)
+
+COHR: above trend (price 258.84, EMA20 258.62, VWAP 257.17)
+
+SNDK: above trend (price 90.87, EMA20 88.39, VWAP 89.42)
+
+Market (view from 10 min ago): SUPPORTS_LONG. Breadth is strong (92% of S&P 500 stocks up, 80% up since the open) and SPY and QQQ are both above VWAP, the 20-day EMA and yesterday's high, though thin holiday volume, SPY sitting just under its 50-day average and QQQ below its 200-day average temper conviction.
+
+🌐 AGLT: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+COHR: PASS
+0 of 6 agents for it
+
+SNDK: PASS
+0 of 6 agents for it
+
+🎯 Near misses: LITE (screen score 4 (needs 5)), AMD (screen score 4 (needs 5)), BE (screen score 4 (needs 5)), INTC (screen score 4 (needs 5)), TER (screen score 4 (needs 5))
+
+Data: snapshot of 508 stocks OK + 69 market-wide movers · Yahoo requests this scan: 17 · newest price 09:51 NY
+
+HONA: skipped, less than a year of price history
 ```
