@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-23 15:51 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-23 21:18 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 1.5% · daily loss limit 5% · max 8 trades a day · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position cap 30%
@@ -201,7 +201,7 @@ Lessons:
   - breakout: לא נכנסים: הפריצה מעל טווח הפתיחה שולית, והיא מתרחשת מול חדשות שליליות ובמגמת ירידה.
   - volume: NONE: הנפח גבוה והמחיר עולה, אבל הפריצה שולית מאוד, החדשות שליליות והמגמה הארוכה יורדת.
   gate: KBH: PASS
-- 2026-12-23 CSGP PASS · judge PASS 4 · screen 5 · open · price by close +0.08% · shadow (simulated): flat -0.05R
+- 2026-12-23 🔻CSGP PASS · judge PASS 4 · screen 5 · open · price by close +0.08% · shadow (simulated): flat -0.05R
   agents: momentum NONE 3, levels NONE 4, news NONE 2, strength SHORT 6, breakout SHORT 6, volume NONE 3
   - momentum: אין שורט כרגע: החולשה היום נראית כתיקון אחרי זינוק של 8.77% אתמול, בלי נפח חזק ובלי שבירה של השפל של אתמול ב-30.45.
   - levels: NONE, כי אמנם המחיר שבר את sma50, אבל אין טווח צר או בדיקה חוזרת כושלת שמאשרים כניסה, והנפח היחסי חלש.
@@ -251,7 +251,7 @@ Lessons:
   gate: AGLT: PASS
 - 2026-12-23 MP 🌐 NO_TREND · screen 8 · open · price by close +2.24% · shadow (simulated): flat +0.5R
 - 2026-12-23 KBH 🔥 NO_TREND · screen 10 · open · price by close +1.37% · shadow (simulated): flat +0.41R
-- 2026-12-22 PAYX 🔥 PASS · screen 8 · late · price by close +1.15% · shadow (simulated): flat -0.56R
+- 2026-12-22 🔻PAYX 🔥 PASS · screen 8 · late · price by close +1.15% · shadow (simulated): flat -0.56R
   agents: momentum NONE 2, levels NONE 3, news NONE 2, strength NONE 8, breakout NONE 0, volume NONE 4
   - momentum: NONE: המניה עדיין מעל ממוצע 200 ובתוך טווח הפתיחה, כך שאין המשך מגמת ירידה מאושר.
   - levels: NONE: המניה דועכת אחרי הדוח, אבל אין טווח צר או כישלון מוכח בבדיקה חוזרת, ויש תמיכות קרובות מתחת למחיר.
@@ -269,7 +269,7 @@ Lessons:
   - breakout: הפריצה תקפה, אבל המניה כבר מתוחה ורחוקה מ-orHigh בשעה מאוחרת ביום, ולכן לא רודפים אחריה.
   - volume: LONG כי נפח חריג מאוד מלווה בעליית מחיר ופריצה מעל טווח הפתיחה, אבל הביטחון בינוני כי המניה כבר מתוחה מאוד.
   gate: MP: PASS
-- 2026-12-22 PAYX 🔥 PASS · screen 8 · midday · price by close +1.54% · shadow (simulated): stop -1R
+- 2026-12-22 🔻PAYX 🔥 PASS · screen 8 · midday · price by close +1.54% · shadow (simulated): stop -1R
   agents: momentum NONE 3, levels NONE 3, news NONE 2, strength NONE 8, breakout SHORT 6, volume NONE 4
   - momentum: אין כניסה לשורט: למרות החולשה מאז הפתיחה, המחיר עדיין מעל ממוצע 200 הימים ומעל הסגירה הקודמת, כך שאין מגמת ירידה ברורה.
   - levels: אין כרגע שורט: prevLow לא נשבר, הטווח לא היה צר, והתמיכה ב-sma200 קרובה מדי ביחס לסיכון.
@@ -288,7 +288,7 @@ Lessons:
   - volume: לונג, כי נפח חריג מאוד מלווה בעליית מחיר ופריצה מעל טווח הפתיחה, אבל הביטחון מתון כי המניה כבר מתוחה.
   judge: הפריצה והנפח החריג (פי 8.29) אמיתיים, אך שתי ההצבעות נשענות כמעט על אותן עובדות, והמניה כבר עלתה כ-16% מהסגירה הקודמת (כ-2.2 ATR), מתחת לממוצע 200 ובשוק ניטרלי, כך שיחס סיכוי-סיכון של כ-1.5 אינו מצדיק כניסה מאוחרת.
   gate: MP: PASS
-- 2026-12-22 PAYX 🔥 PASS · screen 9 · midday · price by close +0.78% · shadow (simulated): flat -0.38R
+- 2026-12-22 🔻PAYX 🔥 PASS · screen 9 · midday · price by close +0.78% · shadow (simulated): flat -0.38R
   agents: momentum NONE 8, levels NONE 3, news NONE 2, strength NONE 9, breakout NONE 0, volume NONE 4
   - momentum: אין כרגע מגמת ירידה ברורה: המחיר עדיין מעל ממוצע 200 ומעל הסגירה הקודמת, ולא שבר את תחתית טווח הפתיחה.
   - levels: אין כרגע שורט: המחיר עדיין מעל הנמוך של טווח הפתיחה והנמוך של אתמול, ואין טווח צר או כישלון מוכח בבדיקה חוזרת של רמה מלמטה.
@@ -327,7 +327,7 @@ Lessons:
   - volume: הנפח והמחיר תומכים בעלייה, אבל עדיין אין פריצה מעל 40.04 ואין יעד קרוב וריאלי, ולכן כרגע לא נכנסים.
   gate: MP: PASS
 - 2026-12-22 AMRZ 🌐 NO_TREND · screen 7 · late-morning · price by close +0.44% · shadow (simulated): flat +0.19R
-- 2026-12-22 MRVL 🔥 PASS · judge PASS 4 · screen 7 · late-morning · price by close +1.02% · shadow (simulated): flat -0.28R
+- 2026-12-22 🔻MRVL 🔥 PASS · judge PASS 4 · screen 7 · late-morning · price by close +1.02% · shadow (simulated): flat -0.28R
   agents: momentum SHORT 6, levels NONE 3, news NONE 1, strength SHORT 6, breakout SHORT 6, volume NONE 3
   - momentum: SHORT כי המניה במגמת ירידה מתחת לממוצעים ושברה את תחתית טווח הפתיחה, אך הביטחון מתון בגלל נפח רגיל יחסית וירידה יומית שכבר מתוחה.
   - levels: NONE: המגמה חלשה, אבל המחיר כבר התרחק מהפתיחה, כך שסטופ צמוד מעל רמה אינו אפשרי כאן ועדיף להמתין לבדיקה חוזרת שנכשלת.
@@ -337,7 +337,7 @@ Lessons:
   - volume: המחיר חלש ומתחת ל-VWAP, אבל נפח יחסי של 1.18 אינו חריג מספיק כדי להצדיק שורט.
   judge: שלושת הקולות נשענים כמעט על אותן עובדות (שבירת תחתית טווח הפתיחה וחולשה מול SPY), והמניה כבר ירדה כ-9% שהם כ-1.5 ATR בנפח רגיל יחסית ובשוק ניטרלי ללא זרז שלילי, כך שהסיכון לתיקון מעלה גבוה מדי ביחס ליתרון בשורט.
   gate: MRVL: PASS
-- 2026-12-22 INTC 🔥 PASS · screen 8 · open · price by close +0.97% · shadow (simulated): flat -0.21R
+- 2026-12-22 🔻INTC 🔥 PASS · screen 8 · open · price by close +0.97% · shadow (simulated): flat -0.21R
   agents: momentum NONE 6, levels NONE 4, news NONE 7, strength NONE 4, breakout NONE 0, volume NONE 3
   - momentum: NONE: המגמה יורדת, אבל המחיר עדיין לא שבר את שפל טווח הפתיחה ב-55.53, ולכן אין עדיין אישור להמשך ירידה.
   - levels: NONE: המחיר מתחת לשפל של אתמול, אבל אין אישור לטווח צר או לבדיקה חוזרת שנכשלה, והיעד הקרוב (שפל טווח הפתיחה) לא מצדיק את הסיכון.
@@ -356,7 +356,7 @@ Lessons:
   - volume: LONG כי נפח חריג מאוד תומך בעליית המחיר ובפריצה מעל טווח הפתיחה, אך הביטחון בינוני בגלל המגמה הארוכה החלשה והסיכון לדעיכה.
   gate: MP: PASS
 - 2026-12-22 TALO 🌐 NO_TREND · screen 7 · open · price by close -1.92% · shadow (simulated): flat -0.64R
-- 2026-12-22 MRVL 🔥 BLOCKED · judge SHORT 5 · screen 7 · open · price by close +0.46% · shadow (simulated): flat -0.15R
+- 2026-12-22 🔻MRVL 🔥 BLOCKED · judge SHORT 5 · screen 7 · open · price by close +0.46% · shadow (simulated): flat -0.15R
   agents: momentum SHORT 6, levels NONE 3, news NONE 2, strength SHORT 6, breakout SHORT 6, volume NONE 3
   - momentum: SHORT כי המניה במגמת ירידה מתחת לממוצעים ושברה את תחתית טווח הפתיחה, אך הביטחון מתון בגלל נפח רגיל וירידה שכבר מתוחה.
   - levels: NONE: המחיר כבר התרחק מהפתיחה ומשאר הרמות, ואין ריטסט כושל שמאפשר סטופ צמוד מעל רמה.
@@ -374,7 +374,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (22 runs)
+## Today's reports (23 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -949,4 +949,13 @@ All near misses so far: 191 · would have won 46% / lost 52% · average -0.06R (
 👥 Shadow trades (ideas not taken, simulated): 24 · would have won 13, lost 11 · average -0.05R (information for learning, not real)
 
 ⚠️ cron-job.org GitHub token (the outside clock) expires in 10 days (2027-01-02). Renew it before then.
+```
+
+### 21:18 NY · scan
+```
+🟢 AUTO ON · risk 1.5% · daily limit 5% · trades 0/8
+Scan 21:18 NY 2026-12-23 (simulated, sp500)
+No fresh market data (market closed or data delayed). Nothing done.
+
+Data: snapshot of 508 stocks OK · Yahoo requests this scan: 8 · newest price 16:00 NY
 ```
