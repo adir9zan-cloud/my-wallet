@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-24 11:21 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-24 11:41 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 7 (8 midday/against)
@@ -10,7 +10,7 @@ Value $100002.85 (+0% since the start) · cash $100002.85 · realized $2.85 · 2
 This week: +0% · SPY +5.28%
 Max drawdown: -0.01% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -50%) · 0/∞ trades · 107 AI calls
+Today: +0% (limit -50%) · 0/∞ trades · 114 AI calls
 
 ## Open positions (0)
 none
@@ -91,6 +91,15 @@ Lessons:
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-24 🔻HOOD ⚡ PASS · screen 9 · late-morning
+  agents: momentum NONE 3, levels NONE 3, news NONE 2, strength NONE 4, breakout NONE 1, volume NONE 5
+  - momentum: אין שורט כרגע, כי המניה עדיין לא שברה את תחתית טווח הפתיחה ולכן המשך הירידה לא אושר.
+  - levels: NONE, כי אין שבירה של השפל הקודם ואין ריטסט כושל של הרמה, והסטופ מעל הפתיחה רחוק מדי ביחס ליעד.
+  - news: NONE: הכותרות על חבילת השכר של המנכ"ל אינן קטליזטור שלילי מהותי שמצדיק שורט, במיוחד כשהשוק תומך בלונגים.
+  - strength: NONE: המניה חלשה מ-SPY ומתחת לממוצע 200, אבל עדיין לא שברה את תחתית טווח הפתיחה והשוק תומך בלונג, ולכן אין ודאות מספיקה לשורט.
+  - breakout: NONE, כי המחיר עדיין בתוך טווח הפתיחה ואין שבירה מתחת ל-75.37.
+  - volume: NONE: יש חולשה בנפח גבוה, אבל המחיר עוד לא שבר את תחתית טווח הפתיחה והשוק תומך בלונגים, כך שאין ביטחון מספיק לשורט.
+  gate: HOOD: PASS
 - 2026-12-24 DELL PASS · screen 5 · late-morning
   agents: momentum NONE 3, levels NONE 2, news NONE 1, strength NONE 3, breakout NONE 0, volume NONE 2
   - momentum: NONE, כי המחיר עדיין מתחת לממוצע 50 יום, בתוך טווח הפתיחה ובמחזור חלש, ולכן אין המשך מגמה מאושר.
@@ -390,7 +399,6 @@ Lessons:
   - volume: NONE: המחיר יורד, אבל נפח המסחר היחסי (0.86) אינו חריג ולכן אין אישור לשורט.
   judge: שתי ההצבעות נשענות על אותן עובדות (שבירת תחתית טווח הפתיחה וחולשה מול SPY), הנפח הנמוך (0.86) אינו מאשר את השבירה, הסטופ צר ביחס ל-ATR של 1.49 והיעד בתמיכה 30.45 נותן יחס סיכוי-סיכון של כ-1.6 בלבד בשוק ניטרלי, ולכן עדיף לוותר.
   gate: CSGP: PASS
-- 2026-12-23 BE NO_TREND · screen 6 · open · price by close +3.64% · shadow (simulated): flat +0.71R
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -398,7 +406,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (11 runs)
+## Today's reports (12 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -791,6 +799,45 @@ DELL: PASS
 🎯 Near misses: HSY (screen score 4 (needs 5)), GLNG🌐 (screen score 4 (needs 5)), MSTR🌐 (agents for it 1 (needs 2))
 
 Data: snapshot of 508 stocks OK + 64 market-wide movers · Yahoo requests this scan: 19 · newest price 11:21 NY
+
+HONA: skipped, less than a year of price history
+
+XE: skipped, less than a year of price history
+```
+
+### 11:41 NY · scan (scan-11:40)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 11:41 NY 2026-12-24 (simulated, sp500)
+🔥 Hot movers: BILI🌐 (volume x2.18, +2.95% from open, gap -0.19%), IREN🌐 (volume x1.69, +9.15% from open, gap -0.87%), XE🌐 (volume x1.52, +10.7% from open, gap -0.6%)
+
+Screen, 105 stocks: AGLT🌐 10, HOOD 9, HSAI🌐 7, ALB 6, MSTR🌐 6, DELL 5, BILI🔥🌐 5, IREN🔥🌐 5, MRVL 4, COHR 4, DASH 4, EOG 4, OXY 4, TER 4, GIS 4, HSY 4, KHC 4, NVDA 4, PAYX 4, TSCO 4 · 85 more below 4
+
+AGLT🌐: above trend (price 17.72, EMA20 17.44, VWAP 17.3)
+
+🔻 HOOD: below trend, short candidate (price 76.35, EMA20 76.44, VWAP 76.61)
+
+HSAI🌐: no clear trend (price 17.86, EMA20 17.84, VWAP 18.02)
+
+ALB: no clear trend (price 82.94, EMA20 82.96, VWAP 82.82)
+
+MSTR🌐: above trend (price 66.05, EMA20 65.29, VWAP 64.8)
+
+Market: SUPPORTS_LONG. Breadth is very strong (91% of S&P 500 stocks up, median +0.72%) and SPY is holding above its opening range, VWAP and prior-day high, though thin holiday volume on SPY (relVol 0.57) and QQQ sitting below its VWAP and 200-day average temper conviction.
+Breadth: 91% of S&P stocks up today, 83% up since the open, median +0.72%
+
+Market supports longs, shorts only for weak stocks: HOOD -3.93% vs SPY (judge needs 8).
+
+🌐 AGLT: PASS (verdict from the last 30 min)
+שלושת הקולות נשענים בעיקר על אותן עובדות (פריצה גבולית מעל 17.7 ונפח יחסי של 2.87), והמניה כבר מתוחה מאוד אחרי עלייה של 16% מהפתיחה, עם סטופ של כ-0.37 ATR בלבד שקל להפעיל במסחר דליל של ערב חג, ולכן עדיף לא לרדוף אחרי המחיר.
+
+🔻 ⚡ HOOD: PASS
+0 of 6 agents for it
+
+🌐 MSTR: PASS (verdict from the last 30 min)
+1 of 6 agents for it
+
+Data: snapshot of 508 stocks OK + 67 market-wide movers · Yahoo requests this scan: 20 · newest price 11:41 NY
 
 HONA: skipped, less than a year of price history
 

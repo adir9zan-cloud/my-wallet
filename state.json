@@ -11,19 +11,20 @@
     "scan-10:40",
     "scan-10:50",
     "scan-11:00",
-    "scan-11:20"
+    "scan-11:20",
+    "scan-11:40"
   ],
-  "aiCalls": 107,
+  "aiCalls": 114,
   "aiLimitHits": 0,
   "market": {
     "stance": "SUPPORTS_LONG",
-    "reason": "Breadth is very strong (91% of S&P 500 stocks up, 81% up since the open, none down more than 2%) and SPY is above its opening range, VWAP and 50- and 200-day averages, though thin holiday volume, only a marginal clearance of SPY's 50-day and QQQ sitting below its 200-day temper conviction.",
-    "ts": 1798128066,
+    "reason": "Breadth is very strong (91% of S&P 500 stocks up, median +0.72%) and SPY is holding above its opening range, VWAP and prior-day high, though thin holiday volume on SPY (relVol 0.57) and QQQ sitting below its VWAP and 200-day average temper conviction.",
+    "ts": 1798130464,
     "breadth": {
       "stocks": 501,
       "upTodayPct": 91,
-      "upSinceOpenPct": 81,
-      "medianChangePct": 0.65,
+      "upSinceOpenPct": 83,
+      "medianChangePct": 0.72,
       "downMoreThan2Pct": 0,
       "upMoreThan2Pct": 5
     }
@@ -540,78 +541,77 @@
       }
     },
     "HOOD": {
-      "ts": 1798126859,
-      "price": 76.68,
+      "ts": 1798130464,
+      "price": 76.35,
       "decision": {
         "action": "PASS",
         "reason": "0 of 6 agents for it",
-        "side": "long",
+        "side": "short",
         "agents": [],
         "votes": {
           "agents": {
             "momentum": {
               "action": "NONE",
               "vote": false,
-              "confidence": 9,
-              "why": "אין כניסה ללונג, כי המחיר מתחת לממוצעים של 50 ו-200 יום ונחלש מאז הפתיחה, כך שאין מגמת עלייה להמשיך.",
+              "confidence": 3,
+              "why": "אין שורט כרגע, כי המניה עדיין לא שברה את תחתית טווח הפתיחה ולכן המשך הירידה לא אושר.",
               "evidence": [
-                "Price 76.68 is below SMA50 79.15 and SMA200 90.12",
-                "Move since the open is -3.14%, from 79.16 to 76.68",
-                "Gap of 4.49% has partly faded, and price is still inside the opening range 75.37-79.26"
+                "Price 76.35 is below SMA50 79.15 and SMA200 90.12, down 3.55% from the open",
+                "Price is still inside the opening range (low 75.37) and above the previous close 75.76",
+                "Price is only slightly below VWAP 76.61 and EMA20 76.44, and the market supports longs"
               ]
             },
             "levels": {
               "action": "NONE",
               "vote": false,
               "confidence": 3,
-              "why": "אין כניסה כי הרמה של 76.36 נשברה תוך כדי המסחר ועוד לא הוכיחה שהיא מחזיקה, ואין טווח צר לפני פריצה.",
+              "why": "NONE, כי אין שבירה של השפל הקודם ואין ריטסט כושל של הרמה, והסטופ מעל הפתיחה רחוק מדי ביחס ליעד.",
               "evidence": [
-                "Price 76.68 is only just above prevHigh 76.36, after an opening range low of 75.37 pierced that leve",
-                "Gap up faded from open 79.16, move -3.14% and -3.53% vs SPY",
-                "Opening range 75.37 to 79.26 is wide against ATR 3.62, so there is no tight range"
+                "Price 76.35 is well below the open 79.16 and sma50 79.15, so that breakdown is already extended",
+                "Price is still above prevLow 74.15 and inside the opening range 75.37-79.26",
+                "No retest of 79.15-79.16; the market note supports longs"
               ]
             },
             "news": {
               "action": "NONE",
               "vote": false,
               "confidence": 2,
-              "why": "אין קטליזטור ממשי: הכותרות עוסקות בחבילת התגמול של המנכ\"ל, והפער כלפי מעלה כבר נמחק ברובו.",
+              "why": "NONE: הכותרות על חבילת השכר של המנכ\"ל אינן קטליזטור שלילי מהותי שמצדיק שורט, במיוחד כשהשוק תומך בלונגים.",
               "evidence": [
-                "Headlines center on CEO Tenev's performance-based stock award, not new business or earnings news",
-                "Stock gapped 4.49% up, then moved -3.14% from the 79.16 open to 76.68",
-                "Price is below sma50 79.15 and sma200 90.12; next report is 2027-02-10"
+                "Headlines center on CEO Tenev's performance stock award, not a clear negative business event",
+                "Price 76.35 is still above prevClose 75.76, down -3.55% from the open after a 4.49% gap up",
+                "Market supports longs; a short needs confidence 8"
               ]
             },
             "strength": {
               "action": "NONE",
               "vote": false,
-              "confidence": 9,
-              "why": "NONE, כי המניה חלשה בבירור מול SPY היום ואינה במגמת עלייה.",
+              "confidence": 4,
+              "why": "NONE: המניה חלשה מ-SPY ומתחת לממוצע 200, אבל עדיין לא שברה את תחתית טווח הפתיחה והשוק תומך בלונג, ולכן אין ודאות מספיקה לשורט.",
               "evidence": [
-                "vsSpyPct is -3.53: HOOD is clearly lagging SPY today (movePct -3.14)",
-                "aboveSma200Pct is -14.92: price 76.68 is below sma200 90.12 and sma50 79.15, so there is no uptrend"
+                "vsSpyPct -3.93 and 15.28% below the 200 day average",
+                "Price 76.35 is still inside the opening range (75.37-79.26) and above prevClose 75.76"
               ]
             },
             "breakout": {
               "action": "NONE",
               "vote": false,
-              "confidence": 0,
-              "why": "אין כניסה ללונג כי המחיר 76.68 עדיין בתוך טווח הפתיחה ולא פרץ מעל 79.26.",
+              "confidence": 1,
+              "why": "NONE, כי המחיר עדיין בתוך טווח הפתיחה ואין שבירה מתחת ל-75.37.",
               "evidence": [
-                "orBreak is inside: price 76.68 is within the 75.37-79.26 opening range",
-                "barsSinceOpen is 15, so the bar-count condition is met but there is no breakout",
-                "price is below open 79.16 and vsSpyPct is -3.53"
+                "orBreak is inside",
+                "price 76.35 is above orLow 75.37"
               ]
             },
             "volume": {
               "action": "NONE",
               "vote": false,
-              "confidence": 7,
-              "why": "אין כניסה ללונג כי למרות הנפח הגבוה המחיר ירד מאז הפתיחה ומחק חלק ניכר מהגאפ, וזו אזהרה ולא איתות.",
+              "confidence": 5,
+              "why": "NONE: יש חולשה בנפח גבוה, אבל המחיר עוד לא שבר את תחתית טווח הפתיחה והשוק תומך בלונגים, כך שאין ביטחון מספיק לשורט.",
               "evidence": [
-                "relVol 1.98 is high, but price is down 3.14% from the open despite a 4.49% gap up",
-                "Price 76.68 is inside the opening range (75.37-79.26) and barely above VWAP 76.62",
-                "Price is below sma50 79.15 and sma200 90.12"
+                "relVol 1.69 with price down 3.55% from the open, 3.93% behind SPY",
+                "Price 76.35 is below VWAP 76.61 but still inside the opening range (low 75.37) and above prevClose 7",
+                "The market supports longs, so this short needs confidence 8"
               ]
             }
           },
@@ -874,7 +874,7 @@
   "dayStartEquity": 100002.85,
   "halted": false,
   "mark": {
-    "ts": 1798129276,
+    "ts": 1798130464,
     "equity": 100002.85,
     "dayPct": 0
   }
