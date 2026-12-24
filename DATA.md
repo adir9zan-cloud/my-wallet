@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-24 11:01 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-24 11:21 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 7 (8 midday/against)
@@ -10,7 +10,7 @@ Value $100002.85 (+0% since the start) · cash $100002.85 · realized $2.85 · 2
 This week: +0% · SPY +5.28%
 Max drawdown: -0.01% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -50%) · 0/∞ trades · 87 AI calls
+Today: +0% (limit -50%) · 0/∞ trades · 107 AI calls
 
 ## Open positions (0)
 none
@@ -82,12 +82,44 @@ Lessons:
 - GIS · screen score 4 (needs 5) · plan 30.77/30.07/32.17 (standard) · open
 - KHC · screen score 4 (needs 5) · plan 24.44/23.91/25.51 (standard) · open
 - HOOD · below trend by 0.25% · plan 76.43/73.72/81.86 (standard) · open
+- HSY · screen score 4 (needs 5) · plan 174.1/170.31/181.68 (standard) · open
+- GLNG 🌐 · screen score 4 (needs 5) · plan 46.27/45.42/47.97 (standard) · open
+- MSTR 🌐 · agents for it 1 (needs 2) · plan 65.86/64.62/68.34 (agent) · open
 - all time, screen: 131 graded, 66 would have won, 60 lost, average -0.02R
 - all time, trend: 34 graded, 12 would have won, 22 lost, average -0.13R
 - all time, agents: 21 graded, 7 would have won, 14 lost, average -0.22R
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-24 DELL PASS · screen 5 · late-morning
+  agents: momentum NONE 3, levels NONE 2, news NONE 1, strength NONE 3, breakout NONE 0, volume NONE 2
+  - momentum: NONE, כי המחיר עדיין מתחת לממוצע 50 יום, בתוך טווח הפתיחה ובמחזור חלש, ולכן אין המשך מגמה מאושר.
+  - levels: אין כניסה כי המחיר תקוע מתחת לממוצע 50 ב-372.16, הנפח חלש ולא היה טווח צר או בדיקה חוזרת ברורה של 361.
+  - news: אין בכותרות זרז חדש ומשמעותי לגבי DELL, והמניה כבר עלתה 3.4% בנפח מסחר חלש.
+  - strength: NONE: המניה חזקה מ-SPY היום, אבל המגמה העולה לא ברורה (כמעט על ממוצע 200 ומתחת לממוצע 50), המחזור חלש ואין פריצה של טווח הפתיחה.
+  - breakout: אין כניסה כי המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל הגבוה שלו.
+  - volume: NONE, כי למרות העלייה מאז הפתיחה, הנפח היחסי נמוך (0.68) והמחיר עדיין לא פרץ את טווח הפתיחה.
+  gate: DELL: PASS
+- 2026-12-24 MSTR 🌐 PASS · screen 7 · late-morning
+  agents: momentum NONE 9, levels NONE 3, news NONE 2, strength NONE 8, breakout LONG 6, volume NONE 4
+  - momentum: אין כניסה: למרות החוזק היומי, המחיר רחוק מתחת לממוצעים של 50 ו-200 יום, כך שאין מגמת עלייה להמשך.
+  - levels: אין כניסה כרגע, כי המחיר כבר התרחק מהגבוה של אתמול בלי ריטסט, וסטופ צמוד לרמה היה רחוק מדי מהמחיר הנוכחי.
+  - news: NONE, כי עליית הביטקוין כבר באה לידי ביטוי במחיר, ושאר הכותרות אינן זרז חדש ומשמעותי.
+  - strength: המניה חזקה היום מול SPY, אבל היא רחוק מתחת לממוצע 200 ואינה במגמת עלייה, ולכן אין כניסה ללונג.
+  - breakout: LONG כי המחיר פרץ מעל טווח הפתיחה ומחזיק מעל ה-VWAP, אך הביטחון מתון בגלל מגמה יורדת ויום מסחר מקוצר.
+  - volume: המחיר עולה ופורץ את טווח הפתיחה, אבל הנפח גבוה רק במידה מתונה והמגמה הארוכה יורדת, ולכן אין יתרון מספיק לכניסה.
+  gate: MSTR: PASS
+- 2026-12-24 AGLT 🌐 PASS · judge PASS 6 · screen 10 · late-morning
+  agents: momentum NONE 6, levels NONE 3, news NONE 2, strength LONG 6, breakout LONG 6, volume LONG 6
+  - momentum: לא נכנסים: המומנטום חזק, אבל ממוצע 50 עדיין מתחת לממוצע 200 והמחיר מתוח מדי אחרי זינוק של 16% מהפתיחה.
+  - levels: NONE, כי הפריצה מעל 17.67 עדיין שולית, לא קדם לה טווח צר ואין בנתונים בדיקה חוזרת שהחזיקה, אחרי עלייה חדה היום.
+  - news: NONE, כי המחיר כבר זינק בחדות ורוב הכותרות עוסקות בראלי עצמו ולא בקטליזטור חדש שטרם תומחר.
+  - strength: המניה חזקה בהרבה מ-SPY, נמצאת במגמת עלייה ופרצה את הגבוה של טווח הפתיחה בנפח גבוה, אך היא כבר מתוחה ולכן הביטחון בינוני.
+  - breakout: לונג כי המחיר פרץ מעל טווח הפתיחה עם נפח חזק ועוצמה יחסית, אבל הביטחון מתון כי המניה כבר מתוחה.
+  - volume: נפח גבוה עם עליית מחיר ופריצה מעל טווח הפתיחה תומכים בלונג, אך המניה כבר מתוחה ולכן הביטחון מתון.
+  judge: שלושת הקולות נשענים בעיקר על אותן עובדות (פריצה גבולית מעל 17.7 ונפח יחסי של 2.87), והמניה כבר מתוחה מאוד אחרי עלייה של 16% מהפתיחה, עם סטופ של כ-0.37 ATR בלבד שקל להפעיל במסחר דליל של ערב חג, ולכן עדיף לא לרדוף אחרי המחיר.
+  gate: AGLT: PASS
+- 2026-12-24 ALB NO_TREND · screen 6 · late-morning
 - 2026-12-24 ALB PASS · screen 6 · open
   agents: momentum NONE 9, levels NONE 7, news NONE 2, strength NONE 8, breakout NONE 4, volume NONE 8
   - momentum: אין כניסה ללונג כי המחיר מתחת לממוצעי 50 ו-200 יום, והעלייה היום בנפח חלש אינה המשך מגמה.
@@ -359,34 +391,6 @@ Lessons:
   judge: שתי ההצבעות נשענות על אותן עובדות (שבירת תחתית טווח הפתיחה וחולשה מול SPY), הנפח הנמוך (0.86) אינו מאשר את השבירה, הסטופ צר ביחס ל-ATR של 1.49 והיעד בתמיכה 30.45 נותן יחס סיכוי-סיכון של כ-1.6 בלבד בשוק ניטרלי, ולכן עדיף לוותר.
   gate: CSGP: PASS
 - 2026-12-23 BE NO_TREND · screen 6 · open · price by close +3.64% · shadow (simulated): flat +0.71R
-- 2026-12-23 BE PASS · screen 7 · open · price by close +2.67% · shadow (simulated): flat +0.52R
-  agents: momentum NONE 2, levels NONE 3, news NONE 2, strength NONE 7, breakout NONE 9, volume NONE 2
-  - momentum: המניה עדיין מתחת לממוצע 200 יום, והעלייה היום בנפח חלש ובלי פריצה של טווח הפתיחה, ולכן אין המשך מגמה מאושר.
-  - levels: אין כניסה כרגע, כי המחיר עדיין בתוך טווח הפתיחה, נפח המסחר חלש ולא נראה מבחן חוזר ברור של רמה.
-  - news: אין קטליזטור חדש ומשמעותי: הכותרות הן בעיקר פרשנות, המניה כבר עלתה 16% בשבוע לפי הכותרת, ונפח המסחר חלש.
-  - strength: NONE: המניה חזקה מ-SPY היום, אבל היא עדיין מתחת לממוצע 200 ולכן אינה במגמת עלייה.
-  - breakout: אין כניסה, כי המחיר 209.6 עדיין בתוך טווח הפתיחה ולא פרץ את 210.38.
-  - volume: אין כניסה כי נפח המסחר היחסי נמוך (0.63) ולכן העלייה מהפתיחה לא נתמכת בנפח חריג.
-  gate: BE: PASS
-- 2026-12-23 COHR 🔥 PASS · screen 8 · open · price by close +2.54% · shadow (simulated): flat +0.43R
-  agents: momentum NONE 8, levels NONE 2, news NONE 8, strength NONE 8, breakout NONE 9, volume NONE 2
-  - momentum: NONE, כי זו התאוששות בנפח חלש אחרי פער ירידה חד, מתחת לממוצע 200 יום ובלי פריצה של טווח הפתיחה, ולא המשך מגמת עלייה.
-  - levels: אין כרגע לונג: המחיר עדיין בתוך טווח הפתיחה הרחב אחרי גאפ ירידה חד, בלי פריצה ובלי בדיקה חוזרת של רמה שהחזיקה, והמחזור חלש.
-  - news: אין זרז חיובי חדש: הכותרת המהותית היא סיכון אספקה מול סין, וההתאוששות מהפתיחה לבדה אינה סיבה לקנות.
-  - strength: NONE, כי למרות שהמניה חזקה מ-SPY היום, היא נסחרת כ-14.72% מתחת לממוצע 200 ולכן אינה במגמת עלייה.
-  - breakout: אין כניסה כי המחיר 253.09 עדיין בתוך טווח הפתיחה ולא פרץ מעל 253.8.
-  - volume: NONE כי העלייה מהפתיחה לא מגובה בנפח חריג (relVol 0.69) והמחיר עדיין בתוך טווח הפתיחה.
-  gate: COHR: PASS
-- 2026-12-23 AGLT 🔥 NO_TREND · screen 8 · open · price by close -12.17% · shadow (simulated): stop -1R
-- 2026-12-23 BE PASS · screen 7 · open · price by close +4.76% · shadow (simulated): flat +0.91R
-  agents: momentum NONE 8, levels NONE 2, news NONE 2, strength NONE 9, breakout NONE 0, volume NONE 2
-  - momentum: אין לונג כי המחיר מתחת לממוצע 200 הימים, נפח המסחר חלש והתנועה מאז הפתיחה זניחה.
-  - levels: אין כניסה כי המחיר עדיין מתחת לנמוך של אתמול, הנפח חלש ואין פריצה אחרי טווח צר או בדיקה חוזרת של רמה שהחזיקה.
-  - news: NONE, כי אין בכותרות אירוע חדש ומהותי של החברה שיכול לשמש קטליזטור.
-  - strength: NONE, כי המניה כמעט לא מנצחת את SPY היום והיא נסחרת מתחת לממוצע 200 הימים.
-  - breakout: טווח הפתיחה עדיין לא הושלם, ולכן אין פריצה לסחור בה.
-  - volume: NONE כי המחזור נמוך (relVol 0.48) והמחיר כמעט לא זז מאז הפתיחה, כך שאין אישור לעסקה.
-  gate: BE: PASS
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -394,7 +398,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (10 runs)
+## Today's reports (11 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -747,6 +751,46 @@ ALB: PASS (verdict from the last 30 min)
 0 of 6 agents for it
 
 Data: snapshot of 508 stocks OK + 62 market-wide movers · Yahoo requests this scan: 18 · newest price 11:01 NY
+
+HONA: skipped, less than a year of price history
+
+XE: skipped, less than a year of price history
+```
+
+### 11:21 NY · scan (scan-11:20)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 11:21 NY 2026-12-24 (simulated, sp500)
+🔥 Hot movers: BILI🌐 (volume x2.29, +2.76% from open, gap -0.19%), IREN🌐 (volume x1.77, +9.05% from open, gap -0.87%), XE🌐 (volume x1.64, +10.5% from open, gap -0.6%)
+
+Screen, 105 stocks: HOOD 10, AGLT🌐 10, HSAI🌐 7, MSTR🌐 7, ALB 6, DELL 5, BILI🔥🌐 5, IREN🔥🌐 5, MRVL 4, COHR 4, DASH 4, EOG 4, OXY 4, SNDK 4, TER 4, VLO 4, GIS 4, HSY 4, KHC 4, NVDA 4, PAYX 4, TSCO 4, GLNG🌐 4 · 82 more below 4
+
+HOOD: no clear trend (price 76.46, EMA20 76.44, VWAP 76.61)
+
+AGLT🌐: above trend (price 17.87, EMA20 17.32, VWAP 17.25)
+
+HSAI🌐: no clear trend (price 17.9, EMA20 17.85, VWAP 18.03)
+
+MSTR🌐: above trend (price 65.86, EMA20 64.88, VWAP 64.62)
+
+ALB: no clear trend (price 82.89, EMA20 82.9, VWAP 82.8)
+
+DELL: above trend (price 370.79, EMA20 369.96, VWAP 368.45)
+
+Market (view from 20 min ago): SUPPORTS_LONG. Breadth is very strong (91% of S&P 500 stocks up, 81% up since the open, none down more than 2%) and SPY is above its opening range, VWAP and 50- and 200-day averages, though thin holiday volume, only a marginal clearance of SPY's 50-day and QQQ sitting below its 200-day temper conviction.
+
+🌐 AGLT: PASS
+שלושת הקולות נשענים בעיקר על אותן עובדות (פריצה גבולית מעל 17.7 ונפח יחסי של 2.87), והמניה כבר מתוחה מאוד אחרי עלייה של 16% מהפתיחה, עם סטופ של כ-0.37 ATR בלבד שקל להפעיל במסחר דליל של ערב חג, ולכן עדיף לא לרדוף אחרי המחיר.
+
+🌐 MSTR: PASS
+1 of 6 agents for it
+
+DELL: PASS
+0 of 6 agents for it
+
+🎯 Near misses: HSY (screen score 4 (needs 5)), GLNG🌐 (screen score 4 (needs 5)), MSTR🌐 (agents for it 1 (needs 2))
+
+Data: snapshot of 508 stocks OK + 64 market-wide movers · Yahoo requests this scan: 19 · newest price 11:21 NY
 
 HONA: skipped, less than a year of price history
 
