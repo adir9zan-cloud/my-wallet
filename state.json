@@ -3,9 +3,10 @@
   "slotsDone": [
     "premarket",
     "scan-09:40",
-    "scan-09:50"
+    "scan-09:50",
+    "scan-10:00"
   ],
-  "aiCalls": 31,
+  "aiCalls": 37,
   "aiLimitHits": 0,
   "market": {
     "stance": "SUPPORTS_LONG",
@@ -434,12 +435,94 @@
           "judge": null
         }
       }
+    },
+    "HSAI": {
+      "ts": 1798124490,
+      "price": 18.24,
+      "decision": {
+        "action": "PASS",
+        "reason": "0 of 6 agents for it",
+        "side": "long",
+        "agents": [],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 7,
+              "why": "לא נכנסים ללונג: למרות החוזק היום, ממוצע 50 עדיין מתחת לממוצע 200, המחיר רחוק מהשיא השנתי וטרם פרץ את טווח הפתיחה.",
+              "evidence": [
+                "Price 18.25 is above SMA50 13.58 and SMA200 17.55, but SMA50 is still below SMA200",
+                "52-week high is 29.35, far above the current price, so this is not a mature uptrend near highs",
+                "Intraday strength is good: above open 17.78 and VWAP 18.04, relVol 3.04"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "NONE: המחיר כבר התרחק מרמת הפריצה 17.39 בלי לבדוק אותה מחדש, ועדיין לא פרץ את 18.27, ולכן אין כרגע כניסה עם סטופ קרוב והגיוני.",
+              "evidence": [
+                "Price 18.25 is 0.86 above prevHigh 17.39, about one ATR (0.87), so a stop beyond that level is wide",
+                "prevHigh 17.39 has not been retested: the opening range low is 17.62",
+                "Price is still inside the opening range 17.62-18.27, with no breakout above 18.27"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 8,
+              "why": "NONE, כי המניה כבר עלתה חזק, והרחבת הסכם האספקה ללא היקף ידוע אינה מספיקה כזרז חדש שטרם תומחר.",
+              "evidence": [
+                "The Sharpa supply agreement expansion is the only new business catalyst in the headlines, with no de",
+                "The price already shows gapPct 5.77 and movePct 2.64, and one headline reports a 20.1% jump in 1 wee"
+              ]
+            },
+            "strength": {
+              "action": "LONG",
+              "vote": false,
+              "confidence": 5,
+              "why": "המניה חזקה בבירור מ-SPY היום בנפח גבוה ונמצאת מעל ממוצע 200, לכן לונג בפריצה מעל 18.27, בביטחון בינוני בלבד.",
+              "evidence": [
+                "vsSpyPct +2.37 with movePct +2.64 and relVol 3.04",
+                "Price 18.25 is above SMA200 17.55 (+3.99%), VWAP 18.04 and EMA20 17.59",
+                "SMA50 13.58 is still below SMA200, so the long-term uptrend is not fully established"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 9,
+              "why": "NONE, כי המחיר 18.25 עדיין בתוך טווח הפתיחה ולא פרץ מעל 18.27.",
+              "evidence": [
+                "orBreak is inside",
+                "price 18.25 is below orHigh 18.27",
+                "barsSinceOpen is 8 and relVol is 3.04"
+              ]
+            },
+            "volume": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 5,
+              "why": "הנפח והמחיר תומכים בעלייה, אבל המחיר עדיין לא פרץ את הגבוה של טווח הפתיחה ב-18.27, ולכן כרגע ממתינים.",
+              "evidence": [
+                "relVol 3.04, gap 5.77% and move since open 2.64% all support the upside",
+                "Price 18.25 is above VWAP 18.04 but still inside the opening range, just below orHigh 18.27"
+              ]
+            }
+          },
+          "support": 0,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
     }
   },
   "dayStartEquity": 100002.85,
   "halted": false,
   "mark": {
-    "ts": 1798123862,
+    "ts": 1798124488,
     "equity": 100002.85,
     "dayPct": 0
   }

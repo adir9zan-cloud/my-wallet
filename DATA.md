@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-24 09:51 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-24 10:01 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 7 (8 midday/against)
@@ -10,7 +10,7 @@ Value $100002.85 (+0% since the start) · cash $100002.85 · realized $2.85 · 2
 This week: +0% · SPY +5.28%
 Max drawdown: -0.01% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -50%) · 0/∞ trades · 31 AI calls
+Today: +0% (limit -50%) · 0/∞ trades · 37 AI calls
 
 ## Open positions (0)
 none
@@ -62,12 +62,26 @@ Lessons:
 - BE · screen score 4 (needs 5) · plan 215.75/204.82/237.62 (standard) · open
 - INTC · screen score 4 (needs 5) · plan 57.92/55.33/63.11 (standard) · open
 - TER · screen score 4 (needs 5) · plan 224.57/212.78/248.15 (standard) · open
+- ALB · screen score 4 (needs 5) · plan 82.15/79.91/86.64 (standard) · open
+- DVN · screen score 4 (needs 5) · plan 43.33/42.53/44.93 (standard) · open
+- PSX · screen score 4 (needs 5) · plan 256.29/251.11/266.66 (standard) · open
+- VLO · screen score 4 (needs 5) · plan 373.39/364.99/390.19 (standard) · open
+- HPQ · screen score 4 (needs 5) · plan 32.31/31.34/34.25 (standard) · open
 - all time, screen: 131 graded, 66 would have won, 60 lost, average -0.02R
 - all time, trend: 34 graded, 12 would have won, 22 lost, average -0.13R
 - all time, agents: 21 graded, 7 would have won, 14 lost, average -0.22R
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-24 HSAI 🌐 PASS · screen 8 · open
+  agents: momentum NONE 7, levels NONE 3, news NONE 8, strength LONG 5, breakout NONE 9, volume NONE 5
+  - momentum: לא נכנסים ללונג: למרות החוזק היום, ממוצע 50 עדיין מתחת לממוצע 200, המחיר רחוק מהשיא השנתי וטרם פרץ את טווח הפתיחה.
+  - levels: NONE: המחיר כבר התרחק מרמת הפריצה 17.39 בלי לבדוק אותה מחדש, ועדיין לא פרץ את 18.27, ולכן אין כרגע כניסה עם סטופ קרוב והגיוני.
+  - news: NONE, כי המניה כבר עלתה חזק, והרחבת הסכם האספקה ללא היקף ידוע אינה מספיקה כזרז חדש שטרם תומחר.
+  - strength: המניה חזקה בבירור מ-SPY היום בנפח גבוה ונמצאת מעל ממוצע 200, לכן לונג בפריצה מעל 18.27, בביטחון בינוני בלבד.
+  - breakout: NONE, כי המחיר 18.25 עדיין בתוך טווח הפתיחה ולא פרץ מעל 18.27.
+  - volume: הנפח והמחיר תומכים בעלייה, אבל המחיר עדיין לא פרץ את הגבוה של טווח הפתיחה ב-18.27, ולכן כרגע ממתינים.
+  gate: HSAI: PASS
 - 2026-12-24 SNDK PASS · screen 7 · open
   agents: momentum NONE 9, levels NONE 3, news NONE 2, strength NONE 8, breakout NONE 0, volume NONE 2
   - momentum: אין כניסה ללונג כי המחיר נמצא הרבה מתחת לממוצעים של 50 ו-200 יום, והעלייה היום בנפח חלש ועדיין בתוך טווח הפתיחה.
@@ -360,7 +374,6 @@ Lessons:
   - breakout: אין כניסה כי המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל 40.04, והשוק נגד קניות היום.
   - volume: NONE: הנפח והמחיר תומכים בעלייה, אבל אין עדיין פריצה של טווח הפתיחה, וביום שבו השוק נגד קניות זה לא מגיע לרמת ביטחון 8.
   gate: MP: PASS
-- 2026-12-22 MP 🌐 NO_TREND · screen 7 · midday · price by close +3.9% · shadow (simulated): flat +0.8R
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -368,7 +381,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (3 runs)
+## Today's reports (4 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -467,4 +480,40 @@ SNDK: PASS
 Data: snapshot of 508 stocks OK + 69 market-wide movers · Yahoo requests this scan: 17 · newest price 09:51 NY
 
 HONA: skipped, less than a year of price history
+```
+
+### 10:01 NY · scan (scan-10:00)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 10:01 NY 2026-12-24 (simulated, sp500)
+🔥 Hot movers: BB🌐 (volume x2.53, +3.46% from open, gap -0.08%), IREN🌐 (volume x2.01, +6.5% from open, gap -0.87%), ANT🌐 (volume x2.06, +2.15% from open, gap 1.3%)
+
+Screen, 105 stocks: HOOD 10, AGLT🌐 10, HSAI🌐 8, SNDK 7, BB🔥🌐 7, IREN🔥🌐 7, DELL 6, COHR 6, NVDA 6, MSTR🌐 6, MRVL 4, ALB 4, BE 4, DVN 4, DASH 4, MU 4, PSX 4, TER 4, VLO 4, HPQ 4, TSCO 4 · 84 more below 4
+
+HOOD: no clear trend (price 76.07, EMA20 75.83, VWAP 76.51)
+
+AGLT🌐: above trend (price 17.24, EMA20 15.96, VWAP 16.78)
+
+HSAI🌐: above trend (price 18.24, EMA20 17.59, VWAP 18.04)
+
+SNDK: above trend (price 90.59, EMA20 88.76, VWAP 89.62)
+
+Market (view from 21 min ago): SUPPORTS_LONG. Breadth is strong (92% of S&P 500 stocks up, 80% up since the open) and SPY and QQQ are both above VWAP, the 20-day EMA and yesterday's high, though thin holiday volume, SPY sitting just under its 50-day average and QQQ below its 200-day average temper conviction.
+
+🌐 AGLT: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+🌐 HSAI: PASS
+0 of 6 agents for it
+
+SNDK: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+🎯 Near misses: ALB (screen score 4 (needs 5)), DVN (screen score 4 (needs 5)), PSX (screen score 4 (needs 5)), VLO (screen score 4 (needs 5)), HPQ (screen score 4 (needs 5))
+
+Data: snapshot of 508 stocks OK + 73 market-wide movers · Yahoo requests this scan: 16 · newest price 10:01 NY
+
+HONA: skipped, less than a year of price history
+
+ANT: skipped, less than a year of price history
 ```
