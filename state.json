@@ -9,21 +9,22 @@
     "scan-10:20",
     "scan-10:30",
     "scan-10:40",
-    "scan-10:50"
+    "scan-10:50",
+    "scan-11:00"
   ],
-  "aiCalls": 86,
+  "aiCalls": 87,
   "aiLimitHits": 0,
   "market": {
     "stance": "SUPPORTS_LONG",
-    "reason": "Breadth is strong (91% of S&P 500 stocks up, 80% up since the open) and SPY has broken above its opening range while holding above VWAP, the prior high and both its 50- and 200-day averages, though thin holiday volume (relVol 0.6) and QQQ still below its 200-day average temper conviction.",
-    "ts": 1798125655,
+    "reason": "Breadth is very strong (91% of S&P 500 stocks up, 81% up since the open, none down more than 2%) and SPY is above its opening range, VWAP and 50- and 200-day averages, though thin holiday volume, only a marginal clearance of SPY's 50-day and QQQ sitting below its 200-day temper conviction.",
+    "ts": 1798128066,
     "breadth": {
       "stocks": 501,
       "upTodayPct": 91,
-      "upSinceOpenPct": 80,
+      "upSinceOpenPct": 81,
       "medianChangePct": 0.65,
       "downMoreThan2Pct": 0,
-      "upMoreThan2Pct": 4
+      "upMoreThan2Pct": 5
     }
   },
   "memory": {
@@ -857,7 +858,7 @@
   "dayStartEquity": 100002.85,
   "halted": false,
   "mark": {
-    "ts": 1798127453,
+    "ts": 1798128066,
     "equity": 100002.85,
     "dayPct": 0
   }

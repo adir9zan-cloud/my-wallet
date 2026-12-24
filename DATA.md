@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-24 10:50 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-24 11:01 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 7 (8 midday/against)
@@ -10,7 +10,7 @@ Value $100002.85 (+0% since the start) · cash $100002.85 · realized $2.85 · 2
 This week: +0% · SPY +5.28%
 Max drawdown: -0.01% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -50%) · 0/∞ trades · 86 AI calls
+Today: +0% (limit -50%) · 0/∞ trades · 87 AI calls
 
 ## Open positions (0)
 none
@@ -394,7 +394,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (9 runs)
+## Today's reports (10 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -710,6 +710,43 @@ ALB: PASS
 🎯 Near misses: HOOD (below trend by 0.25%)
 
 Data: snapshot of 508 stocks OK + 63 market-wide movers · Yahoo requests this scan: 16 · newest price 10:50 NY
+
+HONA: skipped, less than a year of price history
+
+XE: skipped, less than a year of price history
+```
+
+### 11:01 NY · scan (scan-11:00)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 11:01 NY 2026-12-24 (simulated, sp500)
+🔥 Hot movers: BILI🌐 (volume x2.54, +2.72% from open, gap -0.19%), IREN🌐 (volume x1.85, +9.64% from open, gap -0.87%), XE🌐 (volume x1.84, +10.65% from open, gap -0.6%)
+
+Screen, 105 stocks: HOOD 10, AGLT🌐 10, HSAI🌐 7, ALB 6, MSTR🌐 6, DELL 5, SNDK 5, BILI🔥🌐 5, IREN🔥🌐 5, MRVL 4, COHR 4, DASH 4, OXY 4, PSX 4, TER 4, VLO 4, GIS 4, HPQ 4, KHC 4, NVDA 4, PAYX 4, TSCO 4 · 83 more below 4
+
+HOOD: no clear trend (price 76.47, EMA20 76.44, VWAP 76.62)
+
+AGLT🌐: above trend (price 17.49, EMA20 17.05, VWAP 17.19)
+
+HSAI🌐: no clear trend (price 17.91, EMA20 17.82, VWAP 18.03)
+
+ALB: above trend (price 83.14, EMA20 82.83, VWAP 82.4)
+
+MSTR🌐: above trend (price 64.88, EMA20 64.4, VWAP 64.5)
+
+Market: SUPPORTS_LONG. Breadth is very strong (91% of S&P 500 stocks up, 81% up since the open, none down more than 2%) and SPY is above its opening range, VWAP and 50- and 200-day averages, though thin holiday volume, only a marginal clearance of SPY's 50-day and QQQ sitting below its 200-day temper conviction.
+Breadth: 91% of S&P stocks up today, 81% up since the open, median +0.65%
+
+🌐 AGLT: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+ALB: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+🌐 MSTR: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+Data: snapshot of 508 stocks OK + 62 market-wide movers · Yahoo requests this scan: 18 · newest price 11:01 NY
 
 HONA: skipped, less than a year of price history
 
