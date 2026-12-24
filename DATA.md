@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-24 10:20 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-24 10:31 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 7 (8 midday/against)
@@ -75,12 +75,16 @@ Lessons:
 - KMI · screen score 4 (needs 5) · plan 33.84/33.32/34.88 (standard) · open
 - PAYX · screen score 4 (needs 5) · plan 112.71/110.29/117.54 (standard) · open
 - TSCO · screen score 4 (needs 5) · plan 36.34/35.42/38.19 (standard) · open
+- NVDA · screen score 4 (needs 5) · plan 142.67/136.82/154.37 (standard) · open
+- SNDK · below trend by 0.11% · plan 89.62/83.46/101.94 (standard) · open
+- HSAI 🌐 · below trend by 0.22% · plan 18.01/17.36/19.32 (standard) · open
 - all time, screen: 131 graded, 66 would have won, 60 lost, average -0.02R
 - all time, trend: 34 graded, 12 would have won, 22 lost, average -0.13R
 - all time, agents: 21 graded, 7 would have won, 14 lost, average -0.22R
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-24 SNDK NO_TREND · screen 6 · open
 - 2026-12-24 IREN 🔥 PASS · screen 7 · open
   agents: momentum NONE 2, levels NONE 4, news NONE 2, strength NONE 8, breakout LONG 5, volume NONE 2
   - momentum: NONE, כי למרות העוצמה היום המניה נמצאת הרבה מתחת לממוצעי 50 ו-200 הימים, ולכן אין מגמת עלייה להמשיך.
@@ -363,15 +367,6 @@ Lessons:
   - breakout: אין שורט כי המחיר עדיין בתוך טווח הפתיחה ולא שבר את הנמוך שלו.
   - volume: NONE: הנפח הגבוה והירידה תומכים בשורט, אבל המחיר עדיין לא שבר את התמיכה ב-108 וקרוב לסגירה הקודמת ולממוצע 200, ולכן יחס הסיכוי-סיכון חלש.
   gate: PAYX: PASS
-- 2026-12-22 MP 🌐 PASS · screen 8 · late · price by close -2.44% · shadow (simulated): flat -0.54R
-  agents: momentum NONE 3, levels NONE 3, news NONE 3, strength NONE 8, breakout NONE 6, volume LONG 6
-  - momentum: NONE: למרות הפריצה החזקה בנפח גבוה, המחיר עדיין מתחת לממוצע 200 יום ולכן אין כאן מגמת עלייה ברורה להמשך.
-  - levels: NONE, כי הפריצה כבר התרחקה מהרמות, וכניסה ב-41.94 מחייבת סטופ רחוק מדי או סטופ שאינו נשען על רמה שנבדקה.
-  - news: NONE, כי החדשות על סין כבר מגולמות בחלקן הגדול בעלייה של 9.39% היום, ולכן הכניסה כעת מאוחרת.
-  - strength: המניה חזקה בבירור מול SPY היום, אבל היא 17.47% מתחת לממוצע 200 ולכן אינה במגמת עלייה.
-  - breakout: הפריצה תקפה, אבל המניה כבר מתוחה ורחוקה מ-orHigh בשעה מאוחרת ביום, ולכן לא רודפים אחריה.
-  - volume: LONG כי נפח חריג מאוד מלווה בעליית מחיר ופריצה מעל טווח הפתיחה, אבל הביטחון בינוני כי המניה כבר מתוחה מאוד.
-  gate: MP: PASS
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -379,7 +374,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (6 runs)
+## Today's reports (7 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -585,4 +580,44 @@ Data: snapshot of 508 stocks OK + 67 market-wide movers · Yahoo requests this s
 HONA: skipped, less than a year of price history
 
 XE: skipped, less than a year of price history
+```
+
+### 10:31 NY · scan (scan-10:30)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 10:31 NY 2026-12-24 (simulated, sp500)
+🔥 Hot movers: IREN🌐 (volume x2.08, +8.13% from open, gap -0.87%), XE🌐 (volume x1.78, +11.46% from open, gap -0.6%), ANT🌐 (volume x1.54, +3.12% from open, gap 1.3%)
+
+Screen, 104 stocks: HOOD 10, AGLT🌐 10, SNDK 6, HSAI🌐 6, MSTR🌐 6, IREN🔥🌐 6, DELL 5, ALB 5, COHR 5, VLO 5, MRVL 4, DASH 4, EOG 4, OXY 4, PSX 4, TER 4, HPQ 4, KMI 4, NVDA 4, PAYX 4 · 84 more below 4
+
+HOOD: above trend (price 76.68, EMA20 76.33, VWAP 76.62)
+
+AGLT🌐: above trend (price 17.45, EMA20 16.73, VWAP 17.14)
+
+SNDK: no clear trend (price 89.62, EMA20 89.16, VWAP 89.72)
+
+HSAI🌐: no clear trend (price 18.01, EMA20 17.74, VWAP 18.05)
+
+MSTR🌐: above trend (price 65.05, EMA20 63.95, VWAP 64.39)
+
+Market (view from 10 min ago): SUPPORTS_LONG. Breadth is strong (91% of S&P 500 stocks up, 80% up since the open) and SPY has broken above its opening range while holding above VWAP, the prior high and both its 50- and 200-day averages, though thin holiday volume (relVol 0.6) and QQQ still below its 200-day average temper conviction.
+
+HOOD: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+🌐 AGLT: PASS (verdict from the last 30 min)
+1 of 6 agents for it
+
+🌐 MSTR: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+🎯 Near misses: NVDA (screen score 4 (needs 5)), SNDK (below trend by 0.11%), HSAI🌐 (below trend by 0.22%)
+
+Data: snapshot of 508 stocks OK + 67 market-wide movers · Yahoo requests this scan: 12 · newest price 10:31 NY
+
+HONA: skipped, less than a year of price history
+
+XE: skipped, less than a year of price history
+
+ANT: skipped, less than a year of price history
 ```
