@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-24 12:51 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-26 02:11 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 6 (7 midday/against), lowered by 1
@@ -10,15 +10,15 @@ Value $100002.85 (+0% since the start) · cash $100002.85 · realized $2.85 · 2
 This week: +0% · SPY +3.18%
 Max drawdown: -0.01% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -50%) · 0/∞ trades · 114 AI calls
+Today: 0/∞ trades · 1 AI calls
 
 ## Open positions (0)
 none
 
 ## Learning
-2 real closed trades · 113 agent calls graded · updated 2026-12-24
+2 real closed trades · 113 agent calls graded · updated 2026-12-26
 NOT STARTED: starts at 30 real closed trades. Everything below is suggested, not applied (2 of 30 trades): every vote weight is 1, no lessons or track records reach the prompts, no setting changes.
-Now: judge confidence 7 · screen score 5 · trend margin 0% · skipping nothing
+Now: judge confidence 6 · screen score 5 · trend margin 0% · skipping nothing
 🔁 What-if, last 30 days (real + simulated trades; information only, no setting changes):
 - Now: 9 trades, 44% wins, average +0.06R, total +0.51R
 - Judge needs 7: 2 trades, 50% wins, average +0.1R, total +0.19R
@@ -54,39 +54,6 @@ Lessons:
 - Exits (137 real + simulated trades): as planned average -0.11R, stop to entry at +1R average -0.11R
 
 ## Near misses (information only, they never change a threshold)
-- MRVL · screen score 4 (needs 5) · plan 163.43/155.5/179.29 (standard) · flat -0.25R
-- CCL · screen score 4 (needs 5) · plan 30.77/30.03/32.26 (standard) · flat -0.34R
-- DASH · screen score 4 (needs 5) · plan 176.86/172.05/186.48 (standard) · flat +0.09R
-- MU · screen score 4 (needs 5) · plan 773.02/729.84/859.38 (standard) · flat -0.19R
-- RCL · screen score 4 (needs 5) · plan 311.65/303.7/327.55 (standard) · flat -0.3R
-- LITE · screen score 4 (needs 5) · plan 642.11/610.19/705.95 (standard) · flat -0.13R
-- AMD · screen score 4 (needs 5) · plan 489.54/465.34/537.95 (standard) · flat -0.3R
-- BE · screen score 4 (needs 5) · plan 215.75/204.82/237.62 (standard) · flat -0.13R
-- INTC · screen score 4 (needs 5) · plan 57.92/55.33/63.11 (standard) · flat -0.31R
-- TER · screen score 4 (needs 5) · plan 224.57/212.78/248.15 (standard) · flat -0.31R
-- ALB · screen score 4 (needs 5) · plan 82.15/79.91/86.64 (standard) · flat +0.34R
-- DVN · screen score 4 (needs 5) · plan 43.33/42.53/44.93 (standard) · flat +0.38R
-- PSX · screen score 4 (needs 5) · plan 256.29/251.11/266.66 (standard) · flat -0.66R
-- VLO · screen score 4 (needs 5) · plan 373.39/364.99/390.19 (standard) · flat -0.98R
-- HPQ · screen score 4 (needs 5) · plan 32.31/31.34/34.25 (standard) · flat +0.7R
-- FANG · screen score 4 (needs 5) · plan 174.63/171.22/181.46 (standard) · flat +0.17R
-- FIS · screen score 4 (needs 5) · plan 25.04/24.4/26.33 (standard) · flat -0.02R
-- AGLT 🌐 · agents for it 1 (needs 2) · plan 17.73/17.03/19.69 (agent) · flat +0.14R
-- EOG · screen score 4 (needs 5) · plan 148.04/145.48/153.16 (standard) · flat -0.02R
-- OXY · screen score 4 (needs 5) · plan 52.38/51.44/54.26 (standard) · flat +0.12R
-- KMI · screen score 4 (needs 5) · plan 33.84/33.32/34.88 (standard) · nodata
-- PAYX · screen score 4 (needs 5) · plan 112.71/110.29/117.54 (standard) · nodata
-- TSCO · screen score 4 (needs 5) · plan 36.34/35.42/38.19 (standard) · nodata
-- NVDA · screen score 4 (needs 5) · plan 142.67/136.82/154.37 (standard) · nodata
-- SNDK · below trend by 0.11% · plan 89.62/83.46/101.94 (standard) · nodata
-- HSAI 🌐 · below trend by 0.22% · plan 18.01/17.36/19.32 (standard) · nodata
-- COHR · screen score 4 (needs 5) · plan 260.64/243.77/294.39 (standard) · nodata
-- GIS · screen score 4 (needs 5) · plan 30.77/30.07/32.17 (standard) · nodata
-- KHC · screen score 4 (needs 5) · plan 24.44/23.91/25.51 (standard) · nodata
-- HOOD · below trend by 0.25% · plan 76.43/73.72/81.86 (standard) · nodata
-- HSY · screen score 4 (needs 5) · plan 174.1/170.31/181.68 (standard) · nodata
-- GLNG 🌐 · screen score 4 (needs 5) · plan 46.27/45.42/47.97 (standard) · nodata
-- MSTR 🌐 · agents for it 1 (needs 2) · plan 65.86/64.62/68.34 (agent) · nodata
 - all time, screen: 150 graded, 72 would have won, 73 lost, average -0.03R
 - all time, trend: 34 graded, 12 would have won, 22 lost, average -0.13R
 - all time, agents: 22 graded, 8 would have won, 14 lost, average -0.2R
@@ -408,501 +375,85 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (15 runs)
+## Today's reports (1 runs)
 
-### 09:01 NY · premarket (premarket)
+### 02:11 NY · weekly
 ```
 🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
-Morning 2026-12-24 (sp500 (502 loaded, 99 picked by code))
-Today: 104 stocks (🌐 HSAI, AGLT, MSTR, GLNG, STGW)
-
-
-
-99 stocks today, picked by code from 502 (best pre-market score). Strongest gaps: AFL -2.2%, CSGP +2.6%, DELL -2.1%, LITE -2.3%, MRVL -2.1%, UAL +2%, AMD -1.3%, ALB +1.3%, ADI -1.3%, AMAT -1.3%.
-
-🌐 Market-wide premarket movers (+3% to +15%):
-HSAI (Hesai Group): premarket +6.72% · Is Hesai Stock Worth Buying as Growth Meets a Premium Valuation Now?
-AGLT (Agility Robotics, Inc.): premarket +5.71% · Agility Robotics (AGLT) Moves Digit Into Commercial Deployments Ahead Of SPAC Listing
-MSTR (Strategy Inc): premarket +4.18% · MicroStrategy technical levels: key support and resistance amid Bitcoin pressure
-GLNG (Golar LNG Limited): premarket +4.15% · 3 LNG Stocks With Direct Exposure To The Global Gas Trade Reset
-STGW (Stagwell Inc.): premarket +3.74% · Stagwell Establishes AI-Agent Advertising as a Core Media Channel With New Mobian Integrat
-
-
-
-daily stats: 1 of 106 failed (the scans retry them)
-```
-
-### 09:40 NY · scan (scan-09:40)
-```
-🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
-Scan 09:40 NY 2026-12-24 (simulated, sp500)
-🔥 Hot movers: CRCL🌐 (volume x2.84, +3.14% from open, gap -1.3%), COIN (volume x2.2, -0.55% from open, gap 3.03%), IREN🌐 (volume x1.54, +3.03% from open, gap -0.87%)
-
-Screen, 106 stocks: HOOD 10, COHR 9, AGLT🌐 9, CRCL🔥🌐 9, BE 8, DELL 7, ANET 7, CAT 7, GLW 7, HPE 7, SNDK 7, LUV 7, VRT 7, HSAI🌐 7, MSTR🌐 7, COIN🔥 7, APTV 6, DVN 6, EOG 6, HAL 6, OKE 6, SLB 6, CARR 6, ETN 6, KMI 6 · 81 more below 4
-
-HOOD: no clear trend (price 75.88, EMA20 75.68, VWAP 76.9)
-
-COHR: no clear trend (price 258.32, EMA20 258.6, VWAP 256.39)
-
-AGLT🌐: above trend (price 16.88, EMA20 15.12, VWAP 16.02)
-
-CRCL🔥🌐: no clear trend (price 47.65, EMA20 46.82, VWAP 47.68)
-
-BE: above trend (price 220.23, EMA20 216.14, VWAP 217.69)
-
-DELL: above trend (price 364.87, EMA20 360.68, VWAP 362.65)
-
-Market: SUPPORTS_LONG. Breadth is strong (92% of S&P 500 stocks up, 80% up since the open) and SPY and QQQ are both above VWAP, the 20-day EMA and yesterday's high, though thin holiday volume, SPY sitting just under its 50-day average and QQQ below its 200-day average temper conviction.
-Breadth: 92% of S&P stocks up today, 80% up since the open, median +0.46%
-
-🌐 AGLT: PASS
-0 of 6 agents for it
-
-BE: PASS
-0 of 6 agents for it
-
-DELL: PASS
-0 of 6 agents for it
-
-🎯 Near misses: MRVL (screen score 4 (needs 5)), CCL (screen score 4 (needs 5)), DASH (screen score 4 (needs 5)), MU (screen score 4 (needs 5)), RCL (screen score 4 (needs 5))
-
-Data: snapshot of 508 stocks OK + 73 market-wide movers · Yahoo requests this scan: 30 · newest price 09:40 NY
-
-HONA: skipped, less than a year of price history
----
-💵 Deposit of $90,000 added (owner: balance to $100,000). Cash now $100,002.85. History kept.
-```
-
-### 09:51 NY · scan (scan-09:50)
-```
-🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
-Scan 09:51 NY 2026-12-24 (simulated, sp500)
-🔥 Hot movers: TPR (volume x2.33, +2.23% from open, gap 1.51%), IREN🌐 (volume x2.06, +3.79% from open, gap -0.87%), CRCL🌐 (volume x3.49, -1.55% from open, gap 3.51%)
-
-Screen, 106 stocks: HOOD 10, AGLT🌐 9, CRCL🔥🌐 8, COHR 7, SNDK 7, HSAI🌐 7, MSTR🌐 7, TPR🔥 7, IREN🔥🌐 7, NVDA 6, DELL 5, ALB 5, MU 5, LITE 4, MRVL 4, AMD 4, BE 4, DASH 4, INTC 4, TER 4, VLO 4, HPQ 4, TSCO 4, GLNG🌐 4 · 82 more below 4
-
-HOOD: no clear trend (price 75.91, EMA20 75.76, VWAP 76.58)
-
-AGLT🌐: above trend (price 17.06, EMA20 15.6, VWAP 16.39)
-
-CRCL🔥🌐: no clear trend (price 47.7, EMA20 47.06, VWAP 47.7)
-
-COHR: above trend (price 258.84, EMA20 258.62, VWAP 257.17)
-
-SNDK: above trend (price 90.87, EMA20 88.39, VWAP 89.42)
-
-Market (view from 10 min ago): SUPPORTS_LONG. Breadth is strong (92% of S&P 500 stocks up, 80% up since the open) and SPY and QQQ are both above VWAP, the 20-day EMA and yesterday's high, though thin holiday volume, SPY sitting just under its 50-day average and QQQ below its 200-day average temper conviction.
-
-🌐 AGLT: PASS (verdict from the last 30 min)
-0 of 6 agents for it
-
-COHR: PASS
-0 of 6 agents for it
-
-SNDK: PASS
-0 of 6 agents for it
-
-🎯 Near misses: LITE (screen score 4 (needs 5)), AMD (screen score 4 (needs 5)), BE (screen score 4 (needs 5)), INTC (screen score 4 (needs 5)), TER (screen score 4 (needs 5))
-
-Data: snapshot of 508 stocks OK + 69 market-wide movers · Yahoo requests this scan: 17 · newest price 09:51 NY
-
-HONA: skipped, less than a year of price history
-```
-
-### 10:01 NY · scan (scan-10:00)
-```
-🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
-Scan 10:01 NY 2026-12-24 (simulated, sp500)
-🔥 Hot movers: BB🌐 (volume x2.53, +3.46% from open, gap -0.08%), IREN🌐 (volume x2.01, +6.5% from open, gap -0.87%), ANT🌐 (volume x2.06, +2.15% from open, gap 1.3%)
-
-Screen, 105 stocks: HOOD 10, AGLT🌐 10, HSAI🌐 8, SNDK 7, BB🔥🌐 7, IREN🔥🌐 7, DELL 6, COHR 6, NVDA 6, MSTR🌐 6, MRVL 4, ALB 4, BE 4, DVN 4, DASH 4, MU 4, PSX 4, TER 4, VLO 4, HPQ 4, TSCO 4 · 84 more below 4
-
-HOOD: no clear trend (price 76.07, EMA20 75.83, VWAP 76.51)
-
-AGLT🌐: above trend (price 17.24, EMA20 15.96, VWAP 16.78)
-
-HSAI🌐: above trend (price 18.24, EMA20 17.59, VWAP 18.04)
-
-SNDK: above trend (price 90.59, EMA20 88.76, VWAP 89.62)
-
-Market (view from 21 min ago): SUPPORTS_LONG. Breadth is strong (92% of S&P 500 stocks up, 80% up since the open) and SPY and QQQ are both above VWAP, the 20-day EMA and yesterday's high, though thin holiday volume, SPY sitting just under its 50-day average and QQQ below its 200-day average temper conviction.
-
-🌐 AGLT: PASS (verdict from the last 30 min)
-0 of 6 agents for it
-
-🌐 HSAI: PASS
-0 of 6 agents for it
-
-SNDK: PASS (verdict from the last 30 min)
-0 of 6 agents for it
-
-🎯 Near misses: ALB (screen score 4 (needs 5)), DVN (screen score 4 (needs 5)), PSX (screen score 4 (needs 5)), VLO (screen score 4 (needs 5)), HPQ (screen score 4 (needs 5))
-
-Data: snapshot of 508 stocks OK + 73 market-wide movers · Yahoo requests this scan: 16 · newest price 10:01 NY
-
-HONA: skipped, less than a year of price history
-
-ANT: skipped, less than a year of price history
-```
-
-### 10:10 NY · scan (scan-10:10)
-```
-🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
-Scan 10:10 NY 2026-12-24 (simulated, sp500)
-🔥 Hot movers: BMNR🌐 (volume x2.24, +1.02% from open, gap 3.36%), COIN (volume x2.12, +1.46% from open, gap 3.03%), IREN🌐 (volume x2.08, +8.69% from open, gap -0.87%)
-
-Screen, 106 stocks: HOOD 10, AGLT🌐 10, HSAI🌐 7, MSTR🌐 7, BMNR🔥🌐 7, DELL 6, COHR 6, SNDK 6, COIN🔥 6, IREN🔥🌐 6, ALB 5, HPQ 5, NVDA 5, MRVL 4, AMD 4, BE 4, FANG 4, DASH 4, MU 4, PSX 4, TER 4, VLO 4, FIS 4 · 83 more below 4
-
-HOOD: above trend (price 77.17, EMA20 76.08, VWAP 76.54)
-
-AGLT🌐: above trend (price 17.73, EMA20 16.25, VWAP 17.03)
-
-HSAI🌐: no clear trend (price 18.04, EMA20 17.6, VWAP 18.04)
-
-MSTR🌐: above trend (price 65.8, EMA20 63.23, VWAP 63.98)
-
-Market (view from 30 min ago): SUPPORTS_LONG. Breadth is strong (92% of S&P 500 stocks up, 80% up since the open) and SPY and QQQ are both above VWAP, the 20-day EMA and yesterday's high, though thin holiday volume, SPY sitting just under its 50-day average and QQQ below its 200-day average temper conviction.
-
-HOOD: PASS
-0 of 6 agents for it
-
-🌐 AGLT: PASS
-1 of 6 agents for it
-
-🌐 MSTR: PASS
-0 of 6 agents for it
-
-🎯 Near misses: FANG (screen score 4 (needs 5)), FIS (screen score 4 (needs 5)), AGLT🌐 (agents for it 1 (needs 2))
-
-Data: snapshot of 508 stocks OK + 68 market-wide movers · Yahoo requests this scan: 19 · newest price 10:10 NY
-
-HONA: skipped, less than a year of price history
-```
-
-### 10:20 NY · scan (scan-10:20)
-```
-🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
-Scan 10:20 NY 2026-12-24 (simulated, sp500)
-🔥 Hot movers: IREN🌐 (volume x2.03, +6.29% from open, gap -0.87%), TPR (volume x1.51, +3.87% from open, gap 1.51%), XE🌐 (volume x1.59, +9.29% from open, gap -0.6%)
-
-Screen, 105 stocks: HOOD 10, AGLT🌐 10, HSAI🌐 7, IREN🔥🌐 7, SNDK 6, MSTR🌐 6, TPR🔥 6, DELL 5, ALB 5, COHR 5, VLO 5, HPQ 5, NVDA 5, MRVL 4, DASH 4, EOG 4, OXY 4, TER 4, FIS 4, KMI 4, PAYX 4, TSCO 4 · 83 more below 4
-
-HOOD: no clear trend (price 76.56, EMA20 76.18, VWAP 76.61)
-
-AGLT🌐: above trend (price 17.42, EMA20 16.46, VWAP 17.11)
-
-HSAI🌐: above trend (price 18.06, EMA20 17.68, VWAP 18.04)
-
-IREN🔥🌐: above trend (price 13.33, EMA20 12.99, VWAP 13.11)
-
-Market: SUPPORTS_LONG. Breadth is strong (91% of S&P 500 stocks up, 80% up since the open) and SPY has broken above its opening range while holding above VWAP, the prior high and both its 50- and 200-day averages, though thin holiday volume (relVol 0.6) and QQQ still below its 200-day average temper conviction.
-Breadth: 91% of S&P stocks up today, 80% up since the open, median +0.65%
-
-🌐 AGLT: PASS (verdict from the last 30 min)
-1 of 6 agents for it
-
-🌐 HSAI: PASS (verdict from the last 30 min)
-0 of 6 agents for it
-
-🔥🌐 IREN: PASS
-0 of 6 agents for it
-
-🎯 Near misses: EOG (screen score 4 (needs 5)), OXY (screen score 4 (needs 5)), KMI (screen score 4 (needs 5)), PAYX (screen score 4 (needs 5)), TSCO (screen score 4 (needs 5))
-
-Data: snapshot of 508 stocks OK + 67 market-wide movers · Yahoo requests this scan: 20 · newest price 10:20 NY
-
-HONA: skipped, less than a year of price history
-
-XE: skipped, less than a year of price history
-```
-
-### 10:31 NY · scan (scan-10:30)
-```
-🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
-Scan 10:31 NY 2026-12-24 (simulated, sp500)
-🔥 Hot movers: IREN🌐 (volume x2.08, +8.13% from open, gap -0.87%), XE🌐 (volume x1.78, +11.46% from open, gap -0.6%), ANT🌐 (volume x1.54, +3.12% from open, gap 1.3%)
-
-Screen, 104 stocks: HOOD 10, AGLT🌐 10, SNDK 6, HSAI🌐 6, MSTR🌐 6, IREN🔥🌐 6, DELL 5, ALB 5, COHR 5, VLO 5, MRVL 4, DASH 4, EOG 4, OXY 4, PSX 4, TER 4, HPQ 4, KMI 4, NVDA 4, PAYX 4 · 84 more below 4
-
-HOOD: above trend (price 76.68, EMA20 76.33, VWAP 76.62)
-
-AGLT🌐: above trend (price 17.45, EMA20 16.73, VWAP 17.14)
-
-SNDK: no clear trend (price 89.62, EMA20 89.16, VWAP 89.72)
-
-HSAI🌐: no clear trend (price 18.01, EMA20 17.74, VWAP 18.05)
-
-MSTR🌐: above trend (price 65.05, EMA20 63.95, VWAP 64.39)
-
-Market (view from 10 min ago): SUPPORTS_LONG. Breadth is strong (91% of S&P 500 stocks up, 80% up since the open) and SPY has broken above its opening range while holding above VWAP, the prior high and both its 50- and 200-day averages, though thin holiday volume (relVol 0.6) and QQQ still below its 200-day average temper conviction.
-
-HOOD: PASS (verdict from the last 30 min)
-0 of 6 agents for it
-
-🌐 AGLT: PASS (verdict from the last 30 min)
-1 of 6 agents for it
-
-🌐 MSTR: PASS (verdict from the last 30 min)
-0 of 6 agents for it
-
-🎯 Near misses: NVDA (screen score 4 (needs 5)), SNDK (below trend by 0.11%), HSAI🌐 (below trend by 0.22%)
-
-Data: snapshot of 508 stocks OK + 67 market-wide movers · Yahoo requests this scan: 12 · newest price 10:31 NY
-
-HONA: skipped, less than a year of price history
-
-XE: skipped, less than a year of price history
-
-ANT: skipped, less than a year of price history
-```
-
-### 10:40 NY · scan (scan-10:40)
-```
-🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
-Scan 10:40 NY 2026-12-24 (simulated, sp500)
-🔥 Hot movers: XE🌐 (volume x2.02, +10.75% from open, gap -0.6%), IREN🌐 (volume x1.96, +7.54% from open, gap -0.87%), TPR (volume x1.4, +3.54% from open, gap 1.51%)
-
-Screen, 105 stocks: HOOD 10, AGLT🌐 10, HSAI🌐 6, MSTR🌐 6, IREN🔥🌐 6, DELL 5, ALB 5, SNDK 5, VLO 5, TPR🔥 5, MRVL 4, COHR 4, DASH 4, EOG 4, OXY 4, TER 4, GIS 4, HPQ 4, KHC 4, PAYX 4, TSCO 4 · 84 more below 4
-
-HOOD: above trend (price 76.68, EMA20 76.36, VWAP 76.62)
-
-AGLT🌐: above trend (price 17.25, EMA20 16.76, VWAP 17.15)
-
-HSAI🌐: no clear trend (price 17.94, EMA20 17.8, VWAP 18.04)
-
-MSTR🌐: above trend (price 64.98, EMA20 64.16, VWAP 64.45)
-
-Market (view from 20 min ago): SUPPORTS_LONG. Breadth is strong (91% of S&P 500 stocks up, 80% up since the open) and SPY has broken above its opening range while holding above VWAP, the prior high and both its 50- and 200-day averages, though thin holiday volume (relVol 0.6) and QQQ still below its 200-day average temper conviction.
-
-HOOD: PASS
-0 of 6 agents for it
-
-🌐 AGLT: PASS
-0 of 6 agents for it
-
-🌐 MSTR: PASS
-0 of 6 agents for it
-
-🎯 Near misses: COHR (screen score 4 (needs 5)), GIS (screen score 4 (needs 5)), KHC (screen score 4 (needs 5))
-
-Data: snapshot of 508 stocks OK + 68 market-wide movers · Yahoo requests this scan: 17 · newest price 10:40 NY
-
-HONA: skipped, less than a year of price history
-
-XE: skipped, less than a year of price history
-```
-
-### 10:50 NY · scan (scan-10:50)
-```
-🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
-Scan 10:50 NY 2026-12-24 (simulated, sp500)
-🔥 Hot movers: BILI🌐 (volume x2.4, +2.12% from open, gap -0.19%), XE🌐 (volume x1.95, +10.2% from open, gap -0.6%), IREN🌐 (volume x1.92, +10.25% from open, gap -0.87%)
-
-Screen, 105 stocks: HOOD 10, AGLT🌐 10, HSAI🌐 7, ALB 6, MSTR🌐 6, BILI🔥🌐 6, DELL 5, SNDK 5, IREN🔥🌐 5, MRVL 4, COHR 4, DASH 4, OXY 4, TER 4, VLO 4, HPQ 4, KHC 4, NVDA 4, PAYX 4 · 86 more below 4
-
-HOOD: no clear trend (price 76.43, EMA20 76.4, VWAP 76.62)
-
-AGLT🌐: above trend (price 17.59, EMA20 16.91, VWAP 17.17)
-
-HSAI🌐: no clear trend (price 17.9, EMA20 17.8, VWAP 18.04)
-
-ALB: above trend (price 83.1, EMA20 82.76, VWAP 82.37)
-
-MSTR🌐: above trend (price 64.84, EMA20 64.21, VWAP 64.47)
-
-Market (view from 30 min ago): SUPPORTS_LONG. Breadth is strong (91% of S&P 500 stocks up, 80% up since the open) and SPY has broken above its opening range while holding above VWAP, the prior high and both its 50- and 200-day averages, though thin holiday volume (relVol 0.6) and QQQ still below its 200-day average temper conviction.
-
-🌐 AGLT: PASS (verdict from the last 30 min)
-0 of 6 agents for it
-
-ALB: PASS
-0 of 6 agents for it
-
-🌐 MSTR: PASS (verdict from the last 30 min)
-0 of 6 agents for it
-
-🎯 Near misses: HOOD (below trend by 0.25%)
-
-Data: snapshot of 508 stocks OK + 63 market-wide movers · Yahoo requests this scan: 16 · newest price 10:50 NY
-
-HONA: skipped, less than a year of price history
-
-XE: skipped, less than a year of price history
-```
-
-### 11:01 NY · scan (scan-11:00)
-```
-🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
-Scan 11:01 NY 2026-12-24 (simulated, sp500)
-🔥 Hot movers: BILI🌐 (volume x2.54, +2.72% from open, gap -0.19%), IREN🌐 (volume x1.85, +9.64% from open, gap -0.87%), XE🌐 (volume x1.84, +10.65% from open, gap -0.6%)
-
-Screen, 105 stocks: HOOD 10, AGLT🌐 10, HSAI🌐 7, ALB 6, MSTR🌐 6, DELL 5, SNDK 5, BILI🔥🌐 5, IREN🔥🌐 5, MRVL 4, COHR 4, DASH 4, OXY 4, PSX 4, TER 4, VLO 4, GIS 4, HPQ 4, KHC 4, NVDA 4, PAYX 4, TSCO 4 · 83 more below 4
-
-HOOD: no clear trend (price 76.47, EMA20 76.44, VWAP 76.62)
-
-AGLT🌐: above trend (price 17.49, EMA20 17.05, VWAP 17.19)
-
-HSAI🌐: no clear trend (price 17.91, EMA20 17.82, VWAP 18.03)
-
-ALB: above trend (price 83.14, EMA20 82.83, VWAP 82.4)
-
-MSTR🌐: above trend (price 64.88, EMA20 64.4, VWAP 64.5)
-
-Market: SUPPORTS_LONG. Breadth is very strong (91% of S&P 500 stocks up, 81% up since the open, none down more than 2%) and SPY is above its opening range, VWAP and 50- and 200-day averages, though thin holiday volume, only a marginal clearance of SPY's 50-day and QQQ sitting below its 200-day temper conviction.
-Breadth: 91% of S&P stocks up today, 81% up since the open, median +0.65%
-
-🌐 AGLT: PASS (verdict from the last 30 min)
-0 of 6 agents for it
-
-ALB: PASS (verdict from the last 30 min)
-0 of 6 agents for it
-
-🌐 MSTR: PASS (verdict from the last 30 min)
-0 of 6 agents for it
-
-Data: snapshot of 508 stocks OK + 62 market-wide movers · Yahoo requests this scan: 18 · newest price 11:01 NY
-
-HONA: skipped, less than a year of price history
-
-XE: skipped, less than a year of price history
-```
-
-### 11:21 NY · scan (scan-11:20)
-```
-🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
-Scan 11:21 NY 2026-12-24 (simulated, sp500)
-🔥 Hot movers: BILI🌐 (volume x2.29, +2.76% from open, gap -0.19%), IREN🌐 (volume x1.77, +9.05% from open, gap -0.87%), XE🌐 (volume x1.64, +10.5% from open, gap -0.6%)
-
-Screen, 105 stocks: HOOD 10, AGLT🌐 10, HSAI🌐 7, MSTR🌐 7, ALB 6, DELL 5, BILI🔥🌐 5, IREN🔥🌐 5, MRVL 4, COHR 4, DASH 4, EOG 4, OXY 4, SNDK 4, TER 4, VLO 4, GIS 4, HSY 4, KHC 4, NVDA 4, PAYX 4, TSCO 4, GLNG🌐 4 · 82 more below 4
-
-HOOD: no clear trend (price 76.46, EMA20 76.44, VWAP 76.61)
-
-AGLT🌐: above trend (price 17.87, EMA20 17.32, VWAP 17.25)
-
-HSAI🌐: no clear trend (price 17.9, EMA20 17.85, VWAP 18.03)
-
-MSTR🌐: above trend (price 65.86, EMA20 64.88, VWAP 64.62)
-
-ALB: no clear trend (price 82.89, EMA20 82.9, VWAP 82.8)
-
-DELL: above trend (price 370.79, EMA20 369.96, VWAP 368.45)
-
-Market (view from 20 min ago): SUPPORTS_LONG. Breadth is very strong (91% of S&P 500 stocks up, 81% up since the open, none down more than 2%) and SPY is above its opening range, VWAP and 50- and 200-day averages, though thin holiday volume, only a marginal clearance of SPY's 50-day and QQQ sitting below its 200-day temper conviction.
-
-🌐 AGLT: PASS
-שלושת הקולות נשענים בעיקר על אותן עובדות (פריצה גבולית מעל 17.7 ונפח יחסי של 2.87), והמניה כבר מתוחה מאוד אחרי עלייה של 16% מהפתיחה, עם סטופ של כ-0.37 ATR בלבד שקל להפעיל במסחר דליל של ערב חג, ולכן עדיף לא לרדוף אחרי המחיר.
-
-🌐 MSTR: PASS
-1 of 6 agents for it
-
-DELL: PASS
-0 of 6 agents for it
-
-🎯 Near misses: HSY (screen score 4 (needs 5)), GLNG🌐 (screen score 4 (needs 5)), MSTR🌐 (agents for it 1 (needs 2))
-
-Data: snapshot of 508 stocks OK + 64 market-wide movers · Yahoo requests this scan: 19 · newest price 11:21 NY
-
-HONA: skipped, less than a year of price history
-
-XE: skipped, less than a year of price history
-```
-
-### 11:41 NY · scan (scan-11:40)
-```
-🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
-Scan 11:41 NY 2026-12-24 (simulated, sp500)
-🔥 Hot movers: BILI🌐 (volume x2.18, +2.95% from open, gap -0.19%), IREN🌐 (volume x1.69, +9.15% from open, gap -0.87%), XE🌐 (volume x1.52, +10.7% from open, gap -0.6%)
-
-Screen, 105 stocks: AGLT🌐 10, HOOD 9, HSAI🌐 7, ALB 6, MSTR🌐 6, DELL 5, BILI🔥🌐 5, IREN🔥🌐 5, MRVL 4, COHR 4, DASH 4, EOG 4, OXY 4, TER 4, GIS 4, HSY 4, KHC 4, NVDA 4, PAYX 4, TSCO 4 · 85 more below 4
-
-AGLT🌐: above trend (price 17.72, EMA20 17.44, VWAP 17.3)
-
-🔻 HOOD: below trend, short candidate (price 76.35, EMA20 76.44, VWAP 76.61)
-
-HSAI🌐: no clear trend (price 17.86, EMA20 17.84, VWAP 18.02)
-
-ALB: no clear trend (price 82.94, EMA20 82.96, VWAP 82.82)
-
-MSTR🌐: above trend (price 66.05, EMA20 65.29, VWAP 64.8)
-
-Market: SUPPORTS_LONG. Breadth is very strong (91% of S&P 500 stocks up, median +0.72%) and SPY is holding above its opening range, VWAP and prior-day high, though thin holiday volume on SPY (relVol 0.57) and QQQ sitting below its VWAP and 200-day average temper conviction.
-Breadth: 91% of S&P stocks up today, 83% up since the open, median +0.72%
-
-Market supports longs, shorts only for weak stocks: HOOD -3.93% vs SPY (judge needs 8).
-
-🌐 AGLT: PASS (verdict from the last 30 min)
-שלושת הקולות נשענים בעיקר על אותן עובדות (פריצה גבולית מעל 17.7 ונפח יחסי של 2.87), והמניה כבר מתוחה מאוד אחרי עלייה של 16% מהפתיחה, עם סטופ של כ-0.37 ATR בלבד שקל להפעיל במסחר דליל של ערב חג, ולכן עדיף לא לרדוף אחרי המחיר.
-
-🔻 ⚡ HOOD: PASS
-0 of 6 agents for it
-
-🌐 MSTR: PASS (verdict from the last 30 min)
-1 of 6 agents for it
-
-Data: snapshot of 508 stocks OK + 67 market-wide movers · Yahoo requests this scan: 20 · newest price 11:41 NY
-
-HONA: skipped, less than a year of price history
-
-XE: skipped, less than a year of price history
-```
-
-### 12:01 NY · scan (scan-12:00)
-```
-🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
-Scan 12:01 NY 2026-12-24 (simulated, sp500)
-No new entries at 12:01 NY (new positions only 09:30-12:00).
-
-Data: snapshot of 508 stocks OK · Yahoo requests this scan: 7 · newest price 12:01 NY
-
-HONA: skipped, less than a year of price history
-```
-
-### 12:30 NY · manage (manage)
-```
-🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
-Management 12:30 NY 2026-12-24 (exits and stops only, no new positions)
-No open positions to manage.
-```
-
-### 12:51 NY · close (close)
-```
-🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
-Close 2026-12-24 (simulated)
-Nothing left to sell at the close.
-
-
-Today: 0 new trades, 0 closed, net 0$
-
-Equity: 100002.85$ (0.00% since the start)
-
-SPY since the start: 0.03%
-
-AI calls today: 114
-
-🧠 Journal: 24 decisions today · 2 closed trades · 113 agent votes graded. Learning starts after 30 real trades (2 of 30).
-Vote weights, suggested, not applied (2 of 30 trades): momentum 1, strength 1.02, breakout 0.98, volume 0.97, levels 0.95
-
-🎯 Near misses today: 20 · would have won 7, lost 13 · average -0.1R
-
-- MRVL: screen score 4 (needs 5) → neither -0.25R
-
-- CCL: screen score 4 (needs 5) → neither -0.34R
-
-- DASH: screen score 4 (needs 5) → neither +0.09R
-
-- MU: screen score 4 (needs 5) → neither -0.19R
-
-- RCL: screen score 4 (needs 5) → neither -0.3R
-
-- LITE: screen score 4 (needs 5) → neither -0.13R
-
-- AMD: screen score 4 (needs 5) → neither -0.3R
-
-- BE: screen score 4 (needs 5) → neither -0.13R
-
-- +12 more in the app (Trades tab)
-
-All near misses so far: 211 · would have won 45% / lost 53% · average -0.06R (information only, thresholds unchanged)
-
-👥 Shadow trades (ideas not taken, simulated): 24 · would have won 10, lost 14 · average -0.03R (information for learning, not real)
+Weekly review 2026-12-26
+Trades this week: 0, net 0$, fees 0$
+
+📈 Since the start: +0% (+2.85$) · SPY +0.03% · 16 trading days (1 up, 1 down)
+This week: +0% · SPY +3.18%
+Max drawdown: -0.01% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
+Streak: 1 wins in a row · longest: 1 wins, 1 losses
+
+📏 In R (1R = the money risked on a trade; price move only, before fees; compares fairly across risk settings):
+This week: no trades · 0$
+Since the start: +0.19R (average +0.1R per trade) · 2.85$
+💵 R after fees: this week no trades · since the start 2 trades, 50% won, +0.01R after fees
+⬇️ Trades that passed only because of the lowered judge bar (max 10% size): this week no trades · since the start no trades
+🎲 Estimates (target / stop / neither): no closed trade with an estimate yet.
+🚧 Blocked after the judge, this week: judge confidence 6
+
+🔁 What-if, last 30 days (real + simulated trades; information only, no setting changes):
+- Now: 9 trades, 44% wins, average +0.06R, total +0.51R
+- Judge needs 7: 2 trades, 50% wins, average +0.1R, total +0.19R
+- Judge needs 8: 2 trades, 50% wins, average +0.1R, total +0.19R
+- Judge needs 9: 0 trades
+- Stop to entry at +1R: 9 trades, 44% wins, average +0.11R, total +0.96R
+- Target 0.75R: 8 trades, 63% wins, average +0.19R, total +1.49R · 1 without data
+- Target 1R: 8 trades, 63% wins, average +0.21R, total +1.65R · 1 without data
+- Target 1.5R: 8 trades, 50% wins, average +0.09R, total +0.73R · 1 without data
+- Target 3R: 8 trades, 50% wins, average +0.08R, total +0.62R · 1 without data
+- No ⚡ against-market trades: 7 trades, 43% wins, average +0.05R, total +0.32R
+- Longs only: 9 trades, 44% wins, average +0.06R, total +0.51R
+- Shorts only: 0 trades
+
+Only 2 closed trades so far. Fewer than 30 is not a conclusion.
+
+
+
+**סקירת הארנק**
+
+השבוע לא בוצעו עסקאות, ולכן אין מה להעריך לגביו. הנתונים הבאים הם מכל התקופה.
+
+מה עבד: NET הרוויחה 11.95 (0.27R). בסך הכול 2 עסקאות, 50% הצלחה, רווח נקי 2.85 (0.19R).
+
+מה לא עבד: S הפסידה 9.1 (‎-0.08R), בעיקר בגלל עמלות: ירידת המחיר עלתה 4.1 והעמלות 5. בסך הכול העמלות (10) גדולות בהרבה מהרווח הנקי. שתי העסקאות נסגרו בסוף היום בלי להגיע ליעד או לסטופ.
+
+סוכנים: momentum, strength ו-volume השתתפו בשתי העסקאות (2.85 לכל אחד). breakout השתתף רק בהפסד (‎-9.1). אי אפשר לקבוע מי עזר או הזיק: המדגם זעיר והסוכנים פעלו יחד.
+
+שינוי לניסיון: להגדיר יעד ריאלי ליציאה עד סוף היום, קרוב יותר מהיעדים הנוכחיים, ולבדוק בעסקאות הבאות כמה פעמים הוא מושג והאם הרווח מכסה היטב את העמלות.
+
+Next tuning review: 2026-12-19 + 13 days.
+
+Results by source, this week:
+morning list: no trades
+🌐 market-wide: no trades
+🔥 hot movers: no trades
+All time:
+morning list: no trades
+🌐 market-wide: 1 trade, 0% wins, average -0.08R
+🔥 hot movers: 1 trade, 100% wins, average +0.27R
+⚡ against the market (any source): 2 trades, 50% wins, average +0.1R
+
+🧠 Learning (2 real closed trades, 113 agent votes graded)
+Not started: suggested, not applied (2 of 30 trades). Starts by itself at 30 real trades.
+Lessons, suggested, not applied (2 of 30 trades):
+All trades: 2 trades, 50% wins, average +0.1R
+Skipped ideas: 325, 21% moved more than 1% their way by the close (average -0.44%)
+Shadow trades (simulated: ideas not taken): 135 trades, 42% wins, average -0.12R
+Shadow, side long: 130 trades, 43% wins, average -0.11R
+Shadow, decision BELOW_TREND: 38 trades, 45% wins, average +0.02R
+Shadow, decision PASS: 70 trades, 37% wins, average -0.18R
+Shadow, source 🌐 market-wide: 38 trades, 42% wins, average -0.16R
+Shadow, source 🔥 hot movers: 51 trades, 39% wins, average -0.11R
+Shadow, source morning list: 46 trades, 46% wins, average -0.09R
+Longs on mixed-breadth days (simulated): 34 trades, 26% wins, average -0.44R
+Longs on strong-breadth days (simulated): 32 trades, 53% wins, average +0.09R
+Exits (137 real + simulated trades): as planned average -0.11R, stop to entry at +1R average -0.11R
+Setting change, suggested, not applied (2 of 30 trades): none
+Now: judge confidence 6, screen score 5, trend margin 0%
+Agent weights, suggested, not applied (2 of 30 trades) (all count 1 now): momentum 1, strength 1.02, breakout 0.98, volume 0.97, levels 0.95
 ```
