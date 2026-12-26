@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-26 02:11 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-26 09:10 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 6 (7 midday/against), lowered by 1
@@ -10,7 +10,7 @@ Value $100002.85 (+0% since the start) · cash $100002.85 · realized $2.85 · 2
 This week: +0% · SPY +3.18%
 Max drawdown: -0.01% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: 0/∞ trades · 1 AI calls
+Today: 0/∞ trades · 2 AI calls
 
 ## Open positions (0)
 none
@@ -375,7 +375,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (1 runs)
+## Today's reports (2 runs)
 
 ### 02:11 NY · weekly
 ```
@@ -425,6 +425,89 @@ Only 2 closed trades so far. Fewer than 30 is not a conclusion.
 סוכנים: momentum, strength ו-volume השתתפו בשתי העסקאות (2.85 לכל אחד). breakout השתתף רק בהפסד (‎-9.1). אי אפשר לקבוע מי עזר או הזיק: המדגם זעיר והסוכנים פעלו יחד.
 
 שינוי לניסיון: להגדיר יעד ריאלי ליציאה עד סוף היום, קרוב יותר מהיעדים הנוכחיים, ולבדוק בעסקאות הבאות כמה פעמים הוא מושג והאם הרווח מכסה היטב את העמלות.
+
+Next tuning review: 2026-12-19 + 13 days.
+
+Results by source, this week:
+morning list: no trades
+🌐 market-wide: no trades
+🔥 hot movers: no trades
+All time:
+morning list: no trades
+🌐 market-wide: 1 trade, 0% wins, average -0.08R
+🔥 hot movers: 1 trade, 100% wins, average +0.27R
+⚡ against the market (any source): 2 trades, 50% wins, average +0.1R
+
+🧠 Learning (2 real closed trades, 113 agent votes graded)
+Not started: suggested, not applied (2 of 30 trades). Starts by itself at 30 real trades.
+Lessons, suggested, not applied (2 of 30 trades):
+All trades: 2 trades, 50% wins, average +0.1R
+Skipped ideas: 325, 21% moved more than 1% their way by the close (average -0.44%)
+Shadow trades (simulated: ideas not taken): 135 trades, 42% wins, average -0.12R
+Shadow, side long: 130 trades, 43% wins, average -0.11R
+Shadow, decision BELOW_TREND: 38 trades, 45% wins, average +0.02R
+Shadow, decision PASS: 70 trades, 37% wins, average -0.18R
+Shadow, source 🌐 market-wide: 38 trades, 42% wins, average -0.16R
+Shadow, source 🔥 hot movers: 51 trades, 39% wins, average -0.11R
+Shadow, source morning list: 46 trades, 46% wins, average -0.09R
+Longs on mixed-breadth days (simulated): 34 trades, 26% wins, average -0.44R
+Longs on strong-breadth days (simulated): 32 trades, 53% wins, average +0.09R
+Exits (137 real + simulated trades): as planned average -0.11R, stop to entry at +1R average -0.11R
+Setting change, suggested, not applied (2 of 30 trades): none
+Now: judge confidence 6, screen score 5, trend margin 0%
+Agent weights, suggested, not applied (2 of 30 trades) (all count 1 now): momentum 1, strength 1.02, breakout 0.98, volume 0.97, levels 0.95
+```
+
+### 09:10 NY · weekly (weekly)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Weekly review 2026-12-26
+Trades this week: 0, net 0$, fees 0$
+
+📈 Since the start: +0% (+2.85$) · SPY +0.03% · 16 trading days (1 up, 1 down)
+This week: +0% · SPY +3.18%
+Max drawdown: -0.01% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
+Streak: 1 wins in a row · longest: 1 wins, 1 losses
+
+📏 In R (1R = the money risked on a trade; price move only, before fees; compares fairly across risk settings):
+This week: no trades · 0$
+Since the start: +0.19R (average +0.1R per trade) · 2.85$
+💵 R after fees: this week no trades · since the start 2 trades, 50% won, +0.01R after fees
+⬇️ Trades that passed only because of the lowered judge bar (max 10% size): this week no trades · since the start no trades
+🎲 Estimates (target / stop / neither): no closed trade with an estimate yet.
+🚧 Blocked after the judge, this week: judge confidence 6
+
+🔁 What-if, last 30 days (real + simulated trades; information only, no setting changes):
+- Now: 9 trades, 44% wins, average +0.06R, total +0.51R
+- Judge needs 7: 2 trades, 50% wins, average +0.1R, total +0.19R
+- Judge needs 8: 2 trades, 50% wins, average +0.1R, total +0.19R
+- Judge needs 9: 0 trades
+- Stop to entry at +1R: 9 trades, 44% wins, average +0.11R, total +0.96R
+- Target 0.75R: 8 trades, 63% wins, average +0.19R, total +1.49R · 1 without data
+- Target 1R: 8 trades, 63% wins, average +0.21R, total +1.65R · 1 without data
+- Target 1.5R: 8 trades, 50% wins, average +0.09R, total +0.73R · 1 without data
+- Target 3R: 8 trades, 50% wins, average +0.08R, total +0.62R · 1 without data
+- No ⚡ against-market trades: 7 trades, 43% wins, average +0.05R, total +0.32R
+- Longs only: 9 trades, 44% wins, average +0.06R, total +0.51R
+- Shorts only: 0 trades
+
+Only 2 closed trades so far. Fewer than 30 is not a conclusion.
+
+
+
+סקירת הארנק
+
+השבוע: לא בוצעו עסקאות, ולכן אין מה להעריך.
+
+מה עבד (מתחילת הדרך): שתי עסקאות, אחת רווחית, רווח נקי 2.85. ב-NET הרווח היה 11.95 (0.27R). הרווח הממוצע (11.95) גדול מההפסד הממוצע (9.1).
+
+מה לא עבד: S הפסידה 9.1 (0.08R-). העמלות, 10, בלעו את רוב הרווח ברוטו של 12.85. שתי העסקאות נסגרו בסוף היום, בלי להגיע ליעד או לסטופ.
+
+סוכנים: momentum, strength ו-volume השתתפו בשתי העסקאות (נטו 2.85), ולכן אי אפשר להפריד ביניהם. breakout השתתף רק בהפסד (9.1-), אבל עסקה אחת לא מוכיחה שהוא מזיק.
+
+שינוי לניסיון: לקבוע יעד תוך-יומי קרוב יותר, שאפשר להגיע אליו עד הסגירה, ולבדוק אם הוא משפר את התוצאה אחרי עמלות.
+
+המדגם קטן מדי למסקנות.
 
 Next tuning review: 2026-12-19 + 13 days.
 
