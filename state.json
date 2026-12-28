@@ -9,27 +9,28 @@
     "scan-10:20",
     "scan-10:30",
     "scan-10:40",
-    "scan-10:50"
+    "scan-10:50",
+    "scan-11:00"
   ],
-  "aiCalls": 68,
+  "aiCalls": 87,
   "aiLimitHits": 0,
   "market": {
     "stance": "NEUTRAL",
-    "reason": "SPY and QQQ gapped down and remain below yesterday's close, with SPY sitting around its 50- and 200-day averages and QQQ under its 200-day, but both are holding above VWAP and breadth is balanced (50% up on the day, 60% up since the open, median change 0%), so there is no clear edge either way, though the reported US strike on Cuba adds headline risk.",
-    "ts": 1798471255,
+    "reason": "SPY and QQQ gapped down and trade below VWAP, their 20 EMAs and their 200-day averages inside their opening ranges, with geopolitical headline risk (reported US strike on Cuba), but breadth is flat to slightly positive (51% up on the day, 62% up since the open, few large decliners), so the market neither clearly supports nor clearly opposes new longs.",
+    "ts": 1798473681,
     "breadth": {
       "stocks": 501,
-      "upTodayPct": 50,
-      "upSinceOpenPct": 60,
-      "medianChangePct": 0,
-      "downMoreThan2Pct": 3,
-      "upMoreThan2Pct": 2
+      "upTodayPct": 51,
+      "upSinceOpenPct": 62,
+      "medianChangePct": 0.02,
+      "downMoreThan2Pct": 5,
+      "upMoreThan2Pct": 1
     }
   },
   "memory": {
     "MRNA": {
-      "ts": 1798471862,
-      "price": 233.75,
+      "ts": 1798473681,
+      "price": 231.84,
       "decision": {
         "action": "PASS",
         "reason": "0 of 6 agents for it",
@@ -41,64 +42,64 @@
               "action": "NONE",
               "vote": false,
               "confidence": 2,
-              "why": "אין שורט: למרות החולשה היום, המחיר עדיין מעל ממוצעי 50 ו-200 ימים ולא שבר את טווח הפתיחה, ולכן אין המשך מגמת ירידה.",
+              "why": "לא נכנסים לשורט: למרות החולשה היום, המחיר עדיין מעל ממוצעי 50 ו-200 ימים, לא שבר את טווח הפתיחה והמחזור חלש.",
               "evidence": [
-                "Price 233.75 is still above the 50-day average (231.74) and far above the 200-day (122.32)",
-                "Weak today: below the open (242.25) and slightly below VWAP (233.98)",
-                "Price is still inside the opening range (230.7-242.26), with relative volume of only 0.75"
+                "Price 231.84 is still above the 50-day average (231.74) and far above the 200-day (122.32)",
+                "Down 4.3% and below VWAP (233.72) and the open (242.25), but still inside the opening range (low 230",
+                "Relative volume is only 0.77"
               ]
             },
             "levels": {
               "action": "NONE",
               "vote": false,
-              "confidence": 3,
-              "why": "אין כרגע כניסה לשורט: המחיר רחוק מתחת לרמות שנשברו וקרוב לתמיכה ב-sma50, ולכן עדיף לחכות לכישלון בבדיקה חוזרת מלמטה.",
+              "confidence": 2,
+              "why": "אין שורט כרגע: המחיר יושב ממש על התמיכה של ממוצע 50 בלי שבירה, ואחרי ירידה חדה מהפתיחה כניסה כאן היא רדיפה.",
               "evidence": [
-                "Price 233.75 is below prevLow 244.43 and open 242.25, with no retest of either level",
-                "sma50 at 231.74 and orLow at 230.7 sit just below price as possible support",
-                "Opening range 230.7-242.26 is not tight, price is still inside it, and relVol is 0.75"
+                "price 231.84 is just above sma50 231.74, so sma50 has not broken",
+                "price is below open 242.25 and prevLow 244.43, but orBreak is still inside (orLow 230.7)",
+                "opening range 230.7-242.26 is wide, not tight, and relVol is 0.77"
               ]
             },
             "news": {
               "action": "NONE",
               "vote": false,
-              "confidence": 1,
-              "why": "אין בכותרות זרז שלילי ממשי, ולכן ירידת המחיר לבדה לא מצדיקה שורט.",
+              "confidence": 8,
+              "why": "אין בכותרות קטליזטור שלילי מהותי, והירידה היום לבדה אינה סיבה לשורט.",
               "evidence": [
-                "No headline reports negative company news; Piper Sandler says the cancer vaccine shows potential bey",
-                "movePct -3.51 and gapPct -3.43 with relVol 0.75, and price is still inside the opening range"
+                "Headlines show no material negative news; they cover the stock's 750% run and cancer vaccine potenti",
+                "movePct is -4.3 and gapPct is -3.43, with relVol at 0.77"
               ]
             },
             "strength": {
               "action": "NONE",
               "vote": false,
               "confidence": 9,
-              "why": "אין שורט: אמנם המניה חלשה בבירור מול SPY היום, אבל היא נסחרת הרבה מעל ממוצע 200 הימים.",
+              "why": "NONE: המניה אמנם חלשה בבירור מול SPY היום, אבל היא נסחרת הרבה מעל הממוצע ל-200 יום ולכן לא עומדת בתנאי לשורט.",
               "evidence": [
-                "vsSpyPct is -3.62, so MRNA clearly lags SPY today",
-                "aboveSma200Pct is 91.1: price 233.75 is far above the 200 day average of 122.32, which fails the sho"
+                "vsSpyPct -4.24, clearly lagging SPY today",
+                "Price 231.84 is above sma200 122.32 (aboveSma200Pct 89.54), so the short condition fails",
+                "Price is still inside the opening range, above orLow 230.7"
               ]
             },
             "breakout": {
               "action": "NONE",
               "vote": false,
               "confidence": 0,
-              "why": "אין שורט כי המחיר עדיין בתוך טווח הפתיחה ולא נשבר מתחת ל-230.7.",
+              "why": "אין שורט כי המחיר עדיין בתוך טווח הפתיחה ולא שבר את הנמוך שלו.",
               "evidence": [
                 "orBreak is inside",
-                "price 233.75 is above orLow 230.7 and below orHigh 242.26",
-                "barsSinceOpen 14 meets the minimum of 8"
+                "price 231.84 is above orLow 230.7 and below orHigh 242.26",
+                "barsSinceOpen 20 meets the minimum of 8"
               ]
             },
             "volume": {
               "action": "NONE",
               "vote": false,
               "confidence": 2,
-              "why": "המחיר ירד, אבל הנפח נמוך מהרגיל והמחיר עדיין בתוך טווח הפתיחה, ולכן אין איתות לשורט.",
+              "why": "המחיר יורד, אבל המחזור נמוך מהרגיל (0.77), ולכן אין אישור לשורט.",
               "evidence": [
-                "relVol 0.75, so volume is not unusual",
-                "movePct -3.51, but price 233.75 is still inside the opening range (230.7-242.26)",
-                "price is above sma50 231.74 and far above sma200 122.32"
+                "relVol is 0.77, so there is no unusual volume",
+                "Price is down 4.3% since the open and below VWAP 233.72, but still inside the opening range (low 230"
               ]
             }
           },
@@ -355,8 +356,8 @@
       }
     },
     "MP": {
-      "ts": 1798471862,
-      "price": 41.98,
+      "ts": 1798473681,
+      "price": 42.13,
       "decision": {
         "action": "PASS",
         "reason": "0 of 6 agents for it",
@@ -367,67 +368,65 @@
             "momentum": {
               "action": "NONE",
               "vote": false,
-              "confidence": 8,
-              "why": "NONE כי המניה מתחת לממוצע 200 ונחלשת מאז הפתיחה, כך שאין המשך מגמה ברור.",
+              "confidence": 2,
+              "why": "NONE, כי המניה מתחת לממוצע 200 יום, נחלשה מאז הפתיחה ועדיין לא פרצה את טווח הפתיחה, ולכן אין המשך מגמה ברור.",
               "evidence": [
-                "Price 41.98 is below the 200-day average of 50.52, so there is no confirmed uptrend, though it is ab",
-                "Price is below the open of 43, down 2.37% since the open, and 2.48% weaker than SPY",
-                "The gap of 3.46% has partly faded, and price is still inside the opening range of 40.59 to 43.73 des"
+                "Price 42.13 is below the 200-day average of 50.52 (-16.6%), though above the 50-day average of 37.49",
+                "Down 2.02% since the 43 open and still inside the opening range of 40.59-43.73",
+                "Relative volume is 3.56 and price is above VWAP 41.54, but it trails SPY by 1.96%"
               ]
             },
             "levels": {
               "action": "NONE",
               "vote": false,
               "confidence": 3,
-              "why": "אין כניסה כי לא היה טווח צר, רמת 41.9 לא החזיקה בבדיקה, והמחיר עדיין בתוך טווח הפתיחה.",
+              "why": "NONE, כי הפריצה מעל 41.9 לא החזיקה בצורה נקייה, לא קדם לה טווח צר, והמחיר עדיין בתוך טווח הפתיחה.",
               "evidence": [
-                "Price 41.98 is barely above prevHigh 41.9, after an orLow of 40.59 broke below that level",
-                "Previous day range 36.8-41.9 is wider than ATR 3.26, so there was no tight range before the breakout",
-                "Price is below the open of 43 and still inside the opening range 40.59-43.73, despite relVol 3.91"
+                "Previous day's range 36.8-41.9 is wide against ATR 3.26, so this is not a tight-range breakout",
+                "Opening range low 40.59 broke below prevHigh 41.9, so the retest did not hold cleanly",
+                "Price 42.13 is below the open 43 and still inside the opening range 40.59-43.73"
               ]
             },
             "news": {
               "action": "NONE",
               "vote": false,
-              "confidence": 7,
-              "why": "NONE, כי הקטליזטור עקיף ולא ספציפי ל-MP, והמניה ירדה מהפתיחה לאחר הגאפ ועדיין בתוך טווח הפתיחה.",
+              "confidence": 3,
+              "why": "NONE: החדשה קשורה ל-MP רק בעקיפין, והמניה נסוגה מהפתיחה ועדיין לא פרצה את טווח הפתיחה.",
               "evidence": [
-                "The China chip bill headline is about chip exports, so its link to MP is indirect",
-                "Gapped 3.46% and then moved -2.37%, with price at 41.98 below the 43 open",
-                "Price is inside the opening range (40.59-43.73) and vsSpyPct is -2.48"
+                "Rare earth stocks rose on news that Trump will let the China chip export bill become law; the link t",
+                "Gap of 3.46% faded: price 42.13 is below the 43 open, movePct -2.02",
+                "Price is inside the opening range (40.59-43.73) and 16.6% below the 200-day average"
               ]
             },
             "strength": {
               "action": "NONE",
               "vote": false,
-              "confidence": 8,
-              "why": "NONE, כי המניה חלשה מ-SPY היום ונסחרת הרבה מתחת לממוצע 200 ימים, ולכן אין חוזק יחסי ואין מגמת עלייה.",
+              "confidence": 9,
+              "why": "המניה חלשה מ-SPY היום ונסחרת מתחת לממוצע 200 יום, ולכן אין כניסה ללונג.",
               "evidence": [
-                "vsSpyPct is -2.48, so MP is lagging SPY since the open",
-                "movePct is -2.37 despite a gap of 3.46",
-                "aboveSma200Pct is -16.9, so there is no long-term uptrend"
+                "vsSpyPct is -1.96: the stock trails SPY since the open",
+                "movePct is -2.02",
+                "aboveSma200Pct is -16.6: the stock is below its 200-day average"
               ]
             },
             "breakout": {
               "action": "NONE",
               "vote": false,
-              "confidence": 0,
-              "why": "המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל 43.73, ולכן אין כניסה ללונג.",
+              "confidence": 9,
+              "why": "אין כניסה ללונג כי המחיר 42.13 עדיין בתוך טווח הפתיחה ולא פרץ מעל 43.73.",
               "evidence": [
-                "orBreak is inside, not above",
-                "price 41.98 is below orHigh 43.73",
-                "barsSinceOpen is 14, so the range is complete"
+                "orBreak is inside: price 42.13 is between orLow 40.59 and orHigh 43.73",
+                "barsSinceOpen is 20 and relVol is 3.56, but there is no breakout"
               ]
             },
             "volume": {
               "action": "NONE",
               "vote": false,
               "confidence": 3,
-              "why": "NONE: הנפח גבוה, אבל המחיר ירד מאז הפתיחה ועדיין בתוך טווח הפתיחה, ולכן זו אזהרה ולא איתות.",
+              "why": "NONE כי הנפח גבוה אבל המחיר ירד מאז הפתיחה ועדיין לא פרץ את טווח הפתיחה.",
               "evidence": [
-                "relVol 3.91 but movePct -2.37 since the open, so heavy volume has not pushed price up after the 3.46",
-                "price 41.98 is above vwap 41.5 but still inside the opening range 40.59-43.73",
-                "price is below sma200 50.52, and vsSpyPct is -2.48"
+                "relVol 3.56 but movePct -2.02 since the open, against a gapPct of 3.46",
+                "Price 42.13 is inside the opening range 40.59-43.73, above vwap 41.54 but below sma200 50.52"
               ]
             }
           },
@@ -772,12 +771,95 @@
           "judge": null
         }
       }
+    },
+    "ENPH": {
+      "ts": 1798473681,
+      "price": 22.08,
+      "decision": {
+        "action": "PASS",
+        "reason": "1 of 6 agents for it",
+        "side": "long",
+        "agents": [
+          "volume"
+        ],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 9,
+              "why": "אין כניסה: למרות החוזק היום, המחיר עדיין מתחת לממוצעי 50 ו-200 הימים, ולכן זו לא המשכיות של מגמת עלייה.",
+              "evidence": [
+                "Price 22.08 is below sma50 24.83 and sma200 37.2 (-40.66% vs the 200-day)",
+                "Intraday strength is real: up 4.08% since the open, above VWAP 21.74 and the opening range high 21.5"
+              ]
+            },
+            "levels": {
+              "action": "LONG",
+              "vote": false,
+              "confidence": 5,
+              "why": "LONG כי המחיר פרץ את הגבוה של אתמול אחרי טווח צר ובנפח גבוה, אבל הביטחון בינוני בגלל המגמה היורדת והיעד הרחוק ב-sma50.",
+              "evidence": [
+                "Price 22.08 is above prevHigh 21.93 and the opening range high 21.58",
+                "Previous day range 21.38-21.93 was tight compared with ATR 1.03",
+                "relVol 1.79, price above VWAP 21.74, +4.14% vs SPY"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 1,
+              "why": "אין בכותרות זרז ממשי וספציפי ל-ENPH, אלא רק כתבות כלליות ופרשנות, ולכן לא נכנסים לעסקה.",
+              "evidence": [
+                "No headline reports a company-specific event for ENPH such as earnings, guidance, a contract or a ra",
+                "The next report is on 2027-02-02, and the price has already moved 4.08% (movePct) with relVol 1.79"
+              ]
+            },
+            "strength": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 8,
+              "why": "המניה אמנם חזקה היום מ-SPY, אבל היא לא במגמת עלייה ונסחרת הרבה מתחת לממוצעים 50 ו-200, ולכן אין כניסה ללונג.",
+              "evidence": [
+                "vsSpyPct 4.14 and movePct 4.08: the stock is clearly beating SPY today",
+                "aboveSma200Pct -40.66, with price 22.08 below sma50 24.83 and sma200 37.2: no uptrend"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 6,
+              "why": "הפריצה תקפה, אבל במחיר 22.08 סטופ ב-21.58 רחב מטווח הפתיחה, ולכן לא רודפים אחרי המחיר.",
+              "evidence": [
+                "Breakout is valid: orBreak above, 20 bars since open, relVol 1.79",
+                "Price 22.08 is 0.50 above orHigh 21.58, while the opening range is only 0.48",
+                "Price is below sma50 24.83 and sma200 37.2"
+              ]
+            },
+            "volume": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 6,
+              "why": "לונג בביטחון בינוני: נפח גבוה מלווה בעליית מחיר ופריצה מעל טווח הפתיחה והשיא של אתמול, אך המגמה הארוכה עדיין יורדת.",
+              "evidence": [
+                "relVol 1.79 with movePct +4.08% from the open, after a -2.53% gap",
+                "price 22.08 is above orHigh 21.58, prevHigh 21.93, vwap 21.74 and ema20 21.86",
+                "vsSpyPct +4.14, but price is still below sma50 24.83 and sma200 37.2"
+              ]
+            }
+          },
+          "support": 1,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
     }
   },
   "dayStartEquity": 100002.85,
   "halted": false,
   "mark": {
-    "ts": 1798473050,
+    "ts": 1798473678,
     "equity": 100002.85,
     "dayPct": 0
   }
