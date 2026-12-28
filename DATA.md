@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-28 10:20 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-28 10:31 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 6 (7 midday/against), lowered by 1
@@ -10,7 +10,7 @@ Value $100002.85 (+0% since the start) · cash $100002.85 · realized $2.85 · 2
 This week: +0% · SPY +3.18%
 Max drawdown: -0.01% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -50%) · 0/∞ trades · 44 AI calls
+Today: +0% (limit -50%) · 0/∞ trades · 56 AI calls
 
 ## Open positions (0)
 none
@@ -78,12 +78,34 @@ Lessons:
 - GOOGL · screen score 4 (needs 5) · plan 289.11/283.04/301.25 (standard) · open
 - EXE · screen score 4 (needs 5) · plan 85/83.46/88.09 (standard) · open
 - F · screen score 4 (needs 5) · plan 12.45/12.19/12.98 (standard) · open
+- EQT · screen score 4 (needs 5) · plan 47.89/46.88/49.92 (standard) · open
+- NCLH · above the short line by 0.28% · plan 17.7/18.23/16.63 (standard) · open
+- SMCI · below trend by 0.26% · plan 27.06/25.88/29.42 (standard) · open
 - all time, screen: 150 graded, 72 would have won, 73 lost, average -0.03R
 - all time, trend: 34 graded, 12 would have won, 22 lost, average -0.13R
 - all time, agents: 22 graded, 8 would have won, 14 lost, average -0.2R
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-28 🔻MRNA PASS · screen 8 · open
+  agents: momentum NONE 2, levels NONE 3, news NONE 1, strength NONE 9, breakout NONE 0, volume NONE 2
+  - momentum: אין שורט: למרות החולשה היום, המחיר עדיין מעל ממוצעי 50 ו-200 ימים ולא שבר את טווח הפתיחה, ולכן אין המשך מגמת ירידה.
+  - levels: אין כרגע כניסה לשורט: המחיר רחוק מתחת לרמות שנשברו וקרוב לתמיכה ב-sma50, ולכן עדיף לחכות לכישלון בבדיקה חוזרת מלמטה.
+  - news: אין בכותרות זרז שלילי ממשי, ולכן ירידת המחיר לבדה לא מצדיקה שורט.
+  - strength: אין שורט: אמנם המניה חלשה בבירור מול SPY היום, אבל היא נסחרת הרבה מעל ממוצע 200 הימים.
+  - breakout: אין שורט כי המחיר עדיין בתוך טווח הפתיחה ולא נשבר מתחת ל-230.7.
+  - volume: המחיר ירד, אבל הנפח נמוך מהרגיל והמחיר עדיין בתוך טווח הפתיחה, ולכן אין איתות לשורט.
+  gate: MRNA: PASS
+- 2026-12-28 MP 🌐 PASS · screen 9 · open
+  agents: momentum NONE 8, levels NONE 3, news NONE 7, strength NONE 8, breakout NONE 0, volume NONE 3
+  - momentum: NONE כי המניה מתחת לממוצע 200 ונחלשת מאז הפתיחה, כך שאין המשך מגמה ברור.
+  - levels: אין כניסה כי לא היה טווח צר, רמת 41.9 לא החזיקה בבדיקה, והמחיר עדיין בתוך טווח הפתיחה.
+  - news: NONE, כי הקטליזטור עקיף ולא ספציפי ל-MP, והמניה ירדה מהפתיחה לאחר הגאפ ועדיין בתוך טווח הפתיחה.
+  - strength: NONE, כי המניה חלשה מ-SPY היום ונסחרת הרבה מתחת לממוצע 200 ימים, ולכן אין חוזק יחסי ואין מגמת עלייה.
+  - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל 43.73, ולכן אין כניסה ללונג.
+  - volume: NONE: הנפח גבוה, אבל המחיר ירד מאז הפתיחה ועדיין בתוך טווח הפתיחה, ולכן זו אזהרה ולא איתות.
+  gate: MP: PASS
+- 2026-12-28 NCLH NO_TREND · screen 9 · open
 - 2026-12-28 IREN 🔥 PASS · screen 10 · open
   agents: momentum NONE 1, levels NONE 2, news NONE 8, strength NONE 8, breakout NONE 6, volume NONE 7
   - momentum: NONE: זו קפיצה תוך-יומית בתוך מגמת ירידה, כשהמחיר הרבה מתחת לממוצעים של 50 ו-200 ימים, ולכן אין המשך מגמת עלייה.
@@ -330,34 +352,6 @@ Lessons:
   - breakout: אין כניסה: הפריצה תקפה, אבל נפח המסחר לא מאשר אותה והמרחב עד השיא של אתמול קטן ביחס לסיכון.
   - volume: NONE, כי למרות העלייה מהפתיחה, נפח המסחר רגיל (relVol 0.94) ולא מאשר את התנועה.
   gate: BE: PASS
-- 2026-12-23 BKR PASS · screen 6 · late · price by close +0.12% · shadow (simulated): flat +0.05R
-  agents: momentum NONE 9, levels NONE 3, news NONE 6, strength NONE 8, breakout NONE 7, volume NONE 2
-  - momentum: אין כניסה ללונג, כי המחיר מתחת לממוצעים של 50 ו-200 יום ונפח המסחר חלש, כך שהעלייה היום אינה המשך מגמת עלייה.
-  - levels: NONE, כי המחיר עדיין מתחת לשיא של אתמול (48.41) והמחזור חלש, ולכן אין פריצה מאושרת.
-  - news: NONE: יש חדשות חיוביות, אבל לא ברור שהן טריות או מהותיות מספיק, והמחזור החלש לא מאשר קטליזטור.
-  - strength: המניה חזקה היום מול SPY, אבל היא לא במגמת עלייה כי היא נסחרת מתחת לממוצעי 50 ו-200.
-  - breakout: למרות הפריצה מעל טווח הפתיחה, הנפח חלש והשיא של אתמול קרוב מדי, ולכן יחס הסיכוי לסיכון אינו מצדיק כניסה.
-  - volume: NONE, כי המחיר עלה מהפתיחה אבל נפח המסחר היחסי רק 0.45, ולכן אין נפח חריג שתומך בעסקה.
-  gate: BKR: PASS
-- 2026-12-23 MP 🌐 BLOCKED · judge BUY 6 · screen 8 · late · price by close -3.23% · shadow (simulated): stop -1R
-  agents: momentum NONE 7, levels NONE 3, news NONE 8, strength NONE 7, breakout LONG 6, volume LONG 6
-  - momentum: NONE: למרות החוזק התוך-יומי, המחיר עדיין מתחת לממוצע 200 יום אחרי פער של 20%, ולכן זו לא מגמת עלייה מאושרת.
-  - levels: NONE: המחיר מתוח הרבה מעל prevHigh ו-sma50, ועדיין לא היה טווח צר או מבחן חוזר מוצלח של רמה שמצדיקים כניסה.
-  - news: NONE: החדשות משמעותיות, אבל המחיר כבר זינק בחדות ולכן הקטליזטור ברובו מתומחר.
-  - strength: למרות חוזק ברור מול SPY, המניה עדיין מתחת לממוצע 200 ולכן אינה במגמת עלייה.
-  - breakout: לונג כי המחיר פרץ מעל טווח הפתיחה ומחזיק מעל ה-VWAP בנפח חריג, אך הגאפ הגדול מגביל את הביטחון.
-  - volume: LONG כי נפח חריג מלווה בעליית מחיר ובפריצה מעל טווח הפתיחה, אך הביטחון מתון בגלל הגאפ הגדול.
-  judge: קנייה בביטחון מתון: פריצה מעל טווח הפתיחה שמחזיקה מעל ה-VWAP, נפח חריג פי 4.4 וקטליזטור ענפי של מגבלות יצוא מסין תומכים בהמשך, עם סטופ מתחת ל-VWAP ויחס סיכוי-סיכון של כ-2, אך הגאפ החריג, היעדר איסור רשמי והמחיר שמתחת לממוצע 200 מגבילים את הביטחון.
-  gate: MP: blocked, confidence 6
-- 2026-12-23 MP 🌐 PASS · screen 8 · midday · price by close -2.45% · shadow (simulated): stop -1R
-  agents: momentum NONE 7, levels NONE 2, news NONE 7, strength NONE 7, breakout LONG 5, volume LONG 6
-  - momentum: NONE: למרות המומנטום החזק היום, המחיר עדיין מתחת לממוצע 200 הימים, ולכן אין מגמת עלייה ברורה להמשך.
-  - levels: אין כניסה: המחיר כבר רחוק מאוד מעל הרמות 37.37 ו-37.55, ולא היה טווח צר או ריטסט שמאפשרים סטופ הגיוני.
-  - news: הזרז של איום הייצוא מסין כבר מגולם ברובו במחיר אחרי זינוק חד, ולכן לא רודפים אחריו.
-  - strength: המניה חזקה בבירור מול SPY היום, אבל היא עדיין נסחרת מתחת לממוצע 200 ולכן אינה במגמת עלייה.
-  - breakout: לונג כי המחיר פרץ מעל טווח הפתיחה עם נפח יחסי גבוה ומעל ה-VWAP, אך הביטחון בינוני כי הסטופ צמוד מאוד ביחס לתנודתיות והפער בפתיחה כבר גדול.
-  - volume: נפח חריג יחד עם עלייה מאז הפתיחה ופריצה מעל טווח הפתיחה תומכים בלונג, אבל הגאפ הגדול מעלה את הסיכון להיפוך.
-  gate: MP: PASS
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -365,7 +359,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (6 runs)
+## Today's reports (7 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -547,4 +541,38 @@ SNDK: PASS
 🎯 Near misses: AMD (screen score 4 (needs 5)), GOOGL (screen score 4 (needs 5)), EXE (screen score 4 (needs 5)), F (screen score 4 (needs 5))
 
 Data: snapshot of 504 stocks OK + 71 market-wide movers · Yahoo requests this scan: 24 · newest price 10:20 NY
+```
+
+### 10:31 NY · scan (scan-10:30)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 10:31 NY 2026-12-28 (simulated, sp500)
+🔥 Hot movers: ABCL🌐 (volume x1.72, +3.77% from open, gap -1.63%), CHWY🌐 (volume x2.39, +2.08% from open, gap 0.19%), KSS🌐 (volume x1.66, +5.94% from open, gap 0.32%)
+
+Screen, 98 stocks: SNDK 10, NCLH 9, MP🌐 9, SMCI 8, MRNA 8, ABCL🔥🌐 8, MU 7, COIN 7, TSLA 7, CCL 6, STX 6, LITE 6, MRVL 6, UAL 6, INTC 6, LRCX 6, NKE 6, CHWY🔥🌐 6, KSS🔥🌐 6, RCL 5, CIEN 5, COHR 5, FCX 5, KLAC 5, HOOD 5 · 73 more below 4
+
+SNDK: above trend (price 87.53, EMA20 86.94, VWAP 84.98)
+
+NCLH: no clear trend (price 17.7, EMA20 17.87, VWAP 17.65)
+
+MP🌐: above trend (price 41.98, EMA20 41.35, VWAP 41.5)
+
+SMCI: no clear trend (price 27.06, EMA20 27.13, VWAP 26.78)
+
+🔻 MRNA: below trend, short candidate (price 233.75, EMA20 237.29, VWAP 233.98)
+
+Market (view from 10 min ago): NEUTRAL. SPY and QQQ gapped down and remain below yesterday's close, with SPY sitting around its 50- and 200-day averages and QQQ under its 200-day, but both are holding above VWAP and breadth is balanced (50% up on the day, 60% up since the open, median change 0%), so there is no clear edge either way, though the reported US strike on Cuba adds headline risk.
+
+SNDK: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+🌐 MP: PASS
+0 of 6 agents for it
+
+🔻 MRNA: PASS
+0 of 6 agents for it
+
+🎯 Near misses: EQT (screen score 4 (needs 5)), NCLH (above the short line by 0.28%), SMCI (below trend by 0.26%)
+
+Data: snapshot of 504 stocks OK + 66 market-wide movers · Yahoo requests this scan: 18 · newest price 10:31 NY
 ```
