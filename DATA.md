@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-28 12:31 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-28 13:01 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 7 (7 midday/against), lowered by 1
@@ -405,7 +405,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (14 runs)
+## Today's reports (15 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -833,4 +833,27 @@ Breadth: 55% of S&P stocks up today, 66% up since the open, median +0.08%
 🎯 Near misses: RCL (screen score 6 (needs 7)), STX (screen score 6 (needs 7)), UAL (screen score 6 (needs 7)), DELL (screen score 6 (needs 7)), NKE (screen score 6 (needs 7))
 
 Data: snapshot of 504 stocks OK + 66 market-wide movers · Yahoo requests this scan: 19 · newest price 12:31 NY
+```
+
+### 13:01 NY · scan (scan-13:00)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 13:01 NY 2026-12-28 (simulated, sp500)
+🔥 Hot movers: KSS🌐 (volume x1.04, +3.49% from open, gap 0.32%), DLTR (volume x0.9, +3.15% from open, gap 0.38%), CPB🌐 (volume x0.81, +3.43% from open, gap -0.24%)
+
+Screen (midday: needs 7+), 98 stocks: MP🌐 8, MRNA 7, SNDK 6, STX 6, UAL 6, DELL 6, NKE 6, EXE 6 · 90 more below 6
+
+MP🌐: above trend (price 42.38, EMA20 42.34, VWAP 41.75)
+
+🔻 MRNA: below trend, short candidate (price 229.33, EMA20 230.34, VWAP 232.65)
+
+Market (view from 30 min ago): NEUTRAL. Intraday breadth is modestly positive (55% up on the day, 66% up since the open) and SPY is above VWAP and its opening range, but SPY is still down from the prior close and just under its 50-day average, QQQ is below its 200-day and inside its opening range on heavy volume, and reports of a US strike on Cuba add headline risk, so neither direction has a clear edge.
+
+🌐 MP: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+🔻 MRNA: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+Data: snapshot of 504 stocks OK + 62 market-wide movers · Yahoo requests this scan: 11 · newest price 13:01 NY
 ```
