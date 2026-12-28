@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-28 10:10 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-28 10:20 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 6 (7 midday/against), lowered by 1
@@ -10,7 +10,7 @@ Value $100002.85 (+0% since the start) · cash $100002.85 · realized $2.85 · 2
 This week: +0% · SPY +3.18%
 Max drawdown: -0.01% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -50%) · 0/∞ trades · 31 AI calls
+Today: +0% (limit -50%) · 0/∞ trades · 44 AI calls
 
 ## Open positions (0)
 none
@@ -74,12 +74,34 @@ Lessons:
 - BBY · screen score 4 (needs 5) · plan 94.52/92.03/99.5 (standard) · open
 - BX · screen score 4 (needs 5) · plan 115.15/112.59/120.28 (standard) · open
 - C · screen score 4 (needs 5) · plan 111.53/109.54/115.51 (standard) · open
+- AMD · screen score 4 (needs 5) · plan 474.35/452.02/519.01 (standard) · open
+- GOOGL · screen score 4 (needs 5) · plan 289.11/283.04/301.25 (standard) · open
+- EXE · screen score 4 (needs 5) · plan 85/83.46/88.09 (standard) · open
+- F · screen score 4 (needs 5) · plan 12.45/12.19/12.98 (standard) · open
 - all time, screen: 150 graded, 72 would have won, 73 lost, average -0.03R
 - all time, trend: 34 graded, 12 would have won, 22 lost, average -0.13R
 - all time, agents: 22 graded, 8 would have won, 14 lost, average -0.2R
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-28 IREN 🔥 PASS · screen 10 · open
+  agents: momentum NONE 1, levels NONE 2, news NONE 8, strength NONE 8, breakout NONE 6, volume NONE 7
+  - momentum: NONE: זו קפיצה תוך-יומית בתוך מגמת ירידה, כשהמחיר הרבה מתחת לממוצעים של 50 ו-200 ימים, ולכן אין המשך מגמת עלייה.
+  - levels: NONE כי המחיר עדיין מתחת לגבוה של אתמול 13.96, הטווח הקודם לא היה צר ונפח המסחר רגיל, אז אין פריצה או בדיקה חוזרת מאושרת.
+  - news: אין בכותרות קטליזטור חדש ומהותי ל-IREN, והמניה כבר עלתה בחדות מהפתיחה בנפח רגיל.
+  - strength: המניה חזקה בבירור מ-SPY היום, אבל היא רחוקה מתחת לממוצעים 50 ו-200 ואינה במגמת עלייה.
+  - breakout: הפריצה תקפה, אבל השיא של אתמול קרוב מדי מעל המחיר והנפח רק ממוצע, ולכן יחס הסיכוי לסיכון חלש.
+  - volume: NONE, כי למרות ההתאוששות מהפתיחה, נפח המסחר רגיל (relVol 1.02) ואינו תומך בעסקה לפי שיטת הנפח החריג.
+  gate: IREN: PASS
+- 2026-12-28 SNDK PASS · screen 10 · open
+  agents: momentum NONE 1, levels NONE 3, news NONE 2, strength NONE 8, breakout LONG 5, volume NONE 7
+  - momentum: NONE: המניה במגמת ירידה, הרבה מתחת לממוצעי 50 ו-200 יום, והעלייה היום היא תיקון בתוך הירידה ולא המשך מגמה עולה.
+  - levels: NONE, כי המחיר חזר מעל הנמוך של אתמול אך עדיין אין בדיקה חוזרת שהחזיקה, הנפח אינו חריג והמגמה מתחת לממוצע 50 יורדת.
+  - news: אין קטליזטור חיובי חדש בכותרות, והעלייה מהפתיחה כבר התרחשה בלי חדשות תומכות ובנפח לא חריג.
+  - strength: NONE, כי למרות שהמניה חזקה בבירור מ-SPY היום, היא אינה במגמת עלייה ונסחרת הרבה מתחת לממוצע 200.
+  - breakout: LONG כי המחיר פרץ מעל טווח הפתיחה אחרי מספיק נרות, אבל הביטחון בינוני בגלל נפח חלש ומגמה יומית יורדת.
+  - volume: NONE: המחיר התאושש מהפתיחה, אבל הנפח (relVol 0.9) אינו חריג ולכן אינו תומך בעסקה, והמגמה הרחבה עדיין יורדת.
+  gate: SNDK: PASS
 - 2026-12-28 SMCI NO_TREND · screen 9 · open
 - 2026-12-28 MU NO_TREND · screen 8 · open
 - 2026-12-28 MP 🌐 PASS · screen 9 · open
@@ -336,16 +358,6 @@ Lessons:
   - breakout: לונג כי המחיר פרץ מעל טווח הפתיחה עם נפח יחסי גבוה ומעל ה-VWAP, אך הביטחון בינוני כי הסטופ צמוד מאוד ביחס לתנודתיות והפער בפתיחה כבר גדול.
   - volume: נפח חריג יחד עם עלייה מאז הפתיחה ופריצה מעל טווח הפתיחה תומכים בלונג, אבל הגאפ הגדול מעלה את הסיכון להיפוך.
   gate: MP: PASS
-- 2026-12-23 SGRY 🔥 NO_TREND · screen 7 · midday · price by close +0.16% · shadow (simulated): flat +0.16R
-- 2026-12-23 SGRY 🔥 PASS · screen 7 · midday · price by close -0.02% · shadow (simulated): flat -0.02R
-  agents: momentum NONE 7, levels NONE 7, news NONE 2, strength NONE 3, breakout NONE 3, volume NONE 3
-  - momentum: אני אומר NONE כי למרות המגמה החזקה, הכותרות מרמזות על עסקת רכישה שעשויה להגביל את העלייה, ותנאי העסקה אינם ידועים.
-  - levels: NONE: יש פריצה מעל 27.44 בנפח גבוה, אבל ייתכן שהמניה מוגבלת על ידי עסקת רכישה, ואין בנתונים מחיר עסקה או רמת יעד מעל המחיר.
-  - news: NONE, כי הכותרות הן עדכונים פרוצדורליים על עסקה מוצעת ועל אג"ח, בלי זרז חדש ומשמעותי למחיר.
-  - strength: NONE: למרות החוזק מול SPY, ייתכן שמדובר ביעד לרכישה שמחירו מוגבל לפי תנאי העסקה, ולכן החוזק היחסי אינו איתות אמין.
-  - breakout: NONE: למרות הפריצה מעל טווח הפתיחה, הכותרות מצביעות על עסקת רכישה ממתינה שככל הנראה מגבילה את פוטנציאל העלייה.
-  - volume: למרות נפח גבוה ופריצה כלפי מעלה, הליך הרכישה עלול להגביל את העלייה, ומחיר העסקה לא ידוע.
-  gate: SGRY: PASS
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -353,7 +365,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (5 runs)
+## Today's reports (6 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -504,4 +516,35 @@ Market (view from 30 min ago): NEUTRAL. SPY and QQQ are weak (both below VWAP an
 🎯 Near misses: VRT (screen score 4 (needs 5)), APP (screen score 4 (needs 5)), BBY (screen score 4 (needs 5)), BX (screen score 4 (needs 5)), C (screen score 4 (needs 5))
 
 Data: snapshot of 504 stocks OK + 69 market-wide movers · Yahoo requests this scan: 13 · newest price 10:10 NY
+```
+
+### 10:20 NY · scan (scan-10:20)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 10:20 NY 2026-12-28 (simulated, sp500)
+🔥 Hot movers: IREN🌐 (volume x2.53, +6.43% from open, gap -5.09%), BB🌐 (volume x2.31, +2.05% from open, gap -1%), KSS🌐 (volume x1.81, +5.92% from open, gap 0.32%)
+
+Screen, 98 stocks: NCLH 10, SNDK 10, IREN🔥🌐 10, MP🌐 9, MU 8, SMCI 8, MRNA 8, BB🔥🌐 8, COIN 7, LITE 7, TSLA 7, STX 6, COHR 6, MRVL 6, HOOD 6, AMAT 6, BE 6, DELL 6, INTC 6, LRCX 6, NKE 6, KSS🔥🌐 6, CCL 5, RCL 5, CIEN 5 · 73 more below 4
+
+🔻 NCLH: below trend, short candidate (price 17.55, EMA20 17.93, VWAP 17.66)
+
+SNDK: above trend (price 87.33, EMA20 86.79, VWAP 84.78)
+
+IREN🔥🌐: above trend (price 13.88, EMA20 13.74, VWAP 13.62)
+
+Market: NEUTRAL. SPY and QQQ gapped down and remain below yesterday's close, with SPY sitting around its 50- and 200-day averages and QQQ under its 200-day, but both are holding above VWAP and breadth is balanced (50% up on the day, 60% up since the open, median change 0%), so there is no clear edge either way, though the reported US strike on Cuba adds headline risk.
+Breadth: 50% of S&P stocks up today, 60% up since the open, median +0%
+
+🔻 NCLH: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+SNDK: PASS
+0 of 6 agents for it
+
+🔥🌐 IREN: PASS
+0 of 6 agents for it
+
+🎯 Near misses: AMD (screen score 4 (needs 5)), GOOGL (screen score 4 (needs 5)), EXE (screen score 4 (needs 5)), F (screen score 4 (needs 5))
+
+Data: snapshot of 504 stocks OK + 71 market-wide movers · Yahoo requests this scan: 24 · newest price 10:20 NY
 ```
