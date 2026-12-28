@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-28 09:51 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-28 10:01 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 6 (7 midday/against), lowered by 1
@@ -64,12 +64,18 @@ Lessons:
 - DAL · screen score 4 (needs 5) · plan 83.55/81.46/87.74 (standard) · open
 - DG · screen score 4 (needs 5) · plan 142.72/139.9/148.36 (standard) · open
 - FLEX · screen score 4 (needs 5) · plan 84.51/81.09/91.35 (standard) · open
+- IBKR · screen score 4 (needs 5) · plan 81.51/79.68/85.17 (standard) · open
+- NEM · screen score 4 (needs 5) · plan 107.28/104.83/112.19 (standard) · open
+- RDDT · screen score 4 (needs 5) · plan 111.63/107.91/119.07 (standard) · open
+- LUV · screen score 4 (needs 5) · plan 43.37/42.03/46.06 (standard) · open
+- GOOG · screen score 4 (needs 5) · plan 284.11/278.2/295.93 (standard) · open
 - all time, screen: 150 graded, 72 would have won, 73 lost, average -0.03R
 - all time, trend: 34 graded, 12 would have won, 22 lost, average -0.13R
 - all time, agents: 22 graded, 8 would have won, 14 lost, average -0.2R
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-28 MU NO_TREND · screen 8 · open
 - 2026-12-28 MP 🌐 PASS · screen 9 · open
   agents: momentum NONE 8, levels NONE 3, news NONE 2, strength NONE 9, breakout NONE 0, volume NONE 7
   - momentum: לא נכנסים ללונג, כי המחיר מתחת לממוצע 200 יום, ירד מאז הפתיחה ועדיין לא פרץ את טווח הפתיחה.
@@ -344,15 +350,6 @@ Lessons:
   - volume: לונג כי נפח חריג מלווה בעליית מחיר ובפריצת טווח הפתיחה, אבל הביטחון מתון בגלל הגאפ הגדול והמחיר שמתחת לממוצע 200.
   judge: שתי ההצבעות נשענות כמעט על אותן עובדות (גאפ חדשותי בנפח חריג ופריצת טווח הפתיחה), והמחיר כבר מתוח כ-3.5 ATR מעל הסגירה הקודמת, עם פריצה שולית של 0.42 בלבד, מתחת לממוצע 200 ובשוק ניטרלי, ולכן יחס הסיכוי לסיכון אינו משכנע מספיק לכניסה.
   gate: MP: PASS
-- 2026-12-23 SGRY 🔥 PASS · screen 7 · midday · price by close +0.13% · shadow (simulated): flat +0.12R
-  agents: momentum NONE 7, levels NONE 3, news NONE 2, strength NONE 4, breakout NONE 7, volume NONE 3
-  - momentum: המגמה חזקה, אבל לפי הכותרות נראה שיש עסקת רכישה תלויה ועומדת שעלולה להגביל את העלייה, ולכן אין כאן עסקת המשך מגמה.
-  - levels: לא נכנסים: יש פריצה מעל הגבוה של אתמול, אבל הליך הרכישה עלול להגביל את העלייה, ומחיר העסקה לא ידוע.
-  - news: אין קטליזטור חדש: הכותרות הן צעדים פרוצדורליים בעסקת רכישה שכבר הוצעה ובאג"ח, ולכן אין סיבה ברורה לכניסה ללונג.
-  - strength: NONE: המניה חזקה מ-SPY, אבל נראה שיש עסקת רכישה תלויה ועומדת שעלולה להגביל את המשך העלייה, ולכן החוזק היחסי לבדו לא מספיק.
-  - breakout: הפריצה תקינה טכנית, אבל נראה שיש עסקת רכישה תלויה ועומדת שעלולה להגביל את העלייה, ולכן לא נכנסים.
-  - volume: NONE כי הכותרות מצביעות על עסקת רכישה ממתינה שכנראה מגבילה את העלייה, ולכן הנפח הגבוה אינו איתות אמין להמשך.
-  gate: SGRY: PASS
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -360,7 +357,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (3 runs)
+## Today's reports (4 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -441,4 +438,40 @@ Market (view from 10 min ago): NEUTRAL. SPY and QQQ are weak (both below VWAP an
 🎯 Near misses: FCX (screen score 4 (needs 5)), GLW (screen score 4 (needs 5)), DAL (screen score 4 (needs 5)), DG (screen score 4 (needs 5)), FLEX (screen score 4 (needs 5))
 
 Data: snapshot of 504 stocks OK + 56 market-wide movers · Yahoo requests this scan: 18 · newest price 09:51 NY
+```
+
+### 10:01 NY · scan (scan-10:00)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 10:01 NY 2026-12-28 (simulated, sp500)
+🔥 Hot movers: KSS🌐 (volume x2.09, +5.71% from open, gap 0.32%), CHWY🌐 (volume x3.9, +0.87% from open, gap 0.19%), TGT (volume x2.42, +1.03% from open, gap 1.46%)
+
+Screen, 98 stocks: NCLH 9, MRNA 9, MP🌐 9, MU 8, SNDK 8, COIN 8, LITE 8, TSLA 8, TGT🔥 8, STX 7, SMCI 7, COHR 7, HOOD 7, BE 7, DELL 7, NVDA 7, KSS🔥🌐 7, RCL 6, CIEN 6, MRVL 6, AMAT 6, INTC 6, LRCX 6, NKE 6, CCL 5 · 73 more below 4
+
+🔻 NCLH: below trend, short candidate (price 17.61, EMA20 18.05, VWAP 17.69)
+
+🔻 MRNA: below trend, short candidate (price 231.73, EMA20 241.03, VWAP 235.3)
+
+MP🌐: no clear trend (price 41.53, EMA20 40.86, VWAP 41.66)
+
+MU: no clear trend (price 740.5, EMA20 751.07, VWAP 734.49)
+
+SNDK: no clear trend (price 85.45, EMA20 86.46, VWAP 84.09)
+
+🔻 COIN: below trend, short candidate (price 97.56, EMA20 99.43, VWAP 97.92)
+
+Market (view from 20 min ago): NEUTRAL. SPY and QQQ are weak (both below VWAP and the 20-day EMA, SPY just under its 200-day, with headline risk from the reported US strike on Cuba), but breadth is mixed rather than weak (45% up on the day, 69% up since the open, median -0.07%) on light early volume, so conditions neither clearly support nor rule out new longs.
+
+🔻 NCLH: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+🔻 MRNA: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+🔻 COIN: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+🎯 Near misses: IBKR (screen score 4 (needs 5)), NEM (screen score 4 (needs 5)), RDDT (screen score 4 (needs 5)), LUV (screen score 4 (needs 5)), GOOG (screen score 4 (needs 5))
+
+Data: snapshot of 504 stocks OK + 59 market-wide movers · Yahoo requests this scan: 15 · newest price 10:01 NY
 ```

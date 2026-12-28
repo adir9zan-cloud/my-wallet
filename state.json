@@ -3,7 +3,8 @@
   "slotsDone": [
     "premarket",
     "scan-09:40",
-    "scan-09:50"
+    "scan-09:50",
+    "scan-10:00"
   ],
   "aiCalls": 31,
   "aiLimitHits": 0,
@@ -433,7 +434,7 @@
   "dayStartEquity": 100002.85,
   "halted": false,
   "mark": {
-    "ts": 1798469461,
+    "ts": 1798470073,
     "equity": 100002.85,
     "dayPct": 0
   }
