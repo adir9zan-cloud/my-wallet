@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-28 10:40 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-28 10:50 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 6 (7 midday/against), lowered by 1
@@ -10,7 +10,7 @@ Value $100002.85 (+0% since the start) · cash $100002.85 · realized $2.85 · 2
 This week: +0% · SPY +3.18%
 Max drawdown: -0.01% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -50%) · 0/∞ trades · 62 AI calls
+Today: +0% (limit -50%) · 0/∞ trades · 68 AI calls
 
 ## Open positions (0)
 none
@@ -84,12 +84,24 @@ Lessons:
 - MO · screen score 4 (needs 5) · plan 77.37/76.18/79.76 (standard) · open
 - AMAT · screen score 4 (needs 5) · plan 299.66/286.54/325.9 (standard) · open
 - ABCL 🔥 · agents for it 1 (needs 2) · plan 11.18/10.84/11.57 (agent) · open
+- INTC · screen score 4 (needs 5) · plan 56.63/54.23/61.43 (standard) · open
+- ASO 🔥 · screen score 4 (needs 5) · plan 59.84/57.69/64.15 (standard) · open
+- SNDK · below trend by 0.02% · plan 86.9/81.01/98.68 (standard) · open
 - all time, screen: 150 graded, 72 would have won, 73 lost, average -0.03R
 - all time, trend: 34 graded, 12 would have won, 22 lost, average -0.13R
 - all time, agents: 22 graded, 8 would have won, 14 lost, average -0.2R
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-28 RCL PASS · screen 7 · open
+  agents: momentum NONE 2, levels NONE 7, news NONE 8, strength NONE 4, breakout LONG 5, volume NONE 2
+  - momentum: לא נכנסים ללונג, כי למרות ההתאוששות מהפתיחה המחיר עדיין מתחת לממוצע 50 הימים ולסגירה הקודמת, ולכן אין המשך מגמה ברור.
+  - levels: NONE, כי המחיר עדיין מתחת לשפל של אתמול ולממוצע 50, ואין פריצה מטווח צר או בדיקה חוזרת של רמה שהחזיקה.
+  - news: אין בכותרות קטליזטור חיובי לחברה, וההתאוששות אחרי פער הירידה לבדה אינה מספיקה לכניסה ללונג.
+  - strength: המניה חזקה מ-SPY מאז הפתיחה, אבל המגמה לא ברורה: היא מתחת לממוצע 50, עדיין מתחת לסגירה הקודמת ובלי נפח חריג.
+  - breakout: LONG: המחיר פרץ מעל טווח הפתיחה ומחזיק מעל ה-VWAP, אך הביטחון בינוני בגלל נפח רגיל וחדשות התקיפה בקובה.
+  - volume: המחיר מתאושש מהפתיחה, אבל הנפח רגיל (relVol 0.97) ולכן אין איתות של נפח חריג.
+  gate: RCL: PASS
 - 2026-12-28 ABCL 🔥 PASS · screen 8 · open
   agents: momentum NONE 8, levels NONE 3, news NONE 3, strength LONG 5, breakout LONG 6, volume NONE 3
   - momentum: אין כניסה כי למרות החוזק מאז הפתיחה, המחיר עדיין מתחת לממוצע 50 הימים ולכן אין מגמת עלייה ברורה להמשך.
@@ -354,7 +366,6 @@ Lessons:
   gate: AGLT: PASS
 - 2026-12-24 CRCL 🔥 NO_TREND · screen 9 · open · price by close +0.57% · shadow (simulated): flat +0.12R
 - 2026-12-24 COHR NO_TREND · screen 9 · open · price by close +0.14% · shadow (simulated): flat +0.02R
-- 2026-12-24 HOOD NO_TREND · screen 10 · open · price by close +0.99% · shadow (simulated): flat +0.28R
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -362,7 +373,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (8 runs)
+## Today's reports (9 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -608,4 +619,38 @@ SNDK: PASS (verdict from the last 30 min)
 🎯 Near misses: MO (screen score 4 (needs 5)), AMAT (screen score 4 (needs 5)), ABCL🔥🌐 (agents for it 1 (needs 2))
 
 Data: snapshot of 504 stocks OK + 67 market-wide movers · Yahoo requests this scan: 12 · newest price 10:40 NY
+```
+
+### 10:50 NY · scan (scan-10:50)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 10:50 NY 2026-12-28 (simulated, sp500)
+🔥 Hot movers: KSS🌐 (volume x1.46, +5.44% from open, gap 0.32%), DLTR (volume x1.29, +4.94% from open, gap 0.38%), ASO🌐 (volume x1.28, +4.21% from open, gap 0.9%)
+
+Screen, 98 stocks: MP🌐 9, NCLH 8, SNDK 8, MRNA 8, RCL 7, COIN 7, MU 6, STX 6, UAL 6, DELL 6, NKE 6, TSLA 6, CCL 5, SMCI 5, CIEN 5, COHR 5, P 5, LITE 5, MRVL 5, HOOD 5, WDC 5, BE 5, HPE 5, LRCX 5, NVDA 5 · 73 more below 4
+
+MP🌐: above trend (price 41.76, EMA20 41.5, VWAP 41.53)
+
+NCLH: no clear trend (price 17.79, EMA20 17.86, VWAP 17.68)
+
+SNDK: no clear trend (price 86.9, EMA20 86.92, VWAP 85.25)
+
+🔻 MRNA: below trend, short candidate (price 231.03, EMA20 235.76, VWAP 233.81)
+
+RCL: above trend (price 303.69, EMA20 303.18, VWAP 300.09)
+
+Market (view from 30 min ago): NEUTRAL. SPY and QQQ gapped down and remain below yesterday's close, with SPY sitting around its 50- and 200-day averages and QQQ under its 200-day, but both are holding above VWAP and breadth is balanced (50% up on the day, 60% up since the open, median change 0%), so there is no clear edge either way, though the reported US strike on Cuba adds headline risk.
+
+🌐 MP: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+🔻 MRNA: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+RCL: PASS
+0 of 6 agents for it
+
+🎯 Near misses: INTC (screen score 4 (needs 5)), ASO🔥🌐 (screen score 4 (needs 5)), SNDK (below trend by 0.02%)
+
+Data: snapshot of 504 stocks OK + 67 market-wide movers · Yahoo requests this scan: 16 · newest price 10:50 NY
 ```

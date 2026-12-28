@@ -8,9 +8,10 @@
     "scan-10:10",
     "scan-10:20",
     "scan-10:30",
-    "scan-10:40"
+    "scan-10:40",
+    "scan-10:50"
   ],
-  "aiCalls": 62,
+  "aiCalls": 68,
   "aiLimitHits": 0,
   "market": {
     "stance": "NEUTRAL",
@@ -688,12 +689,95 @@
           "judge": null
         }
       }
+    },
+    "RCL": {
+      "ts": 1798473051,
+      "price": 303.69,
+      "decision": {
+        "action": "PASS",
+        "reason": "0 of 6 agents for it",
+        "side": "long",
+        "agents": [],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "לא נכנסים ללונג, כי למרות ההתאוששות מהפתיחה המחיר עדיין מתחת לממוצע 50 הימים ולסגירה הקודמת, ולכן אין המשך מגמה ברור.",
+              "evidence": [
+                "Price 303.69 is below the 50-day average 313, although above the 200-day average 288.78",
+                "Intraday strength: up 1.99% from the open, above VWAP 300.09 and above the opening range high 302.44",
+                "Gap of -3.78% is not recovered: price is still below the previous close 309.44"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 7,
+              "why": "NONE, כי המחיר עדיין מתחת לשפל של אתמול ולממוצע 50, ואין פריצה מטווח צר או בדיקה חוזרת של רמה שהחזיקה.",
+              "evidence": [
+                "Price 303.69 is below prevLow 307.95 and sma50 313, so both are overhead resistance",
+                "Price is above open 297.75 and orHigh 302.44, but the facts show no retest of either level",
+                "relVol 0.97 shows no unusual volume, and the stock gapped -3.78%"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 8,
+              "why": "אין בכותרות קטליזטור חיובי לחברה, וההתאוששות אחרי פער הירידה לבדה אינה מספיקה לכניסה ללונג.",
+              "evidence": [
+                "The headlines carry no positive company-specific catalyst; the RCL vs CCL item is only a comparison",
+                "US strikes on Cuba are a market-wide risk headline, and RCL gapped -3.78% before moving 1.99% back u"
+              ]
+            },
+            "strength": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 4,
+              "why": "המניה חזקה מ-SPY מאז הפתיחה, אבל המגמה לא ברורה: היא מתחת לממוצע 50, עדיין מתחת לסגירה הקודמת ובלי נפח חריג.",
+              "evidence": [
+                "vsSpyPct 2.03 and movePct 1.99: clearly stronger than SPY since the open",
+                "Price 303.69 is 5.16% above SMA200 but below SMA50 313",
+                "Gap of -3.78% not filled: price still below prevClose 309.44, relVol 0.97"
+              ]
+            },
+            "breakout": {
+              "action": "LONG",
+              "vote": false,
+              "confidence": 5,
+              "why": "LONG: המחיר פרץ מעל טווח הפתיחה ומחזיק מעל ה-VWAP, אך הביטחון בינוני בגלל נפח רגיל וחדשות התקיפה בקובה.",
+              "evidence": [
+                "orBreak is above: price 303.69 is over orHigh 302.44, 17 bars since open",
+                "Price is above vwap 300.09 and ema20 303.18, vsSpyPct 2.03",
+                "Risks: relVol 0.97 shows no volume surge, gapPct -3.78, and a headline reports US strikes on Cuba"
+              ]
+            },
+            "volume": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "המחיר מתאושש מהפתיחה, אבל הנפח רגיל (relVol 0.97) ולכן אין איתות של נפח חריג.",
+              "evidence": [
+                "relVol 0.97 is normal volume, not unusual",
+                "Gap -3.78% then move +1.99% from open, with price above VWAP 300.09 and OR high 302.44",
+                "Price 303.69 is still below prevClose 309.44 and sma50 313"
+              ]
+            }
+          },
+          "support": 0,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
     }
   },
   "dayStartEquity": 100002.85,
   "halted": false,
   "mark": {
-    "ts": 1798472452,
+    "ts": 1798473050,
     "equity": 100002.85,
     "dayPct": 0
   }
