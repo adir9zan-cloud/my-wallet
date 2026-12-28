@@ -7,9 +7,10 @@
     "scan-10:00",
     "scan-10:10",
     "scan-10:20",
-    "scan-10:30"
+    "scan-10:30",
+    "scan-10:40"
   ],
-  "aiCalls": 56,
+  "aiCalls": 62,
   "aiLimitHits": 0,
   "market": {
     "stance": "NEUTRAL",
@@ -601,12 +602,98 @@
           "judge": null
         }
       }
+    },
+    "ABCL": {
+      "ts": 1798472453,
+      "price": 11.18,
+      "decision": {
+        "action": "PASS",
+        "reason": "1 of 6 agents for it",
+        "side": "long",
+        "agents": [
+          "breakout"
+        ],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 8,
+              "why": "אין כניסה כי למרות החוזק מאז הפתיחה, המחיר עדיין מתחת לממוצע 50 הימים ולכן אין מגמת עלייה ברורה להמשך.",
+              "evidence": [
+                "Price 11.18 is below the 50-day average of 11.57, though above the 200-day average of 8.33",
+                "Intraday strength: above open 10.85, VWAP 11.04 and opening range high 11.07",
+                "Relative volume 1.2 is only modest, and price has not cleared the previous high of 11.23"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "NONE, כי המחיר עדיין מתחת לשיא של אתמול ב-11.23 וכבר התרחק מהתמיכה, ולכן אין כרגע פריצה או בדיקה חוזרת לסחור בה.",
+              "evidence": [
+                "Price 11.18 is still below prevHigh 11.23, so there is no breakout yet",
+                "The opening range 10.84-11.07 held near prevLow 10.83 and broke upward, but price is already well ab",
+                "sma50 at 11.57 is overhead resistance"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "אין זרז חדש ומשמעותי מספיק: התחלת הסיקור בהמלצת Outperform היא איתות חלש, ונפח המסחר רק מעט מעל הרגיל.",
+              "evidence": [
+                "William Blair initiation at Outperform is a mild, undated headline; other headlines are general or r",
+                "movePct 3.04 from a gapPct of -1.9, relVol only 1.2",
+                "Next report is 2027-02-23, so no near-term earnings catalyst"
+              ]
+            },
+            "strength": {
+              "action": "LONG",
+              "vote": false,
+              "confidence": 5,
+              "why": "המניה חזקה בבירור מ-SPY היום ונמצאת מעל ממוצע 200, אך הביטחון בינוני כי הנפח מתון וההתנגדות ב-SMA50 קרובה.",
+              "evidence": [
+                "vsSpyPct 3 with movePct 3.04",
+                "34.21% above SMA200",
+                "Price 11.18 above opening range high 11.07 and VWAP 11.04"
+              ]
+            },
+            "breakout": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 6,
+              "why": "פריצה מעל טווח הפתיחה עם מחיר מעל VWAP וחוזק מול SPY, אך הביטחון בינוני בגלל נפח מתון והתנגדות קרובה ב-11.23.",
+              "evidence": [
+                "orBreak above: price 11.18 vs orHigh 11.07, barsSinceOpen 15",
+                "Price above vwap 11.04 and ema20 11.14, vsSpyPct 3",
+                "relVol 1.2 is only moderate; prevHigh 11.23 is just overhead"
+              ]
+            },
+            "volume": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "NONE כי המחיר אמנם עולה מהפתיחה, אבל נפח יחסי של 1.2 אינו חריג מספיק כדי לתמוך בעסקה.",
+              "evidence": [
+                "relVol 1.2 is only slightly above average, not unusual volume",
+                "movePct 3.04 after gapPct -1.9, price 11.18 above vwap 11.04 and opening range high 11.07",
+                "price is below prevHigh 11.23 and sma50 11.57"
+              ]
+            }
+          },
+          "support": 1,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
     }
   },
   "dayStartEquity": 100002.85,
   "halted": false,
   "mark": {
-    "ts": 1798471862,
+    "ts": 1798472452,
     "equity": 100002.85,
     "dayPct": 0
   }
