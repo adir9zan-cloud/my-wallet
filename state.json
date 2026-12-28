@@ -17,9 +17,10 @@
     "scan-12:30",
     "scan-13:00",
     "scan-13:30",
-    "scan-14:00"
+    "scan-14:00",
+    "scan-14:30"
   ],
-  "aiCalls": 157,
+  "aiCalls": 169,
   "aiLimitHits": 0,
   "market": {
     "stance": "NEUTRAL",
@@ -440,8 +441,8 @@
       }
     },
     "SNDK": {
-      "ts": 1798477293,
-      "price": 86.81,
+      "ts": 1798486261,
+      "price": 87.4,
       "decision": {
         "action": "PASS",
         "reason": "0 of 6 agents for it",
@@ -453,66 +454,66 @@
               "action": "NONE",
               "vote": false,
               "confidence": 9,
-              "why": "אין לונג: המניה במגמת ירידה, הרבה מתחת לממוצעי 50 ו-200 יום, והקפיצה התוך-יומית בנפח חלש אינה המשך מגמה.",
+              "why": "NONE כי המניה נמצאת הרבה מתחת לממוצעים של 50 ו-200 יום, ולכן העלייה היום היא קפיצה בתוך מגמת ירידה ולא המשך מגמת עלייה.",
               "evidence": [
-                "price 86.81 is below sma50 113.36 and sma200 162.22 (46.49% under the 200-day)",
-                "intraday bounce: movePct 4.01, above vwap 85.46 and orHigh 85.57, but gapPct -4.57 and price still u",
-                "relVol 0.74 shows weak participation"
+                "Price 87.39 is below the 50-day average 113.36 and the 200-day average 162.22, so there is no uptren",
+                "Up 4.7% from the open and above VWAP 85.76 and the opening range high 85.57, but still below prevClo",
+                "relVol 0.82 does not show strong volume behind the bounce"
               ]
             },
             "levels": {
               "action": "NONE",
               "vote": false,
               "confidence": 3,
-              "why": "NONE, כי החזרה מעל השפל של אתמול עדיין לא נבדקה מחדש, הנפח חלש והמגמה הרחבה יורדת.",
+              "why": "אין כרגע כניסה: המחיר חזר מעל הנמוך של אתמול אך לא פרץ את הגבוה 91.51 ולא נראה מבחן חוזר שהחזיק, והמגמה עדיין חלשה מתחת ל-sma50.",
               "evidence": [
-                "Price 86.81 reclaimed prevLow 86.44 after opening below it at 83.46, but no retest holding that leve",
-                "relVol 0.74, so volume does not confirm the move",
-                "Price is below sma50 113.36 and sma200 162.22"
+                "Price 87.39 is below prevHigh 91.51, so there is no breakout of yesterday's level",
+                "Open 83.46 was below prevLow 86.44; price has reclaimed it, but the facts show no retest that held",
+                "Price is well below sma50 113.36 and sma200 162.22"
               ]
             },
             "news": {
               "action": "NONE",
               "vote": false,
               "confidence": 2,
-              "why": "אין קטליזטור חיובי חדש לחברה; הכותרות מצביעות על חולשה בסקטור ועל סיכון רגולטורי, ולכן לא נכנסים.",
+              "why": "NONE, כי אין בכותרות קטליזטור חיובי חדש ל-SNDK, והעלייה מהפתיחה מגיעה בנפח חלש.",
               "evidence": [
-                "No headline reports positive company-specific news for SNDK; the items are a sector slide, a chip ex",
-                "movePct is 4.01 after a gapPct of -4.57, with relVol at 0.74",
-                "Price 86.81 is well below sma50 113.36 and sma200 162.22"
+                "No headline reports a new positive company-specific event for SNDK",
+                "Headlines describe a drop, memory stock weakness and a Pentagon reversal on CXMT tied to Micron's de",
+                "Price already moved: gapPct -4.57, movePct 4.7; relVol is 0.82"
               ]
             },
             "strength": {
               "action": "NONE",
               "vote": false,
               "confidence": 8,
-              "why": "המניה חזקה היום מול SPY, אבל היא הרבה מתחת לממוצע 200 ולכן אינה במגמת עלייה.",
+              "why": "המניה חזקה היום מול SPY, אבל היא הרחק מתחת לממוצע 200 ולממוצע 50, כך שאין מגמת עלייה שמצדיקה LONG.",
               "evidence": [
-                "vsSpyPct is 3.91, so the stock clearly beats SPY today",
-                "aboveSma200Pct is -46.49, and price 86.81 is also below sma50 113.36, so there is no uptrend",
-                "relVol is 0.74"
+                "vsSpyPct 4.41 and movePct 4.7: the stock is clearly beating SPY today",
+                "aboveSma200Pct -46.13: price 87.39 is below sma200 162.22 and sma50 113.36, so there is no uptrend",
+                "relVol 0.82 and price is still below prevClose 87.46"
               ]
             },
             "breakout": {
               "action": "LONG",
               "vote": false,
               "confidence": 5,
-              "why": "LONG כי המחיר פרץ מעל טווח הפתיחה ומחזיק מעל ה-VWAP, אך הביטחון בינוני בגלל נפח חלש והתנגדות בסגירה הקודמת.",
+              "why": "לונג בביטחון בינוני: יש פריצה מעל טווח הפתיחה והמניה חזקה מהשוק, אבל הנפח חלש והמגמה הארוכה עדיין יורדת.",
               "evidence": [
-                "orBreak above: price 86.81 > orHigh 85.57, barsSinceOpen 32",
-                "Price above vwap 85.46 and ema20 86.52, vsSpyPct 3.91",
-                "Caution: relVol 0.74, prevClose 87.46 overhead, price below sma50 113.36 and sma200 162.22"
+                "orBreak above: price 87.39 > orHigh 85.57, with barsSinceOpen 62",
+                "Price is above vwap 85.76 and ema20 87.12; vsSpyPct is 4.41",
+                "Weak points: relVol 0.82, price just under prevClose 87.46, and below sma50 113.36 and sma200 162.22"
               ]
             },
             "volume": {
               "action": "NONE",
               "vote": false,
-              "confidence": 3,
-              "why": "NONE, כי המחיר עלה מאז הפתיחה אבל בלי נפח חריג (relVol 0.74) שיתמוך בעסקה.",
+              "confidence": 2,
+              "why": "NONE, כי למרות העלייה מהפתיחה, הנפח היחסי (0.82) נמוך מהרגיל ואינו תומך בעסקה.",
               "evidence": [
-                "relVol 0.74, so volume is not unusual despite a 4.01% move since the open",
-                "Price 86.81 is above VWAP 85.46 and the opening range high 85.57, but still below prevClose 87.46",
-                "Price is below sma50 113.36 and sma200 162.22"
+                "relVol is 0.82, so volume is not unusual despite a 4.7% move up from the open",
+                "Price 87.39 is above VWAP 85.76 and opening range high 85.57, but still just below prevClose 87.46 a",
+                "Price is well below sma50 113.36 and sma200 162.22"
               ]
             }
           },
@@ -858,12 +859,95 @@
           "judge": null
         }
       }
+    },
+    "STX": {
+      "ts": 1798486261,
+      "price": 602.37,
+      "decision": {
+        "action": "PASS",
+        "reason": "0 of 6 agents for it",
+        "side": "long",
+        "agents": [],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 8,
+              "why": "NONE: המחיר עדיין הרבה מתחת לממוצע 200 יום, הנפח חלש ואין פריצה, ולכן אין המשך מגמה ברור.",
+              "evidence": [
+                "Price 602.31 is below the 200-day average of 720.38 (-16.39%), though above the 50-day average of 56",
+                "Up 2.96% from the 585 open and above VWAP 598.08, but still inside the opening range of 580.56-603",
+                "Relative volume is only 0.46 and price is below the previous high of 611.36"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 7,
+              "why": "אין כרגע כניסה: המחיר עדיין לא פרץ את הגבוה של אתמול ב-611.36, לא רואים בדיקה חוזרת שהחזיקה את 598.14, והמחזור היחסי חלש.",
+              "evidence": [
+                "Price 602.31 is still below prevHigh 611.36 and orHigh 603, so there is no breakout",
+                "Opened at 585, below prevLow 598.14, and has since reclaimed it, but the facts show no retest holdin",
+                "relVol is 0.46, so participation is weak"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "NONE, כי אין בכותרות קטליזטור ייחודי ל-STX, והחדשות על מניות הזיכרון אינן תומכות בעסקת לונג.",
+              "evidence": [
+                "Headlines are mainly about SanDisk and memory-sector weakness, with no STX-specific news",
+                "Next report is 2027-01-26, and relVol is only 0.46"
+              ]
+            },
+            "strength": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 8,
+              "why": "המניה אמנם חזקה מ-SPY היום, אבל היא נסחרת הרבה מתחת לממוצע 200 ולכן אינה במגמת עלייה, וגם המחזור חלש.",
+              "evidence": [
+                "vsSpyPct is 2.67 and movePct is 2.96, so STX clearly beats SPY since the open",
+                "aboveSma200Pct is -16.39: price 602.31 is below sma200 720.38, so there is no uptrend",
+                "relVol is 0.46 and price is still inside the opening range (580.56-603)"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 0,
+              "why": "המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל הגבוה שלו, ולכן אין כניסה ללונג.",
+              "evidence": [
+                "orBreak is inside",
+                "price 602.31 is below orHigh 603",
+                "barsSinceOpen is 62"
+              ]
+            },
+            "volume": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "NONE כי המחיר עלה מהפתיחה אבל המחזור נמוך (relVol 0.46), ולכן אין אישור של נפח חריג לעסקה.",
+              "evidence": [
+                "relVol is 0.46, so there is no unusual volume",
+                "Price is up 2.96% from the open after a -2.67% gap",
+                "Price 602.31 is still inside the opening range of 580.56 to 603"
+              ]
+            }
+          },
+          "support": 0,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
     }
   },
   "dayStartEquity": 100002.85,
   "halted": false,
   "mark": {
-    "ts": 1798484465,
+    "ts": 1798486261,
     "equity": 100002.85,
     "dayPct": 0
   }

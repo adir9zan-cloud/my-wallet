@@ -1,8 +1,8 @@
 # Paper wallet: all data
-Updated 2026-12-28 14:01 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-28 14:31 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
-Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 7 (7 midday/against), lowered by 1
+Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 6 (7 midday/against), lowered by 1
 
 ## Wallet
 Value $100002.85 (+0% since the start) · cash $100002.85 · realized $2.85 · 2 closed trades, 1 wins
@@ -10,7 +10,7 @@ Value $100002.85 (+0% since the start) · cash $100002.85 · realized $2.85 · 2
 This week: +0% · SPY +3.18%
 Max drawdown: -0.01% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -50%) · 0/∞ trades · 157 AI calls
+Today: +0% (limit -50%) · 0/∞ trades · 169 AI calls
 
 ## Open positions (0)
 none
@@ -98,12 +98,33 @@ Lessons:
 - NXT 🔥 · screen score 6 (needs 7) · plan 76.08/73.61/81.02 (standard) · open
 - LITE · screen score 6 (needs 7) · plan 626.49/596.5/686.48 (standard) · open
 - LRCX · screen score 6 (needs 7) · plan 182.5/174.38/198.75 (standard) · open
+- DECK · screen score 4 (needs 5) · plan 75.11/73.24/78.86 (standard) · open
+- TSLA · screen score 4 (needs 5) · plan 384.06/371.15/409.88 (standard) · open
+- MRNA · above the short line by 0.18% · plan 231.18/245.07/203.4 (standard) · open
 - all time, screen: 150 graded, 72 would have won, 73 lost, average -0.03R
 - all time, trend: 34 graded, 12 would have won, 22 lost, average -0.13R
 - all time, agents: 22 graded, 8 would have won, 14 lost, average -0.2R
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-28 STX PASS · screen 7 · late
+  agents: momentum NONE 8, levels NONE 7, news NONE 2, strength NONE 8, breakout NONE 0, volume NONE 2
+  - momentum: NONE: המחיר עדיין הרבה מתחת לממוצע 200 יום, הנפח חלש ואין פריצה, ולכן אין המשך מגמה ברור.
+  - levels: אין כרגע כניסה: המחיר עדיין לא פרץ את הגבוה של אתמול ב-611.36, לא רואים בדיקה חוזרת שהחזיקה את 598.14, והמחזור היחסי חלש.
+  - news: NONE, כי אין בכותרות קטליזטור ייחודי ל-STX, והחדשות על מניות הזיכרון אינן תומכות בעסקת לונג.
+  - strength: המניה אמנם חזקה מ-SPY היום, אבל היא נסחרת הרבה מתחת לממוצע 200 ולכן אינה במגמת עלייה, וגם המחזור חלש.
+  - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל הגבוה שלו, ולכן אין כניסה ללונג.
+  - volume: NONE כי המחיר עלה מהפתיחה אבל המחזור נמוך (relVol 0.46), ולכן אין אישור של נפח חריג לעסקה.
+  gate: STX: PASS
+- 2026-12-28 SNDK PASS · screen 7 · late
+  agents: momentum NONE 9, levels NONE 3, news NONE 2, strength NONE 8, breakout LONG 5, volume NONE 2
+  - momentum: NONE כי המניה נמצאת הרבה מתחת לממוצעים של 50 ו-200 יום, ולכן העלייה היום היא קפיצה בתוך מגמת ירידה ולא המשך מגמת עלייה.
+  - levels: אין כרגע כניסה: המחיר חזר מעל הנמוך של אתמול אך לא פרץ את הגבוה 91.51 ולא נראה מבחן חוזר שהחזיק, והמגמה עדיין חלשה מתחת ל-sma50.
+  - news: NONE, כי אין בכותרות קטליזטור חיובי חדש ל-SNDK, והעלייה מהפתיחה מגיעה בנפח חלש.
+  - strength: המניה חזקה היום מול SPY, אבל היא הרחק מתחת לממוצע 200 ולממוצע 50, כך שאין מגמת עלייה שמצדיקה LONG.
+  - breakout: לונג בביטחון בינוני: יש פריצה מעל טווח הפתיחה והמניה חזקה מהשוק, אבל הנפח חלש והמגמה הארוכה עדיין יורדת.
+  - volume: NONE, כי למרות העלייה מהפתיחה, הנפח היחסי (0.82) נמוך מהרגיל ואינו תומך בעסקה.
+  gate: SNDK: PASS
 - 2026-12-28 ENPH 🔥 PASS · screen 7 · midday
   agents: momentum NONE 9, levels LONG 6, news NONE 1, strength NONE 8, breakout NONE 3, volume NONE 4
   - momentum: לא לונג: למרות החוזק היום, המחיר מתחת לממוצעי 50 ו-200 הימים, ולכן זו לא המשכיות של מגמה עולה.
@@ -383,24 +404,6 @@ Lessons:
   - breakout: אין כניסה, כי הפריצה מעל 83.03 זעירה והמחזור היחסי של 0.56 חלש מדי כדי לאשר אותה.
   - volume: NONE, כי המחיר עולה אבל הנפח היחסי נמוך (0.56) ולכן אין אישור של נפח חריג לפריצה.
   gate: ALB: PASS
-- 2026-12-24 MSTR 🌐 PASS · screen 6 · open · price by close +1.43% · shadow (simulated): stop -1R
-  agents: momentum NONE 9, levels NONE 7, news NONE 3, strength NONE 8, breakout LONG 5, volume NONE 3
-  - momentum: אין כניסה ללונג: למרות החוזק התוך-יומי, המחיר רחוק מתחת לממוצעים של 50 ו-200 יום, ולכן אין מגמת עלייה להמשיך.
-  - levels: NONE, כי המחיר כבר התרחק מהרמה שנפרצה (61.71) בלי לבדוק אותה מחדש, וסטופ מעבר לה יהיה רחוק מדי מהכניסה הנוכחית.
-  - news: NONE, כי ראלי הביטקוין הוא זרז כללי שחלקו כבר מגולם בפער הפתיחה, הנפח רק מעט מוגבר והכותרות מעורבות.
-  - strength: אין כניסה ללונג: המניה חזקה היום מ-SPY, אבל היא נמצאת הרבה מתחת לממוצעים 50 ו-200 ולכן אינה במגמת עלייה.
-  - breakout: LONG כי המחיר פרץ מעל טווח הפתיחה ונמצא מעל ה-VWAP, אבל הביטחון בינוני בגלל מגמת הירידה הארוכה והמסחר הדליל הצפוי בערב חג המולד.
-  - volume: המחיר פורץ כלפי מעלה, אבל נפח יחסי של 1.28 אינו חריג מספיק כדי להצדיק כניסה.
-  gate: MSTR: PASS
-- 2026-12-24 AGLT 🌐 PASS · screen 10 · open · price by close +3.3% · shadow (simulated): flat +0.29R
-  agents: momentum NONE 3, levels NONE 2, news NONE 2, strength LONG 5, breakout NONE 0, volume NONE 6
-  - momentum: המניה חזקה, אבל עדיין לא פרצה את 17.7, היא מתוחה מאוד וממוצע 50 עדיין מתחת לממוצע 200, ולכן אין כרגע כניסת המשך מגמה.
-  - levels: אין כניסה כי המחיר עדיין מתחת לשיא של אתמול, ואין פריצה אחרי טווח צר או ריטסט של רמה שהחזיקה.
-  - news: אמרתי NONE כי המניה כבר זינקה בחדות, ואין בכותרות זרז חדש ומשמעותי שעדיין לא תומחר.
-  - strength: LONG כי המניה חזקה בהרבה מ-SPY ונמצאת במגמת עלייה עם נפח גבוה, אך הביטחון בינוני בגלל התנודתיות הגבוהה וכי טרם פרצה את 17.7.
-  - breakout: אין כניסה, כי המחיר 17.25 עדיין בתוך טווח הפתיחה ולא פרץ מעל 17.7.
-  - volume: הנפח והמחיר תומכים בעלייה, אבל המניה מתוחה ועדיין לא פרצה את 17.7, ולכן ממתינים.
-  gate: AGLT: PASS
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -408,7 +411,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (17 runs)
+## Today's reports (18 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -918,4 +921,36 @@ Breadth: 48% of S&P stocks up today, 58% up since the open, median -0.03%
 🎯 Near misses: LITE (screen score 6 (needs 7)), LRCX (screen score 6 (needs 7))
 
 Data: snapshot of 504 stocks OK + 67 market-wide movers · Yahoo requests this scan: 20 · newest price 14:01 NY
+```
+
+### 14:31 NY · scan (scan-14:30)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 14:31 NY 2026-12-28 (simulated, sp500)
+🔥 Hot movers: ENPH🌐 (volume x1.07, +4.6% from open, gap -2.53%), NXT🌐 (volume x0.42, +3.07% from open, gap -1.54%), EQPT🌐 (volume x0.35, +3.32% from open, gap -1.53%)
+
+Screen, 98 stocks: SNDK 7, STX 7, MRNA 7, ENPH🔥🌐 7, MU 6, NCLH 6, RCL 6, LITE 6, MRVL 6, UAL 6, BE 6, INTC 6, LRCX 6, NKE 6, NVDA 6, MP🌐 6, NXT🔥🌐 6, EQPT🔥🌐 6, CCL 5, CIEN 5, COHR 5, COIN 5, FCX 5, KLAC 5, WDC 5 · 73 more below 4
+
+SNDK: above trend (price 87.4, EMA20 87.12, VWAP 85.76)
+
+STX: above trend (price 602.37, EMA20 601.78, VWAP 598.08)
+
+MRNA: no clear trend (price 231.18, EMA20 230.76, VWAP 232.23)
+
+ENPH🔥🌐: above trend (price 22.19, EMA20 22.07, VWAP 21.88)
+
+Market (view from 30 min ago): NEUTRAL. SPY (737.83) and QQQ (677.06) have recovered above VWAP and broken their opening ranges upward, but both remain below the prior close, breadth is mixed (48% up on the day, 58% up since the open, median -0.03%), SPY is hovering near its 50- and 200-day averages, QQQ is still below its 200-day, and the Cuba strike headlines add event risk, so the tape favors neither side clearly.
+
+SNDK: PASS
+0 of 6 agents for it
+
+STX: PASS
+0 of 6 agents for it
+
+🔥🌐 ENPH: PASS (verdict from the last 30 min)
+1 of 6 agents for it
+
+🎯 Near misses: DECK (screen score 4 (needs 5)), TSLA (screen score 4 (needs 5)), MRNA (above the short line by 0.18%)
+
+Data: snapshot of 504 stocks OK + 66 market-wide movers · Yahoo requests this scan: 17 · newest price 14:31 NY
 ```

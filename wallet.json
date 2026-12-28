@@ -365,54 +365,6 @@
   "near": {
     "items": [
       {
-        "date": "2026-12-16",
-        "ts": 1797450339,
-        "symbol": "BE",
-        "src": "morning",
-        "stage": "screen",
-        "check": "screen score 4 (needs 5)",
-        "entry": 191.05,
-        "stop": 178.08,
-        "target": 216.99,
-        "plan": "standard",
-        "status": "done",
-        "result": "flat",
-        "r": 0.08,
-        "at": 1797454235
-      },
-      {
-        "date": "2026-12-16",
-        "ts": 1797450338,
-        "symbol": "CLS",
-        "src": "global",
-        "stage": "screen",
-        "check": "screen score 4 (needs 5)",
-        "entry": 226.41,
-        "stop": 214.33,
-        "target": 250.58,
-        "plan": "standard",
-        "status": "done",
-        "result": "flat",
-        "r": 0.21,
-        "at": 1797454236
-      },
-      {
-        "date": "2026-12-17",
-        "ts": 1797518437,
-        "symbol": "ONTO",
-        "src": "global",
-        "stage": "screen",
-        "check": "screen score 4 (needs 5)",
-        "entry": 186.38,
-        "stop": 177.98,
-        "target": 203.18,
-        "plan": "standard",
-        "status": "done",
-        "result": "flat",
-        "r": 0.73,
-        "at": 1797540641
-      },
-      {
         "date": "2026-12-17",
         "ts": 1797518445,
         "symbol": "CLS",
@@ -2712,6 +2664,48 @@
         "plan": "standard",
         "status": "open",
         "side": "long"
+      },
+      {
+        "date": "2026-12-28",
+        "ts": 1798486259,
+        "symbol": "DECK",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 75.11,
+        "stop": 73.24,
+        "target": 78.86,
+        "plan": "standard",
+        "status": "open",
+        "side": "long"
+      },
+      {
+        "date": "2026-12-28",
+        "ts": 1798486259,
+        "symbol": "TSLA",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 384.06,
+        "stop": 371.15,
+        "target": 409.88,
+        "plan": "standard",
+        "status": "open",
+        "side": "long"
+      },
+      {
+        "date": "2026-12-28",
+        "ts": 1798486248,
+        "symbol": "MRNA",
+        "src": "morning",
+        "stage": "trend",
+        "check": "above the short line by 0.18%",
+        "entry": 231.18,
+        "stop": 245.07,
+        "target": 203.4,
+        "plan": "standard",
+        "status": "open",
+        "side": "short"
       }
     ],
     "totals": {
