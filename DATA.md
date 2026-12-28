@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-28 09:40 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-28 09:51 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 6 (7 midday/against), lowered by 1
@@ -10,7 +10,7 @@ Value $100002.85 (+0% since the start) · cash $100002.85 · realized $2.85 · 2
 This week: +0% · SPY +3.18%
 Max drawdown: -0.01% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -50%) · 0/∞ trades · 19 AI calls
+Today: +0% (limit -50%) · 0/∞ trades · 31 AI calls
 
 ## Open positions (0)
 none
@@ -59,12 +59,35 @@ Lessons:
 - P · screen score 4 (needs 5) · plan 139.25/134.29/149.18 (standard) · open
 - KLAC · screen score 4 (needs 5) · plan 138.24/132.28/150.17 (standard) · open
 - ALB · screen score 4 (needs 5) · plan 81.61/79.34/86.16 (standard) · open
+- FCX · screen score 4 (needs 5) · plan 50.66/49.36/53.27 (standard) · open
+- GLW · screen score 4 (needs 5) · plan 106.49/102.67/114.14 (standard) · open
+- DAL · screen score 4 (needs 5) · plan 83.55/81.46/87.74 (standard) · open
+- DG · screen score 4 (needs 5) · plan 142.72/139.9/148.36 (standard) · open
+- FLEX · screen score 4 (needs 5) · plan 84.51/81.09/91.35 (standard) · open
 - all time, screen: 150 graded, 72 would have won, 73 lost, average -0.03R
 - all time, trend: 34 graded, 12 would have won, 22 lost, average -0.13R
 - all time, agents: 22 graded, 8 would have won, 14 lost, average -0.2R
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-28 MP 🌐 PASS · screen 9 · open
+  agents: momentum NONE 8, levels NONE 3, news NONE 2, strength NONE 9, breakout NONE 0, volume NONE 7
+  - momentum: לא נכנסים ללונג, כי המחיר מתחת לממוצע 200 יום, ירד מאז הפתיחה ועדיין לא פרץ את טווח הפתיחה.
+  - levels: NONE: המחיר ירד בחזרה מתחת לשיא של אתמול (41.9) אחרי פתיחה בפער, ולכן אין פריצה מאושרת או בדיקה חוזרת שהחזיקה.
+  - news: NONE, כי אין זרז מהותי וייחודי לחברה, והעלייה בפתיחה על חדשות חוק השבבים כבר ברובה נמחקה.
+  - strength: המניה מפגרת אחרי SPY היום ונמצאת הרבה מתחת לממוצע 200 יום, ולכן אין כניסה ללונג.
+  - breakout: אין כניסה, כי המחיר עדיין בתוך טווח הפתיחה ועברו רק 6 נרות מתוך 8 הנדרשים.
+  - volume: NONE, כי הנפח גבוה אבל המחיר ירד מאז הפתיחה ועדיין לא פרץ את טווח הפתיחה.
+  gate: MP: PASS
+- 2026-12-28 🔻NCLH PASS · screen 9 · open
+  agents: momentum NONE 3, levels NONE 3, news NONE 7, strength NONE 4, breakout NONE 0, volume NONE 4
+  - momentum: NONE: המחיר עדיין מעל ממוצע 50 הימים ובתוך טווח הפתיחה, ולכן אין עדיין אישור להמשך מגמת ירידה.
+  - levels: אין כרגע שורט: המחיר יושב ממש על ממוצע 50 בלי שבירה, הטווח לא צר ולא היה ריטסט כושל לשפל של אתמול.
+  - news: NONE: החדשות על קובה שליליות, אבל המניה כבר ירדה יותר מ-ATR אחד ועדיין לא שברה את טווח הפתיחה, ולכן השורט מאוחר מדי.
+  - strength: המניה חלשה מהשוק ומתחת לממוצע 200, אבל היא עדיין בתוך טווח הפתיחה ויחס הסיכוי לסיכון חלש, ולכן לא נכנסים כרגע.
+  - breakout: אין שורט כי המחיר עדיין בתוך טווח הפתיחה ועברו רק 6 נרות מתוך 8 הנדרשים.
+  - volume: NONE: הנפח והירידה תומכים בשורט, אבל המחיר עדיין לא שבר את שפל טווח הפתיחה ונמצא ממש מעל ממוצע 50.
+  gate: NCLH: PASS
 - 2026-12-28 🔻HPQ 🔥 PASS · screen 8 · open
   agents: momentum NONE 2, levels NONE 3, news NONE 2, strength NONE 9, breakout NONE 0, volume NONE 3
   - momentum: אין שורט: המניה עדיין מעל ממוצעי 50 ו-200 יום, ולכן החולשה היום היא נסיגה בתוך מגמת עלייה ולא המשך של מגמת ירידה.
@@ -330,24 +353,6 @@ Lessons:
   - breakout: הפריצה תקינה טכנית, אבל נראה שיש עסקת רכישה תלויה ועומדת שעלולה להגביל את העלייה, ולכן לא נכנסים.
   - volume: NONE כי הכותרות מצביעות על עסקת רכישה ממתינה שכנראה מגבילה את העלייה, ולכן הנפח הגבוה אינו איתות אמין להמשך.
   gate: SGRY: PASS
-- 2026-12-23 MP 🌐 PASS · screen 8 · midday · price by close -1.62% · shadow (simulated): flat -0.32R
-  agents: momentum NONE 3, levels NONE 2, news NONE 8, strength NONE 7, breakout NONE 9, volume LONG 6
-  - momentum: אין כניסה ללונג כי המחיר עדיין מתחת לממוצע 200 הימים ולא פרץ את טווח הפתיחה, למרות המומנטום החזק.
-  - levels: אין כניסה: המחיר רחוק מאוד מ-prevHigh ומ-sma50 אחרי גאפ גדול, ואין טווח צר שנפרץ או ריטסט של רמה שהחזיקה.
-  - news: לא נכנסים, כי החדשות על מגבלות הייצוא מסין כבר גרמו לזינוק חד במחיר והסיכון לרדוף אחריו גבוה.
-  - strength: NONE, כי למרות שהמניה חזקה בבירור מ-SPY היום, היא עדיין 12.4% מתחת לממוצע 200 ולכן אינה במגמת עלייה.
-  - breakout: אין כניסה כי המחיר 44.52 עדיין בתוך טווח הפתיחה ולא פרץ מעל 44.56.
-  - volume: לונג רק בפריצה מעל 44.56, כי נפח חריג מלווה בעליית מחיר מעל ה-VWAP, אך הגאפ הגדול והמחיר מתחת ל-SMA200 מגבילים את הביטחון.
-  gate: MP: PASS
-- 2026-12-23 SGRY 🔥 PASS · screen 7 · late-morning · price by close +0.02% · shadow (simulated): flat +0.02R
-  agents: momentum NONE 6, levels NONE 3, news NONE 2, strength NONE 4, breakout NONE 6, volume NONE 3
-  - momentum: המגמה נראית חזקה, אבל ייתכן שעסקת הרכישה המוצעת מגבילה את המשך העלייה, ולכן אין כניסה.
-  - levels: NONE: הפריצה מעל 27.44 כבר התרחקה מהרמה בלי בדיקה חוזרת, וייתכן שעסקת הרכישה התלויה מגבילה את פוטנציאל העלייה.
-  - news: NONE, כי הכותרות הן עדכונים פרוצדורליים על עסקה ואג"ח ואין בהן קטליזטור חדש ומשמעותי.
-  - strength: המניה חזקה מ-SPY ובמגמת עלייה, אבל נראה שיש עסקת רכישה תלויה שעלולה להגביל את העלייה, ותנאיה לא מופיעים בנתונים.
-  - breakout: למרות פריצה תקינה מעל טווח הפתיחה, הליך העסקה מול HealthSpan עלול להגביל את העלייה והתנודתיות נמוכה, ולכן אין כניסה.
-  - volume: למרות הנפח הגבוה והפריצה, נראה שמדובר בעסקת רכישה שעשויה להגביל את העלייה, ומחיר העסקה אינו ידוע, ולכן אין כניסה.
-  gate: SGRY: PASS
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -355,7 +360,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (2 runs)
+## Today's reports (3 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -406,4 +411,34 @@ Breadth: 45% of S&P stocks up today, 69% up since the open, median -0.07%
 🎯 Near misses: CCL (screen score 4 (needs 5)), COHR (screen score 4 (needs 5)), P (screen score 4 (needs 5)), KLAC (screen score 4 (needs 5)), ALB (screen score 4 (needs 5))
 
 Data: snapshot of 504 stocks OK + 67 market-wide movers · Yahoo requests this scan: 29 · newest price 09:40 NY
+```
+
+### 09:51 NY · scan (scan-09:50)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 09:51 NY 2026-12-28 (simulated, sp500)
+🔥 Hot movers: KSS🌐 (volume x2.07, +5.24% from open, gap 0.32%), TGT (volume x3.14, +1.8% from open, gap 1.46%), HSY (volume x1.58, +3.21% from open, gap 0%)
+
+Screen, 98 stocks: MRNA 10, NCLH 9, MP🌐 9, TGT🔥 9, CCL 8, SNDK 8, COIN 8, HOOD 8, BE 8, DELL 8, TSLA 8, MU 7, RCL 7, STX 7, SMCI 7, COHR 7, LITE 7, MRVL 7, INTC 7, NKE 7, NVDA 7, KSS🔥🌐 7, AMD 6, AMAT 6, CIEN 5 · 73 more below 4
+
+🔻 MRNA: below trend, short candidate (price 232.21, EMA20 243.26, VWAP 236.11)
+
+🔻 NCLH: below trend, short candidate (price 17.63, EMA20 18.15, VWAP 17.72)
+
+MP🌐: above trend (price 41.77, EMA20 40.79, VWAP 41.72)
+
+Market (view from 10 min ago): NEUTRAL. SPY and QQQ are weak (both below VWAP and the 20-day EMA, SPY just under its 200-day, with headline risk from the reported US strike on Cuba), but breadth is mixed rather than weak (45% up on the day, 69% up since the open, median -0.07%) on light early volume, so conditions neither clearly support nor rule out new longs.
+
+🔻 MRNA: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+🔻 NCLH: PASS
+0 of 6 agents for it
+
+🌐 MP: PASS
+0 of 6 agents for it
+
+🎯 Near misses: FCX (screen score 4 (needs 5)), GLW (screen score 4 (needs 5)), DAL (screen score 4 (needs 5)), DG (screen score 4 (needs 5)), FLEX (screen score 4 (needs 5))
+
+Data: snapshot of 504 stocks OK + 56 market-wide movers · Yahoo requests this scan: 18 · newest price 09:51 NY
 ```
