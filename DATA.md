@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-28 10:01 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-28 10:10 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 6 (7 midday/against), lowered by 1
@@ -69,12 +69,18 @@ Lessons:
 - RDDT · screen score 4 (needs 5) · plan 111.63/107.91/119.07 (standard) · open
 - LUV · screen score 4 (needs 5) · plan 43.37/42.03/46.06 (standard) · open
 - GOOG · screen score 4 (needs 5) · plan 284.11/278.2/295.93 (standard) · open
+- VRT · screen score 4 (needs 5) · plan 185.72/178.15/200.86 (standard) · open
+- APP · screen score 4 (needs 5) · plan 500.34/482.03/536.95 (standard) · open
+- BBY · screen score 4 (needs 5) · plan 94.52/92.03/99.5 (standard) · open
+- BX · screen score 4 (needs 5) · plan 115.15/112.59/120.28 (standard) · open
+- C · screen score 4 (needs 5) · plan 111.53/109.54/115.51 (standard) · open
 - all time, screen: 150 graded, 72 would have won, 73 lost, average -0.03R
 - all time, trend: 34 graded, 12 would have won, 22 lost, average -0.13R
 - all time, agents: 22 graded, 8 would have won, 14 lost, average -0.2R
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-28 SMCI NO_TREND · screen 9 · open
 - 2026-12-28 MU NO_TREND · screen 8 · open
 - 2026-12-28 MP 🌐 PASS · screen 9 · open
   agents: momentum NONE 8, levels NONE 3, news NONE 2, strength NONE 9, breakout NONE 0, volume NONE 7
@@ -340,16 +346,6 @@ Lessons:
   - breakout: NONE: למרות הפריצה מעל טווח הפתיחה, הכותרות מצביעות על עסקת רכישה ממתינה שככל הנראה מגבילה את פוטנציאל העלייה.
   - volume: למרות נפח גבוה ופריצה כלפי מעלה, הליך הרכישה עלול להגביל את העלייה, ומחיר העסקה לא ידוע.
   gate: SGRY: PASS
-- 2026-12-23 MP 🌐 PASS · judge PASS 6 · screen 8 · midday · price by close -2.62% · shadow (simulated): stop -1R
-  agents: momentum NONE 8, levels NONE 2, news NONE 8, strength NONE 7, breakout LONG 6, volume LONG 6
-  - momentum: NONE כי למרות המומנטום התוך-יומי החזק, המחיר עדיין מתחת לממוצע 200 הימים ולכן אין מגמת עלייה ברורה.
-  - levels: NONE: אחרי גאפ של 20% המחיר רחוק מרמות התמיכה, ואין פריצה מטווח צר או בדיקה חוזרת של רמה שהחזיקה.
-  - news: NONE, כי הזרז של איומי הייצוא מסין כבר מגולם ברובו במחיר אחרי פער של 20.04% ועלייה נוספת, ולכן הכניסה כעת היא מרדף.
-  - strength: המניה חזקה בבירור מ-SPY היום, אבל היא עדיין מתחת לממוצע 200 ולכן אינה במגמת עלייה.
-  - breakout: לונג כי המחיר פרץ מעל טווח הפתיחה עם נפח יחסי גבוה וחוזקה מול SPY, אך הסטופ צמוד.
-  - volume: לונג כי נפח חריג מלווה בעליית מחיר ובפריצת טווח הפתיחה, אבל הביטחון מתון בגלל הגאפ הגדול והמחיר שמתחת לממוצע 200.
-  judge: שתי ההצבעות נשענות כמעט על אותן עובדות (גאפ חדשותי בנפח חריג ופריצת טווח הפתיחה), והמחיר כבר מתוח כ-3.5 ATR מעל הסגירה הקודמת, עם פריצה שולית של 0.42 בלבד, מתחת לממוצע 200 ובשוק ניטרלי, ולכן יחס הסיכוי לסיכון אינו משכנע מספיק לכניסה.
-  gate: MP: PASS
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -357,7 +353,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (4 runs)
+## Today's reports (5 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -474,4 +470,38 @@ Market (view from 20 min ago): NEUTRAL. SPY and QQQ are weak (both below VWAP an
 🎯 Near misses: IBKR (screen score 4 (needs 5)), NEM (screen score 4 (needs 5)), RDDT (screen score 4 (needs 5)), LUV (screen score 4 (needs 5)), GOOG (screen score 4 (needs 5))
 
 Data: snapshot of 504 stocks OK + 59 market-wide movers · Yahoo requests this scan: 15 · newest price 10:01 NY
+```
+
+### 10:10 NY · scan (scan-10:10)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 10:10 NY 2026-12-28 (simulated, sp500)
+🔥 Hot movers: KSS🌐 (volume x2.02, +6.08% from open, gap 0.32%), CHWY🌐 (volume x3.27, +1.02% from open, gap 0.19%), DLTR (volume x1.78, +4.81% from open, gap 0.38%)
+
+Screen, 98 stocks: NCLH 9, SNDK 9, SMCI 9, MRNA 9, MP🌐 9, MU 8, COIN 8, TSLA 8, STX 7, LITE 7, BE 7, LRCX 7, KSS🔥🌐 7, CIEN 6, COHR 6, HOOD 6, DELL 6, INTC 6, NKE 6, NVDA 6, CCL 5, RCL 5, KLAC 5, MRVL 5, UAL 5 · 73 more below 4
+
+🔻 NCLH: below trend, short candidate (price 17.58, EMA20 18.01, VWAP 17.66)
+
+SNDK: no clear trend (price 86.38, EMA20 86.6, VWAP 84.34)
+
+SMCI: no clear trend (price 26.92, EMA20 27.2, VWAP 26.73)
+
+🔻 MRNA: below trend, short candidate (price 231.51, EMA20 240.03, VWAP 234.56)
+
+MP🌐: above trend (price 41.93, EMA20 41.02, VWAP 41.67)
+
+Market (view from 30 min ago): NEUTRAL. SPY and QQQ are weak (both below VWAP and the 20-day EMA, SPY just under its 200-day, with headline risk from the reported US strike on Cuba), but breadth is mixed rather than weak (45% up on the day, 69% up since the open, median -0.07%) on light early volume, so conditions neither clearly support nor rule out new longs.
+
+🔻 NCLH: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+🔻 MRNA: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+🌐 MP: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+🎯 Near misses: VRT (screen score 4 (needs 5)), APP (screen score 4 (needs 5)), BBY (screen score 4 (needs 5)), BX (screen score 4 (needs 5)), C (screen score 4 (needs 5))
+
+Data: snapshot of 504 stocks OK + 69 market-wide movers · Yahoo requests this scan: 13 · newest price 10:10 NY
 ```
