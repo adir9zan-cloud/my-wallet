@@ -15,13 +15,13 @@
       "long": 1.02
     },
     "breakout": {
-      "long": 0.98
+      "long": 0.99
     },
     "volume": {
       "long": 0.97
     },
     "levels": {
-      "long": 0.95
+      "long": 0.98
     }
   },
   "ctxWeights": {},
@@ -38,45 +38,45 @@
       "avgRet": -0.25
     },
     "breakout": {
-      "n": 55,
-      "hit": 25,
-      "avgRet": -0.33
+      "n": 57,
+      "hit": 26,
+      "avgRet": -0.3
     },
     "volume": {
-      "n": 80,
-      "hit": 24,
-      "avgRet": -0.56
+      "n": 81,
+      "hit": 25,
+      "avgRet": -0.54
     },
     "levels": {
-      "n": 11,
-      "hit": 18,
-      "avgRet": 0.03
+      "n": 12,
+      "hit": 25,
+      "avgRet": 0.08
     }
   },
   "calls": {
     "momentum": {
       "longN": 38,
       "longRight": 14,
-      "noneN": 172,
-      "noneMissed": 63,
+      "noneN": 191,
+      "noneMissed": 70,
       "longPct": 37,
       "noneMissedPct": 37,
       "acc": 50
     },
     "levels": {
-      "longN": 11,
-      "longRight": 3,
-      "noneN": 199,
-      "noneMissed": 74,
-      "longPct": 27,
+      "longN": 12,
+      "longRight": 4,
+      "noneN": 217,
+      "noneMissed": 80,
+      "longPct": 33,
       "noneMissedPct": 37,
-      "acc": 45
+      "acc": 48
     },
     "news": {
       "longN": 0,
       "longRight": 0,
-      "noneN": 210,
-      "noneMissed": 77,
+      "noneN": 229,
+      "noneMissed": 84,
       "longPct": null,
       "noneMissedPct": 37,
       "acc": null
@@ -84,63 +84,63 @@
     "strength": {
       "longN": 59,
       "longRight": 23,
-      "noneN": 150,
-      "noneMissed": 53,
+      "noneN": 169,
+      "noneMissed": 60,
       "longPct": 39,
-      "noneMissedPct": 35,
+      "noneMissedPct": 36,
       "acc": 52
     },
     "breakout": {
-      "longN": 56,
-      "longRight": 19,
-      "noneN": 154,
-      "noneMissed": 58,
+      "longN": 58,
+      "longRight": 20,
+      "noneN": 171,
+      "noneMissed": 64,
       "longPct": 34,
-      "noneMissedPct": 38,
-      "acc": 48
+      "noneMissedPct": 37,
+      "acc": 49
     },
     "volume": {
-      "longN": 82,
+      "longN": 83,
       "longRight": 27,
-      "noneN": 127,
-      "noneMissed": 50,
+      "noneN": 145,
+      "noneMissed": 57,
       "longPct": 33,
       "noneMissedPct": 39,
       "acc": 47
     }
   },
   "records": {
-    "momentum": "when you said NONE, the stock still won 37% of 172 times; when you said LONG it won 37% of 38",
-    "strength": "when you said NONE, the stock still won 35% of 150 times; when you said LONG it won 39% of 59; of 57 LONG calls that were not traded, the price rose more than 0.5% by the close 28% of the time (average -0.25% in the trade's favour)",
-    "breakout": "when you said NONE, the stock still won 38% of 154 times; when you said LONG it won 34% of 56; of 55 LONG calls that were not traded, the price rose more than 0.5% by the close 25% of the time (average -0.33% in the trade's favour)",
-    "volume": "when you said NONE, the stock still won 39% of 127 times; when you said LONG it won 33% of 82; of 80 LONG calls that were not traded, the price rose more than 0.5% by the close 24% of the time (average -0.56% in the trade's favour)",
-    "levels": "when you said NONE, the stock still won 37% of 199 times; when you said LONG it won 27% of 11",
-    "news": "when you said NONE, the stock still won 37% of 210 times"
+    "momentum": "when you said NONE, the stock still won 37% of 191 times; when you said LONG it won 37% of 38",
+    "strength": "when you said NONE, the stock still won 36% of 169 times; when you said LONG it won 39% of 59; of 57 LONG calls that were not traded, the price rose more than 0.5% by the close 28% of the time (average -0.25% in the trade's favour)",
+    "breakout": "when you said NONE, the stock still won 37% of 171 times; when you said LONG it won 34% of 58; of 57 LONG calls that were not traded, the price rose more than 0.5% by the close 26% of the time (average -0.3% in the trade's favour)",
+    "volume": "when you said NONE, the stock still won 39% of 145 times; when you said LONG it won 33% of 83; of 81 LONG calls that were not traded, the price rose more than 0.5% by the close 25% of the time (average -0.54% in the trade's favour)",
+    "levels": "when you said NONE, the stock still won 37% of 217 times; when you said LONG it won 33% of 12",
+    "news": "when you said NONE, the stock still won 37% of 229 times"
   },
   "lessons": [
     "All trades: 2 trades, 50% wins, average +0.1R",
-    "Skipped ideas: 325, 21% moved more than 1% their way by the close (average -0.44%)",
-    "Shadow trades (simulated: ideas not taken): 135 trades, 42% wins, average -0.12R",
-    "Shadow, side long: 130 trades, 43% wins, average -0.11R",
+    "Skipped ideas: 360, 21% moved more than 1% their way by the close (average -0.41%)",
+    "Shadow trades (simulated: ideas not taken): 149 trades, 42% wins, average -0.12R",
+    "Shadow, side long: 140 trades, 44% wins, average -0.11R",
     "Shadow, decision BELOW_TREND: 38 trades, 45% wins, average +0.02R",
-    "Shadow, decision PASS: 70 trades, 37% wins, average -0.18R",
-    "Shadow, source 🌐 market-wide: 38 trades, 42% wins, average -0.16R",
-    "Shadow, source 🔥 hot movers: 51 trades, 39% wins, average -0.11R",
-    "Shadow, source morning list: 46 trades, 46% wins, average -0.09R",
-    "Longs on mixed-breadth days (simulated): 34 trades, 26% wins, average -0.44R",
+    "Shadow, decision PASS: 79 trades, 35% wins, average -0.2R",
+    "Shadow, source 🌐 market-wide: 39 trades, 44% wins, average -0.15R",
+    "Shadow, source 🔥 hot movers: 55 trades, 38% wins, average -0.13R",
+    "Shadow, source morning list: 55 trades, 45% wins, average -0.09R",
+    "Longs on mixed-breadth days (simulated): 39 trades, 26% wins, average -0.44R",
     "Longs on strong-breadth days (simulated): 32 trades, 53% wins, average +0.09R",
-    "Exits (137 real + simulated trades): as planned average -0.11R, stop to entry at +1R average -0.11R"
+    "Exits (151 real + simulated trades): as planned average -0.12R, stop to entry at +1R average -0.11R"
   ],
   "trial": null,
   "history": [],
   "lastChange": null,
-  "updated": "2026-12-26",
+  "updated": "2026-12-28",
   "trades": 2,
-  "graded": 113,
-  "shadows": 135,
+  "graded": 117,
+  "shadows": 149,
   "exits": {
-    "n": 137,
-    "plan": -0.11,
+    "n": 151,
+    "plan": -0.12,
     "be1R": -0.11
   },
   "startedAt": null,
@@ -167,60 +167,60 @@
     "momentum": {
       "longN": 6,
       "longRight": 3,
-      "noneN": 12,
-      "noneMissed": 1,
+      "noneN": 21,
+      "noneMissed": 2,
       "longPct": 50,
-      "noneMissedPct": 8,
-      "acc": 71
+      "noneMissedPct": 10,
+      "acc": 70
     },
     "levels": {
       "longN": 0,
       "longRight": 0,
-      "noneN": 18,
-      "noneMissed": 4,
+      "noneN": 27,
+      "noneMissed": 5,
       "longPct": null,
-      "noneMissedPct": 22,
+      "noneMissedPct": 19,
       "acc": null
     },
     "news": {
       "longN": 0,
       "longRight": 0,
-      "noneN": 18,
-      "noneMissed": 4,
+      "noneN": 27,
+      "noneMissed": 5,
       "longPct": null,
-      "noneMissedPct": 22,
+      "noneMissedPct": 19,
       "acc": null
     },
     "strength": {
       "longN": 12,
       "longRight": 4,
-      "noneN": 6,
-      "noneMissed": 0,
+      "noneN": 15,
+      "noneMissed": 1,
       "longPct": 33,
-      "noneMissedPct": 0,
-      "acc": 67
+      "noneMissedPct": 7,
+      "acc": 63
     },
     "breakout": {
       "longN": 4,
       "longRight": 0,
-      "noneN": 14,
-      "noneMissed": 4,
+      "noneN": 23,
+      "noneMissed": 5,
       "longPct": 0,
-      "noneMissedPct": 29,
-      "acc": 36
+      "noneMissedPct": 22,
+      "acc": 39
     },
     "volume": {
       "longN": 0,
       "longRight": 0,
-      "noneN": 18,
-      "noneMissed": 4,
+      "noneN": 27,
+      "noneMissed": 5,
       "longPct": null,
-      "noneMissedPct": 22,
+      "noneMissedPct": 19,
       "acc": null
     }
   },
   "whatIf": {
-    "date": "2026-12-24",
+    "date": "2026-12-28",
     "days": 30,
     "rows": [
       {
