@@ -18,21 +18,22 @@
     "scan-13:00",
     "scan-13:30",
     "scan-14:00",
-    "scan-14:30"
+    "scan-14:30",
+    "scan-14:45"
   ],
-  "aiCalls": 169,
+  "aiCalls": 176,
   "aiLimitHits": 0,
   "market": {
     "stance": "NEUTRAL",
-    "reason": "SPY (737.83) and QQQ (677.06) have recovered above VWAP and broken their opening ranges upward, but both remain below the prior close, breadth is mixed (48% up on the day, 58% up since the open, median -0.03%), SPY is hovering near its 50- and 200-day averages, QQQ is still below its 200-day, and the Cuba strike headlines add event risk, so the tape favors neither side clearly.",
-    "ts": 1798484466,
+    "reason": "SPY and QQQ are recovering from the gap down (above VWAP and their opening ranges) and breadth is mildly positive (54% up on the day, 62% up since the open), but both remain below the prior close, SPY is barely above its key averages, QQQ is below its 200-day, and the Cuba strike adds headline risk, so there is no clear edge for or against new longs.",
+    "ts": 1798487156,
     "breadth": {
       "stocks": 501,
-      "upTodayPct": 48,
-      "upSinceOpenPct": 58,
-      "medianChangePct": -0.03,
+      "upTodayPct": 54,
+      "upSinceOpenPct": 62,
+      "medianChangePct": 0.08,
       "downMoreThan2Pct": 4,
-      "upMoreThan2Pct": 1
+      "upMoreThan2Pct": 2
     }
   },
   "memory": {
@@ -942,12 +943,96 @@
           "judge": null
         }
       }
+    },
+    "MU": {
+      "ts": 1798487156,
+      "price": 744.48,
+      "decision": {
+        "action": "PASS",
+        "reason": "0 of 6 agents for it",
+        "side": "long",
+        "agents": [],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 9,
+              "why": "אין כניסה ללונג כי המחיר מתחת לממוצעים של 50 ו-200 יום, והעלייה מהפתיחה בנפח חלש אינה המשך מגמה עולה.",
+              "evidence": [
+                "Price 744.57 is below both the 50-day average (776.24) and the 200-day average (810.04)",
+                "Gapped down 4.17% and remains below the previous close of 760.19 and previous low of 755.28",
+                "Up 2.21% since the open, above VWAP 737.78 and the opening range high 740.88, but relative volume is"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "NONE, כי המחיר עדיין מתחת לשפל של אתמול (755.28), בלי פריצה מטווח צר או בדיקה חוזרת של רמה שהחזיקה, והמחזור היחסי חלש.",
+              "evidence": [
+                "price 744.57 is below prevLow 755.28, sma50 776.24 and sma200 810.04",
+                "gap of -4.17% with relVol 0.66",
+                "price is above open 728.46, vwap 737.78 and orHigh 740.88, but no key level has been broken or retes"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "NONE, כי אין בכותרות זרז חדש ומהותי, רק פרשנות ודעות על המניה, ומחזור המסחר חלש.",
+              "evidence": [
+                "Headlines are valuation commentary, a sector update and a peer cash flow comparison, with no new com",
+                "Morgan Stanley's $1,000 view is mentioned in a headline, which does not say it is new",
+                "relVol 0.66, price below sma50 776.24 and sma200 810.04; next report is 2027-03-24"
+              ]
+            },
+            "strength": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 8,
+              "why": "המניה חזקה מה-SPY היום, אבל היא מתחת לממוצעים 50 ו-200 ולכן אינה במגמת עלייה.",
+              "evidence": [
+                "vsSpyPct is 1.92 and movePct is 2.21, so MU is beating SPY today",
+                "aboveSma200Pct is -8.08 and price 744.57 is below sma50 776.24 and sma200 810.04, so there is no upt",
+                "relVol is 0.66 and gapPct is -4.17"
+              ]
+            },
+            "breakout": {
+              "action": "LONG",
+              "vote": false,
+              "confidence": 5,
+              "why": "LONG כי המחיר פרץ מעל טווח הפתיחה ומחזיק מעל ה-VWAP, אך הביטחון בינוני בלבד בגלל נפח חלש ומגמה יומית שלילית.",
+              "evidence": [
+                "orBreak is above: price 744.57 is over orHigh 740.88",
+                "barsSinceOpen 64 meets the minimum of 8",
+                "price is above vwap 737.78 and ema20 743.09, with vsSpyPct 1.92"
+              ]
+            },
+            "volume": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "אין נפח חריג (relVol 0.66), ולכן העלייה מהפתיחה לא מספיקה כדי לתמוך בעסקה.",
+              "evidence": [
+                "relVol 0.66 means volume is below average, not unusual",
+                "Price is up 2.21% from the open and above VWAP 737.78 after a -4.17% gap",
+                "Price 744.57 is below prevClose 760.19, sma50 776.24 and sma200 810.04"
+              ]
+            }
+          },
+          "support": 0,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
     }
   },
   "dayStartEquity": 100002.85,
   "halted": false,
   "mark": {
-    "ts": 1798486261,
+    "ts": 1798487155,
     "equity": 100002.85,
     "dayPct": 0
   }

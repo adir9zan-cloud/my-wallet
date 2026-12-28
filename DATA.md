@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-28 14:31 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-28 14:45 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 6 (7 midday/against), lowered by 1
@@ -10,7 +10,7 @@ Value $100002.85 (+0% since the start) · cash $100002.85 · realized $2.85 · 2
 This week: +0% · SPY +3.18%
 Max drawdown: -0.01% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -50%) · 0/∞ trades · 169 AI calls
+Today: +0% (limit -50%) · 0/∞ trades · 176 AI calls
 
 ## Open positions (0)
 none
@@ -107,6 +107,15 @@ Lessons:
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-28 MU PASS · screen 6 · late
+  agents: momentum NONE 9, levels NONE 2, news NONE 2, strength NONE 8, breakout LONG 5, volume NONE 2
+  - momentum: אין כניסה ללונג כי המחיר מתחת לממוצעים של 50 ו-200 יום, והעלייה מהפתיחה בנפח חלש אינה המשך מגמה עולה.
+  - levels: NONE, כי המחיר עדיין מתחת לשפל של אתמול (755.28), בלי פריצה מטווח צר או בדיקה חוזרת של רמה שהחזיקה, והמחזור היחסי חלש.
+  - news: NONE, כי אין בכותרות זרז חדש ומהותי, רק פרשנות ודעות על המניה, ומחזור המסחר חלש.
+  - strength: המניה חזקה מה-SPY היום, אבל היא מתחת לממוצעים 50 ו-200 ולכן אינה במגמת עלייה.
+  - breakout: LONG כי המחיר פרץ מעל טווח הפתיחה ומחזיק מעל ה-VWAP, אך הביטחון בינוני בלבד בגלל נפח חלש ומגמה יומית שלילית.
+  - volume: אין נפח חריג (relVol 0.66), ולכן העלייה מהפתיחה לא מספיקה כדי לתמוך בעסקה.
+  gate: MU: PASS
 - 2026-12-28 STX PASS · screen 7 · late
   agents: momentum NONE 8, levels NONE 7, news NONE 2, strength NONE 8, breakout NONE 0, volume NONE 2
   - momentum: NONE: המחיר עדיין הרבה מתחת לממוצע 200 יום, הנפח חלש ואין פריצה, ולכן אין המשך מגמה ברור.
@@ -395,15 +404,6 @@ Lessons:
   judge: שלושת הקולות נשענים בעיקר על אותן עובדות (פריצה גבולית מעל 17.7 ונפח יחסי של 2.87), והמניה כבר מתוחה מאוד אחרי עלייה של 16% מהפתיחה, עם סטופ של כ-0.37 ATR בלבד שקל להפעיל במסחר דליל של ערב חג, ולכן עדיף לא לרדוף אחרי המחיר.
   gate: AGLT: PASS
 - 2026-12-24 ALB NO_TREND · screen 6 · late-morning · price by close +0.02% · shadow (simulated): flat +0.01R
-- 2026-12-24 ALB PASS · screen 6 · open · price by close -0.23% · shadow (simulated): flat -0.08R
-  agents: momentum NONE 9, levels NONE 7, news NONE 2, strength NONE 8, breakout NONE 4, volume NONE 8
-  - momentum: אין כניסה ללונג כי המחיר מתחת לממוצעי 50 ו-200 יום, והעלייה היום בנפח חלש אינה המשך מגמה.
-  - levels: אין כניסה כרגע כי המחיר עדיין מתחת לשיא של אתמול (84.53), לא נראה ריטסט לרמה שהוחזקה והמחזור חלש.
-  - news: אין בכותרות זרז חיובי ברור וחדש, ולכן התנועה מעל טווח הפתיחה בנפח חלש לא מספיקה לכניסה.
-  - strength: המניה חזקה היום מ-SPY, אבל היא לא במגמת עלייה (מתחת לממוצעים 50 ו-200) ומחזור המסחר חלש.
-  - breakout: אין כניסה, כי הפריצה מעל 83.03 זעירה והמחזור היחסי של 0.56 חלש מדי כדי לאשר אותה.
-  - volume: NONE, כי המחיר עולה אבל הנפח היחסי נמוך (0.56) ולכן אין אישור של נפח חריג לפריצה.
-  gate: ALB: PASS
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -411,7 +411,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (18 runs)
+## Today's reports (19 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -953,4 +953,37 @@ STX: PASS
 🎯 Near misses: DECK (screen score 4 (needs 5)), TSLA (screen score 4 (needs 5)), MRNA (above the short line by 0.18%)
 
 Data: snapshot of 504 stocks OK + 66 market-wide movers · Yahoo requests this scan: 17 · newest price 14:31 NY
+```
+
+### 14:45 NY · scan (scan-14:45)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 14:45 NY 2026-12-28 (simulated, sp500)
+🔥 Hot movers: ENPH🌐 (volume x1.08, +5.42% from open, gap -2.53%), NXT🌐 (volume x0.42, +3.87% from open, gap -1.54%), EQPT🌐 (volume x0.36, +3.43% from open, gap -1.53%)
+
+Screen, 98 stocks: SNDK 7, STX 7, MRNA 7, MP🌐 7, MU 6, RCL 6, FCX 6, LITE 6, MRVL 6, UAL 6, BE 6, INTC 6, LRCX 6, NKE 6, NVDA 6, ENPH🔥🌐 6, NXT🔥🌐 6, EQPT🔥🌐 6, CCL 5, NCLH 5, CIEN 5, COHR 5, COIN 5, KLAC 5, WDC 5 · 73 more below 4
+
+SNDK: above trend (price 87.39, EMA20 87.18, VWAP 85.79)
+
+STX: above trend (price 602.3, EMA20 602.05, VWAP 598.27)
+
+MRNA: no clear trend (price 231.86, EMA20 231.04, VWAP 232.2)
+
+MP🌐: no clear trend (price 42.66, EMA20 42.66, VWAP 41.84)
+
+MU: above trend (price 744.48, EMA20 743.09, VWAP 737.78)
+
+Market: NEUTRAL. SPY and QQQ are recovering from the gap down (above VWAP and their opening ranges) and breadth is mildly positive (54% up on the day, 62% up since the open), but both remain below the prior close, SPY is barely above its key averages, QQQ is below its 200-day, and the Cuba strike adds headline risk, so there is no clear edge for or against new longs.
+Breadth: 54% of S&P stocks up today, 62% up since the open, median +0.08%
+
+SNDK: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+STX: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+MU: PASS
+0 of 6 agents for it
+
+Data: snapshot of 504 stocks OK + 68 market-wide movers · Yahoo requests this scan: 20 · newest price 14:45 NY
 ```
