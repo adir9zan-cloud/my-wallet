@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-28 11:01 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-28 11:20 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 6 (7 midday/against), lowered by 1
@@ -392,7 +392,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (10 runs)
+## Today's reports (11 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -705,4 +705,36 @@ Breadth: 51% of S&P stocks up today, 62% up since the open, median +0.02%
 🎯 Near misses: MU (screen score 4 (needs 5)), HOOD (screen score 4 (needs 5)), ENPH🔥🌐 (agents for it 1 (needs 2))
 
 Data: snapshot of 504 stocks OK + 66 market-wide movers · Yahoo requests this scan: 25 · newest price 11:01 NY
+```
+
+### 11:20 NY · scan (scan-11:20)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 11:20 NY 2026-12-28 (simulated, sp500)
+🔥 Hot movers: ENPH🌐 (volume x1.6, +4.2% from open, gap -2.53%), KSS🌐 (volume x1.3, +5.12% from open, gap 0.32%), CAVA🌐 (volume x0.81, +3.4% from open, gap -1.71%)
+
+Screen, 98 stocks: ENPH🔥🌐 9, NCLH 8, SNDK 8, MP🌐 8, MRNA 7, RCL 6, COIN 6, DELL 6, NKE 6, CCL 5, STX 5, CIEN 5, COHR 5, LITE 5, MRVL 5, UAL 5, WDC 5, BE 5, HPE 5, LRCX 5, NVDA 5, RDDT 5, TSLA 5, EXE 5, KSS🔥🌐 5 · 73 more below 4
+
+ENPH🔥🌐: above trend (price 22.1, EMA20 21.9, VWAP 21.77)
+
+NCLH: no clear trend (price 17.78, EMA20 17.84, VWAP 17.76)
+
+SNDK: no clear trend (price 85.8, EMA20 86.46, VWAP 85.37)
+
+MP🌐: above trend (price 42.04, EMA20 41.78, VWAP 41.59)
+
+🔻 MRNA: below trend, short candidate (price 232.15, EMA20 234.21, VWAP 233.63)
+
+Market (view from 20 min ago): NEUTRAL. SPY and QQQ gapped down and trade below VWAP, their 20 EMAs and their 200-day averages inside their opening ranges, with geopolitical headline risk (reported US strike on Cuba), but breadth is flat to slightly positive (51% up on the day, 62% up since the open, few large decliners), so the market neither clearly supports nor clearly opposes new longs.
+
+🔥🌐 ENPH: PASS (verdict from the last 30 min)
+1 of 6 agents for it
+
+🌐 MP: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+🔻 MRNA: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+Data: snapshot of 504 stocks OK + 62 market-wide movers · Yahoo requests this scan: 14 · newest price 11:20 NY
 ```
