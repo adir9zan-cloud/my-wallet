@@ -4,9 +4,10 @@
     "premarket",
     "scan-09:40",
     "scan-09:50",
-    "scan-10:00"
+    "scan-10:00",
+    "scan-10:10"
   ],
-  "aiCalls": 37,
+  "aiCalls": 43,
   "aiLimitHits": 0,
   "market": {
     "stance": "NEUTRAL",
@@ -513,12 +514,97 @@
           "judge": null
         }
       }
+    },
+    "MP": {
+      "ts": 1798557054,
+      "price": 44.31,
+      "decision": {
+        "action": "PASS",
+        "reason": "1 of 6 agents for it",
+        "side": "long",
+        "agents": [
+          "breakout"
+        ],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 8,
+              "why": "NONE: למרות החוזק התוך-יומי, המחיר עדיין מתחת לממוצע 200 הימים, ולכן אין מגמת עלייה ברורה להמשך.",
+              "evidence": [
+                "Price 44.31 is below the 200-day average of 50.43 (-12.15%), so the required uptrend is not in place",
+                "Short-term strength: above SMA50 37.5, VWAP 43.61 and opening range high 44.11, with movePct 4.25",
+                "relVol 1.17 shows only modest volume support for the breakout"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 4,
+              "why": "NONE: המחיר פרץ את הגבוה של אתמול, אבל בלי טווח צר לפני כן, בלי בדיקה חוזרת של הרמה ועם נפח רק מעט מעל הממוצע.",
+              "evidence": [
+                "price 44.31 is above prevHigh 43.73 and orHigh 44.11",
+                "prevHigh-prevLow range is 3.14 against atr 3.31, so it was not a tight range",
+                "relVol is only 1.17 and price is below sma200 50.43"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "NONE, כי הכותרות מדברות על חשש כללי מהגבלות יצוא מסין ואין בהן אירוע חדש ומוגדר שקשור ל-MP.",
+              "evidence": [
+                "China export fears are cited for USA Rare Earth's rally; no headline reports a new MP-specific event",
+                "MP is up 4.25% today with relVol 1.17, above the opening range high of 44.11 and VWAP of 43.61",
+                "Price is below the 200-day average of 50.43"
+              ]
+            },
+            "strength": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 7,
+              "why": "NONE: המניה חזקה בבירור מול SPY היום, אבל היא נסחרת מתחת לממוצע 200 ולכן אינה במגמת עלייה מבוססת.",
+              "evidence": [
+                "vsSpyPct 4.27 and movePct 4.25: clearly stronger than SPY today",
+                "aboveSma200Pct -12.15: price 44.31 is below sma200 50.43, despite being above sma50 37.5"
+              ]
+            },
+            "breakout": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 6,
+              "why": "LONG כי המחיר פרץ מעל טווח הפתיחה אחרי מספיק נרות ונסחר מעל VWAP, אם כי נפח המסחר מתון.",
+              "evidence": [
+                "orBreak above with barsSinceOpen 9; price 44.31 is over orHigh 44.11",
+                "price is above vwap 43.61 and ema20 43.29, vsSpyPct 4.27",
+                "relVol 1.17 is only modest, and price is below sma200 50.43"
+              ]
+            },
+            "volume": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 4,
+              "why": "NONE: המחיר עולה יפה, אבל נפח יחסי של 1.17 קרוב לרגיל ואינו מספיק כדי לתמוך בעסקה.",
+              "evidence": [
+                "relVol 1.17 is only slightly above normal, not unusual volume",
+                "Price up 4.25% from open, above VWAP 43.61 and opening range high 44.11",
+                "Price is still below sma200 50.43"
+              ]
+            }
+          },
+          "support": 1,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
     }
   },
   "dayStartEquity": 100002.85,
   "halted": false,
   "mark": {
-    "ts": 1798556468,
+    "ts": 1798557053,
     "equity": 100002.85,
     "dayPct": 0
   }

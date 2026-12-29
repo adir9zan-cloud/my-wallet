@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-29 10:01 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-29 10:10 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 6 (7 midday/against), lowered by 1
@@ -10,7 +10,7 @@ Value $100002.85 (+0% since the start) · cash $100002.85 · realized $2.85 · 2
 This week: +0% · SPY +1.55%
 Max drawdown: -0.01% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -50%) · 0/∞ trades · 37 AI calls
+Today: +0% (limit -50%) · 0/∞ trades · 43 AI calls
 
 ## Open positions (0)
 none
@@ -69,12 +69,23 @@ Lessons:
 - GLW · screen score 4 (needs 5) · plan 105.94/102.42/112.98 (standard) · open
 - EOG · screen score 4 (needs 5) · plan 150.53/148.03/155.54 (standard) · open
 - MKC · screen score 4 (needs 5) · plan 47.48/46.5/49.45 (standard) · open
+- NXPI · screen score 4 (needs 5) · plan 270.17/261.83/286.85 (standard) · open
+- MP 🔥 · agents for it 1 (needs 2) · plan 44.31/43.73/50.43 (agent) · open
 - all time, screen: 170 graded, 86 would have won, 79 lost, average -0.01R
 - all time, trend: 34 graded, 12 would have won, 22 lost, average -0.13R
 - all time, agents: 22 graded, 8 would have won, 14 lost, average -0.2R
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-29 MP 🔥 PASS · screen 8 · open
+  agents: momentum NONE 8, levels NONE 4, news NONE 3, strength NONE 7, breakout LONG 6, volume NONE 4
+  - momentum: NONE: למרות החוזק התוך-יומי, המחיר עדיין מתחת לממוצע 200 הימים, ולכן אין מגמת עלייה ברורה להמשך.
+  - levels: NONE: המחיר פרץ את הגבוה של אתמול, אבל בלי טווח צר לפני כן, בלי בדיקה חוזרת של הרמה ועם נפח רק מעט מעל הממוצע.
+  - news: NONE, כי הכותרות מדברות על חשש כללי מהגבלות יצוא מסין ואין בהן אירוע חדש ומוגדר שקשור ל-MP.
+  - strength: NONE: המניה חזקה בבירור מול SPY היום, אבל היא נסחרת מתחת לממוצע 200 ולכן אינה במגמת עלייה מבוססת.
+  - breakout: LONG כי המחיר פרץ מעל טווח הפתיחה אחרי מספיק נרות ונסחר מעל VWAP, אם כי נפח המסחר מתון.
+  - volume: NONE: המחיר עולה יפה, אבל נפח יחסי של 1.17 קרוב לרגיל ואינו מספיק כדי לתמוך בעסקה.
+  gate: MP: PASS
 - 2026-12-29 🔻SNDK PASS · screen 7 · open
   agents: momentum NONE 3, levels NONE 3, news NONE 2, strength NONE 1, breakout NONE 0, volume NONE 2
   - momentum: המגמה יורדת, אבל אין עדיין המשך ירידה: המחיר לא שבר את תחתית טווח הפתיחה והמחזור חלש.
@@ -370,15 +381,6 @@ Lessons:
   - breakout: טווח הפתיחה עדיין לא הושלם ואין שבירה כלפי מטה, לכן אין כניסה לשורט.
   - volume: NONE: הנפח גבוה במידה מתונה אבל הירידה קטנה ביחס ל-ATR, והמגמה הרחבה עדיין עולה, כך שאין אישור מספיק לשורט.
   gate: HPQ: PASS
-- 2026-12-28 🔻COIN PASS · screen 8 · open · price by close -0.02% · shadow (simulated): flat +0.01R
-  agents: momentum NONE 3, levels NONE 3, news NONE 1, strength NONE 2, breakout NONE 0, volume NONE 3
-  - momentum: המגמה יורדת, אבל המחיר עלה מאז הפתיחה ואין עדיין אישור להמשך ירידה, ולכן לא נכנסים לשורט כעת.
-  - levels: NONE כי המחיר עדיין מעל הפתיחה ואין אישור לכישלון בבדיקה חוזרת של הנמוך הקודם.
-  - news: אין כותרות ולכן אין זרז שלילי שמצדיק שורט, והמניה כבר ירדה בפער הפתיחה.
-  - strength: NONE, כי המניה חזקה מ-SPY היום (+0.87) ולכן אין חולשה יחסית, למרות שהיא מתחת לממוצע 200 הימים.
-  - breakout: NONE כי טווח הפתיחה עדיין לא הושלם ואין שבירה כלפי מטה.
-  - volume: אין שורט כרגע, כי הנפח רק מעט מעל הממוצע והמחיר עלה מאז הפתיחה במקום להמשיך לרדת.
-  gate: COIN: PASS
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -386,7 +388,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (4 runs)
+## Today's reports (5 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -513,4 +515,36 @@ Market (view from 20 min ago): NEUTRAL. SPY and QQQ are holding slightly above V
 Data: snapshot of 507 stocks OK + 72 market-wide movers · Yahoo requests this scan: 13 · newest price 10:01 NY
 
 QNT: skipped, less than a year of price history
+```
+
+### 10:10 NY · scan (scan-10:10)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 10:10 NY 2026-12-29 (simulated, sp500)
+🔥 Hot movers: RGTI🌐 (volume x4.99, +5.83% from open, gap 3.18%), MP🌐 (volume x3.04, +4.25% from open, gap 0.97%), ASTS🌐 (volume x2.55, +3.17% from open, gap 0.53%)
+
+Screen, 96 stocks: AVAH🌐 10, RGTI🔥🌐 9, IONQ🌐 8, MP🔥🌐 8, YOU🌐 7, ASTS🔥🌐 7, CRWD 6, SNDK 6, INTC 5, OKTA 5, BE 5, AMD 4, ADI 4, NXPI 4, QCOM 4, TER 4, TXN 4, AVGO 4, GLW 4, EOG 4, MKC 4 · 75 more below 4
+
+AVAH🌐: below trend, cannot be shorted (S&P 500, SPY and QQQ only) (price 13.44, EMA20 13.45, VWAP 13.62)
+
+RGTI🔥🌐: above trend (price 11.17, EMA20 10.76, VWAP 11.06)
+
+IONQ🌐: above trend (price 33.78, EMA20 31.98, VWAP 33.34)
+
+MP🔥🌐: above trend (price 44.31, EMA20 43.29, VWAP 43.61)
+
+Market (view from 30 min ago): NEUTRAL. SPY and QQQ are holding slightly above VWAP and EMA20 (SPY just above its 50- and 200-day averages, QQQ above its 50-day but below its 200-day), but breadth is soft (32% of stocks up, 47% up since the open, median -0.21%) without broad selling (0% down more than 2%), and very low relative volume this early gives little conviction either way.
+
+🔥🌐 RGTI: PASS (verdict from the last 30 min)
+1 of 6 agents for it
+
+🌐 IONQ: PASS (verdict from the last 30 min)
+1 of 6 agents for it
+
+🔥🌐 MP: PASS
+1 of 6 agents for it
+
+🎯 Near misses: NXPI (screen score 4 (needs 5)), MP🔥🌐 (agents for it 1 (needs 2))
+
+Data: snapshot of 507 stocks OK + 68 market-wide movers · Yahoo requests this scan: 17 · newest price 10:10 NY
 ```
