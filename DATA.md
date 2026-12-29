@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-29 09:41 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-29 09:51 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 6 (7 midday/against), lowered by 1
@@ -10,7 +10,7 @@ Value $100002.85 (+0% since the start) · cash $100002.85 · realized $2.85 · 2
 This week: +0% · SPY +1.55%
 Max drawdown: -0.01% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -50%) · 0/∞ trades · 19 AI calls
+Today: +0% (limit -50%) · 0/∞ trades · 31 AI calls
 
 ## Open positions (0)
 none
@@ -59,12 +59,36 @@ Lessons:
 - ADI · screen score 4 (needs 5) · plan 359.08/348.93/379.38 (standard) · open
 - AMAT · screen score 4 (needs 5) · plan 302.41/289.57/328.09 (standard) · open
 - CIEN · screen score 4 (needs 5) · plan 264.44/251.18/290.96 (standard) · open
+- DG · screen score 4 (needs 5) · plan 143.1/140.17/148.95 (standard) · open
+- LRCX · screen score 4 (needs 5) · plan 183.77/175.82/199.67 (standard) · open
+- QCOM · screen score 4 (needs 5) · plan 163.36/158.28/173.53 (standard) · open
+- TER · screen score 4 (needs 5) · plan 222.1/211.22/243.87 (standard) · open
+- TXN · screen score 4 (needs 5) · plan 292.51/284.03/309.46 (standard) · open
 - all time, screen: 170 graded, 86 would have won, 79 lost, average -0.01R
 - all time, trend: 34 graded, 12 would have won, 22 lost, average -0.13R
 - all time, agents: 22 graded, 8 would have won, 14 lost, average -0.2R
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-29 CRWD PASS · screen 6 · open
+  agents: momentum NONE 4, levels NONE 3, news NONE 0, strength NONE 2, breakout NONE 9, volume NONE 2
+  - momentum: המגמה עולה, אבל אין עדיין פריצה של טווח הפתיחה והנפח חלש, ולכן ממתינים.
+  - levels: אין כניסה כרגע: הפריצה מעל 259.69 הגיעה בגאפ בנפח חלש, בלי בדיקה חוזרת של הרמה ובלי פריצה של טווח הפתיחה.
+  - news: אין כותרות ואין זרז קרוב, ולכן אין בסיס לעסקת זרז.
+  - strength: למרות מגמת העלייה, היתרון על SPY היום קרוב לאפס (0.27), ולכן אין חוזק יחסי ברור.
+  - breakout: אין כניסה ללונג כי המחיר עדיין בתוך טווח הפתיחה ועברו רק 6 נרות מתוך 8 הנדרשים לפחות.
+  - volume: אין כניסה כי הנפח נמוך מהרגיל והמחיר כמעט לא זז מאז הפתיחה ונשאר בתוך טווח הפתיחה.
+  gate: CRWD: PASS
+- 2026-12-29 IONQ 🌐 PASS · screen 8 · open
+  agents: momentum NONE 8, levels NONE 7, news NONE 7, strength NONE 7, breakout NONE 0, volume LONG 6
+  - momentum: NONE: למרות החוזק היום ונפח המסחר הגבוה, המחיר עדיין מתחת לממוצע 200 יום ולא פרץ את שיא טווח הפתיחה, כך שאין המשך מגמה מאושר.
+  - levels: NONE, כי המחיר כבר התרחק מהפריצה מעל 30.58, עדיין לא בדק את הרמה מחדש ונמצא בתוך טווח הפתיחה.
+  - news: ההצטרפות למדד S&P MidCap 400 היא זרז אמיתי, אבל המחיר כבר עלה חזק מהסגירה הקודמת, ולכן לא רודפים אחריו.
+  - strength: המניה חזקה בבירור מול SPY, אבל היא נסחרת 16.1% מתחת לממוצע 200 ולכן אינה במגמת עלייה.
+  - breakout: אין כניסה כי המחיר עדיין בתוך טווח הפתיחה ועברו רק 6 נרות מתוך 8 הנדרשים לפחות.
+  - volume: לונג מותנה בפריצה של 34.21, כי נפח חריג מלווה בעליית מחיר וידיעה על הצטרפות למדד, אך המניה עדיין מתחת לממוצע 200.
+  gate: IONQ: PASS
+- 2026-12-29 IREN 🔥 NO_TREND · screen 8 · open
 - 2026-12-29 IREN 🔥 PASS · screen 8 · open
   agents: momentum NONE 9, levels NONE 3, news NONE 2, strength NONE 8, breakout NONE 0, volume NONE 3
   - momentum: אין כניסה ללונג: למרות העלייה היום, המחיר עדיין מתחת לממוצעים של 50 ו-200 יום, כך שאין מגמת עלייה להמשיך.
@@ -350,9 +374,6 @@ Lessons:
   - breakout: NONE כי טווח הפתיחה עדיין לא הושלם ועברו רק 3 נרות מהפתיחה.
   - volume: המחיר יורד, אבל הנפח היחסי רק 0.61 ואין נפח חריג שתומך בשורט, במיוחד כשהמחיר קרוב לתמיכה בממוצע 50.
   gate: MRNA: PASS
-- 2026-12-28 BE NO_TREND · screen 8 · open · price by close +1.18% · shadow (simulated): flat +0.24R
-- 2026-12-28 SNDK NO_TREND · screen 8 · open · price by close +3.31% · shadow (simulated): flat +0.47R
-- 2026-12-28 MP 🌐 NO_TREND · screen 10 · open · price by close +1.92% · shadow (simulated): flat +0.32R
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -360,7 +381,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (2 runs)
+## Today's reports (3 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -413,6 +434,44 @@ BE: PASS
 🎯 Near misses: AMD (screen score 4 (needs 5)), ALL (screen score 4 (needs 5)), ADI (screen score 4 (needs 5)), AMAT (screen score 4 (needs 5)), CIEN (screen score 4 (needs 5))
 
 Data: snapshot of 507 stocks OK + 82 market-wide movers · Yahoo requests this scan: 29 · newest price 09:40 NY
+
+QNT: skipped, less than a year of price history
+```
+
+### 09:51 NY · scan (scan-09:50)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 09:51 NY 2026-12-29 (simulated, sp500)
+🔥 Hot movers: RGTI🌐 (volume x6.56, +5.92% from open, gap 3.18%), IREN🌐 (volume x4.7, +3.01% from open, gap 2.19%), QNT🌐 (volume x4.17, +4.5% from open, gap 2.59%)
+
+Screen, 95 stocks: AVAH🌐 10, RGTI🔥🌐 9, IONQ🌐 8, IREN🔥🌐 8, YOU🌐 7, CRWD 6, INTC 6, OKTA 6, SNDK 6, BE 6, AMD 5, DG 4, ADI 4, AMAT 4, LRCX 4, QCOM 4, TER 4, TXN 4, AKAM 4, AVGO 4, COIN 4, GLW 4, MKC 4 · 72 more below 4
+
+AVAH🌐: no clear trend (price 13.52, EMA20 13.45, VWAP 13.68)
+
+RGTI🔥🌐: above trend (price 11.18, EMA20 10.59, VWAP 10.97)
+
+IONQ🌐: above trend (price 33.82, EMA20 31.3, VWAP 33.06)
+
+IREN🔥🌐: no clear trend (price 14.71, EMA20 14.25, VWAP 14.8)
+
+YOU🌐: no clear trend (price 60.87, EMA20 59.12, VWAP 61.52)
+
+CRWD: above trend (price 264.04, EMA20 261.06, VWAP 263.81)
+
+Market (view from 10 min ago): NEUTRAL. SPY and QQQ are holding slightly above VWAP and EMA20 (SPY just above its 50- and 200-day averages, QQQ above its 50-day but below its 200-day), but breadth is soft (32% of stocks up, 47% up since the open, median -0.21%) without broad selling (0% down more than 2%), and very low relative volume this early gives little conviction either way.
+
+🔥🌐 RGTI: PASS (verdict from the last 30 min)
+1 of 6 agents for it
+
+🌐 IONQ: PASS
+1 of 6 agents for it
+
+CRWD: PASS
+0 of 6 agents for it
+
+🎯 Near misses: DG (screen score 4 (needs 5)), LRCX (screen score 4 (needs 5)), QCOM (screen score 4 (needs 5)), TER (screen score 4 (needs 5)), TXN (screen score 4 (needs 5))
+
+Data: snapshot of 507 stocks OK + 79 market-wide movers · Yahoo requests this scan: 17 · newest price 09:51 NY
 
 QNT: skipped, less than a year of price history
 ```

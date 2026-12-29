@@ -2,9 +2,10 @@
   "date": "2026-12-29",
   "slotsDone": [
     "premarket",
-    "scan-09:40"
+    "scan-09:40",
+    "scan-09:50"
   ],
-  "aiCalls": 19,
+  "aiCalls": 31,
   "aiLimitHits": 0,
   "market": {
     "stance": "NEUTRAL",
@@ -263,12 +264,178 @@
           "judge": null
         }
       }
+    },
+    "IONQ": {
+      "ts": 1798555887,
+      "price": 33.82,
+      "decision": {
+        "action": "PASS",
+        "reason": "1 of 6 agents for it",
+        "side": "long",
+        "agents": [
+          "volume"
+        ],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 8,
+              "why": "NONE: למרות החוזק היום ונפח המסחר הגבוה, המחיר עדיין מתחת לממוצע 200 יום ולא פרץ את שיא טווח הפתיחה, כך שאין המשך מגמה מאושר.",
+              "evidence": [
+                "price 33.82 is below sma200 40.31 (-16.1%), so no confirmed long-term uptrend",
+                "price is above sma50 29.8, vwap 33.06 and open 31.99 with relVol 4.87",
+                "orBreak is inside: price has not cleared orHigh 34.21"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 7,
+              "why": "NONE, כי המחיר כבר התרחק מהפריצה מעל 30.58, עדיין לא בדק את הרמה מחדש ונמצא בתוך טווח הפתיחה.",
+              "evidence": [
+                "Gap of 8.18% broke above prevHigh 30.58; price 33.82 is well above that level with no retest",
+                "Price is inside the opening range 31.65-34.21, so there is no new breakout",
+                "relVol 4.87 and price above vwap 33.06 show strength, but a stop beyond prevHigh is far from the cur"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 7,
+              "why": "ההצטרפות למדד S&P MidCap 400 היא זרז אמיתי, אבל המחיר כבר עלה חזק מהסגירה הקודמת, ולכן לא רודפים אחריו.",
+              "evidence": [
+                "S&P MidCap 400 addition is a real catalyst",
+                "Price 33.82 vs prevClose 29.57, with gapPct 8.18 and movePct 5.72 from the open",
+                "relVol 4.87, price still inside the opening range (31.65-34.21)"
+              ]
+            },
+            "strength": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 7,
+              "why": "המניה חזקה בבירור מול SPY, אבל היא נסחרת 16.1% מתחת לממוצע 200 ולכן אינה במגמת עלייה.",
+              "evidence": [
+                "vsSpyPct 5.72: the stock clearly beats SPY since the open",
+                "aboveSma200Pct -16.1: price 33.82 is below sma200 40.31, so no long-term uptrend"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 0,
+              "why": "אין כניסה כי המחיר עדיין בתוך טווח הפתיחה ועברו רק 6 נרות מתוך 8 הנדרשים לפחות.",
+              "evidence": [
+                "orBreak is inside: price 33.82 is below orHigh 34.21",
+                "barsSinceOpen is 6, below the required 8"
+              ]
+            },
+            "volume": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 6,
+              "why": "לונג מותנה בפריצה של 34.21, כי נפח חריג מלווה בעליית מחיר וידיעה על הצטרפות למדד, אך המניה עדיין מתחת לממוצע 200.",
+              "evidence": [
+                "relVol 4.87 with an 8.18% gap and a further 5.72% move since the open",
+                "Price 33.82 is above VWAP 33.06, EMA20 31.3 and SMA50 29.8",
+                "Headline reports S&P is adding the stock to the MidCap 400"
+              ]
+            }
+          },
+          "support": 1,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
+    },
+    "CRWD": {
+      "ts": 1798555887,
+      "price": 264.04,
+      "decision": {
+        "action": "PASS",
+        "reason": "0 of 6 agents for it",
+        "side": "long",
+        "agents": [],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 4,
+              "why": "המגמה עולה, אבל אין עדיין פריצה של טווח הפתיחה והנפח חלש, ולכן ממתינים.",
+              "evidence": [
+                "Uptrend intact: price 264.04 is above SMA50 239.28, SMA200 192.95 and EMA20 261.06",
+                "Price is above the previous high of 259.69, but only 0.27% above the open",
+                "Price is still inside the opening range of 261.5 to 266.5"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "אין כניסה כרגע: הפריצה מעל 259.69 הגיעה בגאפ בנפח חלש, בלי בדיקה חוזרת של הרמה ובלי פריצה של טווח הפתיחה.",
+              "evidence": [
+                "Price 264.04 gapped above prevHigh 259.69 and has not retested it (orLow 261.5)",
+                "relVol 0.65 and price is still inside the opening range 261.5-266.5"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 0,
+              "why": "אין כותרות ואין זרז קרוב, ולכן אין בסיס לעסקת זרז.",
+              "evidence": [
+                "headlines list is empty",
+                "next report is 2027-03-02, before the open"
+              ]
+            },
+            "strength": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "למרות מגמת העלייה, היתרון על SPY היום קרוב לאפס (0.27), ולכן אין חוזק יחסי ברור.",
+              "evidence": [
+                "vsSpyPct is only 0.27, close to zero",
+                "relVol is 0.65 and price is still inside the opening range (261.5-266.5)",
+                "Uptrend holds: aboveSma200Pct is 36.84"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 9,
+              "why": "אין כניסה ללונג כי המחיר עדיין בתוך טווח הפתיחה ועברו רק 6 נרות מתוך 8 הנדרשים לפחות.",
+              "evidence": [
+                "orBreak is inside: price 264.04 is between orLow 261.5 and orHigh 266.5",
+                "barsSinceOpen is 6, below the required 8",
+                "relVol is 0.65"
+              ]
+            },
+            "volume": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "אין כניסה כי הנפח נמוך מהרגיל והמחיר כמעט לא זז מאז הפתיחה ונשאר בתוך טווח הפתיחה.",
+              "evidence": [
+                "relVol 0.65, so volume is below normal, not unusual",
+                "movePct 0.27 since the open after a gapPct of 1.56",
+                "Price 264.04 is still inside the opening range of 261.5 to 266.5"
+              ]
+            }
+          },
+          "support": 0,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
     }
   },
   "dayStartEquity": 100002.85,
   "halted": false,
   "mark": {
-    "ts": 1798555258,
+    "ts": 1798555886,
     "equity": 100002.85,
     "dayPct": 0
   }
