@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-29 14:31 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-29 14:46 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 6 (7 midday/against), lowered by 1
@@ -388,7 +388,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (18 runs)
+## Today's reports (19 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -930,4 +930,30 @@ Breadth: 29% of S&P stocks up today, 38% up since the open, median -0.32%
 🎯 Near misses: GOOGL (screen score 4 (needs 5))
 
 Data: snapshot of 507 stocks OK + 66 market-wide movers · Yahoo requests this scan: 20 · newest price 14:31 NY
+```
+
+### 14:46 NY · scan (scan-14:45)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 14:46 NY 2026-12-29 (simulated, sp500)
+🔥 Hot movers: RGTI🌐 (volume x1.5, -1.8% from open, gap 3.18%), FRO🌐 (volume x0.9, +3.67% from open, gap 0.67%), DHT🌐 (volume x0.89, +3.45% from open, gap 0.62%)
+
+Screen, 96 stocks: AVAH🌐 9, IONQ🌐 7, YOU🌐 7, RGTI🔥🌐 7, TER 5, AMD 4, ADI 4, AMAT 4, CRWD 4, OKTA 4, QCOM 4, SNDK 4, TXN 4, COIN 4, GLW 4, EOG 4 · 80 more below 4
+
+AVAH🌐: below trend, cannot be shorted (S&P 500, SPY and QQQ only) (price 13.34, EMA20 13.35, VWAP 13.48)
+
+IONQ🌐: below trend, cannot be shorted (S&P 500, SPY and QQQ only) (price 31.69, EMA20 31.81, VWAP 33.01)
+
+YOU🌐: no clear trend (price 60.05, EMA20 59.86, VWAP 60.5)
+
+RGTI🔥🌐: below trend, cannot be shorted (S&P 500, SPY and QQQ only) (price 10.37, EMA20 10.43, VWAP 10.87)
+
+🔻 TER: below trend, short candidate (price 219.87, EMA20 220.27, VWAP 221.44)
+
+Market (view from 15 min ago): AGAINST_LONG. Both SPY (-0.34%) and QQQ (-0.41%) are below their opening ranges and VWAP with weak breadth (only 29% of S&P 500 stocks up, median -0.32%), though the decline is mild (only 4% of stocks down more than 2%) and volume is near normal.
+
+🔻 TER: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+Data: snapshot of 507 stocks OK + 68 market-wide movers · Yahoo requests this scan: 12 · newest price 14:46 NY
 ```
