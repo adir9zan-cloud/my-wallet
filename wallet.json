@@ -371,23 +371,6 @@
     "items": [
       {
         "date": "2026-12-21",
-        "ts": 1797864092,
-        "symbol": "NKE",
-        "src": "hot",
-        "stage": "trend",
-        "check": "above the short line by 0.13%",
-        "entry": 31.77,
-        "stop": 32.63,
-        "target": 30.06,
-        "plan": "standard",
-        "status": "done",
-        "side": "short",
-        "result": "flat",
-        "r": -0.83,
-        "at": 1797886251
-      },
-      {
-        "date": "2026-12-21",
         "ts": 1797864646,
         "symbol": "BE",
         "src": "morning",
@@ -2714,6 +2697,20 @@
         "entry": 13.52,
         "stop": 13.18,
         "target": 14.21,
+        "plan": "standard",
+        "status": "open",
+        "side": "long"
+      },
+      {
+        "date": "2026-12-29",
+        "ts": 1798563658,
+        "symbol": "OKTA",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 240.39,
+        "stop": 231.55,
+        "target": 258.06,
         "plan": "standard",
         "status": "open",
         "side": "long"

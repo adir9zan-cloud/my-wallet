@@ -12,9 +12,10 @@
     "scan-10:50",
     "scan-11:00",
     "scan-11:20",
-    "scan-11:40"
+    "scan-11:40",
+    "scan-12:00"
   ],
-  "aiCalls": 84,
+  "aiCalls": 90,
   "aiLimitHits": 0,
   "market": {
     "stance": "AGAINST_LONG",
@@ -688,98 +689,85 @@
       }
     },
     "TER": {
-      "ts": 1798561252,
-      "price": 220.19,
+      "ts": 1798563664,
+      "price": 220.5,
       "decision": {
-        "action": "SHORT",
-        "confidence": 5,
-        "entry": 220.19,
-        "stop": 226,
-        "target": 208.5,
-        "independent": 3,
-        "reason": "שורט בביטחון בינוני: מגמת ירידה ארוכה, שבירה מתחת לטווח הפתיחה ול-VWAP ושוק חלש תומכים בירידה, אך שתי ההצבעות נשענות ברובן על אותן עובדות, הנפח חלש (0.88) והתמיכה ב-216.3 קרובה, ולכן הסטופ מעל טווח הפתיחה והיעד במרחק של כ-0.8 ATR.",
-        "agents": [
-          "momentum",
-          "breakout"
-        ],
+        "action": "PASS",
+        "reason": "0 of 6 agents for it",
         "side": "short",
+        "agents": [],
         "votes": {
           "agents": {
             "momentum": {
-              "action": "SHORT",
-              "vote": true,
-              "confidence": 6,
-              "why": "SHORT: מגמת ירידה ברורה עם שבירה מתחת לטווח הפתיחה ול-VWAP, אך הביטחון בינוני כי הנפח חלש והשפל של אתמול עוד לא נשבר.",
+              "action": "NONE",
+              "vote": false,
+              "confidence": 4,
+              "why": "NONE: המגמה יורדת, אבל השבירה של טווח הפתיחה חלשה ובנפח נמוך, ולכן עדיף להמתין לשבירת 216.3.",
               "evidence": [
-                "Price 220.19 is below the 50-day average (252.4) and the 200-day average (339.62)",
-                "Price is below the open (222.31), VWAP (222.18) and the opening range low (221)",
-                "Relative volume is only 0.88 and the previous low (216.3) has not broken yet"
+                "Price 220.5 is below the 50-day average (252.4) and 200-day average (339.62)",
+                "Price is below the open (222.31), VWAP (221.92) and the opening range low (221), but only slightly",
+                "Relative volume is 0.86 and the previous low (216.3) has not broken"
               ]
             },
             "levels": {
               "action": "SHORT",
               "vote": false,
               "confidence": 5,
-              "why": "שורט בביטחון בינוני: המחיר שבר מטה את הפתיחה ואת טווח הפתיחה הצר במגמה יורדת, אך הנפח חלש והשפל של אתמול קרוב.",
+              "why": "שורט בביטחון בינוני: המחיר שבר את טווח הפתיחה ונמצא מתחת לפתיחה, עם סטופ קרוב מעליה ויעד בשפל של אתמול, אבל הנפח חלש.",
               "evidence": [
-                "Price 220.19 is below the open 222.31 and VWAP 222.18",
-                "Broke below the opening range low 221 after a 221-225.75 range, narrow relative to ATR 14.51",
-                "Below sma50 252.4 and sma200 339.62, and weaker than SPY by 0.8%"
+                "Price 220.5 is below the opening-range low 221, open 222.31 and VWAP 221.92",
+                "Opening range 221-225.75 is narrow relative to ATR 14.51",
+                "Price is below sma50 252.4 and sma200 339.62"
               ]
             },
             "news": {
               "action": "NONE",
               "vote": false,
-              "confidence": 3,
-              "why": "NONE, כי אין בכותרות זרז שלילי ברור וספציפי ל-TER, והכותרת על חוק השבבים מול סין כללית ולא מפרטת פגיעה בחברה.",
+              "confidence": 2,
+              "why": "NONE כי אין בכותרות זרז שלילי ברור וספציפי ל-TER, וחולשת המחיר לבדה אינה מספיקה.",
               "evidence": [
-                "The China chip bill headline is sector-wide and gives no TER-specific impact",
-                "One TER headline cites strong AI infrastructure demand",
-                "movePct is -0.95 and relVol is 0.88, so selling pressure is not strong"
+                "No headline reports a clear negative event specific to TER",
+                "movePct is only -0.81 and relVol 0.86, and the China chip bill headline is sector-level with no stat"
               ]
             },
             "strength": {
               "action": "NONE",
               "vote": false,
-              "confidence": 4,
-              "why": "NONE, כי הפיגור של 0.8% מול SPY קטן ביחס לתנודתיות המניה, הנפח אינו חריג ויחס הסיכוי-סיכון חלש.",
+              "confidence": 3,
+              "why": "NONE, כי הפיגור של 0.62% מול SPY קטן ביחס לתנודתיות של המניה ואינו מלווה בנפח חריג, למרות שהמגמה ארוכת הטווח חלשה.",
               "evidence": [
-                "vsSpyPct -0.8 is a small lag for a stock with atrPct 6.59",
-                "Price 220.19 is below VWAP 222.18, EMA20 221.56 and opening range low 221, and 35.17% below the 200 ",
-                "relVol 0.88 shows no unusual selling volume"
+                "vsSpyPct is -0.62, small next to an ATR of 6.58%",
+                "Price 220.5 is 35.07% below the 200 day average",
+                "Price is below the opening range low of 221 and VWAP of 221.92"
               ]
             },
             "breakout": {
-              "action": "SHORT",
-              "vote": true,
-              "confidence": 6,
-              "why": "SHORT כי המחיר שבר את תחתית טווח הפתיחה ונמצא מתחת ל-VWAP, אך הנפח החלש מגביל את הביטחון.",
+              "action": "NONE",
+              "vote": false,
+              "confidence": 4,
+              "why": "השבירה מתחת לטווח הפתיחה שולית והנפח חלש, ולכן אין אישור מספיק לשורט.",
               "evidence": [
-                "orBreak below: price 220.19 is under orLow 221, 23 bars since open",
-                "Price is below VWAP 222.18 and EMA20 221.56",
-                "Weak vs SPY (-0.8%) and below SMA50 252.4 and SMA200 339.62"
+                "price 220.5 is only 0.5 below orLow 221",
+                "relVol 0.86 shows no volume expansion on the break",
+                "price is below vwap 221.92, and vsSpyPct is -0.62"
               ]
             },
             "volume": {
               "action": "NONE",
               "vote": false,
               "confidence": 2,
-              "why": "אין כאן נפח חריג (relVol 0.88), ולכן הירידה מתחת לטווח הפתיחה לא מספיקה כדי להצדיק שורט.",
+              "why": "המחיר אמנם חלש, אבל הנפח (0.86) אינו חריג ולכן אין אות לשורט.",
               "evidence": [
-                "relVol 0.88, volume is not unusual",
-                "Price 220.19 is below VWAP 222.18 and opening range low 221",
-                "Move since open is only -0.95% after a -2.52% gap"
+                "relVol 0.86, below normal volume",
+                "movePct -0.81 since open, gapPct -2.52",
+                "price 220.5 is below vwap 221.92 and orLow 221"
               ]
             }
           },
-          "support": 2,
+          "support": 0,
           "needed": 2,
-          "bear": "**Case against shorting at 220.19:**\n\n- **Nearby support:** yesterday's low, 216.3, is only 3.89 points (0.27 ATR) below. Buyers there could stall the drop.\n- **Weak confirmation:** relative volume is 0.88, so the opening-range breakdown lacks heavy participation.\n- **Bounce risk:** reclaiming 221–222.18 (range low, EMA20, VWAP) would suggest a failed breakdown, opening 225.75, then 228.06.\n- **Recent demand:** the prior session gained 3.5%, and an AI-demand headline could support sentiment.\n- **Volatility:** 14.51 ATR means tight stops are easily hit.\n\nShort-interest data is absent, so squeez",
-          "judge": {
-            "action": "SHORT",
-            "confidence": 5,
-            "reason": "שורט בביטחון בינוני: מגמת ירידה ארוכה, שבירה מתחת לטווח הפתיחה ול-VWAP ושוק חלש תומכים בירידה, אך שתי ההצבעות נשענות ברובן על אותן עובדות, הנפח חלש (0.88) והתמיכה ב-216.3 קרובה, ולכן הסטופ מעל טווח הפתיחה והיעד במרחק של כ-0.8 ATR."
-          }
+          "bear": null,
+          "judge": null
         }
       }
     }
@@ -787,7 +775,7 @@
   "dayStartEquity": 100002.85,
   "halted": false,
   "mark": {
-    "ts": 1798562450,
+    "ts": 1798563664,
     "equity": 100002.85,
     "dayPct": 0
   }
