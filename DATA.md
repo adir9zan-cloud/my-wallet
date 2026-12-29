@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-29 10:50 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-29 11:01 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 6 (7 midday/against), lowered by 1
@@ -10,7 +10,7 @@ Value $100002.85 (+0% since the start) · cash $100002.85 · realized $2.85 · 2
 This week: +0% · SPY +1.55%
 Max drawdown: -0.01% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -50%) · 0/∞ trades · 62 AI calls
+Today: +0% (limit -50%) · 0/∞ trades · 69 AI calls
 
 ## Open positions (0)
 none
@@ -83,6 +83,15 @@ Lessons:
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-29 OKTA ⚡ PASS · screen 5 · late-morning
+  agents: momentum NONE 6, levels NONE 3, news NONE 2, strength NONE 6, breakout NONE 5, volume NONE 5
+  - momentum: אין כניסה כרגע: המגמה חזקה, אבל המחיר עדיין מתחת לשיא השנתי, הנפח בינוני והשוק נגד קניות חדשות.
+  - levels: NONE, כי המחיר כבר התרחק מהגבוה של אתמול ויחס הסיכוי לסיכון עד לשיא השנתי חלש.
+  - news: אין זרז ממשי וייחודי לחברה, רק ספקולציה על רכישה וראלי סקטוריאלי שכבר בא לידי ביטוי במחיר.
+  - strength: NONE: המניה חזקה בבירור מהשוק ובמגמת עלייה, אבל השיא השנתי קרוב מדי ביחס לסיכון עד ה-VWAP, וזה לא מספיק ביום שבו השוק נגד קניות.
+  - breakout: הפריצה תקפה, אבל השוק נגד לונגים, הנפח מתון והשיא השנתי קרוב מדי ביחס לסיכון, ולכן אין ביטחון מספיק לעסקה.
+  - volume: המחיר חזק, אבל הנפח רק מעט גבוה מהרגיל, השיא השנתי קרוב והשוק נגד לונגים, ולכן אין די ביטחון לעסקה.
+  gate: OKTA: PASS
 - 2026-12-29 OKTA MARKET_VETO · screen 5 · open
   gate: market against longs, +2.82% vs SPY (needs +3%)
 - 2026-12-29 MP 🔥 NO_TREND · screen 7 · open
@@ -371,7 +380,6 @@ Lessons:
   - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל 43.73, ולכן אין כניסה ללונג.
   - volume: NONE: הנפח גבוה, אבל המחיר ירד מאז הפתיחה ועדיין בתוך טווח הפתיחה, ולכן זו אזהרה ולא איתות.
   gate: MP: PASS
-- 2026-12-28 NCLH NO_TREND · screen 9 · open · price by close +0.82% · shadow (simulated): flat +0.27R
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -379,7 +387,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (9 runs)
+## Today's reports (10 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -674,4 +682,35 @@ Market veto: no new buys (no stock beats SPY by 3%+ since the open).
 🎯 Near misses: BEP🔥🌐 (screen score 4 (needs 5))
 
 Data: snapshot of 507 stocks OK + 73 market-wide movers · Yahoo requests this scan: 15 · newest price 10:50 NY
+```
+
+### 11:01 NY · scan (scan-11:00)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 11:01 NY 2026-12-29 (simulated, sp500)
+🔥 Hot movers: RGTI🌐 (volume x3.29, +3.13% from open, gap 3.18%), MP🌐 (volume x2.22, +1.56% from open, gap 0.97%), ASTS🌐 (volume x1.62, +2.46% from open, gap 0.53%)
+
+Screen, 96 stocks: AVAH🌐 10, RGTI🔥🌐 9, YOU🌐 8, IONQ🌐 7, MP🔥🌐 6, OKTA 5, SNDK 5, ASTS🔥🌐 5, DG 4, AMD 4, ADI 4, NXPI 4, QCOM 4, TER 4, TXN 4, AKAM 4, AVGO 4, GLW 4, MKC 4 · 77 more below 4
+
+AVAH🌐: below trend, cannot be shorted (S&P 500, SPY and QQQ only) (price 13.37, EMA20 13.39, VWAP 13.54)
+
+RGTI🔥🌐: below trend, cannot be shorted (S&P 500, SPY and QQQ only) (price 10.89, EMA20 10.9, VWAP 11.06)
+
+YOU🌐: no clear trend (price 60.56, EMA20 60.11, VWAP 60.95)
+
+IONQ🌐: no clear trend (price 33.02, EMA20 32.83, VWAP 33.4)
+
+MP🔥🌐: below trend, cannot be shorted (S&P 500, SPY and QQQ only) (price 43.17, EMA20 43.53, VWAP 43.76)
+
+OKTA: above trend (price 241.59, EMA20 238.34, VWAP 237.82)
+
+Market: AGAINST_LONG. Breadth is weak (only 25% of S&P 500 stocks up, median -0.37%) and SPY is below its opening range, VWAP, 20 EMA, 50 and 200 SMAs, with QQQ also slightly under VWAP and below its 200 SMA, though the selling is mild so far (only 1% of stocks down more than 2%).
+Breadth: 25% of S&P stocks up today, 32% up since the open, median -0.37%
+
+Market veto, except strong stocks: OKTA +3.54% vs SPY (judge needs 7).
+
+⚡ OKTA: PASS
+0 of 6 agents for it
+
+Data: snapshot of 507 stocks OK + 74 market-wide movers · Yahoo requests this scan: 21 · newest price 11:01 NY
 ```
