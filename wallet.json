@@ -371,22 +371,6 @@
     "items": [
       {
         "date": "2026-12-18",
-        "ts": 1797610849,
-        "symbol": "CCL",
-        "src": "hot",
-        "stage": "judge",
-        "check": "judge confidence 6 (needs 7)",
-        "entry": 31.25,
-        "stop": 30.27,
-        "target": 33.2,
-        "plan": "judge",
-        "status": "done",
-        "result": "flat",
-        "r": 0.23,
-        "at": 1797627071
-      },
-      {
-        "date": "2026-12-18",
         "ts": 1797612074,
         "symbol": "AMD",
         "src": "morning",
@@ -2724,6 +2708,20 @@
         "entry": 217.31,
         "stop": 207.79,
         "target": 236.36,
+        "plan": "standard",
+        "status": "open",
+        "side": "long"
+      },
+      {
+        "date": "2026-12-29",
+        "ts": 1798559439,
+        "symbol": "BEP",
+        "src": "hot",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 36.56,
+        "stop": 35.68,
+        "target": 38.33,
         "plan": "standard",
         "status": "open",
         "side": "long"

@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-29 10:40 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-29 10:50 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 6 (7 midday/against), lowered by 1
@@ -76,12 +76,18 @@ Lessons:
 - AKAM · screen score 4 (needs 5) · plan 120.74/117.21/127.81 (standard) · open
 - CRWD · screen score 4 (needs 5) · plan 263.42/254.52/281.23 (standard) · open
 - BE · screen score 4 (needs 5) · plan 217.31/207.79/236.36 (standard) · open
+- BEP 🔥 · screen score 4 (needs 5) · plan 36.56/35.68/38.33 (standard) · open
 - all time, screen: 170 graded, 86 would have won, 79 lost, average -0.01R
 - all time, trend: 34 graded, 12 would have won, 22 lost, average -0.13R
 - all time, agents: 22 graded, 8 would have won, 14 lost, average -0.2R
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-29 OKTA MARKET_VETO · screen 5 · open
+  gate: market against longs, +2.82% vs SPY (needs +3%)
+- 2026-12-29 MP 🔥 NO_TREND · screen 7 · open
+- 2026-12-29 IONQ 🌐 NO_TREND · screen 7 · open
+- 2026-12-29 RGTI 🔥 NO_TREND · screen 8 · open
 - 2026-12-29 MP 🔥 ⚡ PASS · screen 7 · open
   agents: momentum NONE 3, levels NONE 4, news NONE 3, strength NONE 3, breakout NONE 1, volume NONE 5
   - momentum: NONE כי למרות החוזק היומי, המניה עדיין מתחת לממוצע 200 הימים ולא פרצה את טווח הפתיחה, בזמן שהשוק נגד לונגים.
@@ -366,26 +372,6 @@ Lessons:
   - volume: NONE: הנפח גבוה, אבל המחיר ירד מאז הפתיחה ועדיין בתוך טווח הפתיחה, ולכן זו אזהרה ולא איתות.
   gate: MP: PASS
 - 2026-12-28 NCLH NO_TREND · screen 9 · open · price by close +0.82% · shadow (simulated): flat +0.27R
-- 2026-12-28 IREN 🔥 PASS · screen 10 · open · price by close +0.43% · shadow (simulated): flat +0.07R
-  agents: momentum NONE 1, levels NONE 2, news NONE 8, strength NONE 8, breakout NONE 6, volume NONE 7
-  - momentum: NONE: זו קפיצה תוך-יומית בתוך מגמת ירידה, כשהמחיר הרבה מתחת לממוצעים של 50 ו-200 ימים, ולכן אין המשך מגמת עלייה.
-  - levels: NONE כי המחיר עדיין מתחת לגבוה של אתמול 13.96, הטווח הקודם לא היה צר ונפח המסחר רגיל, אז אין פריצה או בדיקה חוזרת מאושרת.
-  - news: אין בכותרות קטליזטור חדש ומהותי ל-IREN, והמניה כבר עלתה בחדות מהפתיחה בנפח רגיל.
-  - strength: המניה חזקה בבירור מ-SPY היום, אבל היא רחוקה מתחת לממוצעים 50 ו-200 ואינה במגמת עלייה.
-  - breakout: הפריצה תקפה, אבל השיא של אתמול קרוב מדי מעל המחיר והנפח רק ממוצע, ולכן יחס הסיכוי לסיכון חלש.
-  - volume: NONE, כי למרות ההתאוששות מהפתיחה, נפח המסחר רגיל (relVol 1.02) ואינו תומך בעסקה לפי שיטת הנפח החריג.
-  gate: IREN: PASS
-- 2026-12-28 SNDK PASS · screen 10 · open · price by close -0.24% · shadow (simulated): stop -1R
-  agents: momentum NONE 1, levels NONE 3, news NONE 2, strength NONE 8, breakout LONG 5, volume NONE 7
-  - momentum: NONE: המניה במגמת ירידה, הרבה מתחת לממוצעי 50 ו-200 יום, והעלייה היום היא תיקון בתוך הירידה ולא המשך מגמה עולה.
-  - levels: NONE, כי המחיר חזר מעל הנמוך של אתמול אך עדיין אין בדיקה חוזרת שהחזיקה, הנפח אינו חריג והמגמה מתחת לממוצע 50 יורדת.
-  - news: אין קטליזטור חיובי חדש בכותרות, והעלייה מהפתיחה כבר התרחשה בלי חדשות תומכות ובנפח לא חריג.
-  - strength: NONE, כי למרות שהמניה חזקה בבירור מ-SPY היום, היא אינה במגמת עלייה ונסחרת הרבה מתחת לממוצע 200.
-  - breakout: LONG כי המחיר פרץ מעל טווח הפתיחה אחרי מספיק נרות, אבל הביטחון בינוני בגלל נפח חלש ומגמה יומית יורדת.
-  - volume: NONE: המחיר התאושש מהפתיחה, אבל הנפח (relVol 0.9) אינו חריג ולכן אינו תומך בעסקה, והמגמה הרחבה עדיין יורדת.
-  gate: SNDK: PASS
-- 2026-12-28 SMCI NO_TREND · screen 9 · open · price by close -1.23% · shadow (simulated): flat -0.28R
-- 2026-12-28 MU NO_TREND · screen 8 · open · price by close +0.65% · shadow (simulated): flat +0.12R
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -393,7 +379,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (8 runs)
+## Today's reports (9 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -659,4 +645,33 @@ Market veto, except strong stocks: RGTI🔥🌐 +5.17% vs SPY, IONQ🌐 +4.93% v
 🎯 Near misses: CRWD (screen score 4 (needs 5)), BE (screen score 4 (needs 5))
 
 Data: snapshot of 507 stocks OK + 76 market-wide movers · Yahoo requests this scan: 14 · newest price 10:40 NY
+```
+
+### 10:50 NY · scan (scan-10:50)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 10:50 NY 2026-12-29 (simulated, sp500)
+🔥 Hot movers: RGTI🌐 (volume x3.58, +3.65% from open, gap 3.18%), MP🌐 (volume x2.34, +2.51% from open, gap 0.97%), BEP🌐 (volume x1.52, +5.21% from open, gap 0.23%)
+
+Screen, 96 stocks: AVAH🌐 10, YOU🌐 9, RGTI🔥🌐 8, IONQ🌐 7, MP🔥🌐 7, OKTA 5, SNDK 5, AMD 4, ADI 4, CRWD 4, NXPI 4, QCOM 4, TER 4, TXN 4, AVGO 4, GLW 4, MKC 4, BEP🔥🌐 4 · 78 more below 4
+
+AVAH🌐: below trend, cannot be shorted (S&P 500, SPY and QQQ only) (price 13.36, EMA20 13.41, VWAP 13.54)
+
+YOU🌐: no clear trend (price 60.01, EMA20 59.9, VWAP 60.98)
+
+RGTI🔥🌐: no clear trend (price 10.94, EMA20 10.91, VWAP 11.07)
+
+IONQ🌐: no clear trend (price 33.23, EMA20 32.78, VWAP 33.42)
+
+MP🔥🌐: below trend, cannot be shorted (S&P 500, SPY and QQQ only) (price 43.57, EMA20 43.65, VWAP 43.78)
+
+OKTA: above trend (price 240.05, EMA20 237.14, VWAP 237.43)
+
+Market (view from 30 min ago): AGAINST_LONG. Breadth is weak (21% of S&P 500 stocks up, 29% up since the open, median -0.39%) and SPY is below its opening range, VWAP and 20 EMA, while QQQ's small bounce is flat against VWAP on very thin holiday-week volume, though the shallow declines make this a modest rather than severe warning.
+
+Market veto: no new buys (no stock beats SPY by 3%+ since the open).
+
+🎯 Near misses: BEP🔥🌐 (screen score 4 (needs 5))
+
+Data: snapshot of 507 stocks OK + 73 market-wide movers · Yahoo requests this scan: 15 · newest price 10:50 NY
 ```
