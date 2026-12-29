@@ -371,22 +371,6 @@
     "items": [
       {
         "date": "2026-12-18",
-        "ts": 1797606005,
-        "symbol": "WTTR",
-        "src": "global",
-        "stage": "screen",
-        "check": "screen score 4 (needs 5)",
-        "entry": 15.58,
-        "stop": 14.97,
-        "target": 16.81,
-        "plan": "standard",
-        "status": "done",
-        "result": "flat",
-        "r": 0.43,
-        "at": 1797627067
-      },
-      {
-        "date": "2026-12-18",
         "ts": 1797606640,
         "symbol": "BSY",
         "src": "global",
@@ -2730,6 +2714,20 @@
         "entry": 101.66,
         "stop": 99.11,
         "target": 106.76,
+        "plan": "standard",
+        "status": "open",
+        "side": "long"
+      },
+      {
+        "date": "2026-12-29",
+        "ts": 1798558260,
+        "symbol": "AKAM",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 120.74,
+        "stop": 117.21,
+        "target": 127.81,
         "plan": "standard",
         "status": "open",
         "side": "long"

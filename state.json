@@ -6,9 +6,10 @@
     "scan-09:50",
     "scan-10:00",
     "scan-10:10",
-    "scan-10:20"
+    "scan-10:20",
+    "scan-10:30"
   ],
-  "aiCalls": 50,
+  "aiCalls": 56,
   "aiLimitHits": 0,
   "market": {
     "stance": "AGAINST_LONG",
@@ -267,83 +268,82 @@
       }
     },
     "IONQ": {
-      "ts": 1798555887,
-      "price": 33.82,
+      "ts": 1798558261,
+      "price": 33.72,
       "decision": {
         "action": "PASS",
-        "reason": "1 of 6 agents for it",
+        "reason": "0 of 6 agents for it",
         "side": "long",
-        "agents": [
-          "volume"
-        ],
+        "agents": [],
         "votes": {
           "agents": {
             "momentum": {
               "action": "NONE",
               "vote": false,
-              "confidence": 8,
-              "why": "NONE: למרות החוזק היום ונפח המסחר הגבוה, המחיר עדיין מתחת לממוצע 200 יום ולא פרץ את שיא טווח הפתיחה, כך שאין המשך מגמה מאושר.",
+              "confidence": 3,
+              "why": "אני אומר NONE כי המניה עדיין מתחת לממוצע 200 הימים ולא פרצה את טווח הפתיחה, כך שאין מגמת עלייה ברורה להמשך, במיוחד כשהשוק נגד קניות.",
               "evidence": [
-                "price 33.82 is below sma200 40.31 (-16.1%), so no confirmed long-term uptrend",
-                "price is above sma50 29.8, vwap 33.06 and open 31.99 with relVol 4.87",
-                "orBreak is inside: price has not cleared orHigh 34.21"
+                "Price 33.72 is below the 200-day average of 40.31 (-16.34%), despite being above the 50-day average ",
+                "Strong day: relVol 3.65, +5.49% since the open, price above VWAP 33.41",
+                "Price is still inside the opening range (high 34.21, low 31.65), with no breakout yet"
               ]
             },
             "levels": {
               "action": "NONE",
               "vote": false,
-              "confidence": 7,
-              "why": "NONE, כי המחיר כבר התרחק מהפריצה מעל 30.58, עדיין לא בדק את הרמה מחדש ונמצא בתוך טווח הפתיחה.",
+              "confidence": 3,
+              "why": "אין כניסה כרגע, כי המחיר רחוק מהרמה שנפרצה ב-30.58 בלי בדיקה חוזרת, ועדיין לא פרץ את 34.21 ביום שבו השוק נגד קניות.",
               "evidence": [
-                "Gap of 8.18% broke above prevHigh 30.58; price 33.82 is well above that level with no retest",
-                "Price is inside the opening range 31.65-34.21, so there is no new breakout",
-                "relVol 4.87 and price above vwap 33.06 show strength, but a stop beyond prevHigh is far from the cur"
+                "Price 33.72 is well above prevHigh 30.58 after an 8.12% gap, with no retest: the opening range low w",
+                "Price is still inside the opening range 31.65-34.21, so there is no new breakout",
+                "relVol 3.65 and 5.55% outperformance vs SPY show strength, but the market is against longs and price"
               ]
             },
             "news": {
               "action": "NONE",
               "vote": false,
-              "confidence": 7,
-              "why": "ההצטרפות למדד S&P MidCap 400 היא זרז אמיתי, אבל המחיר כבר עלה חזק מהסגירה הקודמת, ולכן לא רודפים אחריו.",
+              "confidence": 3,
+              "why": "NONE: הצירוף למדד הוא זרז אמיתי, אבל המניה כבר עלתה חזק, עוד לא פרצה את טווח הפתיחה והשוק נגד קניות היום.",
               "evidence": [
-                "S&P MidCap 400 addition is a real catalyst",
-                "Price 33.82 vs prevClose 29.57, with gapPct 8.18 and movePct 5.72 from the open",
-                "relVol 4.87, price still inside the opening range (31.65-34.21)"
+                "S&P MidCap 400 addition is a real catalyst, but the price is already 33.72 against a previous close ",
+                "gapPct 8.12 and movePct 5.49 show much of the news is already priced in",
+                "Price is inside the opening range (31.65-34.21), with no breakout"
               ]
             },
             "strength": {
               "action": "NONE",
               "vote": false,
-              "confidence": 7,
-              "why": "המניה חזקה בבירור מול SPY, אבל היא נסחרת 16.1% מתחת לממוצע 200 ולכן אינה במגמת עלייה.",
+              "confidence": 3,
+              "why": "המניה חזקה בבירור מול SPY היום, אבל היא נמצאת 16.34% מתחת לממוצע 200 ולכן אינה במגמת עלייה.",
               "evidence": [
-                "vsSpyPct 5.72: the stock clearly beats SPY since the open",
-                "aboveSma200Pct -16.1: price 33.82 is below sma200 40.31, so no long-term uptrend"
+                "vsSpyPct 5.55 and movePct 5.49: clearly stronger than SPY today, with relVol 3.65",
+                "aboveSma200Pct -16.34: price 33.72 is below sma200 40.31, so no long-term uptrend",
+                "orBreak is inside: price has not broken the opening range high of 34.21"
               ]
             },
             "breakout": {
               "action": "NONE",
               "vote": false,
-              "confidence": 0,
-              "why": "אין כניסה כי המחיר עדיין בתוך טווח הפתיחה ועברו רק 6 נרות מתוך 8 הנדרשים לפחות.",
+              "confidence": 2,
+              "why": "אין עסקה כי המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל 34.21, והשוק נגד קניות היום.",
               "evidence": [
-                "orBreak is inside: price 33.82 is below orHigh 34.21",
-                "barsSinceOpen is 6, below the required 8"
+                "orBreak is inside: price 33.72 is below orHigh 34.21",
+                "Market is against new longs, despite vsSpyPct 5.55 and relVol 3.65"
               ]
             },
             "volume": {
-              "action": "LONG",
-              "vote": true,
+              "action": "NONE",
+              "vote": false,
               "confidence": 6,
-              "why": "לונג מותנה בפריצה של 34.21, כי נפח חריג מלווה בעליית מחיר וידיעה על הצטרפות למדד, אך המניה עדיין מתחת לממוצע 200.",
+              "why": "NONE: הנפח והמחיר תומכים, אבל אין עדיין פריצה מעל 34.21, וכשהשוק נגד לונגים זה לא מספיק לביטחון 7.",
               "evidence": [
-                "relVol 4.87 with an 8.18% gap and a further 5.72% move since the open",
-                "Price 33.82 is above VWAP 33.06, EMA20 31.3 and SMA50 29.8",
-                "Headline reports S&P is adding the stock to the MidCap 400"
+                "relVol 3.65 with an 8.12% gap and 5.49% move since the open",
+                "Price 33.72 is above VWAP 33.41 but still inside the opening range, below 34.21",
+                "Market is against new longs, and price is 16.34% below the 200-day average"
               ]
             }
           },
-          "support": 1,
+          "support": 0,
           "needed": 2,
           "bear": null,
           "judge": null
@@ -603,7 +603,7 @@
   "dayStartEquity": 100002.85,
   "halted": false,
   "mark": {
-    "ts": 1798557661,
+    "ts": 1798558260,
     "equity": 100002.85,
     "dayPct": 0
   }
