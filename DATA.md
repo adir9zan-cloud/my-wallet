@@ -1,8 +1,8 @@
 # Paper wallet: all data
-Updated 2026-12-29 12:01 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-29 12:30 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
-Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 6 (7 midday/against), lowered by 1
+Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 7 (7 midday/against), lowered by 1
 
 ## Wallet
 Value $100002.85 (+0% since the start) · cash $100002.85 · realized $2.85 · 2 closed trades, 1 wins
@@ -82,6 +82,7 @@ Lessons:
 - SNDK · screen score 4 (needs 5) · plan 86.26/80.84/97.11 (standard) · open
 - AVAH 🌐 · below trend by 0.07% · plan 13.52/13.18/14.21 (standard) · open
 - OKTA · screen score 4 (needs 5) · plan 240.39/231.55/258.06 (standard) · open
+- IONQ 🌐 · screen score 6 (needs 7) · plan 32.51/30.57/36.39 (standard) · open
 - all time, screen: 170 graded, 86 would have won, 79 lost, average -0.01R
 - all time, trend: 34 graded, 12 would have won, 22 lost, average -0.13R
 - all time, agents: 22 graded, 8 would have won, 14 lost, average -0.2R
@@ -386,7 +387,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (13 runs)
+## Today's reports (14 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -815,4 +816,25 @@ Market veto: no new buys.
 🎯 Near misses: OKTA (screen score 4 (needs 5))
 
 Data: snapshot of 507 stocks OK + 69 market-wide movers · Yahoo requests this scan: 15 · newest price 12:01 NY
+```
+
+### 12:30 NY · scan (scan-12:30)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 12:30 NY 2026-12-29 (simulated, sp500)
+🔥 Hot movers: RGTI🌐 (volume x2.16, +0.52% from open, gap 3.18%), RBRK🌐 (volume x1.06, +2.38% from open, gap 1.54%), TXG🌐 (volume x1.03, +4.89% from open, gap 0.3%)
+
+Screen (midday: needs 7+), 96 stocks: AVAH🌐 9, YOU🌐 8, RGTI🔥🌐 8, IONQ🌐 6 · 92 more below 6
+
+AVAH🌐: below trend, cannot be shorted (S&P 500, SPY and QQQ only) (price 13.32, EMA20 13.4, VWAP 13.52)
+
+YOU🌐: below trend, cannot be shorted (S&P 500, SPY and QQQ only) (price 59.5, EMA20 59.87, VWAP 60.7)
+
+RGTI🔥🌐: below trend, cannot be shorted (S&P 500, SPY and QQQ only) (price 10.61, EMA20 10.63, VWAP 10.95)
+
+No stock with a clear trend (above or below EMA20 and VWAP). No agents were called.
+
+🎯 Near misses: IONQ🌐 (screen score 6 (needs 7))
+
+Data: snapshot of 507 stocks OK + 68 market-wide movers · Yahoo requests this scan: 10 · newest price 12:30 NY
 ```
