@@ -1,8 +1,8 @@
 # Paper wallet: all data
-Updated 2026-12-29 14:01 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-29 14:31 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
-Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 7 (7 midday/against), lowered by 1
+Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 6 (7 midday/against), lowered by 1
 
 ## Wallet
 Value $100002.85 (+0% since the start) · cash $100002.85 · realized $2.85 · 2 closed trades, 1 wins
@@ -10,7 +10,7 @@ Value $100002.85 (+0% since the start) · cash $100002.85 · realized $2.85 · 2
 This week: +0% · SPY +1.55%
 Max drawdown: -0.01% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -50%) · 0/∞ trades · 90 AI calls
+Today: +0% (limit -50%) · 0/∞ trades · 97 AI calls
 
 ## Open positions (0)
 none
@@ -83,12 +83,22 @@ Lessons:
 - AVAH 🌐 · below trend by 0.07% · plan 13.52/13.18/14.21 (standard) · open
 - OKTA · screen score 4 (needs 5) · plan 240.39/231.55/258.06 (standard) · open
 - IONQ 🌐 · screen score 6 (needs 7) · plan 32.51/30.57/36.39 (standard) · open
+- GOOGL · screen score 4 (needs 5) · plan 285.19/279.15/297.27 (standard) · open
 - all time, screen: 170 graded, 86 would have won, 79 lost, average -0.01R
 - all time, trend: 34 graded, 12 would have won, 22 lost, average -0.13R
 - all time, agents: 22 graded, 8 would have won, 14 lost, average -0.2R
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-29 🔻TER PASS · screen 5 · late
+  agents: momentum NONE 4, levels NONE 4, news NONE 2, strength NONE 3, breakout SHORT 5, volume NONE 2
+  - momentum: אין כרגע SHORT: המגמה יורדת, אבל הנפח חלש והיעד בשפל של אתמול קרוב מדי ביחס לסיכון עד הסטופ.
+  - levels: אני אומר NONE כי המחיר מתחת לפתיחה אבל עדיין מעל השפל של אתמול, בלי אישור של נפח או בדיקה חוזרת שנכשלה, והמרווח עד התמיכה קטן ביחס לסיכון.
+  - news: אין קטליזטור שלילי ברור וספציפי ל-TER, וכותרת חוק השבבים לסין כללית מדי כדי להצדיק שורט.
+  - strength: NONE: המגמה חלשה, אבל הפיגור של 0.67% מול SPY קטן ביחס לתנודתיות המניה ואינו מספיק ברור לשורט.
+  - breakout: SHORT כי המחיר שבר את תחתית טווח הפתיחה ונמצא מתחת ל-VWAP ויש יעד בשפל של אתמול, אבל הביטחון בינוני בגלל נפח חלש.
+  - volume: המחיר יורד, אבל הנפח אינו חריג (relVol 0.91), ולכן אין אות לשורט.
+  gate: TER: PASS
 - 2026-12-29 🔻TER PASS · screen 5 · midday
   agents: momentum NONE 4, levels SHORT 5, news NONE 2, strength NONE 3, breakout NONE 4, volume NONE 2
   - momentum: NONE: המגמה יורדת, אבל השבירה של טווח הפתיחה חלשה ובנפח נמוך, ולכן עדיף להמתין לשבירת 216.3.
@@ -371,15 +381,6 @@ Lessons:
   - breakout: אין שורט כי המחיר עדיין בתוך טווח הפתיחה ולא שבר את הנמוך שלו.
   - volume: המחיר יורד, אבל המחזור נמוך מהרגיל (0.77), ולכן אין אישור לשורט.
   gate: MRNA: PASS
-- 2026-12-28 ENPH 🔥 PASS · screen 9 · late-morning · price by close +1.18% · shadow (simulated): stop -1R
-  agents: momentum NONE 9, levels LONG 5, news NONE 1, strength NONE 8, breakout NONE 6, volume LONG 6
-  - momentum: אין כניסה: למרות החוזק היום, המחיר עדיין מתחת לממוצעי 50 ו-200 הימים, ולכן זו לא המשכיות של מגמת עלייה.
-  - levels: LONG כי המחיר פרץ את הגבוה של אתמול אחרי טווח צר ובנפח גבוה, אבל הביטחון בינוני בגלל המגמה היורדת והיעד הרחוק ב-sma50.
-  - news: אין בכותרות זרז ממשי וספציפי ל-ENPH, אלא רק כתבות כלליות ופרשנות, ולכן לא נכנסים לעסקה.
-  - strength: המניה אמנם חזקה היום מ-SPY, אבל היא לא במגמת עלייה ונסחרת הרבה מתחת לממוצעים 50 ו-200, ולכן אין כניסה ללונג.
-  - breakout: הפריצה תקפה, אבל במחיר 22.08 סטופ ב-21.58 רחב מטווח הפתיחה, ולכן לא רודפים אחרי המחיר.
-  - volume: לונג בביטחון בינוני: נפח גבוה מלווה בעליית מחיר ופריצה מעל טווח הפתיחה והשיא של אתמול, אך המגמה הארוכה עדיין יורדת.
-  gate: ENPH: PASS
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -387,7 +388,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (17 runs)
+## Today's reports (18 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -900,4 +901,33 @@ RGTI🔥🌐: no clear trend (price 10.52, EMA20 10.52, VWAP 10.89)
 No stock with a clear trend (above or below EMA20 and VWAP). No agents were called.
 
 Data: snapshot of 507 stocks OK + 66 market-wide movers · Yahoo requests this scan: 11 · newest price 14:01 NY
+```
+
+### 14:31 NY · scan (scan-14:30)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 14:31 NY 2026-12-29 (simulated, sp500)
+🔥 Hot movers: RGTI🌐 (volume x1.55, -1.65% from open, gap 3.18%), FRO🌐 (volume x0.92, +3.41% from open, gap 0.67%), DHT🌐 (volume x0.9, +3.2% from open, gap 0.62%)
+
+Screen, 96 stocks: AVAH🌐 10, IONQ🌐 7, YOU🌐 7, RGTI🔥🌐 7, TER 5, AMD 4, ADI 4, AMAT 4, CRWD 4, OKTA 4, QCOM 4, SNDK 4, TXN 4, AKAM 4, AVGO 4, COIN 4, GLW 4, VLO 4, GOOGL 4 · 77 more below 4
+
+AVAH🌐: below trend, cannot be shorted (S&P 500, SPY and QQQ only) (price 13.35, EMA20 13.37, VWAP 13.49)
+
+IONQ🌐: below trend, cannot be shorted (S&P 500, SPY and QQQ only) (price 31.57, EMA20 31.86, VWAP 32.69)
+
+YOU🌐: no clear trend (price 59.93, EMA20 59.82, VWAP 60.51)
+
+RGTI🔥🌐: below trend, cannot be shorted (S&P 500, SPY and QQQ only) (price 10.38, EMA20 10.46, VWAP 10.88)
+
+🔻 TER: below trend, short candidate (price 220.06, EMA20 220.43, VWAP 221.5)
+
+Market: AGAINST_LONG. Both SPY (-0.34%) and QQQ (-0.41%) are below their opening ranges and VWAP with weak breadth (only 29% of S&P 500 stocks up, median -0.32%), though the decline is mild (only 4% of stocks down more than 2%) and volume is near normal.
+Breadth: 29% of S&P stocks up today, 38% up since the open, median -0.32%
+
+🔻 TER: PASS
+0 of 6 agents for it
+
+🎯 Near misses: GOOGL (screen score 4 (needs 5))
+
+Data: snapshot of 507 stocks OK + 66 market-wide movers · Yahoo requests this scan: 20 · newest price 14:31 NY
 ```

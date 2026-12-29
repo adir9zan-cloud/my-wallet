@@ -371,23 +371,6 @@
     "items": [
       {
         "date": "2026-12-21",
-        "ts": 1797865851,
-        "symbol": "CEG",
-        "src": "morning",
-        "stage": "screen",
-        "check": "screen score 4 (needs 5)",
-        "entry": 281.32,
-        "stop": 272.61,
-        "target": 298.75,
-        "plan": "standard",
-        "status": "done",
-        "side": "long",
-        "result": "flat",
-        "r": 0,
-        "at": 1797886250
-      },
-      {
-        "date": "2026-12-21",
         "ts": 1797865838,
         "symbol": "OKTA",
         "src": "morning",
@@ -2708,6 +2691,20 @@
         "entry": 32.51,
         "stop": 30.57,
         "target": 36.39,
+        "plan": "standard",
+        "status": "open",
+        "side": "long"
+      },
+      {
+        "date": "2026-12-29",
+        "ts": 1798572676,
+        "symbol": "GOOGL",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 285.19,
+        "stop": 279.15,
+        "target": 297.27,
         "plan": "standard",
         "status": "open",
         "side": "long"
