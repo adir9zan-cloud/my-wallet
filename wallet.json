@@ -371,38 +371,6 @@
     "items": [
       {
         "date": "2026-12-18",
-        "ts": 1797604851,
-        "symbol": "JPM",
-        "src": "morning",
-        "stage": "trend",
-        "check": "below trend by 0.04%",
-        "entry": 302.49,
-        "stop": 297.21,
-        "target": 313.05,
-        "plan": "standard",
-        "status": "done",
-        "result": "flat",
-        "r": 0.38,
-        "at": 1797627063
-      },
-      {
-        "date": "2026-12-18",
-        "ts": 1797606063,
-        "symbol": "CBSH",
-        "src": "global",
-        "stage": "screen",
-        "check": "screen score 4 (needs 5)",
-        "entry": 45.46,
-        "stop": 44.49,
-        "target": 47.4,
-        "plan": "standard",
-        "status": "done",
-        "result": "flat",
-        "r": -0.2,
-        "at": 1797627061
-      },
-      {
-        "date": "2026-12-18",
         "ts": 1797606005,
         "symbol": "WTTR",
         "src": "global",
@@ -2735,6 +2703,34 @@
         "stop": 43.73,
         "target": 50.43,
         "plan": "agent",
+        "status": "open",
+        "side": "long"
+      },
+      {
+        "date": "2026-12-29",
+        "ts": 1798557661,
+        "symbol": "INTC",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 57.85,
+        "stop": 55.53,
+        "target": 62.5,
+        "plan": "standard",
+        "status": "open",
+        "side": "long"
+      },
+      {
+        "date": "2026-12-29",
+        "ts": 1798557652,
+        "symbol": "ECHO",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 101.66,
+        "stop": 99.11,
+        "target": 106.76,
+        "plan": "standard",
         "status": "open",
         "side": "long"
       }

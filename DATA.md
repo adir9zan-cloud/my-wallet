@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-29 10:10 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-29 10:21 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 6 (7 midday/against), lowered by 1
@@ -10,7 +10,7 @@ Value $100002.85 (+0% since the start) · cash $100002.85 · realized $2.85 · 2
 This week: +0% · SPY +1.55%
 Max drawdown: -0.01% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -50%) · 0/∞ trades · 43 AI calls
+Today: +0% (limit -50%) · 0/∞ trades · 50 AI calls
 
 ## Open positions (0)
 none
@@ -71,12 +71,23 @@ Lessons:
 - MKC · screen score 4 (needs 5) · plan 47.48/46.5/49.45 (standard) · open
 - NXPI · screen score 4 (needs 5) · plan 270.17/261.83/286.85 (standard) · open
 - MP 🔥 · agents for it 1 (needs 2) · plan 44.31/43.73/50.43 (agent) · open
+- INTC · screen score 4 (needs 5) · plan 57.85/55.53/62.5 (standard) · open
+- ECHO · screen score 4 (needs 5) · plan 101.66/99.11/106.76 (standard) · open
 - all time, screen: 170 graded, 86 would have won, 79 lost, average -0.01R
 - all time, trend: 34 graded, 12 would have won, 22 lost, average -0.13R
 - all time, agents: 22 graded, 8 would have won, 14 lost, average -0.2R
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-29 RGTI 🔥 ⚡ PASS · screen 9 · open
+  agents: momentum NONE 3, levels NONE 4, news NONE 4, strength NONE 3, breakout NONE 0, volume NONE 5
+  - momentum: לא נכנסים ללונג: למרות החוזק היום, המחיר עדיין הרבה מתחת לממוצע 200 יום, לא פרץ את טווח הפתיחה, והשוק נגד קניות.
+  - levels: NONE, כי הפריצה מעל 10.63 כבר התרחקה מהרמה ואין אישור לריטסט או לפריצה של 11.3 בזמן שהשוק נגד לונגים.
+  - news: לא נכנסים: חדשות ההתקנה בהודו כבר משתקפות חלקית בעלייה, אין פריצה של טווח הפתיחה והשוק נגד עסקאות לונג.
+  - strength: המניה חזקה מאוד מול SPY היום, אבל היא נמוכה בהרבה מהממוצע ל-200 יום ולכן אינה במגמת עלייה.
+  - breakout: אין כניסה כי המחיר 11.18 עדיין בתוך טווח הפתיחה ולא פרץ מעל 11.3.
+  - volume: הנפח והמחיר תומכים, אבל אין עדיין פריצה מעל 11.3 והשוק נגד לונגים, ולכן הביטחון לא מגיע ל-7.
+  gate: RGTI: PASS
 - 2026-12-29 MP 🔥 PASS · screen 8 · open
   agents: momentum NONE 8, levels NONE 4, news NONE 3, strength NONE 7, breakout LONG 6, volume NONE 4
   - momentum: NONE: למרות החוזק התוך-יומי, המחיר עדיין מתחת לממוצע 200 הימים, ולכן אין מגמת עלייה ברורה להמשך.
@@ -372,15 +383,6 @@ Lessons:
   - breakout: אין שורט כי המחיר עדיין בתוך טווח הפתיחה ועברו רק 6 נרות מתוך 8 הנדרשים.
   - volume: NONE: הנפח והירידה תומכים בשורט, אבל המחיר עדיין לא שבר את שפל טווח הפתיחה ונמצא ממש מעל ממוצע 50.
   gate: NCLH: PASS
-- 2026-12-28 🔻HPQ 🔥 PASS · screen 8 · open · price by close +0.46% · shadow (simulated): flat -0.16R
-  agents: momentum NONE 2, levels NONE 3, news NONE 2, strength NONE 9, breakout NONE 0, volume NONE 3
-  - momentum: אין שורט: המניה עדיין מעל ממוצעי 50 ו-200 יום, ולכן החולשה היום היא נסיגה בתוך מגמת עלייה ולא המשך של מגמת ירידה.
-  - levels: המחיר מתחת לפתיחה, אבל אין אישור לטווח צר או לריטסט כושל, והתמיכות prevLow ו-sma50 עדיין לא נשברו.
-  - news: אין בכותרות זרז שלילי ממשי, רק מאמרי דעה על עלייה חזקה ותמחור, וזה לא מספיק כדי למכור בחסר.
-  - strength: המניה אמנם מפגרת אחרי SPY היום, אבל היא נסחרת הרבה מעל ממוצע 200 הימים ולכן אין שורט.
-  - breakout: טווח הפתיחה עדיין לא הושלם ואין שבירה כלפי מטה, לכן אין כניסה לשורט.
-  - volume: NONE: הנפח גבוה במידה מתונה אבל הירידה קטנה ביחס ל-ATR, והמגמה הרחבה עדיין עולה, כך שאין אישור מספיק לשורט.
-  gate: HPQ: PASS
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -388,7 +390,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (5 runs)
+## Today's reports (6 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -547,4 +549,39 @@ Market (view from 30 min ago): NEUTRAL. SPY and QQQ are holding slightly above V
 🎯 Near misses: NXPI (screen score 4 (needs 5)), MP🔥🌐 (agents for it 1 (needs 2))
 
 Data: snapshot of 507 stocks OK + 68 market-wide movers · Yahoo requests this scan: 17 · newest price 10:10 NY
+```
+
+### 10:21 NY · scan (scan-10:20)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 10:21 NY 2026-12-29 (simulated, sp500)
+🔥 Hot movers: RGTI🌐 (volume x4.41, +5.92% from open, gap 3.18%), MP🌐 (volume x2.74, +4.24% from open, gap 0.97%), ASTS🌐 (volume x2.2, +3.79% from open, gap 0.53%)
+
+Screen, 96 stocks: AVAH🌐 9, RGTI🔥🌐 9, IONQ🌐 8, MP🔥🌐 8, YOU🌐 7, ASTS🔥🌐 7, OKTA 6, SNDK 6, DG 5, CRWD 5, TER 5, BE 5, AVGO 5, AMD 4, ADI 4, INTC 4, NXPI 4, QCOM 4, TXN 4, GLW 4, ECHO 4, MKC 4 · 74 more below 4
+
+AVAH🌐: below trend, cannot be shorted (S&P 500, SPY and QQQ only) (price 13.32, EMA20 13.42, VWAP 13.58)
+
+RGTI🔥🌐: above trend (price 11.18, EMA20 10.87, VWAP 11.07)
+
+IONQ🌐: above trend (price 33.83, EMA20 32.46, VWAP 33.39)
+
+MP🔥🌐: above trend (price 44.3, EMA20 43.51, VWAP 43.66)
+
+Market: AGAINST_LONG. Breadth is weak (21% of S&P 500 stocks up, 29% up since the open, median -0.39%) and SPY is below its opening range, VWAP and 20 EMA, while QQQ's small bounce is flat against VWAP on very thin holiday-week volume, though the shallow declines make this a modest rather than severe warning.
+Breadth: 21% of S&P stocks up today, 29% up since the open, median -0.39%
+
+Market veto, except strong stocks: RGTI🔥🌐 +6.01% vs SPY, IONQ🌐 +5.84% vs SPY, MP🔥🌐 +4.33% vs SPY (judge needs 7).
+
+🔥🌐 ⚡ RGTI: PASS
+0 of 6 agents for it
+
+🌐 ⚡ IONQ: PASS (verdict from the last 30 min)
+1 of 6 agents for it
+
+🔥🌐 ⚡ MP: PASS (verdict from the last 30 min)
+1 of 6 agents for it
+
+🎯 Near misses: INTC (screen score 4 (needs 5)), ECHO (screen score 4 (needs 5))
+
+Data: snapshot of 507 stocks OK + 71 market-wide movers · Yahoo requests this scan: 19 · newest price 10:21 NY
 ```
