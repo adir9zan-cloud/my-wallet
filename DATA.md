@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-29 12:30 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-29 13:01 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 7 (7 midday/against), lowered by 1
@@ -387,7 +387,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (14 runs)
+## Today's reports (15 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -837,4 +837,25 @@ No stock with a clear trend (above or below EMA20 and VWAP). No agents were call
 🎯 Near misses: IONQ🌐 (screen score 6 (needs 7))
 
 Data: snapshot of 507 stocks OK + 68 market-wide movers · Yahoo requests this scan: 10 · newest price 12:30 NY
+```
+
+### 13:01 NY · scan (scan-13:00)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 13:01 NY 2026-12-29 (simulated, sp500)
+🔥 Hot movers: RGTI🌐 (volume x1.92, -0.43% from open, gap 3.18%), FRO🌐 (volume x1.08, +3.27% from open, gap 0.67%), RBRK🌐 (volume x0.99, +2.5% from open, gap 1.54%)
+
+Screen (midday: needs 7+), 96 stocks: AVAH🌐 9, YOU🌐 8, IONQ🌐 7, RGTI🔥🌐 7 · 92 more below 6
+
+AVAH🌐: below trend, cannot be shorted (S&P 500, SPY and QQQ only) (price 13.34, EMA20 13.39, VWAP 13.51)
+
+YOU🌐: below trend, cannot be shorted (S&P 500, SPY and QQQ only) (price 59.57, EMA20 59.75, VWAP 60.66)
+
+IONQ🌐: below trend, cannot be shorted (S&P 500, SPY and QQQ only) (price 32.11, EMA20 32.43, VWAP 32.73)
+
+RGTI🔥🌐: below trend, cannot be shorted (S&P 500, SPY and QQQ only) (price 10.51, EMA20 10.59, VWAP 10.94)
+
+No stock with a clear trend (above or below EMA20 and VWAP). No agents were called.
+
+Data: snapshot of 507 stocks OK + 68 market-wide movers · Yahoo requests this scan: 13 · newest price 13:01 NY
 ```
