@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-29 09:51 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-29 10:01 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 6 (7 midday/against), lowered by 1
@@ -10,7 +10,7 @@ Value $100002.85 (+0% since the start) · cash $100002.85 · realized $2.85 · 2
 This week: +0% · SPY +1.55%
 Max drawdown: -0.01% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -50%) · 0/∞ trades · 31 AI calls
+Today: +0% (limit -50%) · 0/∞ trades · 37 AI calls
 
 ## Open positions (0)
 none
@@ -64,12 +64,26 @@ Lessons:
 - QCOM · screen score 4 (needs 5) · plan 163.36/158.28/173.53 (standard) · open
 - TER · screen score 4 (needs 5) · plan 222.1/211.22/243.87 (standard) · open
 - TXN · screen score 4 (needs 5) · plan 292.51/284.03/309.46 (standard) · open
+- AVGO · screen score 4 (needs 5) · plan 403.42/390.7/428.86 (standard) · open
+- COIN · screen score 4 (needs 5) · plan 98.04/93.69/106.74 (standard) · open
+- GLW · screen score 4 (needs 5) · plan 105.94/102.42/112.98 (standard) · open
+- EOG · screen score 4 (needs 5) · plan 150.53/148.03/155.54 (standard) · open
+- MKC · screen score 4 (needs 5) · plan 47.48/46.5/49.45 (standard) · open
 - all time, screen: 170 graded, 86 would have won, 79 lost, average -0.01R
 - all time, trend: 34 graded, 12 would have won, 22 lost, average -0.13R
 - all time, agents: 22 graded, 8 would have won, 14 lost, average -0.2R
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-29 🔻SNDK PASS · screen 7 · open
+  agents: momentum NONE 3, levels NONE 3, news NONE 2, strength NONE 1, breakout NONE 0, volume NONE 2
+  - momentum: המגמה יורדת, אבל אין עדיין המשך ירידה: המחיר לא שבר את תחתית טווח הפתיחה והמחזור חלש.
+  - levels: אין כרגע שורט כי המחיר עדיין לא שבר את הפתיחה או את תחתית טווח הפתיחה (85.62), והמחזור חלש.
+  - news: אין בכותרות זרז שלילי חדש ומשמעותי שמצדיק שורט, והמניה כבר חלשה מאוד ביחס לממוצעים שלה.
+  - strength: המניה זזה כמעט בדיוק כמו SPY היום, ולכן אין חולשה יחסית שמצדיקה שורט, גם אם היא מתחת לממוצע 200 יום.
+  - breakout: אין שורט כי המחיר עדיין בתוך טווח הפתיחה ולא שבר את הנמוך שלו.
+  - volume: NONE כי אין נפח חריג (relVol 0.6) והמחיר כמעט לא זז מאז הפתיחה.
+  gate: SNDK: PASS
 - 2026-12-29 CRWD PASS · screen 6 · open
   agents: momentum NONE 4, levels NONE 3, news NONE 0, strength NONE 2, breakout NONE 9, volume NONE 2
   - momentum: המגמה עולה, אבל אין עדיין פריצה של טווח הפתיחה והנפח חלש, ולכן ממתינים.
@@ -365,15 +379,6 @@ Lessons:
   - breakout: NONE כי טווח הפתיחה עדיין לא הושלם ואין שבירה כלפי מטה.
   - volume: אין שורט כרגע, כי הנפח רק מעט מעל הממוצע והמחיר עלה מאז הפתיחה במקום להמשיך לרדת.
   gate: COIN: PASS
-- 2026-12-28 🔻MRNA PASS · screen 10 · open · price by close +1.18% · shadow (simulated): flat -0.16R
-  agents: momentum NONE 2, levels NONE 2, news NONE 1, strength NONE 9, breakout NONE 0, volume NONE 2
-  - momentum: אין שורט: למרות החולשה היום, המחיר עדיין מעל ממוצעי 50 ו-200 הימים והנפח נמוך, כך שאין מגמת ירידה ברורה.
-  - levels: לא נכנסים לשורט: המחיר נמצא ממש מעל התמיכה של sma50 וכבר רחוק מדי מתחת לנמוך של אתמול כדי לשים סטופ הדוק.
-  - news: NONE: אין בכותרות קטליזטור שלילי משמעותי, וירידת המחיר לבדה אינה סיבה לשורט.
-  - strength: המניה אמנם חלשה מאוד היום מול SPY, אבל היא נסחרת הרבה מעל הממוצע ל-200 יום ולכן אינה עומדת בתנאי לשורט.
-  - breakout: NONE כי טווח הפתיחה עדיין לא הושלם ועברו רק 3 נרות מהפתיחה.
-  - volume: המחיר יורד, אבל הנפח היחסי רק 0.61 ואין נפח חריג שתומך בשורט, במיוחד כשהמחיר קרוב לתמיכה בממוצע 50.
-  gate: MRNA: PASS
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -381,7 +386,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (3 runs)
+## Today's reports (4 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -472,6 +477,40 @@ CRWD: PASS
 🎯 Near misses: DG (screen score 4 (needs 5)), LRCX (screen score 4 (needs 5)), QCOM (screen score 4 (needs 5)), TER (screen score 4 (needs 5)), TXN (screen score 4 (needs 5))
 
 Data: snapshot of 507 stocks OK + 79 market-wide movers · Yahoo requests this scan: 17 · newest price 09:51 NY
+
+QNT: skipped, less than a year of price history
+```
+
+### 10:01 NY · scan (scan-10:00)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 10:01 NY 2026-12-29 (simulated, sp500)
+🔥 Hot movers: RGTI🌐 (volume x5.45, +7.32% from open, gap 3.18%), QNT🌐 (volume x3.15, +3.48% from open, gap 2.59%), IREN🌐 (volume x3.59, +1.85% from open, gap 2.19%)
+
+Screen, 95 stocks: AVAH🌐 10, IONQ🌐 8, RGTI🔥🌐 8, SNDK 7, YOU🌐 7, IREN🔥🌐 7, CRWD 6, OKTA 6, BE 6, INTC 5, AMD 4, ADI 4, QCOM 4, TER 4, TXN 4, AVGO 4, COIN 4, GLW 4, EOG 4, MKC 4, NRG 4 · 74 more below 4
+
+AVAH🌐: no clear trend (price 13.58, EMA20 13.47, VWAP 13.65)
+
+IONQ🌐: above trend (price 34.13, EMA20 31.82, VWAP 33.15)
+
+RGTI🔥🌐: above trend (price 11.33, EMA20 10.72, VWAP 11.01)
+
+🔻 SNDK: below trend, short candidate (price 86.16, EMA20 86.87, VWAP 87.2)
+
+Market (view from 20 min ago): NEUTRAL. SPY and QQQ are holding slightly above VWAP and EMA20 (SPY just above its 50- and 200-day averages, QQQ above its 50-day but below its 200-day), but breadth is soft (32% of stocks up, 47% up since the open, median -0.21%) without broad selling (0% down more than 2%), and very low relative volume this early gives little conviction either way.
+
+🌐 IONQ: PASS (verdict from the last 30 min)
+1 of 6 agents for it
+
+🔥🌐 RGTI: PASS (verdict from the last 30 min)
+1 of 6 agents for it
+
+🔻 SNDK: PASS
+0 of 6 agents for it
+
+🎯 Near misses: AVGO (screen score 4 (needs 5)), COIN (screen score 4 (needs 5)), GLW (screen score 4 (needs 5)), EOG (screen score 4 (needs 5)), MKC (screen score 4 (needs 5))
+
+Data: snapshot of 507 stocks OK + 72 market-wide movers · Yahoo requests this scan: 13 · newest price 10:01 NY
 
 QNT: skipped, less than a year of price history
 ```

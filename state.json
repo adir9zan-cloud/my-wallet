@@ -3,9 +3,10 @@
   "slotsDone": [
     "premarket",
     "scan-09:40",
-    "scan-09:50"
+    "scan-09:50",
+    "scan-10:00"
   ],
-  "aiCalls": 31,
+  "aiCalls": 37,
   "aiLimitHits": 0,
   "market": {
     "stance": "NEUTRAL",
@@ -430,12 +431,94 @@
           "judge": null
         }
       }
+    },
+    "SNDK": {
+      "ts": 1798556470,
+      "price": 86.16,
+      "decision": {
+        "action": "PASS",
+        "reason": "0 of 6 agents for it",
+        "side": "short",
+        "agents": [],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "המגמה יורדת, אבל אין עדיין המשך ירידה: המחיר לא שבר את תחתית טווח הפתיחה והמחזור חלש.",
+              "evidence": [
+                "Price 86.19 is below SMA50 111.63, SMA200 162.27, VWAP 87.2 and EMA20 86.87",
+                "No weakness since the open: price 86.19 vs open 86.15, still inside the opening range 85.62-88.77",
+                "Relative volume is low at 0.6"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "אין כרגע שורט כי המחיר עדיין לא שבר את הפתיחה או את תחתית טווח הפתיחה (85.62), והמחזור חלש.",
+              "evidence": [
+                "Price 86.19 is still above the open 86.15 and inside the opening range 85.62-88.77",
+                "relVol is 0.6, so there is no volume behind a breakdown",
+                "Price is below VWAP 87.2 and far below sma50 111.63"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "אין בכותרות זרז שלילי חדש ומשמעותי שמצדיק שורט, והמניה כבר חלשה מאוד ביחס לממוצעים שלה.",
+              "evidence": [
+                "Headlines are mostly opinion and commentary, with no clear new company-specific negative event for S",
+                "Price is 46.88% below its 200-day average, relVol is 0.6 and price is inside the opening range"
+              ]
+            },
+            "strength": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 1,
+              "why": "המניה זזה כמעט בדיוק כמו SPY היום, ולכן אין חולשה יחסית שמצדיקה שורט, גם אם היא מתחת לממוצע 200 יום.",
+              "evidence": [
+                "vsSpyPct is 0.01, so the stock is not lagging SPY today",
+                "Price is 46.88% below the 200 day average, but movePct is only 0.05 and price is inside the opening "
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 0,
+              "why": "אין שורט כי המחיר עדיין בתוך טווח הפתיחה ולא שבר את הנמוך שלו.",
+              "evidence": [
+                "orBreak is inside",
+                "price 86.19 is above orLow 85.62",
+                "relVol 0.6"
+              ]
+            },
+            "volume": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "NONE כי אין נפח חריג (relVol 0.6) והמחיר כמעט לא זז מאז הפתיחה.",
+              "evidence": [
+                "relVol 0.6, no unusual volume",
+                "movePct 0.05, price flat since the open",
+                "price 86.19 is inside the opening range 85.62-88.77"
+              ]
+            }
+          },
+          "support": 0,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
     }
   },
   "dayStartEquity": 100002.85,
   "halted": false,
   "mark": {
-    "ts": 1798555886,
+    "ts": 1798556468,
     "equity": 100002.85,
     "dayPct": 0
   }
