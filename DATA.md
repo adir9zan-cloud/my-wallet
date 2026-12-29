@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-29 13:01 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-29 13:31 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 7 (7 midday/against), lowered by 1
@@ -387,7 +387,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (15 runs)
+## Today's reports (16 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -858,4 +858,25 @@ RGTI🔥🌐: below trend, cannot be shorted (S&P 500, SPY and QQQ only) (price 
 No stock with a clear trend (above or below EMA20 and VWAP). No agents were called.
 
 Data: snapshot of 507 stocks OK + 68 market-wide movers · Yahoo requests this scan: 13 · newest price 13:01 NY
+```
+
+### 13:31 NY · scan (scan-13:30)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 13:31 NY 2026-12-29 (simulated, sp500)
+🔥 Hot movers: RGTI🌐 (volume x1.76, -1.14% from open, gap 3.18%), FRO🌐 (volume x1.01, +3.55% from open, gap 0.67%), DHT🌐 (volume x0.95, +3.1% from open, gap 0.62%)
+
+Screen (midday: needs 7+), 96 stocks: AVAH🌐 10, YOU🌐 8, IONQ🌐 7, RGTI🔥🌐 7 · 92 more below 6
+
+AVAH🌐: below trend, cannot be shorted (S&P 500, SPY and QQQ only) (price 13.36, EMA20 13.37, VWAP 13.5)
+
+YOU🌐: below trend, cannot be shorted (S&P 500, SPY and QQQ only) (price 59.6, EMA20 59.64, VWAP 60.62)
+
+IONQ🌐: below trend, cannot be shorted (S&P 500, SPY and QQQ only) (price 31.85, EMA20 32.21, VWAP 33.14)
+
+RGTI🔥🌐: below trend, cannot be shorted (S&P 500, SPY and QQQ only) (price 10.44, EMA20 10.53, VWAP 10.92)
+
+No stock with a clear trend (above or below EMA20 and VWAP). No agents were called.
+
+Data: snapshot of 507 stocks OK + 68 market-wide movers · Yahoo requests this scan: 13 · newest price 13:31 NY
 ```
