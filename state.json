@@ -1,12 +1,275 @@
 {
   "date": "2026-12-29",
   "slotsDone": [
-    "premarket"
+    "premarket",
+    "scan-09:40"
   ],
-  "aiCalls": 0,
+  "aiCalls": 19,
   "aiLimitHits": 0,
-  "market": null,
-  "memory": {},
+  "market": {
+    "stance": "NEUTRAL",
+    "reason": "SPY and QQQ are holding slightly above VWAP and EMA20 (SPY just above its 50- and 200-day averages, QQQ above its 50-day but below its 200-day), but breadth is soft (32% of stocks up, 47% up since the open, median -0.21%) without broad selling (0% down more than 2%), and very low relative volume this early gives little conviction either way.",
+    "ts": 1798555260,
+    "breadth": {
+      "stocks": 501,
+      "upTodayPct": 32,
+      "upSinceOpenPct": 47,
+      "medianChangePct": -0.21,
+      "downMoreThan2Pct": 0,
+      "upMoreThan2Pct": 1
+    }
+  },
+  "memory": {
+    "RGTI": {
+      "ts": 1798555260,
+      "price": 11.07,
+      "decision": {
+        "action": "PASS",
+        "reason": "1 of 6 agents for it",
+        "side": "long",
+        "agents": [
+          "volume"
+        ],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "אין כניסה ללונג כי למרות החוזק היום, המחיר עדיין רחוק מתחת לממוצע 200 הימים ולכן זו לא מגמת עלייה ברורה.",
+              "evidence": [
+                "Price 11.07 is below the 200-day average 15.56 (-28.86%)",
+                "Price is above the 50-day average 10.62, the 20 EMA 10.46 and VWAP 10.95",
+                "Up from the open 10.56 and above the previous high 10.63, with relative volume 1.76"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 4,
+              "why": "NONE: הפריצה מעל 10.63 כבר התרחקה מהרמה, ועדיף להמתין לבדיקה חוזרת שתחזיק לפני כניסה.",
+              "evidence": [
+                "Price 11.07 is above prevHigh 10.63 and sma50 10.62, after opening below both at 10.56",
+                "relVol 1.76 and price above vwap 10.95 support the move, but no retest of 10.63 is shown",
+                "Price is below sma200 15.56"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "NONE, כי התקנת המערכת בהודו היא אבן דרך בלי היקף כספי ידוע, והמחיר כבר עלה 4.88%.",
+              "evidence": [
+                "Rigetti's 108-qubit system in India was accepted by C-DAC, but the headlines give no contract value ",
+                "The price is already up 4.88% (gap 3.18%), with relVol 1.76",
+                "The price 11.07 is below sma200 15.56"
+              ]
+            },
+            "strength": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "המניה חזקה מאוד מול SPY היום, אבל היא נמוכה בהרבה מהממוצע ל-200 יום ולכן אינה במגמת עלייה.",
+              "evidence": [
+                "vsSpyPct 4.63 with movePct 4.88: clearly beating SPY today",
+                "aboveSma200Pct -28.86: price 11.07 is well below sma200 15.56, so no uptrend despite being above sma"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 0,
+              "why": "אין כניסה כי טווח הפתיחה עדיין לא הושלם ועברו רק 4 נרות מהפתיחה.",
+              "evidence": [
+                "barsSinceOpen is 4, below the required 8",
+                "orHigh, orLow and orBreak are all null"
+              ]
+            },
+            "volume": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 6,
+              "why": "לונג בביטחון בינוני: נפח גבוה מלווה בעליית מחיר ופריצה מעל הגבוה של אתמול, אך המניה עדיין הרבה מתחת לממוצע 200.",
+              "evidence": [
+                "relVol 1.76 with a 3.18% gap and a 4.88% move since the open, so volume and price agree",
+                "Price 11.07 is above VWAP 10.95, previous high 10.63 and SMA50 10.62",
+                "Headlines report Rigetti's 108-qubit system deployment in India"
+              ]
+            }
+          },
+          "support": 1,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
+    },
+    "BE": {
+      "ts": 1798555260,
+      "price": 219.11,
+      "decision": {
+        "action": "PASS",
+        "reason": "0 of 6 agents for it",
+        "side": "long",
+        "agents": [],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "אין כניסה ללונג כי המחיר עדיין מתחת לממוצע 200 יום והנפח היחסי חלש, ולכן אין אישור להמשך מגמה.",
+              "evidence": [
+                "Price 219.13 is below the 200-day average of 228.79 (-4.22%), although above the 50-day average of 1",
+                "Relative volume is only 0.45, despite a 2.83% move and price above VWAP 216.77"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 4,
+              "why": "NONE כי הפריצה מעל 214.46 נעשית בנפח חלש והמחיר כבר התרחק מהרמה, ולכן עדיף להמתין לבדיקה חוזרת שתחזיק.",
+              "evidence": [
+                "Price 219.13 is above prevHigh 214.46, after a previous range of 206.01 to 214.46 that was narrower ",
+                "relVol is only 0.45, so volume does not yet confirm the breakout",
+                "Price is already 4.67 above the breakout level with no retest shown, and sma200 at 228.79 is overhea"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "NONE, כי בכותרות אין קטליזטור משמעותי וספציפי לחברה, רק מאמרי דעה והמלצות, והמחזור היחסי נמוך.",
+              "evidence": [
+                "The headlines are mostly opinion and stock-pick pieces, with no clear company-specific event for BE",
+                "relVol is 0.45 and next earnings are on 2027-02-04"
+              ]
+            },
+            "strength": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 7,
+              "why": "המניה חזקה מ-SPY היום, אבל היא עדיין מתחת לממוצע 200 ולכן אינה במגמת עלייה לפי הכלל.",
+              "evidence": [
+                "vsSpyPct is 2.58 and movePct is 2.83, so the stock clearly beats SPY today",
+                "Price 219.13 is below sma200 228.79 (aboveSma200Pct -4.22), and relVol is only 0.45"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 0,
+              "why": "אין עסקה כי טווח הפתיחה עדיין לא הושלם ועברו רק 4 נרות מתחילת המסחר.",
+              "evidence": [
+                "barsSinceOpen is 4, below the required 8",
+                "orHigh, orLow and orBreak are null, so the opening range is not complete"
+              ]
+            },
+            "volume": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "המחיר עולה, אבל הנפח היחסי רק 0.45, כך שאין נפח חריג שתומך בעסקה.",
+              "evidence": [
+                "relVol 0.45, volume is not unusual",
+                "movePct 2.83, price is up from open 213.1 to 219.13",
+                "price 219.13 is above vwap 216.77 and below sma200 228.79"
+              ]
+            }
+          },
+          "support": 0,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
+    },
+    "IREN": {
+      "ts": 1798555260,
+      "price": 14.9,
+      "decision": {
+        "action": "PASS",
+        "reason": "0 of 6 agents for it",
+        "side": "long",
+        "agents": [],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 9,
+              "why": "אין כניסה ללונג: למרות העלייה היום, המחיר עדיין מתחת לממוצעים של 50 ו-200 יום, כך שאין מגמת עלייה להמשיך.",
+              "evidence": [
+                "Price 14.92 is below the 50-day average (18.01) and far below the 200-day average (38.36)",
+                "Intraday strength (movePct 4.51, above VWAP 14.81) comes with only average volume (relVol 1.03)"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "NONE: הפריצה מעל 14.07 כבר התרחקה מהרמה, בלי טווח צר קודם או בדיקה חוזרת מוכחת ובנפח רגיל בלבד, ולכן עדיף להמתין לחזרה לרמה שתחזיק.",
+              "evidence": [
+                "Open 14.28 gapped above prevHigh 14.07 and price is 14.92, above VWAP 14.81",
+                "No tight range or retest of 14.07 is shown in the facts, and relVol is only 1.03",
+                "Price is still below sma50 18.01 and far below sma200 38.36"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "NONE, כי הכותרות הן ספקולציות ודעות בלבד ואין בהן אירוע חדש ומהותי של החברה שמצדיק עסקה.",
+              "evidence": [
+                "Headlines are speculation, opinion and sector commentary, with no new company-specific event",
+                "Next report is 2027-02-04, and relVol of 1.03 shows no unusual volume"
+              ]
+            },
+            "strength": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 8,
+              "why": "המניה חזקה היום מול SPY, אבל היא רחוקה מתחת לממוצעים 50 ו-200 ולכן אינה במגמת עלייה.",
+              "evidence": [
+                "vsSpyPct is 4.26 and movePct is 4.51, so the stock clearly beats SPY today",
+                "Price 14.92 is below sma50 18.01 and sma200 38.36, with aboveSma200Pct at -61.11, so there is no upt"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 0,
+              "why": "טווח הפתיחה עדיין לא הושלם ועברו רק 4 נרות, ולכן אין כניסה.",
+              "evidence": [
+                "barsSinceOpen is 4, below the required 8",
+                "orHigh, orLow and orBreak are null, so the opening range is not complete"
+              ]
+            },
+            "volume": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "NONE: המחיר עולה יפה, אבל נפח המסחר רגיל (relVol 1.03) ואין כאן נפח חריג שתומך בעסקה.",
+              "evidence": [
+                "relVol is 1.03, about normal volume",
+                "Price 14.92 is up 4.51% and above VWAP 14.81 and previous high 14.07",
+                "Price is below SMA50 18.01 and SMA200 38.36"
+              ]
+            }
+          },
+          "support": 0,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
+    }
+  },
   "dayStartEquity": 100002.85,
-  "halted": false
+  "halted": false,
+  "mark": {
+    "ts": 1798555258,
+    "equity": 100002.85,
+    "dayPct": 0
+  }
 }

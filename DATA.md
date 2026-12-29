@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-29 09:01 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-29 09:41 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 6 (7 midday/against), lowered by 1
@@ -10,7 +10,7 @@ Value $100002.85 (+0% since the start) · cash $100002.85 · realized $2.85 · 2
 This week: +0% · SPY +1.55%
 Max drawdown: -0.01% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: 0/∞ trades · 0 AI calls
+Today: +0% (limit -50%) · 0/∞ trades · 19 AI calls
 
 ## Open positions (0)
 none
@@ -54,12 +54,46 @@ Lessons:
 - Exits (151 real + simulated trades): as planned average -0.12R, stop to entry at +1R average -0.11R
 
 ## Near misses (information only, they never change a threshold)
+- AMD · screen score 4 (needs 5) · plan 482.91/461.37/525.99 (standard) · open
+- ALL · screen score 4 (needs 5) · plan 263.63/259.67/271.55 (standard) · open
+- ADI · screen score 4 (needs 5) · plan 359.08/348.93/379.38 (standard) · open
+- AMAT · screen score 4 (needs 5) · plan 302.41/289.57/328.09 (standard) · open
+- CIEN · screen score 4 (needs 5) · plan 264.44/251.18/290.96 (standard) · open
 - all time, screen: 170 graded, 86 would have won, 79 lost, average -0.01R
 - all time, trend: 34 graded, 12 would have won, 22 lost, average -0.13R
 - all time, agents: 22 graded, 8 would have won, 14 lost, average -0.2R
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-29 IREN 🔥 PASS · screen 8 · open
+  agents: momentum NONE 9, levels NONE 3, news NONE 2, strength NONE 8, breakout NONE 0, volume NONE 3
+  - momentum: אין כניסה ללונג: למרות העלייה היום, המחיר עדיין מתחת לממוצעים של 50 ו-200 יום, כך שאין מגמת עלייה להמשיך.
+  - levels: NONE: הפריצה מעל 14.07 כבר התרחקה מהרמה, בלי טווח צר קודם או בדיקה חוזרת מוכחת ובנפח רגיל בלבד, ולכן עדיף להמתין לחזרה לרמה שתחזיק.
+  - news: NONE, כי הכותרות הן ספקולציות ודעות בלבד ואין בהן אירוע חדש ומהותי של החברה שמצדיק עסקה.
+  - strength: המניה חזקה היום מול SPY, אבל היא רחוקה מתחת לממוצעים 50 ו-200 ולכן אינה במגמת עלייה.
+  - breakout: טווח הפתיחה עדיין לא הושלם ועברו רק 4 נרות, ולכן אין כניסה.
+  - volume: NONE: המחיר עולה יפה, אבל נפח המסחר רגיל (relVol 1.03) ואין כאן נפח חריג שתומך בעסקה.
+  gate: IREN: PASS
+- 2026-12-29 BE PASS · screen 8 · open
+  agents: momentum NONE 2, levels NONE 4, news NONE 2, strength NONE 7, breakout NONE 0, volume NONE 2
+  - momentum: אין כניסה ללונג כי המחיר עדיין מתחת לממוצע 200 יום והנפח היחסי חלש, ולכן אין אישור להמשך מגמה.
+  - levels: NONE כי הפריצה מעל 214.46 נעשית בנפח חלש והמחיר כבר התרחק מהרמה, ולכן עדיף להמתין לבדיקה חוזרת שתחזיק.
+  - news: NONE, כי בכותרות אין קטליזטור משמעותי וספציפי לחברה, רק מאמרי דעה והמלצות, והמחזור היחסי נמוך.
+  - strength: המניה חזקה מ-SPY היום, אבל היא עדיין מתחת לממוצע 200 ולכן אינה במגמת עלייה לפי הכלל.
+  - breakout: אין עסקה כי טווח הפתיחה עדיין לא הושלם ועברו רק 4 נרות מתחילת המסחר.
+  - volume: המחיר עולה, אבל הנפח היחסי רק 0.45, כך שאין נפח חריג שתומך בעסקה.
+  gate: BE: PASS
+- 2026-12-29 RGTI 🔥 PASS · screen 9 · open
+  agents: momentum NONE 2, levels NONE 4, news NONE 3, strength NONE 2, breakout NONE 0, volume LONG 6
+  - momentum: אין כניסה ללונג כי למרות החוזק היום, המחיר עדיין רחוק מתחת לממוצע 200 הימים ולכן זו לא מגמת עלייה ברורה.
+  - levels: NONE: הפריצה מעל 10.63 כבר התרחקה מהרמה, ועדיף להמתין לבדיקה חוזרת שתחזיק לפני כניסה.
+  - news: NONE, כי התקנת המערכת בהודו היא אבן דרך בלי היקף כספי ידוע, והמחיר כבר עלה 4.88%.
+  - strength: המניה חזקה מאוד מול SPY היום, אבל היא נמוכה בהרבה מהממוצע ל-200 יום ולכן אינה במגמת עלייה.
+  - breakout: אין כניסה כי טווח הפתיחה עדיין לא הושלם ועברו רק 4 נרות מהפתיחה.
+  - volume: לונג בביטחון בינוני: נפח גבוה מלווה בעליית מחיר ופריצה מעל הגבוה של אתמול, אך המניה עדיין הרבה מתחת לממוצע 200.
+  gate: RGTI: PASS
+- 2026-12-29 YOU 🌐 NO_TREND · screen 8 · open
+- 2026-12-29 AVAH 🌐 NO_TREND · screen 10 · open
 - 2026-12-28 MU PASS · screen 6 · late · price by close +0.11% · shadow (simulated): flat +0.24R
   agents: momentum NONE 9, levels NONE 2, news NONE 2, strength NONE 8, breakout LONG 5, volume NONE 2
   - momentum: אין כניסה ללונג כי המחיר מתחת לממוצעים של 50 ו-200 יום, והעלייה מהפתיחה בנפח חלש אינה המשך מגמה עולה.
@@ -319,44 +353,6 @@ Lessons:
 - 2026-12-28 BE NO_TREND · screen 8 · open · price by close +1.18% · shadow (simulated): flat +0.24R
 - 2026-12-28 SNDK NO_TREND · screen 8 · open · price by close +3.31% · shadow (simulated): flat +0.47R
 - 2026-12-28 MP 🌐 NO_TREND · screen 10 · open · price by close +1.92% · shadow (simulated): flat +0.32R
-- 2026-12-24 🔻HOOD ⚡ PASS · screen 9 · late-morning · price by close +0.37% · shadow (simulated): flat -0.1R
-  agents: momentum NONE 3, levels NONE 3, news NONE 2, strength NONE 4, breakout NONE 1, volume NONE 5
-  - momentum: אין שורט כרגע, כי המניה עדיין לא שברה את תחתית טווח הפתיחה ולכן המשך הירידה לא אושר.
-  - levels: NONE, כי אין שבירה של השפל הקודם ואין ריטסט כושל של הרמה, והסטופ מעל הפתיחה רחוק מדי ביחס ליעד.
-  - news: NONE: הכותרות על חבילת השכר של המנכ"ל אינן קטליזטור שלילי מהותי שמצדיק שורט, במיוחד כשהשוק תומך בלונגים.
-  - strength: NONE: המניה חלשה מ-SPY ומתחת לממוצע 200, אבל עדיין לא שברה את תחתית טווח הפתיחה והשוק תומך בלונג, ולכן אין ודאות מספיקה לשורט.
-  - breakout: NONE, כי המחיר עדיין בתוך טווח הפתיחה ואין שבירה מתחת ל-75.37.
-  - volume: NONE: יש חולשה בנפח גבוה, אבל המחיר עוד לא שבר את תחתית טווח הפתיחה והשוק תומך בלונגים, כך שאין ביטחון מספיק לשורט.
-  gate: HOOD: PASS
-- 2026-12-24 DELL PASS · screen 5 · late-morning · price by close -0.29% · shadow (simulated): flat -0.06R
-  agents: momentum NONE 3, levels NONE 2, news NONE 1, strength NONE 3, breakout NONE 0, volume NONE 2
-  - momentum: NONE, כי המחיר עדיין מתחת לממוצע 50 יום, בתוך טווח הפתיחה ובמחזור חלש, ולכן אין המשך מגמה מאושר.
-  - levels: אין כניסה כי המחיר תקוע מתחת לממוצע 50 ב-372.16, הנפח חלש ולא היה טווח צר או בדיקה חוזרת ברורה של 361.
-  - news: אין בכותרות זרז חדש ומשמעותי לגבי DELL, והמניה כבר עלתה 3.4% בנפח מסחר חלש.
-  - strength: NONE: המניה חזקה מ-SPY היום, אבל המגמה העולה לא ברורה (כמעט על ממוצע 200 ומתחת לממוצע 50), המחזור חלש ואין פריצה של טווח הפתיחה.
-  - breakout: אין כניסה כי המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל הגבוה שלו.
-  - volume: NONE, כי למרות העלייה מאז הפתיחה, הנפח היחסי נמוך (0.68) והמחיר עדיין לא פרץ את טווח הפתיחה.
-  gate: DELL: PASS
-- 2026-12-24 MSTR 🌐 PASS · screen 7 · late-morning · price by close +0.08% · shadow (simulated): flat +0.04R
-  agents: momentum NONE 9, levels NONE 3, news NONE 2, strength NONE 8, breakout LONG 6, volume NONE 4
-  - momentum: אין כניסה: למרות החוזק היומי, המחיר רחוק מתחת לממוצעים של 50 ו-200 יום, כך שאין מגמת עלייה להמשך.
-  - levels: אין כניסה כרגע, כי המחיר כבר התרחק מהגבוה של אתמול בלי ריטסט, וסטופ צמוד לרמה היה רחוק מדי מהמחיר הנוכחי.
-  - news: NONE, כי עליית הביטקוין כבר באה לידי ביטוי במחיר, ושאר הכותרות אינן זרז חדש ומשמעותי.
-  - strength: המניה חזקה היום מול SPY, אבל היא רחוק מתחת לממוצע 200 ואינה במגמת עלייה, ולכן אין כניסה ללונג.
-  - breakout: LONG כי המחיר פרץ מעל טווח הפתיחה ומחזיק מעל ה-VWAP, אך הביטחון מתון בגלל מגמה יורדת ויום מסחר מקוצר.
-  - volume: המחיר עולה ופורץ את טווח הפתיחה, אבל הנפח גבוה רק במידה מתונה והמגמה הארוכה יורדת, ולכן אין יתרון מספיק לכניסה.
-  gate: MSTR: PASS
-- 2026-12-24 AGLT 🌐 PASS · judge PASS 6 · screen 10 · late-morning · price by close -0.28% · shadow (simulated): flat -0.07R
-  agents: momentum NONE 6, levels NONE 3, news NONE 2, strength LONG 6, breakout LONG 6, volume LONG 6
-  - momentum: לא נכנסים: המומנטום חזק, אבל ממוצע 50 עדיין מתחת לממוצע 200 והמחיר מתוח מדי אחרי זינוק של 16% מהפתיחה.
-  - levels: NONE, כי הפריצה מעל 17.67 עדיין שולית, לא קדם לה טווח צר ואין בנתונים בדיקה חוזרת שהחזיקה, אחרי עלייה חדה היום.
-  - news: NONE, כי המחיר כבר זינק בחדות ורוב הכותרות עוסקות בראלי עצמו ולא בקטליזטור חדש שטרם תומחר.
-  - strength: המניה חזקה בהרבה מ-SPY, נמצאת במגמת עלייה ופרצה את הגבוה של טווח הפתיחה בנפח גבוה, אך היא כבר מתוחה ולכן הביטחון בינוני.
-  - breakout: לונג כי המחיר פרץ מעל טווח הפתיחה עם נפח חזק ועוצמה יחסית, אבל הביטחון מתון כי המניה כבר מתוחה.
-  - volume: נפח גבוה עם עליית מחיר ופריצה מעל טווח הפתיחה תומכים בלונג, אך המניה כבר מתוחה ולכן הביטחון מתון.
-  judge: שלושת הקולות נשענים בעיקר על אותן עובדות (פריצה גבולית מעל 17.7 ונפח יחסי של 2.87), והמניה כבר מתוחה מאוד אחרי עלייה של 16% מהפתיחה, עם סטופ של כ-0.37 ATR בלבד שקל להפעיל במסחר דליל של ערב חג, ולכן עדיף לא לרדוף אחרי המחיר.
-  gate: AGLT: PASS
-- 2026-12-24 ALB NO_TREND · screen 6 · late-morning · price by close +0.02% · shadow (simulated): flat +0.01R
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -364,7 +360,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (1 runs)
+## Today's reports (2 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -382,4 +378,41 @@ AVAH (Aveanna Healthcare Holdings Inc): premarket +5.26% · /C O R R E C T I O N
 YOU (Clear Secure, Inc.): premarket +5.14% · What Next For Clear Secure Stock After The Jump?
 MRSH (Marsh): premarket +4.78% · Here’s Why Did Parnassus Investments Exited Marsh & McLennan (MRSH) Despite Rebound
 BSY (Bentley Systems, Incorporated): premarket +3.68% · What Could Lift Autodesk Stock From Here?
+```
+
+### 09:41 NY · scan (scan-09:40)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 09:41 NY 2026-12-29 (simulated, sp500)
+🔥 Hot movers: RGTI🌐 (volume x5.73, +4.84% from open, gap 3.18%), IREN🌐 (volume x4.05, +4.4% from open, gap 2.19%), QNT🌐 (volume x3.25, +3.6% from open, gap 2.59%)
+
+Screen, 95 stocks: AVAH🌐 10, RGTI🔥🌐 9, BE 8, YOU🌐 8, IREN🔥🌐 8, BBY 7, SNDK 7, IONQ🌐 7, KMI 6, OKTA 6, VRT 6, MMM 6, BF-B 5, CRWD 5, INTC 5, NOW 5, NRG 5, ALB 5, ARE 5, AMD 4, ALL 4, ADI 4, AMAT 4, CIEN 4, INVH 4 · 70 more below 4
+
+AVAH🌐: no clear trend (price 13.51, EMA20 13.43, VWAP 13.72)
+
+RGTI🔥🌐: above trend (price 11.07, EMA20 10.46, VWAP 10.95)
+
+BE: above trend (price 219.11, EMA20 214.63, VWAP 216.77)
+
+YOU🌐: no clear trend (price 61.47, EMA20 58.77, VWAP 61.53)
+
+IREN🔥🌐: above trend (price 14.9, EMA20 14.18, VWAP 14.81)
+
+Market: NEUTRAL. SPY and QQQ are holding slightly above VWAP and EMA20 (SPY just above its 50- and 200-day averages, QQQ above its 50-day but below its 200-day), but breadth is soft (32% of stocks up, 47% up since the open, median -0.21%) without broad selling (0% down more than 2%), and very low relative volume this early gives little conviction either way.
+Breadth: 32% of S&P stocks up today, 47% up since the open, median -0.21%
+
+🔥🌐 RGTI: PASS
+1 of 6 agents for it
+
+BE: PASS
+0 of 6 agents for it
+
+🔥🌐 IREN: PASS
+0 of 6 agents for it
+
+🎯 Near misses: AMD (screen score 4 (needs 5)), ALL (screen score 4 (needs 5)), ADI (screen score 4 (needs 5)), AMAT (screen score 4 (needs 5)), CIEN (screen score 4 (needs 5))
+
+Data: snapshot of 507 stocks OK + 82 market-wide movers · Yahoo requests this scan: 29 · newest price 09:40 NY
+
+QNT: skipped, less than a year of price history
 ```
