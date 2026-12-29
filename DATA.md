@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-29 14:46 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-29 15:01 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 6 (7 midday/against), lowered by 1
@@ -388,7 +388,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (19 runs)
+## Today's reports (20 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -956,4 +956,13 @@ Market (view from 15 min ago): AGAINST_LONG. Both SPY (-0.34%) and QQQ (-0.41%) 
 0 of 6 agents for it
 
 Data: snapshot of 507 stocks OK + 68 market-wide movers · Yahoo requests this scan: 12 · newest price 14:46 NY
+```
+
+### 15:01 NY · scan (scan-15:00)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 15:01 NY 2026-12-29 (simulated, sp500)
+No new entries at 15:01 NY (new positions only 09:30-15:00).
+
+Data: snapshot of 507 stocks OK · Yahoo requests this scan: 9 · newest price 15:01 NY
 ```
