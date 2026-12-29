@@ -11,21 +11,22 @@
     "scan-10:40",
     "scan-10:50",
     "scan-11:00",
-    "scan-11:20"
+    "scan-11:20",
+    "scan-11:40"
   ],
-  "aiCalls": 77,
+  "aiCalls": 84,
   "aiLimitHits": 0,
   "market": {
     "stance": "AGAINST_LONG",
-    "reason": "Breadth is weak (only 25% of S&P 500 stocks up, median -0.37%) and SPY is below its opening range, VWAP, 20 EMA, 50 and 200 SMAs, with QQQ also slightly under VWAP and below its 200 SMA, though the selling is mild so far (only 1% of stocks down more than 2%).",
-    "ts": 1798560068,
+    "reason": "SPY is below its opening range low, VWAP, 20 EMA, and 50- and 200-day averages, QQQ is below VWAP and its 200-day, and breadth is weak (26% of stocks up, median -0.39%), although the light volume and small index moves point to mild weakness rather than heavy selling.",
+    "ts": 1798562456,
     "breadth": {
       "stocks": 501,
-      "upTodayPct": 25,
-      "upSinceOpenPct": 32,
-      "medianChangePct": -0.37,
-      "downMoreThan2Pct": 1,
-      "upMoreThan2Pct": 1
+      "upTodayPct": 26,
+      "upSinceOpenPct": 34,
+      "medianChangePct": -0.39,
+      "downMoreThan2Pct": 2,
+      "upMoreThan2Pct": 2
     }
   },
   "memory": {
@@ -603,8 +604,8 @@
       }
     },
     "OKTA": {
-      "ts": 1798560068,
-      "price": 241.59,
+      "ts": 1798562456,
+      "price": 242.11,
       "decision": {
         "action": "PASS",
         "reason": "0 of 6 agents for it",
@@ -616,66 +617,66 @@
               "action": "NONE",
               "vote": false,
               "confidence": 6,
-              "why": "אין כניסה כרגע: המגמה חזקה, אבל המחיר עדיין מתחת לשיא השנתי, הנפח בינוני והשוק נגד קניות חדשות.",
+              "why": "לא נכנסים: המגמה חזקה, אבל המחיר צמוד לשיא השנתי 244.99 בלי פריצה, הנפח מתון והשוק נגד קניות חדשות.",
               "evidence": [
-                "Price 241.59 is above SMA50 203.6 and SMA200 147.82",
-                "Up from the open at 233.68, above VWAP 237.82 and above the opening range high 239.33, beating SPY b",
-                "Relative volume is only 1.25, price is still below the 52-week high of 244.99, and the market is aga"
+                "Price 242.11 is above SMA50 203.6 and SMA200 147.82",
+                "Above VWAP 238.75 and opening range high 239.33, beating SPY by 3.78%",
+                "Just below the 52-week high of 244.99, with only moderate relative volume of 1.34"
               ]
             },
             "levels": {
               "action": "NONE",
               "vote": false,
               "confidence": 3,
-              "why": "NONE, כי המחיר כבר התרחק מהגבוה של אתמול ויחס הסיכוי לסיכון עד לשיא השנתי חלש.",
+              "why": "לא נכנסים: המחיר כבר התרחק מרמת הפריצה, לא נראה ריטסט שהחזיק, והיחס בין סיכוי לסיכון עד שיא 52 השבועות חלש.",
               "evidence": [
-                "Price 241.59 is well above prevHigh 231.84, and the facts show no retest of that level",
-                "A stop at the prevHigh 231.84 level risks 9.75, while the 52-week high 244.99 is only 3.40 above pri",
-                "Open 233.68 and opening range low 233.2 stayed above prevHigh, but the facts do not show a tight ran"
+                "Price 242.11 is well above prevHigh 231.84, and the facts show no tight range or retest of a held le",
+                "high52 244.99 is close overhead: from 242.11, a stop at VWAP 238.75 risks more than the room to that",
+                "The market is against new longs, and relVol is only 1.34"
               ]
             },
             "news": {
               "action": "NONE",
               "vote": false,
               "confidence": 2,
-              "why": "אין זרז ממשי וייחודי לחברה, רק ספקולציה על רכישה וראלי סקטוריאלי שכבר בא לידי ביטוי במחיר.",
+              "why": "אין קטליזטור ממשי: דעה על רכישה אפשרית וראלי בסקטור הסייבר אינם אירוע חדש בחברה, והמחיר כבר עלה.",
               "evidence": [
-                "The M&A headline is an opinion piece with no reported bid or talks",
-                "The other headlines are comparisons, search interest and a sector-wide cybersecurity rally",
-                "The stock is already up 3.38% and near its 52-week high of 244.99"
+                "Headlines are comparisons, investor interest, a sector rally and an opinion on possible buyers, with",
+                "Price is already up 3.61% and near the 52-week high of 244.99",
+                "Next report is only on 2027-03-03"
               ]
             },
             "strength": {
               "action": "NONE",
               "vote": false,
               "confidence": 6,
-              "why": "NONE: המניה חזקה בבירור מהשוק ובמגמת עלייה, אבל השיא השנתי קרוב מדי ביחס לסיכון עד ה-VWAP, וזה לא מספיק ביום שבו השוק נגד קניות.",
+              "why": "NONE: המניה חזקה בבירור מול SPY ובמגמת עלייה, אבל השוק נגד לונגים, והמרחק לשיא השנתי קטן מהמרחק לסטופ, ולכן אין כאן ביטחון ברמה 7.",
               "evidence": [
-                "vsSpyPct 3.54 and movePct 3.38: clearly stronger than SPY",
-                "Price 241.59 is above VWAP 237.82, orHigh 239.33 and the 200-day average (aboveSma200Pct 63.44)",
-                "52-week high 244.99 is close overhead, and relVol is only 1.25"
+                "vsSpyPct 3.78 and movePct 3.61, with price above orHigh 239.33 and vwap 238.75",
+                "Uptrend: aboveSma200Pct 63.79, price above sma50 203.6",
+                "high52 244.99 is close above price 242.11, and relVol is only 1.34"
               ]
             },
             "breakout": {
               "action": "NONE",
               "vote": false,
               "confidence": 5,
-              "why": "הפריצה תקפה, אבל השוק נגד לונגים, הנפח מתון והשיא השנתי קרוב מדי ביחס לסיכון, ולכן אין ביטחון מספיק לעסקה.",
+              "why": "הפריצה תקפה, אבל השוק נגד לונגים, הנפח מתון והשיא השנתי קרוב מדי ביחס לסיכון עד הסטופ, ולכן אין כניסה.",
               "evidence": [
-                "Price 241.59 is above orHigh 239.33 after 20 bars, and above VWAP 237.82",
-                "Stock beats SPY by 3.54% since the open, but the market is against new longs",
-                "52-week high 244.99 is close overhead"
+                "Price 242.11 is above orHigh 239.33, with barsSinceOpen at 27",
+                "Above VWAP 238.75 and EMA20 240.16, and 3.78% ahead of SPY",
+                "relVol is only 1.34 and the market is against new longs"
               ]
             },
             "volume": {
               "action": "NONE",
               "vote": false,
               "confidence": 5,
-              "why": "המחיר חזק, אבל הנפח רק מעט גבוה מהרגיל, השיא השנתי קרוב והשוק נגד לונגים, ולכן אין די ביטחון לעסקה.",
+              "why": "לא לקנות: המניה חזקה, אבל הנפח רק מעט מעל הרגיל, השוק נגד קניות והשיא השנתי הקרוב מגביל את הרווח ביחס לסיכון.",
               "evidence": [
-                "relVol 1.25 is only moderately above normal",
-                "Price up 3.38% since open, above OR high 239.33 and VWAP 237.82",
-                "52-week high 244.99 is close to price 241.59"
+                "relVol 1.34 is only moderately elevated while price is up 3.61% since the open",
+                "Price 242.11 is above VWAP 238.75 and opening range high 239.33, and beats SPY by 3.78%",
+                "52-week high 244.99 is close overhead and the market is against new longs"
               ]
             }
           },
@@ -786,7 +787,7 @@
   "dayStartEquity": 100002.85,
   "halted": false,
   "mark": {
-    "ts": 1798561250,
+    "ts": 1798562450,
     "equity": 100002.85,
     "dayPct": 0
   }

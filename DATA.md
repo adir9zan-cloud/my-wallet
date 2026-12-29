@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-29 11:20 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-29 11:40 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 6 (7 midday/against), lowered by 1
@@ -10,7 +10,7 @@ Value $100002.85 (+0% since the start) · cash $100002.85 · realized $2.85 · 2
 This week: +0% · SPY +1.55%
 Max drawdown: -0.01% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -50%) · 0/∞ trades · 77 AI calls
+Today: +0% (limit -50%) · 0/∞ trades · 84 AI calls
 
 ## Open positions (0)
 none
@@ -79,12 +79,23 @@ Lessons:
 - BEP 🔥 · screen score 4 (needs 5) · plan 36.56/35.68/38.33 (standard) · open
 - FTNT · screen score 4 (needs 5) · plan 208.77/202.03/222.26 (standard) · open
 - VLO · screen score 4 (needs 5) · plan 373.9/365.67/390.35 (standard) · open
+- SNDK · screen score 4 (needs 5) · plan 86.26/80.84/97.11 (standard) · open
+- AVAH 🌐 · below trend by 0.07% · plan 13.52/13.18/14.21 (standard) · open
 - all time, screen: 170 graded, 86 would have won, 79 lost, average -0.01R
 - all time, trend: 34 graded, 12 would have won, 22 lost, average -0.13R
 - all time, agents: 22 graded, 8 would have won, 14 lost, average -0.2R
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-29 OKTA ⚡ PASS · screen 5 · late-morning
+  agents: momentum NONE 6, levels NONE 3, news NONE 2, strength NONE 6, breakout NONE 5, volume NONE 5
+  - momentum: לא נכנסים: המגמה חזקה, אבל המחיר צמוד לשיא השנתי 244.99 בלי פריצה, הנפח מתון והשוק נגד קניות חדשות.
+  - levels: לא נכנסים: המחיר כבר התרחק מרמת הפריצה, לא נראה ריטסט שהחזיק, והיחס בין סיכוי לסיכון עד שיא 52 השבועות חלש.
+  - news: אין קטליזטור ממשי: דעה על רכישה אפשרית וראלי בסקטור הסייבר אינם אירוע חדש בחברה, והמחיר כבר עלה.
+  - strength: NONE: המניה חזקה בבירור מול SPY ובמגמת עלייה, אבל השוק נגד לונגים, והמרחק לשיא השנתי קטן מהמרחק לסטופ, ולכן אין כאן ביטחון ברמה 7.
+  - breakout: הפריצה תקפה, אבל השוק נגד לונגים, הנפח מתון והשיא השנתי קרוב מדי ביחס לסיכון עד הסטופ, ולכן אין כניסה.
+  - volume: לא לקנות: המניה חזקה, אבל הנפח רק מעט מעל הרגיל, השוק נגד קניות והשיא השנתי הקרוב מגביל את הרווח ביחס לסיכון.
+  gate: OKTA: PASS
 - 2026-12-29 🔻TER BLOCKED · judge SHORT 5 · screen 5 · late-morning
   agents: momentum SHORT 6, levels SHORT 5, news NONE 3, strength NONE 4, breakout SHORT 6, volume NONE 2
   - momentum: SHORT: מגמת ירידה ברורה עם שבירה מתחת לטווח הפתיחה ול-VWAP, אך הביטחון בינוני כי הנפח חלש והשפל של אתמול עוד לא נשבר.
@@ -374,15 +385,6 @@ Lessons:
   - breakout: פריצה מעל טווח הפתיחה עם מחיר מעל VWAP וחוזק מול SPY, אך הביטחון בינוני בגלל נפח מתון והתנגדות קרובה ב-11.23.
   - volume: NONE כי המחיר אמנם עולה מהפתיחה, אבל נפח יחסי של 1.2 אינו חריג מספיק כדי לתמוך בעסקה.
   gate: ABCL: PASS
-- 2026-12-28 🔻MRNA PASS · screen 8 · open · price by close +0.68% · shadow (simulated): flat -0.08R
-  agents: momentum NONE 2, levels NONE 3, news NONE 1, strength NONE 9, breakout NONE 0, volume NONE 2
-  - momentum: אין שורט: למרות החולשה היום, המחיר עדיין מעל ממוצעי 50 ו-200 ימים ולא שבר את טווח הפתיחה, ולכן אין המשך מגמת ירידה.
-  - levels: אין כרגע כניסה לשורט: המחיר רחוק מתחת לרמות שנשברו וקרוב לתמיכה ב-sma50, ולכן עדיף לחכות לכישלון בבדיקה חוזרת מלמטה.
-  - news: אין בכותרות זרז שלילי ממשי, ולכן ירידת המחיר לבדה לא מצדיקה שורט.
-  - strength: אין שורט: אמנם המניה חלשה בבירור מול SPY היום, אבל היא נסחרת הרבה מעל ממוצע 200 הימים.
-  - breakout: אין שורט כי המחיר עדיין בתוך טווח הפתיחה ולא נשבר מתחת ל-230.7.
-  - volume: המחיר ירד, אבל הנפח נמוך מהרגיל והמחיר עדיין בתוך טווח הפתיחה, ולכן אין איתות לשורט.
-  gate: MRNA: PASS
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -390,7 +392,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (11 runs)
+## Today's reports (12 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -751,4 +753,40 @@ Market veto, except strong stocks: OKTA +3.59% vs SPY (judge needs 7).
 🎯 Near misses: FTNT (screen score 4 (needs 5)), VLO (screen score 4 (needs 5))
 
 Data: snapshot of 507 stocks OK + 70 market-wide movers · Yahoo requests this scan: 19 · newest price 11:20 NY
+```
+
+### 11:40 NY · scan (scan-11:40)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 11:40 NY 2026-12-29 (simulated, sp500)
+🔥 Hot movers: RBRK🌐 (volume x1.24, +3.1% from open, gap 1.54%), RGTI🌐 (volume x2.68, -0.05% from open, gap 3.18%), TXG🌐 (volume x1.27, +5.37% from open, gap 0.3%)
+
+Screen, 96 stocks: AVAH🌐 10, YOU🌐 8, RGTI🔥🌐 8, IONQ🌐 6, OKTA 5, TER 5, RBRK🔥🌐 5, AMD 4, ADI 4, AMAT 4, FTNT 4, QCOM 4, SNDK 4, TXN 4, AKAM 4, AVGO 4, GLW 4, ECHO 4, MKC 4, VLO 4 · 76 more below 4
+
+AVAH🌐: no clear trend (price 13.52, EMA20 13.45, VWAP 13.53)
+
+YOU🌐: no clear trend (price 60.38, EMA20 60.2, VWAP 60.89)
+
+RGTI🔥🌐: below trend, cannot be shorted (S&P 500, SPY and QQQ only) (price 10.55, EMA20 10.73, VWAP 11)
+
+IONQ🌐: below trend, cannot be shorted (S&P 500, SPY and QQQ only) (price 32.56, EMA20 32.67, VWAP 32.87)
+
+OKTA: above trend (price 242.11, EMA20 240.16, VWAP 238.75)
+
+🔻 TER: below trend, short candidate (price 220.01, EMA20 221.1, VWAP 222.01)
+
+Market: AGAINST_LONG. SPY is below its opening range low, VWAP, 20 EMA, and 50- and 200-day averages, QQQ is below VWAP and its 200-day, and breadth is weak (26% of stocks up, median -0.39%), although the light volume and small index moves point to mild weakness rather than heavy selling.
+Breadth: 26% of S&P stocks up today, 34% up since the open, median -0.39%
+
+Market veto, except strong stocks: OKTA +3.78% vs SPY (judge needs 7).
+
+⚡ OKTA: PASS
+0 of 6 agents for it
+
+🔻 TER: blocked, confidence 5 (verdict from the last 30 min)
+שורט בביטחון בינוני: מגמת ירידה ארוכה, שבירה מתחת לטווח הפתיחה ול-VWAP ושוק חלש תומכים בירידה, אך שתי ההצבעות נשענות ברובן על אותן עובדות, הנפח חלש (0.88) והתמיכה ב-216.3 קרובה, ולכן הסטופ מעל טווח הפתיחה והיעד במרחק של כ-0.8 ATR.
+
+🎯 Near misses: SNDK (screen score 4 (needs 5)), AVAH🌐 (below trend by 0.07%)
+
+Data: snapshot of 507 stocks OK + 71 market-wide movers · Yahoo requests this scan: 21 · newest price 11:40 NY
 ```

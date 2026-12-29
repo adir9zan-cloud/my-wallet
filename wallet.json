@@ -370,38 +370,6 @@
   "near": {
     "items": [
       {
-        "date": "2026-12-18",
-        "ts": 1797622275,
-        "symbol": "BB",
-        "src": "hot",
-        "stage": "trend",
-        "check": "below trend by 0.23%",
-        "entry": 12.89,
-        "stop": 12.43,
-        "target": 13.82,
-        "plan": "standard",
-        "status": "done",
-        "result": "flat",
-        "r": -0.08,
-        "at": 1797627071
-      },
-      {
-        "date": "2026-12-18",
-        "ts": 1797623146,
-        "symbol": "AAPL",
-        "src": "morning",
-        "stage": "screen",
-        "check": "screen score 4 (needs 5)",
-        "entry": 337.92,
-        "stop": 333.12,
-        "target": 347.52,
-        "plan": "standard",
-        "status": "done",
-        "result": "flat",
-        "r": -0.1,
-        "at": 1797627071
-      },
-      {
         "date": "2026-12-21",
         "ts": 1797864092,
         "symbol": "NKE",
@@ -2718,6 +2686,34 @@
         "entry": 373.9,
         "stop": 365.67,
         "target": 390.35,
+        "plan": "standard",
+        "status": "open",
+        "side": "long"
+      },
+      {
+        "date": "2026-12-29",
+        "ts": 1798562456,
+        "symbol": "SNDK",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 86.26,
+        "stop": 80.84,
+        "target": 97.11,
+        "plan": "standard",
+        "status": "open",
+        "side": "long"
+      },
+      {
+        "date": "2026-12-29",
+        "ts": 1798562449,
+        "symbol": "AVAH",
+        "src": "global",
+        "stage": "trend",
+        "check": "below trend by 0.07%",
+        "entry": 13.52,
+        "stop": 13.18,
+        "target": 14.21,
         "plan": "standard",
         "status": "open",
         "side": "long"
