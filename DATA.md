@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-30 11:20 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-30 11:41 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 6 (7 midday/against), lowered by 1
@@ -10,7 +10,7 @@ Value $100002.85 (+0% since the start) · cash $100002.85 · realized $2.85 · 2
 This week: +0% · SPY +0.72%
 Max drawdown: -0.01% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -50%) · 0/∞ trades · 94 AI calls
+Today: +0% (limit -50%) · 0/∞ trades · 101 AI calls
 
 ## Open positions (0)
 none
@@ -82,12 +82,23 @@ Lessons:
 - LYB · screen score 4 (needs 5) · plan 47.64/46.54/49.85 (standard) · open
 - ON · screen score 4 (needs 5) · plan 67/64.61/71.79 (standard) · open
 - OKTA · agents for it 1 (needs 2) · plan 263.3/259.09/274.29 (agent) · open
+- EBAY · screen score 4 (needs 5) · plan 96.7/94.16/101.79 (standard) · open
+- VLO · screen score 4 (needs 5) · plan 368/359.81/384.38 (standard) · open
 - all time, screen: 189 graded, 91 would have won, 93 lost, average -0.02R
 - all time, trend: 34 graded, 12 would have won, 22 lost, average -0.13R
 - all time, agents: 23 graded, 8 would have won, 15 lost, average -0.24R
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-30 BB 🌐 ⚡ PASS · screen 8 · late-morning
+  agents: momentum NONE 6, levels NONE 3, news NONE 2, strength NONE 6, breakout NONE 5, volume NONE 5
+  - momentum: המגמה חזקה, אבל המניה כבר מתוחה מדי אחרי זינוק של יותר משני ATR מהסגירה הקודמת, וביום שבו השוק נגד קניות זה לא מגיע לרף הביטחון 7.
+  - levels: NONE: המחיר כבר רחוק מהרמה שנפרצה, ואין טווח צר או בדיקה חוזרת שמאפשרים סטופ הגיוני ביום שבו השוק נגד קניות.
+  - news: אין זרז חדש ומשמעותי בכותרות, והמניה כבר עלתה חזק, לכן לא נכנסים לעסקה.
+  - strength: NONE: המניה חזקה בבירור מול SPY ובמגמת עלייה, אבל היא כבר מתוחה מדי אחרי הגאפ והעלייה היום, ולכן הביטחון לא מגיע ל-7 הנדרש ביום שבו השוק נגד לונגים.
+  - breakout: NONE, כי למרות הפריצה והחוזק מול SPY, המניה כבר מתוחה ביחס ל-ATR ורק מעט מעל הטווח, וזה לא מספיק לרף המחמיר כשהשוק נגד לונגים.
+  - volume: הנפח תומך בעלייה, אבל המניה כבר מתוחה, הפריצה מעל טווח הפתיחה קטנה והשוק נגד קניות, ולכן אין ביטחון מספיק לעסקה.
+  gate: BB: PASS
 - 2026-12-30 OKTA ⚡ PASS · screen 8 · late-morning
   agents: momentum NONE 6, levels NONE 3, news NONE 3, strength LONG 7, breakout NONE 9, volume NONE 6
   - momentum: אני אומר NONE כי המגמה חזקה, אבל המחיר עדיין לא פרץ את 263.3, וכשהשוק נגד עסקאות לונג זה לא מספיק לרמת ביטחון 7.
@@ -367,7 +378,6 @@ Lessons:
   - breakout: אין כניסה כי טווח הפתיחה עדיין לא הושלם ועברו רק 4 נרות מהפתיחה.
   - volume: לונג בביטחון בינוני: נפח גבוה מלווה בעליית מחיר ופריצה מעל הגבוה של אתמול, אך המניה עדיין הרבה מתחת לממוצע 200.
   gate: RGTI: PASS
-- 2026-12-29 YOU 🌐 NO_TREND · screen 8 · open · price by close -2.42% · shadow (simulated): flat -0.61R
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -375,7 +385,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (11 runs)
+## Today's reports (12 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -717,6 +727,41 @@ Market veto, except strong stocks: CRWD +3.18% vs SPY, OKTA +6.18% vs SPY (judge
 🎯 Near misses: DOW (screen score 4 (needs 5)), LYB (screen score 4 (needs 5)), ON (screen score 4 (needs 5)), OKTA (agents for it 1 (needs 2))
 
 Data: snapshot of 508 stocks OK + 56 market-wide movers · Yahoo requests this scan: 16 · newest price 11:20 NY
+
+HONA: skipped, less than a year of price history
+```
+
+### 11:41 NY · scan (scan-11:40)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 11:41 NY 2026-12-30 (simulated, sp500)
+🔥 Hot movers: S🌐 (volume x4.48, +8.52% from open, gap 2.98%), AVPT🌐 (volume x2.88, +7.67% from open, gap 3.4%), RBRK🌐 (volume x2.98, +7.75% from open, gap 2.4%)
+
+Screen, 86 stocks: NRG 8, OKTA 8, BB🌐 8, S🔥🌐 8, AVPT🔥🌐 8, RBRK🔥🌐 8, AKAM 7, DDOG 7, IONQ🌐 7, CRWD 6, ABT 6, PANW 6, COIN 6, FTNT 5, SNDK 5, LUV 5, HOOD 5, BILI🌐 5, NAMS🌐 5, CSGP 4, UAL 4, ADI 4, DOW 4, EBAY 4, KLAC 4 · 61 more below 4
+
+🔻 NRG: below trend, short candidate (price 108, EMA20 108.5, VWAP 110.25)
+
+OKTA: above trend (price 261.5, EMA20 260.52, VWAP 259.42)
+
+BB🌐: above trend (price 14.38, EMA20 14.34, VWAP 14.19)
+
+Market: AGAINST_LONG. Weakness is broad as well as index-level (only 13% of S&P 500 stocks up, median -0.76%), with SPY and QQQ both below their opening ranges, VWAP, EMA20 and 200-day averages, though thin holiday-period volume in QQQ and few stocks down more than 2% suggest a steady drift lower rather than a panic.
+Breadth: 13% of S&P stocks up today, 16% up since the open, median -0.76%
+
+Market veto, except strong stocks: OKTA +6.05% vs SPY, BB🌐 +5.8% vs SPY (judge needs 7).
+
+🔻 NRG: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+⚡ OKTA: PASS (verdict from the last 30 min)
+1 of 6 agents for it
+
+🌐 ⚡ BB: PASS
+0 of 6 agents for it
+
+🎯 Near misses: EBAY (screen score 4 (needs 5)), VLO (screen score 4 (needs 5))
+
+Data: snapshot of 508 stocks OK + 58 market-wide movers · Yahoo requests this scan: 18 · newest price 11:41 NY
 
 HONA: skipped, less than a year of price history
 ```
