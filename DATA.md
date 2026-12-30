@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-30 13:01 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-30 13:31 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 7 (7 midday/against), lowered by 1
@@ -10,7 +10,7 @@ Value $100002.85 (+0% since the start) · cash $100002.85 · realized $2.85 · 2
 This week: +0% · SPY +0.72%
 Max drawdown: -0.01% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -50%) · 0/∞ trades · 151 AI calls
+Today: +0% (limit -50%) · 0/∞ trades · 170 AI calls
 
 ## Open positions (0)
 none
@@ -96,6 +96,33 @@ Lessons:
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-30 BB 🌐 ⚡ PASS · screen 8 · midday
+  agents: momentum NONE 6, levels NONE 4, news NONE 3, strength LONG 7, breakout NONE 6, volume NONE 5
+  - momentum: המגמה חזקה, אבל המחיר כבר מתוח מדי מעל נקודת הפריצה כדי לרדוף אחריו ביום שבו השוק נגד קניות.
+  - levels: אין כניסה: המחיר כבר התרחק מהפריצה מעל 13.18, לא נראה ריטסט שהחזיק מעל 14.31, והשוק נגד לונגים.
+  - news: אין כניסה, כי המניה כבר עלתה בחדות על החדשות, והשוק היום נגד פוזיציות לונג חדשות.
+  - strength: LONG כי המניה חזקה בבירור מ-SPY, במגמת עלייה ופורצת בנפח גבוה, אך היא כבר מתוחה ולכן הביטחון מוגבל.
+  - breakout: NONE: הפריצה והנפח חזקים, אבל המניה כבר מתוחה מאוד ביחס ל-ATR והשוק נגד לונגים, ולכן הביטחון לא מגיע ל-7.
+  - volume: הנפח והמחיר תומכים בעלייה, אבל המניה כבר מתוחה מאוד והשוק נגד קניות, ולכן אין ביטחון מספיק לעסקה.
+  gate: BB: PASS
+- 2026-12-30 OKTA ⚡ PASS · screen 8 · midday
+  agents: momentum NONE 6, levels NONE 3, news NONE 2, strength NONE 5, breakout NONE 2, volume NONE 5
+  - momentum: NONE: המגמה חזקה, אבל המחיר עדיין לא פרץ את 263.3, והוא מתוח מאוד ביום שבו השוק נגד עסקאות לונג חדשות.
+  - levels: NONE, כי המחיר כבר רחוק מרמת הפריצה, לא היה ריטסט, וסטופ מעבר לרמה יהיה רחוק מדי בכניסה במחיר הנוכחי.
+  - news: NONE כי אין חדשה מהותית וחדשה על Okta עצמה, והמחיר כבר עלה הרבה ביום שבו השוק נגד קניות.
+  - strength: המניה חזקה בהרבה מ-SPY ובמגמת עלייה, אבל עדיין לא פרצה את טווח הפתיחה, והסיכון עד 247.99 גדול מדי ביחס למרחק עד 263.3 בשוק שנגד לונגים.
+  - breakout: אין כניסה כי המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל 263.3.
+  - volume: NONE: הנפח והמחיר חזקים, אבל אין עדיין פריצה מעל 263.3, המהלך כבר מתוח והשוק נגד קניות, ולכן זה לא מגיע לביטחון 7.
+  gate: OKTA: PASS
+- 2026-12-30 IONQ 🌐 ⚡ PASS · screen 9 · midday
+  agents: momentum NONE 3, levels NONE 4, news NONE 5, strength NONE 3, breakout NONE 5, volume NONE 6
+  - momentum: אין כניסה: למרות החוזק התוך-יומי, המחיר עדיין מתחת לממוצע 200 יום, ולכן זו לא מגמת עלייה ברורה, במיוחד ביום שבו השוק נגד קניות.
+  - levels: NONE: המחיר עדיין מתחת לגבוה של אתמול (34.45), אין פריצה או ריטסט מאושרים, והשוק נגד קניות היום.
+  - news: NONE, כי ההצטרפות למדד S&P MidCap 400 היא קטליזטור אפשרי, אך לא ברור כמה ממנה כבר מגולם במחיר, והביטחון אינו מגיע ל-7 הנדרש בשוק שפועל נגד פוזיציות לונג.
+  - strength: לא נכנסים ללונג: המניה אמנם חזקה בבירור מ-SPY היום, אבל היא 15.57% מתחת לממוצע 200 ולכן אינה במגמת עלייה לפי הכלל.
+  - breakout: NONE: הפריצה תקפה, אבל השוק נגד לונגים והמרחק לגבוה של אתמול קטן מהסיכון עד הסטופ.
+  - volume: NONE: הנפח תומך בעלייה, אבל המחיר עדיין מתחת לשיא של אתמול 34.45 והשוק נגד קניות, ולכן הביטחון לא מגיע ל-7.
+  gate: IONQ: PASS
 - 2026-12-30 AVPT 🔥 ⚡ PASS · screen 8 · midday
   agents: momentum NONE 5, levels NONE 3, news NONE 3, strength NONE 5, breakout NONE 3, volume NONE 5
   - momentum: המגמה חזקה, אבל המחיר כבר רחוק מדי מנקודת הפריצה והשוק נגד כניסות לונג, ולכן לא רודפים אחריו.
@@ -365,17 +392,6 @@ Lessons:
 - 2026-12-29 OKTA MARKET_VETO · screen 5 · open · price by close +1.05% · shadow (simulated): flat +0.28R
   gate: market against longs, +2.82% vs SPY (needs +3%)
 - 2026-12-29 MP 🔥 NO_TREND · screen 7 · open · price by close -2.07% · shadow (simulated): flat -0.36R
-- 2026-12-29 IONQ 🌐 NO_TREND · screen 7 · open · price by close -3.82% · shadow (simulated): flat -0.65R
-- 2026-12-29 RGTI 🔥 NO_TREND · screen 8 · open · price by close -2.88% · shadow (simulated): flat -0.42R
-- 2026-12-29 MP 🔥 ⚡ PASS · screen 7 · open · price by close -3.22% · shadow (simulated): flat -0.57R
-  agents: momentum NONE 3, levels NONE 4, news NONE 3, strength NONE 3, breakout NONE 1, volume NONE 5
-  - momentum: NONE כי למרות החוזק היומי, המניה עדיין מתחת לממוצע 200 הימים ולא פרצה את טווח הפתיחה, בזמן שהשוק נגד לונגים.
-  - levels: יש פריצה מעל הגבוה של אתמול, אבל בלי טווח צר קודם או בדיקה חוזרת מאושרת, וכשהשוק נגד לונגים זה לא מספיק חזק.
-  - news: NONE, כי אין בכותרות זרז חדש וספציפי ל-MP, רק חשש ענפי מהגבלות ייצוא מסין, וזה לא מספיק ביום שבו השוק נגד עסקאות לונג.
-  - strength: NONE: המניה חזקה מהשוק היום, אבל היא עדיין 12.57% מתחת לממוצע 200 הימים ולכן לא במגמת עלייה.
-  - breakout: המחיר עדיין בתוך טווח הפתיחה, ולכן אין פריצה ואין כניסה ללונג.
-  - volume: לא נכנסים כי המחיר עדיין לא פרץ את טווח הפתיחה, הנפח מוגבר רק במידה מתונה והשוק נגד לונגים.
-  gate: MP: PASS
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -383,7 +399,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (15 runs)
+## Today's reports (16 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -866,6 +882,39 @@ Market veto, except strong stocks: IONQ🌐 +3.18% vs SPY, BB🌐 +6.8% vs SPY, 
 0 of 6 agents for it
 
 Data: snapshot of 508 stocks OK + 57 market-wide movers · Yahoo requests this scan: 24 · newest price 13:01 NY
+
+HONA: skipped, less than a year of price history
+```
+
+### 13:31 NY · scan (scan-13:30)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 13:31 NY 2026-12-30 (simulated, sp500)
+🔥 Hot movers: S🌐 (volume x3.36, +7.37% from open, gap 2.98%), AVPT🌐 (volume x2.75, +12.4% from open, gap 3.4%), RBRK🌐 (volume x2.1, +8.36% from open, gap 2.4%)
+
+Screen (midday: needs 7+), 86 stocks: IONQ🌐 9, OKTA 8, BB🌐 8, S🔥🌐 8, AVPT🔥🌐 8, RBRK🔥🌐 8, NRG 7, COIN 6 · 78 more below 6
+
+IONQ🌐: above trend (price 34.03, EMA20 33.82, VWAP 33.16)
+
+OKTA: above trend (price 261.21, EMA20 261.2, VWAP 259.98)
+
+BB🌐: above trend (price 14.55, EMA20 14.48, VWAP 14.38)
+
+Market: AGAINST_LONG. Both SPY (-0.88% on 2.52x relative volume) and QQQ (-1.05%) have broken below their opening ranges, trade under VWAP and below their 50- and 200-day averages, and breadth is very weak (only 10% of S&P 500 stocks up today, median -0.92%), so the selling is broad and not just in a few large names.
+Breadth: 10% of S&P stocks up today, 12% up since the open, median -0.92%
+
+Market veto, except strong stocks: IONQ🌐 +3.86% vs SPY, OKTA +6.18% vs SPY, BB🌐 +7.32% vs SPY (judge needs 7).
+
+🌐 ⚡ IONQ: PASS
+0 of 6 agents for it
+
+⚡ OKTA: PASS
+0 of 6 agents for it
+
+🌐 ⚡ BB: PASS
+1 of 6 agents for it
+
+Data: snapshot of 508 stocks OK + 57 market-wide movers · Yahoo requests this scan: 22 · newest price 13:31 NY
 
 HONA: skipped, less than a year of price history
 ```
