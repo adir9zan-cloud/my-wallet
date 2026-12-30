@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-30 11:41 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-30 12:01 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 6 (7 midday/against), lowered by 1
@@ -10,7 +10,7 @@ Value $100002.85 (+0% since the start) · cash $100002.85 · realized $2.85 · 2
 This week: +0% · SPY +0.72%
 Max drawdown: -0.01% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -50%) · 0/∞ trades · 101 AI calls
+Today: +0% (limit -50%) · 0/∞ trades · 113 AI calls
 
 ## Open positions (0)
 none
@@ -84,12 +84,35 @@ Lessons:
 - OKTA · agents for it 1 (needs 2) · plan 263.3/259.09/274.29 (agent) · open
 - EBAY · screen score 4 (needs 5) · plan 96.7/94.16/101.79 (standard) · open
 - VLO · screen score 4 (needs 5) · plan 368/359.81/384.38 (standard) · open
+- FTNT · screen score 4 (needs 5) · plan 218.12/211.97/230.42 (standard) · open
+- INVH · screen score 4 (needs 5) · plan 27.27/26.94/27.93 (standard) · open
+- PEG · screen score 4 (needs 5) · plan 74.38/73.4/76.35 (standard) · open
+- SNDK · screen score 4 (needs 5) · plan 86.29/81.05/96.78 (standard) · open
+- KHC · screen score 4 (needs 5) · plan 24.26/23.77/25.24 (standard) · open
 - all time, screen: 189 graded, 91 would have won, 93 lost, average -0.02R
 - all time, trend: 34 graded, 12 would have won, 22 lost, average -0.13R
 - all time, agents: 23 graded, 8 would have won, 15 lost, average -0.24R
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-30 OKTA ⚡ PASS · screen 8 · midday
+  agents: momentum NONE 6, levels NONE 3, news NONE 3, strength NONE 6, breakout NONE 0, volume NONE 5
+  - momentum: NONE: המגמה חזקה, אבל המחיר עדיין לא פרץ את שיא טווח הפתיחה 263.3, וכשהשוק נגד עסקאות לונג אני מחכה לאישור.
+  - levels: לא נכנסים: המחיר כבר התרחק מאוד מהרמה שנפרצה, ואין טווח צר או בדיקה חוזרת שמאפשרים סטופ קרוב, במיוחד כשהשוק נגד קניות.
+  - news: לא נכנסים: אין בכותרות זרז חדש וספציפי ל-Okta, המניה כבר עלתה חזק והשוק נגד עסקאות לונג.
+  - strength: המניה חזקה בבירור מול SPY ובמגמת עלייה, אבל עוד לא פרצה את 263.3, וכשהשוק נגד קניות זה לא מספיק לביטחון 7.
+  - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ את הגבוה שלו, ולכן אין כניסה.
+  - volume: לא נכנסים כרגע: הנפח והעלייה תומכים, אבל המחיר עדיין לא פרץ את טווח הפתיחה, המניה כבר מתוחה מאוד והשוק נגד קניות.
+  gate: OKTA: PASS
+- 2026-12-30 IONQ 🌐 ⚡ PASS · screen 9 · midday
+  agents: momentum NONE 3, levels NONE 3, news NONE 5, strength NONE 3, breakout NONE 5, volume NONE 5
+  - momentum: למרות החוזק התוך-יומי, המחיר עדיין מתחת לממוצע 200 יום, ולכן אין המשך מגמה ברור שמצדיק לונג בשוק שפועל נגד קניות.
+  - levels: אין כניסה כי המחיר עדיין מתחת לשיא של אתמול 34.45, לא היה טווח צר לפני כן והשוק נגד קניות.
+  - news: הצטרפות למדד S&P MidCap 400 היא זרז אפשרי, אבל לא ברור אם הידיעה טרייה או שכבר תומחרה, ובשוק שנגד קניות זה לא מספיק לביטחון של 7.
+  - strength: NONE: המניה חזקה בבירור מ-SPY היום, אבל היא נסחרת מתחת לממוצע 200 ולכן אינה במגמת עלייה.
+  - breakout: NONE: הפריצה תקפה, אבל ההתנגדות ב-34.45 קרובה מדי ביחס לסיכון, והשוק נגד לונגים ולכן אין ביטחון מספיק.
+  - volume: הנפח והמחיר תומכים בעלייה, אבל ההתנגדות ב-34.45 קרובה מדי ביחס לסיכון והשוק נגד קניות, ולכן אין כניסה כרגע.
+  gate: IONQ: PASS
 - 2026-12-30 BB 🌐 ⚡ PASS · screen 8 · late-morning
   agents: momentum NONE 6, levels NONE 3, news NONE 2, strength NONE 6, breakout NONE 5, volume NONE 5
   - momentum: המגמה חזקה, אבל המניה כבר מתוחה מדי אחרי זינוק של יותר משני ATR מהסגירה הקודמת, וביום שבו השוק נגד קניות זה לא מגיע לרף הביטחון 7.
@@ -360,24 +383,6 @@ Lessons:
   - breakout: טווח הפתיחה עדיין לא הושלם ועברו רק 4 נרות, ולכן אין כניסה.
   - volume: NONE: המחיר עולה יפה, אבל נפח המסחר רגיל (relVol 1.03) ואין כאן נפח חריג שתומך בעסקה.
   gate: IREN: PASS
-- 2026-12-29 BE PASS · screen 8 · open · price by close -4.51% · shadow (simulated): stop -1R
-  agents: momentum NONE 2, levels NONE 4, news NONE 2, strength NONE 7, breakout NONE 0, volume NONE 2
-  - momentum: אין כניסה ללונג כי המחיר עדיין מתחת לממוצע 200 יום והנפח היחסי חלש, ולכן אין אישור להמשך מגמה.
-  - levels: NONE כי הפריצה מעל 214.46 נעשית בנפח חלש והמחיר כבר התרחק מהרמה, ולכן עדיף להמתין לבדיקה חוזרת שתחזיק.
-  - news: NONE, כי בכותרות אין קטליזטור משמעותי וספציפי לחברה, רק מאמרי דעה והמלצות, והמחזור היחסי נמוך.
-  - strength: המניה חזקה מ-SPY היום, אבל היא עדיין מתחת לממוצע 200 ולכן אינה במגמת עלייה לפי הכלל.
-  - breakout: אין עסקה כי טווח הפתיחה עדיין לא הושלם ועברו רק 4 נרות מתחילת המסחר.
-  - volume: המחיר עולה, אבל הנפח היחסי רק 0.45, כך שאין נפח חריג שתומך בעסקה.
-  gate: BE: PASS
-- 2026-12-29 RGTI 🔥 PASS · screen 9 · open · price by close -4.02% · shadow (simulated): stop -1R
-  agents: momentum NONE 2, levels NONE 4, news NONE 3, strength NONE 2, breakout NONE 0, volume LONG 6
-  - momentum: אין כניסה ללונג כי למרות החוזק היום, המחיר עדיין רחוק מתחת לממוצע 200 הימים ולכן זו לא מגמת עלייה ברורה.
-  - levels: NONE: הפריצה מעל 10.63 כבר התרחקה מהרמה, ועדיף להמתין לבדיקה חוזרת שתחזיק לפני כניסה.
-  - news: NONE, כי התקנת המערכת בהודו היא אבן דרך בלי היקף כספי ידוע, והמחיר כבר עלה 4.88%.
-  - strength: המניה חזקה מאוד מול SPY היום, אבל היא נמוכה בהרבה מהממוצע ל-200 יום ולכן אינה במגמת עלייה.
-  - breakout: אין כניסה כי טווח הפתיחה עדיין לא הושלם ועברו רק 4 נרות מהפתיחה.
-  - volume: לונג בביטחון בינוני: נפח גבוה מלווה בעליית מחיר ופריצה מעל הגבוה של אתמול, אך המניה עדיין הרבה מתחת לממוצע 200.
-  gate: RGTI: PASS
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -385,7 +390,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (12 runs)
+## Today's reports (13 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -762,6 +767,40 @@ Market veto, except strong stocks: OKTA +6.05% vs SPY, BB🌐 +5.8% vs SPY (judg
 🎯 Near misses: EBAY (screen score 4 (needs 5)), VLO (screen score 4 (needs 5))
 
 Data: snapshot of 508 stocks OK + 58 market-wide movers · Yahoo requests this scan: 18 · newest price 11:41 NY
+
+HONA: skipped, less than a year of price history
+```
+
+### 12:01 NY · scan (scan-12:00)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 12:01 NY 2026-12-30 (simulated, sp500)
+🔥 Hot movers: S🌐 (volume x4.18, +8.73% from open, gap 2.98%), AVPT🌐 (volume x3, +9.06% from open, gap 3.4%), RBRK🌐 (volume x2.79, +8.05% from open, gap 2.4%)
+
+Screen, 86 stocks: IONQ🌐 9, OKTA 8, BB🌐 8, S🔥🌐 8, AVPT🔥🌐 8, RBRK🔥🌐 8, AKAM 7, NRG 7, CRWD 6, PANW 6, COIN 6, ABT 5, UAL 5, DDOG 5, LUV 5, BILI🌐 5, NAMS🌐 5, CSGP 4, FTNT 4, ADI 4, DOW 4, EBAY 4, INVH 4, KLAC 4, LYB 4 · 61 more below 4
+
+IONQ🌐: above trend (price 34.08, EMA20 33.51, VWAP 32.97)
+
+OKTA: above trend (price 261.17, EMA20 260.75, VWAP 259.54)
+
+BB🌐: above trend (price 14.39, EMA20 14.36, VWAP 14.2)
+
+Market (view from 20 min ago): AGAINST_LONG. Weakness is broad as well as index-level (only 13% of S&P 500 stocks up, median -0.76%), with SPY and QQQ both below their opening ranges, VWAP, EMA20 and 200-day averages, though thin holiday-period volume in QQQ and few stocks down more than 2% suggest a steady drift lower rather than a panic.
+
+Market veto, except strong stocks: IONQ🌐 +3.75% vs SPY, OKTA +5.91% vs SPY, BB🌐 +5.9% vs SPY (judge needs 7).
+
+🌐 ⚡ IONQ: PASS
+0 of 6 agents for it
+
+⚡ OKTA: PASS
+0 of 6 agents for it
+
+🌐 ⚡ BB: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+🎯 Near misses: FTNT (screen score 4 (needs 5)), INVH (screen score 4 (needs 5)), PEG (screen score 4 (needs 5)), SNDK (screen score 4 (needs 5)), KHC (screen score 4 (needs 5))
+
+Data: snapshot of 508 stocks OK + 57 market-wide movers · Yahoo requests this scan: 14 · newest price 12:01 NY
 
 HONA: skipped, less than a year of price history
 ```
