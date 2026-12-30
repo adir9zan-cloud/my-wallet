@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-30 09:01 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-30 09:40 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 6 (7 midday/against), lowered by 1
@@ -10,7 +10,7 @@ Value $100002.85 (+0% since the start) · cash $100002.85 · realized $2.85 · 2
 This week: +0% · SPY +0.72%
 Max drawdown: -0.01% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: 0/∞ trades · 0 AI calls
+Today: +0% (limit -50%) · 0/∞ trades · 26 AI calls
 
 ## Open positions (0)
 none
@@ -56,12 +56,47 @@ Lessons:
 - Exits (163 real + simulated trades): as planned average -0.14R, stop to entry at +1R average -0.14R
 
 ## Near misses (information only, they never change a threshold)
+- CSGP · screen score 4 (needs 5) · plan 31.7/30.69/33.73 (standard) · open
+- AMD · screen score 4 (needs 5) · plan 481.79/460.75/523.88 (standard) · open
+- COHR · screen score 4 (needs 5) · plan 249.47/234.76/278.89 (standard) · open
+- DDOG · screen score 4 (needs 5) · plan 200.61/193.25/215.33 (standard) · open
+- DVN · screen score 4 (needs 5) · plan 43.75/42.93/45.39 (standard) · open
 - all time, screen: 189 graded, 91 would have won, 93 lost, average -0.02R
 - all time, trend: 34 graded, 12 would have won, 22 lost, average -0.13R
 - all time, agents: 23 graded, 8 would have won, 15 lost, average -0.24R
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-30 AVPT 🔥 BLOCKED · judge BUY 6 · screen 8 · open
+  agents: momentum LONG 7, levels NONE 3, news NONE 2, strength LONG 6, breakout NONE 0, volume LONG 6
+  - momentum: LONG כי המניה פורצת את שיא 52 השבועות בנפח חריג, מעל הממוצעים ומעל ה-VWAP, אף שהכניסה מוקדמת ומעט מתוחה.
+  - levels: NONE: הפריצה חזקה, אבל המחיר כבר רחוק מדי מהרמה שנפרצה ועדיין לא היה ריטסט שהחזיק, ולכן לא רודפים אחריו.
+  - news: אין בכותרות קטליזטור חדש ומהותי, אלא בעיקר פרשנות ודעות ומכירת מניות של בעל עניין, ולכן אין עסקה.
+  - strength: LONG כי המניה חזקה בבירור מ-SPY היום, במגמת עלייה ופורצת את שיא 52 השבועות בנפח גבוה.
+  - breakout: טווח הפתיחה עדיין לא הושלם ואין פריצה, ולכן אין כניסה.
+  - volume: LONG כי נפח חריג מלווה בעליית מחיר ופריצה מעל השיא השנתי, אך הביטחון מתון כי המניה כבר מתוחה ואין זרז חדש ברור.
+  judge: פריצה של שיא 52 השבועות בנפח חריג (פי 7) עם חוזק ברור מול SPY ומגמת עלייה מצדיקה כניסה עם סטופ מתחת לרמת הפריצה 19.6 ויחס סיכוי-סיכון של 2, אך הביטחון מתון כי אין זרז ברור, המניה כבר מתוחה כ-1.8 ATR והשוק ניטרלי.
+  gate: AVPT: blocked, sizing: no edge: target 2% × 1.96R · neither 89% × -0.04R · stop 9% × −1.04R = -0.093
+- 2026-12-30 S 🔥 PASS · judge PASS 4 · screen 8 · open
+  agents: momentum NONE 6, levels NONE 7, news NONE 7, strength LONG 6, breakout NONE 0, volume LONG 6
+  - momentum: המגמה והנפח חזקים, אבל המחיר כבר רחוק כ-7% מעל נקודת הפריצה ועדיין מוקדם ביום, ולכן לא רודפים אחריו.
+  - levels: לא נכנסים, כי המחיר כבר רחוק מעל רמת הפריצה 36.61 ועדיין לא נראה ריטסט שהחזיק או טווח צר לפני הפריצה.
+  - news: NONE, כי הזרז הוא ענפי והמחיר כבר עלה בחדות בעקבותיו, ולכן כניסה עכשיו היא רדיפה אחרי המהלך.
+  - strength: המניה מכה בבירור את SPY במגמת עלייה ובנפח גבוה, אך הכניסה מוקדמת ומתוחה ולכן הביטחון בינוני.
+  - breakout: NONE, כי טווח הפתיחה עדיין לא הושלם ועברו רק 3 נרות מאז הפתיחה.
+  - volume: לונג בביטחון בינוני: נפח חריג עם עלייה מהפתיחה ופריצת השיא השנתי, אך המהלך מוקדם ומתוח.
+  judge: הפריצה לשיא שנתי בנפח חריג ועם רוח גבית סקטוריאלית אמיתית, אך שני הקולות נשענים כמעט על אותן עובדות, המחיר כבר עלה כ-7.4% (כ-1.8 ATR) מהסגירה הקודמת אחרי 3 נרות בלבד, היעד דורש מהלך כולל של כ-3.8 ATR, והשוק ניטרלי לפני פרוטוקול הפד, ולכן עדיף לא לרדוף אחרי המחיר ולהמתין לתיקון לאזור ה-VWAP.
+  gate: S: PASS
+- 2026-12-30 OKTA PASS · judge PASS 6 · screen 8 · open
+  agents: momentum NONE 6, levels NONE 2, news NONE 2, strength LONG 7, breakout NONE 0, volume LONG 6
+  - momentum: המגמה חזקה, אבל המחיר כבר מתוח מדי מעל נקודת הפריצה וטווח הפתיחה עוד לא נוצר, ולכן לא רודפים אחריו.
+  - levels: המחיר כבר רחוק מדי מעל רמת הפריצה 243.5, ולכן עדיף להמתין לבדיקה חוזרת שלה במקום לרדוף אחריו.
+  - news: NONE, כי הכותרות הן חדשות כלליות על ענף הסייבר ללא אירוע ייחודי ל-OKTA, והמחיר כבר עלה 6.05% היום.
+  - strength: LONG כי המניה חזקה בבירור מול SPY היום, במגמת עלייה ועם נפח מסחר חריג.
+  - breakout: טווח הפתיחה עדיין לא הושלם ועברו רק 3 נרות, ולכן אין כניסה.
+  - volume: LONG כי נפח גבוה מלווה בעליית מחיר ברורה מעל ה-VWAP והשיא השנתי, אך הביטחון מתון כי המהלך כבר מתוח ומוקדם ביום.
+  judge: PASS כי שני הקולות נשענים על אותן עובדות (נפח חריג ופריצת שיא עם חוזק מול SPY), המחיר כבר מתוח כ-1.9 ATR מעל הסגירה הקודמת אחרי שלושה נרות בלבד, אין קטליזטור ספציפי ל-OKTA, השוק ניטרלי לפני פרוטוקול הפד, ויחס סיכוי-סיכון של כ-1.5 אינו מצדיק מרדף.
+  gate: OKTA: PASS
 - 2026-12-29 🔻TER PASS · screen 5 · late · price by close -0.05% · shadow (simulated): flat +0.08R
   agents: momentum NONE 4, levels NONE 4, news NONE 2, strength NONE 3, breakout SHORT 5, volume NONE 2
   - momentum: אין כרגע SHORT: המגמה יורדת, אבל הנפח חלש והיעד בשפל של אתמול קרוב מדי ביחס לסיכון עד הסטופ.
@@ -326,33 +361,6 @@ Lessons:
   - breakout: LONG כי יש פריצה מעל טווח הפתיחה עם נפח גבוה וחוזק מול SPY, אך הביטחון מתון בגלל המגמה הארוכה היורדת.
   - volume: לונג בביטחון בינוני: נפח גבוה מלווה בעליית מחיר ופריצת טווח הפתיחה, אך המגמה הארוכה עדיין יורדת.
   gate: ENPH: PASS
-- 2026-12-28 MP 🌐 PASS · screen 8 · late-morning · price by close -0.4% · shadow (simulated): flat -0.07R
-  agents: momentum NONE 8, levels NONE 7, news NONE 3, strength NONE 8, breakout NONE 0, volume NONE 3
-  - momentum: NONE, כי המניה מתחת לממוצע 200 יום ונחלשה מאז הפתיחה, ולכן אין המשך מגמה עולה ברור.
-  - levels: NONE כי המחיר ירד אל מתחת לשיא של אתמול וחזר רק בקושי מעליו, ואין פריצה מטווח צר או ריטסט שהחזיק בבירור.
-  - news: NONE כי החדשה הענפית כבר תומחרה בפער הפתיחה, והמניה נסוגה מאז ועדיין בתוך טווח הפתיחה.
-  - strength: אין כניסה ללונג כי המניה חלשה מה-SPY היום ונמצאת מתחת לממוצע 200, כלומר לא במגמת עלייה.
-  - breakout: המחיר עדיין בתוך טווח הפתיחה ואין פריצה מעל הגבוה שלו, ולכן אין כניסה.
-  - volume: NONE, כי למרות הנפח הגבוה המחיר ירד מאז הפתיחה ועדיין לא פרץ את טווח הפתיחה.
-  gate: MP: PASS
-- 2026-12-28 MP 🌐 PASS · screen 8 · late-morning · price by close -0.57% · shadow (simulated): flat -0.1R
-  agents: momentum NONE 2, levels NONE 3, news NONE 3, strength NONE 9, breakout NONE 9, volume NONE 3
-  - momentum: NONE, כי המניה מתחת לממוצע 200 יום, נחלשה מאז הפתיחה ועדיין לא פרצה את טווח הפתיחה, ולכן אין המשך מגמה ברור.
-  - levels: NONE, כי הפריצה מעל 41.9 לא החזיקה בצורה נקייה, לא קדם לה טווח צר, והמחיר עדיין בתוך טווח הפתיחה.
-  - news: NONE: החדשה קשורה ל-MP רק בעקיפין, והמניה נסוגה מהפתיחה ועדיין לא פרצה את טווח הפתיחה.
-  - strength: המניה חלשה מ-SPY היום ונסחרת מתחת לממוצע 200 יום, ולכן אין כניסה ללונג.
-  - breakout: אין כניסה ללונג כי המחיר 42.13 עדיין בתוך טווח הפתיחה ולא פרץ מעל 43.73.
-  - volume: NONE כי הנפח גבוה אבל המחיר ירד מאז הפתיחה ועדיין לא פרץ את טווח הפתיחה.
-  gate: MP: PASS
-- 2026-12-28 🔻MRNA PASS · screen 8 · late-morning · price by close +1.51% · shadow (simulated): flat -0.22R
-  agents: momentum NONE 2, levels NONE 2, news NONE 8, strength NONE 9, breakout NONE 0, volume NONE 2
-  - momentum: לא נכנסים לשורט: למרות החולשה היום, המחיר עדיין מעל ממוצעי 50 ו-200 ימים, לא שבר את טווח הפתיחה והמחזור חלש.
-  - levels: אין שורט כרגע: המחיר יושב ממש על התמיכה של ממוצע 50 בלי שבירה, ואחרי ירידה חדה מהפתיחה כניסה כאן היא רדיפה.
-  - news: אין בכותרות קטליזטור שלילי מהותי, והירידה היום לבדה אינה סיבה לשורט.
-  - strength: NONE: המניה אמנם חלשה בבירור מול SPY היום, אבל היא נסחרת הרבה מעל הממוצע ל-200 יום ולכן לא עומדת בתנאי לשורט.
-  - breakout: אין שורט כי המחיר עדיין בתוך טווח הפתיחה ולא שבר את הנמוך שלו.
-  - volume: המחיר יורד, אבל המחזור נמוך מהרגיל (0.77), ולכן אין אישור לשורט.
-  gate: MRNA: PASS
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -360,7 +368,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (1 runs)
+## Today's reports (2 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -382,4 +390,37 @@ NAMS (NewAmsterdam Pharma Company N.V): premarket +3.49% · NewAmsterdam Pharma 
 
 
 daily stats: 1 of 86 failed (the scans retry them)
+```
+
+### 09:40 NY · scan (scan-09:40)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 09:40 NY 2026-12-30 (simulated, sp500)
+🔥 Hot movers: S🌐 (volume x6, +12.24% from open, gap -4.29%), AVPT🌐 (volume x6.3, +2.09% from open, gap 3.4%), RBRK🌐 (volume x3.99, +10.65% from open, gap -2.31%)
+
+Screen, 86 stocks: OKTA 8, S🔥🌐 8, AVPT🔥🌐 8, RBRK🔥🌐 8, AKAM 7, CRWD 7, PANW 7, COIN 7, PSX 7, SNDK 7, BILI🌐 7, NRG 6, FTNT 6, UAL 6, BE 6, MPC 6, BB🌐 6, ABT 5, INVH 5, MOS 5, VLO 5, VRT 5, FCX 5, NEM 5, NCLH 5 · 61 more below 4
+
+OKTA: above trend (price 262.85, EMA20 246.79, VWAP 255.68)
+
+S🔥🌐: above trend (price 39.28, EMA20 37.04, VWAP 38.62)
+
+AVPT🔥🌐: above trend (price 20.5, EMA20 19.62, VWAP 20.36)
+
+Market: NEUTRAL. SPY (736.48) and QQQ (675.75) are essentially flat on light early volume, with both below their 200-day averages and mixed against their 20- and 50-day averages, while breadth is middling (44% up on the day, 50% up since the open, median -0.04%, no stocks down more than 2%), so there is no clear edge for longs or against them, especially with FOMC minutes pending.
+Breadth: 44% of S&P stocks up today, 50% up since the open, median -0.04%
+
+OKTA: PASS
+PASS כי שני הקולות נשענים על אותן עובדות (נפח חריג ופריצת שיא עם חוזק מול SPY), המחיר כבר מתוח כ-1.9 ATR מעל הסגירה הקודמת אחרי שלושה נרות בלבד, אין קטליזטור ספציפי ל-OKTA, השוק ניטרלי לפני פרוטוקול הפד, ויחס סיכוי-סיכון של כ-1.5 אינו מצדיק מרדף.
+
+🔥🌐 S: PASS
+הפריצה לשיא שנתי בנפח חריג ועם רוח גבית סקטוריאלית אמיתית, אך שני הקולות נשענים כמעט על אותן עובדות, המחיר כבר עלה כ-7.4% (כ-1.8 ATR) מהסגירה הקודמת אחרי 3 נרות בלבד, היעד דורש מהלך כולל של כ-3.8 ATR, והשוק ניטרלי לפני פרוטוקול הפד, ולכן עדיף לא לרדוף אחרי המחיר ולהמתין לתיקון לאזור ה-VWAP.
+
+🔥🌐 AVPT: blocked, sizing: no edge: target 2% × 1.96R · neither 89% × -0.04R · stop 9% × −1.04R = -0.093
+פריצה של שיא 52 השבועות בנפח חריג (פי 7) עם חוזק ברור מול SPY ומגמת עלייה מצדיקה כניסה עם סטופ מתחת לרמת הפריצה 19.6 ויחס סיכוי-סיכון של 2, אך הביטחון מתון כי אין זרז ברור, המניה כבר מתוחה כ-1.8 ATR והשוק ניטרלי.
+
+🎯 Near misses: CSGP (screen score 4 (needs 5)), AMD (screen score 4 (needs 5)), COHR (screen score 4 (needs 5)), DDOG (screen score 4 (needs 5)), DVN (screen score 4 (needs 5))
+
+Data: snapshot of 508 stocks OK + 63 market-wide movers · Yahoo requests this scan: 28 · newest price 09:40 NY
+
+HONA: skipped, less than a year of price history
 ```

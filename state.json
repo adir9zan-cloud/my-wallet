@@ -1,12 +1,323 @@
 {
   "date": "2026-12-30",
   "slotsDone": [
-    "premarket"
+    "premarket",
+    "scan-09:40"
   ],
-  "aiCalls": 0,
+  "aiCalls": 26,
   "aiLimitHits": 0,
-  "market": null,
-  "memory": {},
+  "market": {
+    "stance": "NEUTRAL",
+    "reason": "SPY (736.48) and QQQ (675.75) are essentially flat on light early volume, with both below their 200-day averages and mixed against their 20- and 50-day averages, while breadth is middling (44% up on the day, 50% up since the open, median -0.04%, no stocks down more than 2%), so there is no clear edge for longs or against them, especially with FOMC minutes pending.",
+    "ts": 1798641656,
+    "breadth": {
+      "stocks": 501,
+      "upTodayPct": 44,
+      "upSinceOpenPct": 50,
+      "medianChangePct": -0.04,
+      "downMoreThan2Pct": 0,
+      "upMoreThan2Pct": 3
+    }
+  },
+  "memory": {
+    "OKTA": {
+      "ts": 1798641656,
+      "price": 262.85,
+      "decision": {
+        "action": "PASS",
+        "confidence": 6,
+        "entry": 263,
+        "stop": 255.68,
+        "target": 273.99,
+        "independent": 2,
+        "reason": "PASS כי שני הקולות נשענים על אותן עובדות (נפח חריג ופריצת שיא עם חוזק מול SPY), המחיר כבר מתוח כ-1.9 ATR מעל הסגירה הקודמת אחרי שלושה נרות בלבד, אין קטליזטור ספציפי ל-OKTA, השוק ניטרלי לפני פרוטוקול הפד, ויחס סיכוי-סיכון של כ-1.5 אינו מצדיק מרדף.",
+        "agents": [
+          "strength",
+          "volume"
+        ],
+        "side": "long",
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 6,
+              "why": "המגמה חזקה, אבל המחיר כבר מתוח מדי מעל נקודת הפריצה וטווח הפתיחה עוד לא נוצר, ולכן לא רודפים אחריו.",
+              "evidence": [
+                "Uptrend intact: price 263 is above SMA50 204.71, SMA200 148.63, EMA20 246.79 and VWAP 255.68",
+                "Strong breakout: up from open 248 to 263, above 52-week high 244.99, relVol 3.58",
+                "Extended: price is more than 5% above the 244.99 breakout level, and the move from prevClose 242.5 e"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "המחיר כבר רחוק מדי מעל רמת הפריצה 243.5, ולכן עדיף להמתין לבדיקה חוזרת שלה במקום לרדוף אחריו.",
+              "evidence": [
+                "Price 263 is 19.5 above prevHigh 243.5, about 1.8 times ATR 10.99",
+                "Only 3 bars since open, with no opening range and no retest of 243.5 shown in the facts",
+                "relVol 3.58 and open 248 above prevHigh 243.5 support strength, but the entry is extended"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "NONE, כי הכותרות הן חדשות כלליות על ענף הסייבר ללא אירוע ייחודי ל-OKTA, והמחיר כבר עלה 6.05% היום.",
+              "evidence": [
+                "Headlines are sector-wide cybersecurity news, with no Okta-specific event",
+                "Price is already up 6.05% on the day, above its 4.18% ATR, and above the prior 52-week high of 244.9",
+                "Next earnings report is 2027-03-03, so there is no near-term earnings catalyst"
+              ]
+            },
+            "strength": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 7,
+              "why": "LONG כי המניה חזקה בבירור מול SPY היום, במגמת עלייה ועם נפח מסחר חריג.",
+              "evidence": [
+                "vsSpyPct 6.21 with movePct 6.05: clearly beats SPY",
+                "aboveSma200Pct 76.95, price above sma50 204.71 and sma200 148.63: uptrend",
+                "relVol 3.58, price above vwap 255.68 and prior high52 244.99"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 0,
+              "why": "טווח הפתיחה עדיין לא הושלם ועברו רק 3 נרות, ולכן אין כניסה.",
+              "evidence": [
+                "barsSinceOpen is 3, below the required 8",
+                "orHigh, orLow and orBreak are null, so the opening range is not complete"
+              ]
+            },
+            "volume": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 6,
+              "why": "LONG כי נפח גבוה מלווה בעליית מחיר ברורה מעל ה-VWAP והשיא השנתי, אך הביטחון מתון כי המהלך כבר מתוח ומוקדם ביום.",
+              "evidence": [
+                "relVol 3.58 with a 6.05% move up since the open and a 2.27% gap",
+                "Price 263 is above VWAP 255.68, EMA20 246.79 and the prior 52-week high 244.99",
+                "vsSpyPct 6.21 shows strength against SPY"
+              ]
+            }
+          },
+          "support": 2,
+          "needed": 2,
+          "bear": "Price at 263 is a stretched chase. It is already up 6% on the day (8.5% from the prior close of 242.5), well above the prior 52-week high of 244.99, 77% above the 200-day average, and about 1.5 ATR above the 20 EMA. It sits 2.9% above VWAP after only three bars. The headlines are sector-wide hype with no OKTA-specific catalyst, and thin year-end liquidity can exaggerate the move. A normal pullback to VWAP (255.7) or the breakout level near 245 would cost 0.7 to 1.6 ATR, leaving late buyers trapped.",
+          "judge": {
+            "action": "PASS",
+            "confidence": 6,
+            "reason": "PASS כי שני הקולות נשענים על אותן עובדות (נפח חריג ופריצת שיא עם חוזק מול SPY), המחיר כבר מתוח כ-1.9 ATR מעל הסגירה הקודמת אחרי שלושה נרות בלבד, אין קטליזטור ספציפי ל-OKTA, השוק ניטרלי לפני פרוטוקול הפד, ויחס סיכוי-סיכון של כ-1.5 אינו מצדיק מרדף."
+          }
+        }
+      }
+    },
+    "S": {
+      "ts": 1798641656,
+      "price": 39.28,
+      "decision": {
+        "action": "PASS",
+        "confidence": 4,
+        "entry": 39.28,
+        "stop": 37.67,
+        "target": 42.34,
+        "independent": 3,
+        "reason": "הפריצה לשיא שנתי בנפח חריג ועם רוח גבית סקטוריאלית אמיתית, אך שני הקולות נשענים כמעט על אותן עובדות, המחיר כבר עלה כ-7.4% (כ-1.8 ATR) מהסגירה הקודמת אחרי 3 נרות בלבד, היעד דורש מהלך כולל של כ-3.8 ATR, והשוק ניטרלי לפני פרוטוקול הפד, ולכן עדיף לא לרדוף אחרי המחיר ולהמתין לתיקון לאזור ה-VWAP.",
+        "agents": [
+          "strength",
+          "volume"
+        ],
+        "side": "long",
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 6,
+              "why": "המגמה והנפח חזקים, אבל המחיר כבר רחוק כ-7% מעל נקודת הפריצה ועדיין מוקדם ביום, ולכן לא רודפים אחריו.",
+              "evidence": [
+                "Strong uptrend: price 39.28 is above ema20 37.04, sma50 26.91 and sma200 20.41",
+                "Breakout above the 52-week high of 36.61 with relVol 3.65, and price holds above vwap 38.62",
+                "Extended: price is about 7% above 36.61, past the usual 5% O'Neil buy zone"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 7,
+              "why": "לא נכנסים, כי המחיר כבר רחוק מעל רמת הפריצה 36.61 ועדיין לא נראה ריטסט שהחזיק או טווח צר לפני הפריצה.",
+              "evidence": [
+                "Price 39.28 is 2.67 above prevHigh 36.61, which is more than the ATR of 1.53",
+                "Open 37.67 gapped above prevHigh and 52-week high 36.61, but the facts show no retest of that level",
+                "The facts do not show a tight range before the breakout, and orHigh and orLow are null"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 7,
+              "why": "NONE, כי הזרז הוא ענפי והמחיר כבר עלה בחדות בעקבותיו, ולכן כניסה עכשיו היא רדיפה אחרי המהלך.",
+              "evidence": [
+                "The catalyst is sector-wide: cybersecurity stocks rose after a reported Google Gemini breach; no hea",
+                "Price 39.28 vs prevClose 36.58 is a move of about 1.8 ATR (atr 1.53), with gapPct 2.98, movePct 4.29",
+                "Price is already above high52 of 36.61 and far above sma50 of 26.91"
+              ]
+            },
+            "strength": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 6,
+              "why": "המניה מכה בבירור את SPY במגמת עלייה ובנפח גבוה, אך הכניסה מוקדמת ומתוחה ולכן הביטחון בינוני.",
+              "evidence": [
+                "vsSpyPct +4.45 with movePct +4.29",
+                "92.48% above the 200-day SMA; price above SMA50 26.91",
+                "relVol 3.65, price above VWAP 38.62 and the prior 52-week high 36.61"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 0,
+              "why": "NONE, כי טווח הפתיחה עדיין לא הושלם ועברו רק 3 נרות מאז הפתיחה.",
+              "evidence": [
+                "barsSinceOpen is 3, below the required 8",
+                "orHigh, orLow and orBreak are null, so the opening range is not complete"
+              ]
+            },
+            "volume": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 6,
+              "why": "לונג בביטחון בינוני: נפח חריג עם עלייה מהפתיחה ופריצת השיא השנתי, אך המהלך מוקדם ומתוח.",
+              "evidence": [
+                "relVol 3.65 with price up 4.29% since the open after a 2.98% gap",
+                "Price 39.28 is above VWAP 38.62, previous high 36.61 and 52-week high 36.61",
+                "Cybersecurity headlines after the Gemini breach give a sector catalyst; vsSpyPct is 4.45"
+              ]
+            }
+          },
+          "support": 2,
+          "needed": 2,
+          "bear": "**Bear case:** S has gapped and run 4.3% to 39.28, breaking above its prior 52-week high of 36.61, on a sector-wide sympathy narrative (the Google breach) that names no S-specific catalyst in these headlines. It sits 46% above the 50-day and 92% above the 200-day, after a headline touting 130% YTD. Today's move from the previous close is about 1.8 ATR, only 0.66 above VWAP. With year-end profit-taking and thin liquidity plausible, a loss of VWAP (38.62) could send it toward the open (37.67) or the breakout level (36.61).",
+          "judge": {
+            "action": "PASS",
+            "confidence": 4,
+            "reason": "הפריצה לשיא שנתי בנפח חריג ועם רוח גבית סקטוריאלית אמיתית, אך שני הקולות נשענים כמעט על אותן עובדות, המחיר כבר עלה כ-7.4% (כ-1.8 ATR) מהסגירה הקודמת אחרי 3 נרות בלבד, היעד דורש מהלך כולל של כ-3.8 ATR, והשוק ניטרלי לפני פרוטוקול הפד, ולכן עדיף לא לרדוף אחרי המחיר ולהמתין לתיקון לאזור ה-VWAP."
+          }
+        }
+      }
+    },
+    "AVPT": {
+      "ts": 1798641656,
+      "price": 20.5,
+      "decision": {
+        "action": "BUY",
+        "confidence": 6,
+        "entry": 20.5,
+        "stop": 19.55,
+        "target": 22.4,
+        "independent": 3,
+        "reason": "פריצה של שיא 52 השבועות בנפח חריג (פי 7) עם חוזק ברור מול SPY ומגמת עלייה מצדיקה כניסה עם סטופ מתחת לרמת הפריצה 19.6 ויחס סיכוי-סיכון של 2, אך הביטחון מתון כי אין זרז ברור, המניה כבר מתוחה כ-1.8 ATR והשוק ניטרלי.",
+        "agents": [
+          "momentum",
+          "strength",
+          "volume"
+        ],
+        "side": "long",
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 7,
+              "why": "LONG כי המניה פורצת את שיא 52 השבועות בנפח חריג, מעל הממוצעים ומעל ה-VWAP, אף שהכניסה מוקדמת ומעט מתוחה.",
+              "evidence": [
+                "Price 20.5 is above the 50-day (17.37) and 200-day (13.18) averages",
+                "Price cleared the prior 52-week high of 19.6 and the previous day's high of 19.44",
+                "Relative volume 7.06, up 2.09% since the open and above VWAP 20.36"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "NONE: הפריצה חזקה, אבל המחיר כבר רחוק מדי מהרמה שנפרצה ועדיין לא היה ריטסט שהחזיק, ולכן לא רודפים אחריו.",
+              "evidence": [
+                "Price 20.5 is above prevHigh 19.44 and the 52-week high 19.6, with relVol 7.06",
+                "Price is 1.06 above prevHigh, more than the ATR of 0.6, and the facts show no retest of the level"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "אין בכותרות קטליזטור חדש ומהותי, אלא בעיקר פרשנות ודעות ומכירת מניות של בעל עניין, ולכן אין עסקה.",
+              "evidence": [
+                "Headlines are mostly sector, valuation and analyst commentary, with no clear new company event",
+                "One headline reports an insider sale worth $666,400",
+                "relVol is 7.06, but the headlines do not clearly explain it"
+              ]
+            },
+            "strength": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 6,
+              "why": "LONG כי המניה חזקה בבירור מ-SPY היום, במגמת עלייה ופורצת את שיא 52 השבועות בנפח גבוה.",
+              "evidence": [
+                "vsSpyPct 2.25 with movePct 2.09: the stock clearly beats SPY today",
+                "Uptrend: 55.54% above SMA200, price above SMA50 17.37 and EMA20 19.62",
+                "Price 20.5 is above the 52-week high 19.6 and VWAP 20.36, with relVol 7.06"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 0,
+              "why": "טווח הפתיחה עדיין לא הושלם ואין פריצה, ולכן אין כניסה.",
+              "evidence": [
+                "barsSinceOpen is 3, below the required 8",
+                "orHigh, orLow and orBreak are null"
+              ]
+            },
+            "volume": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 6,
+              "why": "LONG כי נפח חריג מלווה בעליית מחיר ופריצה מעל השיא השנתי, אך הביטחון מתון כי המניה כבר מתוחה ואין זרז חדש ברור.",
+              "evidence": [
+                "relVol 7.06 with a 3.4% gap and a further 2.09% move up since the open",
+                "Price 20.5 is above VWAP 20.36, previous high 19.44 and the 52-week high 19.6",
+                "vsSpyPct 2.25; the headlines show no clear fresh catalyst and include an insider sale"
+              ]
+            }
+          },
+          "support": 3,
+          "needed": 2,
+          "bear": "**Bear case: you're chasing a move with no clear catalyst.** AVPT is $1.08 above yesterday's close, about 1.8 ATRs, so much of a normal day's range may already be spent. The headlines show no earnings, deal or guidance news, just commentary and an insider sale. Year-end flows could explain the 7x relative volume, and may not persist. If buying stalls and VWAP (20.36) breaks, the first supports are well below: the open at 20.08, then the old 19.6 high. A failed breakout could easily retrace more than one ATR.",
+          "judge": {
+            "action": "BUY",
+            "confidence": 6,
+            "reason": "פריצה של שיא 52 השבועות בנפח חריג (פי 7) עם חוזק ברור מול SPY ומגמת עלייה מצדיקה כניסה עם סטופ מתחת לרמת הפריצה 19.6 ויחס סיכוי-סיכון של 2, אך הביטחון מתון כי אין זרז ברור, המניה כבר מתוחה כ-1.8 ATR והשוק ניטרלי."
+          }
+        },
+        "sizingP": {
+          "q": {
+            "t": 0.02,
+            "s": 0.09
+          },
+          "why": "The target is about 3.2 ATR above entry after an already extended move, and the stop is about 1.6 ATR below, so a same-day close between the two is by far the most likely outcome, with a somewhat high"
+        }
+      }
+    }
+  },
   "dayStartEquity": 100002.85,
-  "halted": false
+  "halted": false,
+  "mark": {
+    "ts": 1798641655,
+    "equity": 100002.85,
+    "dayPct": 0
+  }
 }
