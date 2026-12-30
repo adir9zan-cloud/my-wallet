@@ -4,9 +4,10 @@
     "premarket",
     "scan-09:40",
     "scan-09:50",
-    "scan-10:00"
+    "scan-10:00",
+    "scan-10:10"
   ],
-  "aiCalls": 44,
+  "aiCalls": 50,
   "aiLimitHits": 0,
   "market": {
     "stance": "NEUTRAL",
@@ -565,12 +566,95 @@
           "judge": null
         }
       }
+    },
+    "BB": {
+      "ts": 1798643451,
+      "price": 14.17,
+      "decision": {
+        "action": "PASS",
+        "reason": "1 of 6 agents for it",
+        "side": "long",
+        "agents": [
+          "strength"
+        ],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 6,
+              "why": "המגמה חזקה, אבל המחיר עדיין בתוך טווח הפתיחה, ולכן ממתינים לפריצה מעל 14.31 לפני כניסה ללונג.",
+              "evidence": [
+                "Price 14.17 is above SMA50 9.9, SMA200 8.18, VWAP 13.93 and the prior 52-week high of 13.62, with re",
+                "Price is still inside the opening range (13.53-14.31), so the breakout is not confirmed"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "NONE, כי המחיר כבר התרחק מאוד מהגבוה של אתמול (13.18) בלי בדיקה חוזרת, ואין טווח צר שמצדיק כניסה עם סטופ צמוד לרמה.",
+              "evidence": [
+                "Price 14.17 is well above prevHigh 13.18 after a 5.56% gap, with no retest of that level",
+                "No tight range before the breakout is shown in the facts, and price is still inside the opening rang",
+                "relVol 2.21 and price above VWAP 13.93 support strength, but don't create a level-based entry"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "אין קטליזטור חדש ומהותי בכותרות, והמחיר כבר עלה בחדות, ולכן לא נכנסים לעסקה.",
+              "evidence": [
+                "Headlines are recaps of the 2026 rally, retail interest and CES AI bets, with no new company event s",
+                "Price 14.17 is already above prevClose 12.95 and high52 13.62, with gapPct 5.56 and movePct 3.66"
+              ]
+            },
+            "strength": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 6,
+              "why": "המניה חזקה בבירור מ-SPY היום ונמצאת במגמת עלייה, אך טרם פרצה את 14.31 ומתוחה מאוד מעל הממוצע ל-200 יום, ולכן הביטחון בינוני.",
+              "evidence": [
+                "vsSpyPct 3.72 with movePct 3.66",
+                "Price is 73.23% above SMA200 and above SMA50 9.9",
+                "relVol 2.21, price above VWAP 13.93 and prior 52-week high 13.62"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 0,
+              "why": "אין כניסה כי המחיר 14.17 עדיין בתוך טווח הפתיחה ולא פרץ מעל 14.31.",
+              "evidence": [
+                "orBreak is inside",
+                "price 14.17 is below orHigh 14.31 and above orLow 13.53",
+                "barsSinceOpen is 9, so the 8-bar minimum is met"
+              ]
+            },
+            "volume": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 5,
+              "why": "הנפח תומך בעלייה, אבל המחיר עדיין בתוך טווח הפתיחה ומתוח מאוד, ולכן עדיף להמתין לפריצה מעל 14.31.",
+              "evidence": [
+                "relVol 2.21 with movePct 3.66 and gapPct 5.56: volume supports the up move",
+                "Price 14.17 is above vwap 13.93 but still inside the opening range (orHigh 14.31, orLow 13.53), 73.2"
+              ]
+            }
+          },
+          "support": 1,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
     }
   },
   "dayStartEquity": 100002.85,
   "halted": false,
   "mark": {
-    "ts": 1798642866,
+    "ts": 1798643451,
     "equity": 100002.85,
     "dayPct": 0
   }
