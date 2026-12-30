@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-30 10:40 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-30 10:50 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 6 (7 midday/against), lowered by 1
@@ -84,6 +84,7 @@ Lessons:
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-30 AKAM NO_TREND · screen 8 · open
 - 2026-12-30 🔻NRG PASS · screen 8 · open
   agents: momentum NONE 2, levels NONE 3, news NONE 8, strength SHORT 5, breakout SHORT 5, volume NONE 4
   - momentum: NONE, כי המחיר עדיין מעל ממוצע 50 הימים, והחולשה היום נראית כדעיכה של פער עלייה על חדשות חיוביות ולא כהמשך מגמת ירידה.
@@ -355,15 +356,6 @@ Lessons:
   - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל הגבוה שלו, ולכן אין כניסה ללונג.
   - volume: NONE כי המחיר עלה מהפתיחה אבל המחזור נמוך (relVol 0.46), ולכן אין אישור של נפח חריג לעסקה.
   gate: STX: PASS
-- 2026-12-28 SNDK PASS · screen 7 · late · price by close -0.32% · shadow (simulated): flat -0.15R
-  agents: momentum NONE 9, levels NONE 3, news NONE 2, strength NONE 8, breakout LONG 5, volume NONE 2
-  - momentum: NONE כי המניה נמצאת הרבה מתחת לממוצעים של 50 ו-200 יום, ולכן העלייה היום היא קפיצה בתוך מגמת ירידה ולא המשך מגמת עלייה.
-  - levels: אין כרגע כניסה: המחיר חזר מעל הנמוך של אתמול אך לא פרץ את הגבוה 91.51 ולא נראה מבחן חוזר שהחזיק, והמגמה עדיין חלשה מתחת ל-sma50.
-  - news: NONE, כי אין בכותרות קטליזטור חיובי חדש ל-SNDK, והעלייה מהפתיחה מגיעה בנפח חלש.
-  - strength: המניה חזקה היום מול SPY, אבל היא הרחק מתחת לממוצע 200 ולממוצע 50, כך שאין מגמת עלייה שמצדיקה LONG.
-  - breakout: לונג בביטחון בינוני: יש פריצה מעל טווח הפתיחה והמניה חזקה מהשוק, אבל הנפח חלש והמגמה הארוכה עדיין יורדת.
-  - volume: NONE, כי למרות העלייה מהפתיחה, הנפח היחסי (0.82) נמוך מהרגיל ואינו תומך בעסקה.
-  gate: SNDK: PASS
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -371,7 +363,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (8 runs)
+## Today's reports (9 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -615,6 +607,40 @@ Market veto, except strong stocks: CRWD +3.34% vs SPY (judge needs 7).
 🎯 Near misses: NXPI (screen score 4 (needs 5)), CRWD (agents for it 1 (needs 2))
 
 Data: snapshot of 508 stocks OK + 63 market-wide movers · Yahoo requests this scan: 14 · newest price 10:40 NY
+
+HONA: skipped, less than a year of price history
+```
+
+### 10:50 NY · scan (scan-10:50)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 10:50 NY 2026-12-30 (simulated, sp500)
+🔥 Hot movers: AVPT🌐 (volume x3.33, +6.57% from open, gap 3.4%), S🌐 (volume x5.41, +8.39% from open, gap 2.98%), RBRK🌐 (volume x3.87, +8.24% from open, gap 2.4%)
+
+Screen, 86 stocks: NRG 9, AKAM 8, CRWD 8, OKTA 8, ABT 8, BB🌐 8, AVPT🔥🌐 8, S🔥🌐 8, RBRK🔥🌐 8, PANW 7, DDOG 7, IONQ🌐 7, SNDK 6, BILI🌐 6, FTNT 5, UAL 5, COIN 5, LUV 5, CSGP 4, ADI 4, BE 4, KLAC 4, MOS 4, TXN 4, FCX 4 · 61 more below 4
+
+🔻 NRG: below trend, short candidate (price 108.61, EMA20 109.28, VWAP 110.79)
+
+AKAM: no clear trend (price 128.25, EMA20 127.46, VWAP 128.33)
+
+CRWD: above trend (price 279.61, EMA20 275.53, VWAP 276.81)
+
+OKTA: above trend (price 262.46, EMA20 257.26, VWAP 258.42)
+
+Market (view from 30 min ago): AGAINST_LONG. Breadth is weak (only 29% of S&P 500 stocks up, median -0.24%, 39% up since the open) while SPY is flat on light volume just below its 50- and 200-day averages and QQQ is below its 200-day, so the market is not supporting new longs, though the weakness is mild and could shift after the FOMC minutes.
+
+Market veto, except strong stocks: CRWD +3.14% vs SPY, OKTA +6.14% vs SPY (judge needs 7).
+
+🔻 NRG: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+⚡ CRWD: PASS (verdict from the last 30 min)
+1 of 6 agents for it
+
+⚡ OKTA: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+Data: snapshot of 508 stocks OK + 62 market-wide movers · Yahoo requests this scan: 11 · newest price 10:50 NY
 
 HONA: skipped, less than a year of price history
 ```
