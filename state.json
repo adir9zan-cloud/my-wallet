@@ -18,27 +18,28 @@
     "scan-13:00",
     "scan-13:30",
     "scan-14:00",
-    "scan-14:30"
+    "scan-14:30",
+    "scan-14:45"
   ],
-  "aiCalls": 195,
+  "aiCalls": 208,
   "aiLimitHits": 0,
   "market": {
     "stance": "AGAINST_LONG",
-    "reason": "Weakness is broad, with only 10% of S&P 500 stocks up and a median change of -1.02%, while SPY (on heavy 3.09x relative volume) and QQQ have both broken below their opening ranges and trade under VWAP, the 20 EMA, and their 50- and 200-day averages.",
-    "ts": 1798657269,
+    "reason": "SPY (-1.15%) and QQQ (-1.4%) have broken below their opening ranges and trade under VWAP and their 50- and 200-day averages, with SPY on heavy relative volume (1.53) and very weak breadth (only 9% of S&P 500 stocks up today, median -1.13%), so the selling is broad rather than confined to a few large names.",
+    "ts": 1798659948,
     "breadth": {
       "stocks": 501,
-      "upTodayPct": 10,
+      "upTodayPct": 9,
       "upSinceOpenPct": 10,
-      "medianChangePct": -1.02,
-      "downMoreThan2Pct": 8,
+      "medianChangePct": -1.13,
+      "downMoreThan2Pct": 14,
       "upMoreThan2Pct": 2
     }
   },
   "memory": {
     "OKTA": {
-      "ts": 1798657269,
-      "price": 258.8,
+      "ts": 1798659948,
+      "price": 255.49,
       "decision": {
         "action": "PASS",
         "reason": "0 of 6 agents for it",
@@ -49,64 +50,65 @@
             "momentum": {
               "action": "NONE",
               "vote": false,
-              "confidence": 0,
-              "why": "אין שורט: המניה במגמת עלייה חזקה, מעל ממוצעי 50 ו-200 ומעל מחיר הפתיחה, ולכן אין המשך ירידה.",
+              "confidence": 9,
+              "why": "אין שורט: המניה במגמת עלייה חזקה מעל ממוצעי 50 ו-200 יום ועולה מאז הפתיחה, והירידה מתחת ל-VWAP היא רק נסיגה תוך-יומית ולא המשך מגמת ירידה.",
               "evidence": [
-                "Price 258.8 is well above SMA50 204.71 and SMA200 148.63",
-                "Up 4.35% on the day and above the open of 248, with relVol 3.13",
-                "Price is inside the opening range 247.99-263.3, only slightly below VWAP 259.94"
+                "Price 255.49 is above the 50-day average (204.71) and the 200-day average (148.63)",
+                "Up 3.02% from the open of 248, after a 2.27% gap up",
+                "Relative volume 3.12, and 4.17% stronger than SPY"
               ]
             },
             "levels": {
               "action": "NONE",
               "vote": false,
               "confidence": 1,
-              "why": "NONE: המחיר מעל הפתיחה, מעל הגבוה של אתמול ומעל ממוצע 50, ואין שבירה או בדיקה חוזרת כושלת מלמטה.",
+              "why": "אין שורט כי המחיר עדיין מעל הפתיחה, גבוה אתמול, נמוך אתמול וממוצע 50, ולכן אין שבירה או בדיקה חוזרת כושלת.",
               "evidence": [
-                "price 258.8 is above open 248, prevHigh 243.5, prevLow 233.2 and sma50 204.71",
-                "opening range break is inside (247.99-263.3), so there is no breakdown",
-                "gap 2.27%, move 4.35%, relVol 3.13: strength, not weakness"
+                "price 255.49 is above open 248, prevHigh 243.5, prevLow 233.2 and sma50 204.71",
+                "orBreak is inside: price is between orLow 247.99 and orHigh 263.3",
+                "relVol 3.12 and vsSpyPct 4.17 show strength against a short"
               ]
             },
             "news": {
               "action": "NONE",
               "vote": false,
               "confidence": 1,
-              "why": "NONE: אין בכותרות זרז שלילי על OKTA, והמניה עולה בחוזקה בנפח גבוה, כך ששורט היה רק ניחוש נגד המגמה.",
+              "why": "אין זרז שלילי: הכותרות תומכות במניות הסייבר ו-OKTA בתוכן, ולכן אין סיבה לשורט.",
               "evidence": [
-                "No headline reports a negative event for OKTA; one says the stock is up 180% this year",
-                "Price 258.8 is up 4.35% on relVol 3.13, above sma50 204.71 and above high52 244.99"
+                "Headlines show cybersecurity stocks, including OKTA, rising on AI threat concerns, with no negative ",
+                "Price is up: movePct 3.02, gapPct 2.27, relVol 3.12"
               ]
             },
             "strength": {
               "action": "NONE",
               "vote": false,
               "confidence": 0,
-              "why": "אין שורט: המניה חזקה משמעותית מ-SPY היום ונמצאת הרבה מעל ממוצע 200 הימים.",
+              "why": "אין שורט כי המניה חזקה בבירור מול SPY ונמצאת הרבה מעל ממוצע 200 הימים.",
               "evidence": [
-                "vsSpyPct is +5.34, so OKTA is clearly outperforming SPY today",
-                "Price is 74.12% above the 200 day average (148.63)"
+                "vsSpyPct is +4.17, so OKTA is outperforming SPY today",
+                "Price is 71.9% above its 200 day average (148.63)",
+                "movePct is +3.02 with relVol 3.12"
               ]
             },
             "breakout": {
               "action": "NONE",
               "vote": false,
-              "confidence": 0,
-              "why": "אין שורט כי המחיר עדיין בתוך טווח הפתיחה ולא שבר את הנמוך שלו.",
+              "confidence": 9,
+              "why": "אין שורט כי המחיר עדיין בתוך טווח הפתיחה ולא נשבר מתחת לנמוך שלו.",
               "evidence": [
-                "orBreak is inside: price 258.8 is between orLow 247.99 and orHigh 263.3",
-                "barsSinceOpen is 56, so the range is complete but has not broken down"
+                "orBreak is inside: price 255.49 is between orLow 247.99 and orHigh 263.3",
+                "Price is below vwap 259.67, but there is no opening range breakdown",
+                "movePct 3.02 and vsSpyPct 4.17 show relative strength, which works against a short"
               ]
             },
             "volume": {
               "action": "NONE",
               "vote": false,
               "confidence": 2,
-              "why": "הנפח הגבוה מלווה בעליית מחיר וחוזק יחסי, ולכן אין כרגע אישור לשורט.",
+              "why": "הנפח הגבוה מלווה בעלייה ובחדשות חיוביות לסקטור הסייבר, ולכן אין אישור לשורט למרות שהמחיר מתחת ל-VWAP.",
               "evidence": [
-                "relVol 3.13 with price up: movePct 4.35, from open 248 to 258.8",
-                "Gap up 2.27% and vsSpyPct 5.34 show relative strength",
-                "Price is slightly below vwap 259.94 and ema20 260.03, but still inside the opening range 247.99-263."
+                "relVol 3.12 while price is up 3.02% since the open, so volume does not support a short",
+                "Price 255.49 is below VWAP 259.67 and EMA20 257.71 but still above prevHigh 243.5 and inside the ope"
               ]
             }
           },
@@ -800,8 +802,8 @@
       }
     },
     "IONQ": {
-      "ts": 1798657269,
-      "price": 34.14,
+      "ts": 1798659948,
+      "price": 34.18,
       "decision": {
         "action": "PASS",
         "reason": "0 of 6 agents for it",
@@ -813,64 +815,65 @@
               "action": "NONE",
               "vote": false,
               "confidence": 3,
-              "why": "אין כניסה: למרות החוזק התוך-יומי והנפח הגבוה, המחיר עדיין מתחת לממוצע 200 יום ולכן זו לא מגמת עלייה ברורה, והשוק נגד קניות חדשות.",
+              "why": "המניה חזקה היום, אבל היא עדיין מתחת לממוצע 200 יום ולכן אין מגמת עלייה ברורה שמצדיקה לונג נגד השוק.",
               "evidence": [
-                "Price 34.14 is below the 200-day average of 40.31 (-15.31%), so there is no full uptrend",
-                "Price is above the 50-day average 29.81, VWAP 33.25 and the opening range high 33.51",
-                "Relative volume is 3.31 and the stock beats SPY by 4.29% since the open"
+                "Price 34.18 is below the 200-day average of 40.31 (-15.21%), so there is no full uptrend",
+                "Intraday strength is real: above VWAP 33.74 and the opening range high of 33.51, relVol 4.36, +4.57%",
+                "Price has not cleared the previous high of 34.45, and the market is against new longs"
               ]
             },
             "levels": {
               "action": "NONE",
               "vote": false,
-              "confidence": 4,
-              "why": "אין כניסה כרגע, כי המחיר עדיין לא פרץ את השיא של אתמול ב-34.45, וכשהשוק נגד לונגים לא מקדימים את הפריצה.",
+              "confidence": 3,
+              "why": "NONE, כי המחיר עדיין מתחת לשיא של אתמול, לא קדם לכך טווח צר ואין עדות לבדיקה חוזרת של רמה שהחזיקה.",
               "evidence": [
-                "price 34.14 is still below prevHigh 34.45",
-                "price is well above the held area of prevLow 31.53 and orLow 31.45",
-                "market is against longs; relVol 3.31 and vsSpyPct 4.29 show strength"
+                "Price 34.18 is still below prevHigh 34.45, so there is no breakout",
+                "Previous day range 31.53-34.45 was not tight compared with ATR 2.71",
+                "The facts show no retest and hold of the open 33.05, prevHigh or sma50 29.81"
               ]
             },
             "news": {
               "action": "NONE",
               "vote": false,
               "confidence": 5,
-              "why": "ההצטרפות למדד S&P MidCap 400 היא זרז אפשרי, אבל בלי תאריך ברור ובשוק שנגד קניות חדשות הביטחון לא מגיע ל-7.",
+              "why": "ההצטרפות ל-S&P MidCap 400 היא זרז אפשרי, אבל לא ברור שהיא חדשה ולא כבר מתומחרת, ולכן אין ביטחון מספיק לקנייה כשהשוק נגד.",
               "evidence": [
-                "Headlines say IonQ is joining the S&P MidCap 400, but give no announcement or effective date",
-                "Relative volume is 3.31 and the move is 3.3% against an ATR of 7.95%, but price is below the 200-day"
+                "Headlines say IonQ is joining the S&P MidCap 400, but they are commentary and give no announcement d",
+                "Price is up 3.42% with relVol 4.36, but 34.18 is still below sma200 of 40.31 and just under prevHigh"
               ]
             },
             "strength": {
               "action": "NONE",
               "vote": false,
-              "confidence": 3,
-              "why": "NONE: המניה חזקה מה-SPY היום, אבל היא נסחרת מתחת לממוצע 200 ולכן אינה במגמת עלייה.",
+              "confidence": 8,
+              "why": "המניה חזקה בבירור מ-SPY היום, אבל היא נסחרת 15.21% מתחת לממוצע 200 ולכן אינה במגמת עלייה, ובשוק שפועל נגד קניות אין כניסה.",
               "evidence": [
-                "vsSpyPct is 4.29, so IONQ clearly beats SPY today, with relVol 3.31",
-                "aboveSma200Pct is -15.31: price 34.14 is below sma200 40.31, so the uptrend condition is not met",
-                "Price is above sma50 29.81 and orHigh 33.51, but the market is against new longs"
+                "vsSpyPct is +4.57 and movePct is +3.42 with relVol 4.36, so IONQ clearly beats SPY today",
+                "aboveSma200Pct is -15.21 and sma50 29.81 is below sma200 40.31, so there is no long-term uptrend",
+                "The market is against new longs today"
               ]
             },
             "breakout": {
               "action": "NONE",
               "vote": false,
               "confidence": 5,
-              "why": "הפריצה תקפה, אבל השיא של אתמול קרוב מדי ביחס לסיכון והשוק נגד קניות, ולכן אין ביטחון מספיק לעסקה.",
+              "why": "לא נכנסים: למרות הפריצה והחוזק היחסי, ההתנגדות ב-34.45 קרובה מדי ביחס לסיכון, והשוק נגד קניות היום.",
               "evidence": [
-                "Price 34.14 is above orHigh 33.51, with relVol 3.31 and vsSpyPct 4.29",
-                "prevHigh 34.45 is only 0.31 above entry, while a stop at VWAP 33.25 risks 0.89",
-                "The market is against new longs, and price is below sma200 40.31"
+                "Price 34.18 is above orHigh 33.51, VWAP 33.74 and EMA20 34.03, with relVol 4.36 and 4.57% strength v",
+                "prevHigh 34.45 is only 0.27 above entry, while the stop at orHigh is 0.67 below",
+                "The market is against new longs, and price is below SMA200 40.31"
               ]
             },
             "volume": {
               "action": "NONE",
               "vote": false,
-              "confidence": 6,
-              "why": "הנפח תומך בעלייה, אבל ההתנגדות ב-34.45 קרובה מדי ביחס לסיכון והשוק נגד לונגים, ולכן הביטחון לא מגיע ל-7.",
+              "confidence": 5,
+              "why": "NONE: הנפח והתנועה תומכים, אבל המחיר עדיין מתחת לשיא של אתמול והשוק נגד לונגים, וייתכן שחלק מהנפח נובע מהצטרפות למדד, ולכן הביטחון לא מגיע ל-7.",
               "evidence": [
-                "relVol 3.31 with price up 3.3% from the open, above VWAP 33.25 and the opening range high 33.51",
-                "Price 34.14 is just under the previous high 34.45 and below the 200-day average 40.31, with the mark"
+                "relVol 4.36 with movePct 3.42 and price 34.18 above VWAP 33.74 and OR high 33.51",
+                "Price is still below prevHigh 34.45 and 15.21% below SMA200 40.31, with the market against new longs",
+                "Headlines show IonQ joining the S&P MidCap 400, which may explain part of the volume"
               ]
             }
           },
@@ -885,7 +888,7 @@
   "dayStartEquity": 100002.85,
   "halted": false,
   "mark": {
-    "ts": 1798659062,
+    "ts": 1798659948,
     "equity": 100002.85,
     "dayPct": 0
   }
