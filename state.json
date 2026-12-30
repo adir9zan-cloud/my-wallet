@@ -3,9 +3,10 @@
   "slotsDone": [
     "premarket",
     "scan-09:40",
-    "scan-09:50"
+    "scan-09:50",
+    "scan-10:00"
   ],
-  "aiCalls": 38,
+  "aiCalls": 44,
   "aiLimitHits": 0,
   "market": {
     "stance": "NEUTRAL",
@@ -481,12 +482,95 @@
           "judge": null
         }
       }
+    },
+    "BE": {
+      "ts": 1798642866,
+      "price": 215.84,
+      "decision": {
+        "action": "PASS",
+        "reason": "0 of 6 agents for it",
+        "side": "long",
+        "agents": [],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "אין כניסה כי המחיר עדיין מתחת לממוצע 200 הימים, נפח המסחר חלש ואין פריצה של טווח הפתיחה.",
+              "evidence": [
+                "Price 215.9 is below the 200-day average of 229.06 (-5.75%), though above the 50-day at 196.91",
+                "Up 2.97% and above VWAP 213.9, but still inside the opening range 209.48-218.25",
+                "Relative volume is only 0.65, and price is below the previous high of 219.43"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "NONE כי המחיר עדיין מתחת לשיא של אתמול 219.43, בתוך טווח הפתיחה ובנפח חלש, ולכן אין פריצה או ריטסט ברור.",
+              "evidence": [
+                "Price 215.9 is below prevHigh 219.43 and inside the opening range 209.48-218.25, so there is no brea",
+                "Previous day range 207.92-219.43 is not clearly tight against ATR 12.41, and relVol is only 0.65",
+                "No clear retest is shown: price is well above sma50 196.91, though the opening range low 209.48 held"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "NONE: הבחירה של Mizuho חיובית, אבל לפי הכותרות המניה כבר עלתה 28% בחודש, והמחזור חלש בלי פריצה של טווח הפתיחה.",
+              "evidence": [
+                "Mizuho named BE its top stock for 2027, but a headline says BE is already up 28% in a month",
+                "relVol is 0.65 and price is still inside the opening range (209.48-218.25)",
+                "Price 215.9 is below sma200 229.06"
+              ]
+            },
+            "strength": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "המניה חזקה מה-SPY היום, אבל היא מתחת לממוצע 200 ולכן אינה במגמת עלייה ברורה, וגם המחזור חלש.",
+              "evidence": [
+                "vsSpyPct +3.04 and movePct +2.97: clearly stronger than SPY today",
+                "Price 215.9 is 5.75% below sma200 (229.06), though above sma50 (196.91)",
+                "relVol 0.65 and price still inside the opening range (209.48-218.25)"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 0,
+              "why": "אין כניסה כי המחיר 215.9 עדיין בתוך טווח הפתיחה, מתחת לגבוה של 218.25.",
+              "evidence": [
+                "orBreak is inside",
+                "price 215.9 is below orHigh 218.25"
+              ]
+            },
+            "volume": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "NONE, כי המחיר עולה אבל הנפח היחסי רק 0.65, ולכן אין כאן נפח חריג שתומך בעסקה.",
+              "evidence": [
+                "relVol 0.65, so volume is below normal and not unusual",
+                "movePct 2.97 from the open, with price 215.9 above VWAP 213.9",
+                "Price is still inside the opening range (high 218.25) and below the 200-day average of 229.06"
+              ]
+            }
+          },
+          "support": 0,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
     }
   },
   "dayStartEquity": 100002.85,
   "halted": false,
   "mark": {
-    "ts": 1798642269,
+    "ts": 1798642866,
     "equity": 100002.85,
     "dayPct": 0
   }

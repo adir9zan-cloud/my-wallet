@@ -375,40 +375,6 @@
   "near": {
     "items": [
       {
-        "date": "2026-12-21",
-        "ts": 1797881485,
-        "symbol": "XPEV",
-        "src": "global",
-        "stage": "screen",
-        "check": "screen score 4 (needs 5)",
-        "entry": 10.1,
-        "stop": 9.82,
-        "target": 10.66,
-        "plan": "standard",
-        "status": "done",
-        "side": "long",
-        "result": "flat",
-        "r": 0.04,
-        "at": 1797886250
-      },
-      {
-        "date": "2026-12-22",
-        "ts": 1797950450,
-        "symbol": "KLAC",
-        "src": "morning",
-        "stage": "screen",
-        "check": "screen score 4 (needs 5)",
-        "entry": 137.74,
-        "stop": 131.43,
-        "target": 150.36,
-        "plan": "standard",
-        "status": "done",
-        "side": "long",
-        "result": "flat",
-        "r": 0.06,
-        "at": 1797972647
-      },
-      {
         "date": "2026-12-22",
         "ts": 1797950447,
         "symbol": "GEV",
@@ -2741,6 +2707,34 @@
         "stop": 109.8,
         "target": 116.14,
         "plan": "agent",
+        "status": "open",
+        "side": "long"
+      },
+      {
+        "date": "2026-12-30",
+        "ts": 1798642860,
+        "symbol": "DAL",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 85.25,
+        "stop": 83.41,
+        "target": 88.94,
+        "plan": "standard",
+        "status": "open",
+        "side": "long"
+      },
+      {
+        "date": "2026-12-30",
+        "ts": 1798642857,
+        "symbol": "TXN",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 290.6,
+        "stop": 282.17,
+        "target": 307.46,
+        "plan": "standard",
         "status": "open",
         "side": "long"
       }
