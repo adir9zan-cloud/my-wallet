@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-30 10:21 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-30 10:30 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 6 (7 midday/against), lowered by 1
@@ -10,7 +10,7 @@ Value $100002.85 (+0% since the start) · cash $100002.85 · realized $2.85 · 2
 This week: +0% · SPY +0.72%
 Max drawdown: -0.01% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -50%) · 0/∞ trades · 57 AI calls
+Today: +0% (limit -50%) · 0/∞ trades · 63 AI calls
 
 ## Open positions (0)
 none
@@ -73,12 +73,24 @@ Lessons:
 - BE · screen score 4 (needs 5) · plan 212.45/203.14/231.07 (standard) · open
 - TSLA · screen score 4 (needs 5) · plan 388.17/377.88/408.75 (standard) · open
 - NAMS 🌐 · screen score 4 (needs 5) · plan 22.09/21.18/23.91 (standard) · open
+- ADI · screen score 4 (needs 5) · plan 356.57/346.53/376.66 (standard) · open
+- KLAC · screen score 4 (needs 5) · plan 137.52/131.85/148.86 (standard) · open
+- FCX · screen score 4 (needs 5) · plan 50.51/49.28/52.97 (standard) · open
 - all time, screen: 189 graded, 91 would have won, 93 lost, average -0.02R
 - all time, trend: 34 graded, 12 would have won, 22 lost, average -0.13R
 - all time, agents: 23 graded, 8 would have won, 15 lost, average -0.24R
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-30 AKAM ⚡ PASS · screen 8 · open
+  agents: momentum NONE 5, levels NONE 4, news NONE 4, strength NONE 5, breakout NONE 2, volume NONE 6
+  - momentum: המניה חזקה, אבל עדיין לא פרצה את טווח הפתיחה, ממוצע 50 נמוך מממוצע 200 והשוק נגד קניות, ולכן אין ביטחון מספיק לכניסה.
+  - levels: אין כניסה כרגע: המחיר עדיין בתוך טווח הפתיחה, רחוק מהגבוה של אתמול שלא נבדק מחדש, והשוק נגד לונגים.
+  - news: NONE: העלאת מחיר היעד היא הזרז היחיד המשמעותי, אבל המניה כבר עלתה הרבה מהסגירה הקודמת, והשוק נגד כניסות לונג חדשות.
+  - strength: המניה חזקה בבירור מול SPY, אבל עדיין לא פרצה את טווח הפתיחה והשוק נגד קניות, ולכן אין מספיק ביטחון לכניסה.
+  - breakout: NONE כי המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל 129.71.
+  - volume: הנפח והמחיר תומכים בעלייה, אבל בלי פריצה של שיא טווח הפתיחה ובשוק שנגד לונגים זה לא מספיק חזק לכניסה.
+  gate: AKAM: PASS
 - 2026-12-30 OKTA ⚡ PASS · screen 8 · open
   agents: momentum NONE 6, levels NONE 3, news NONE 3, strength NONE 6, breakout NONE 0, volume NONE 6
   - momentum: NONE: המגמה חזקה, אבל המחיר עדיין לא פרץ את הגבוה של טווח הפתיחה 263.3, וביום שבו השוק נגד לונגים נדרש אישור המשך ברור.
@@ -350,7 +362,6 @@ Lessons:
   - breakout: אין כניסה, כי המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל הגבוה שלו.
   - volume: NONE כי הנפח גבוה אבל המחיר לא ממשיך לעלות מאז הפתיחה ועדיין לא פרץ את טווח הפתיחה.
   gate: MP: PASS
-- 2026-12-28 MRNA NO_TREND · screen 7 · midday · price by close +1.69% · shadow (simulated): flat +0.25R
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -358,7 +369,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (6 runs)
+## Today's reports (7 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -540,6 +551,37 @@ Market veto, except strong stocks: OKTA +4.54% vs SPY (judge needs 7).
 🎯 Near misses: BE (screen score 4 (needs 5)), TSLA (screen score 4 (needs 5)), NAMS🌐 (screen score 4 (needs 5))
 
 Data: snapshot of 508 stocks OK + 63 market-wide movers · Yahoo requests this scan: 18 · newest price 10:21 NY
+
+HONA: skipped, less than a year of price history
+```
+
+### 10:30 NY · scan (scan-10:30)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 10:30 NY 2026-12-30 (simulated, sp500)
+🔥 Hot movers: AVPT🌐 (volume x3.88, +6.42% from open, gap 3.4%), S🌐 (volume x5.79, +6.77% from open, gap 2.98%), RBRK🌐 (volume x4.35, +7.57% from open, gap 2.4%)
+
+Screen, 86 stocks: AKAM 8, CRWD 8, OKTA 8, ABT 8, BB🌐 8, AVPT🔥🌐 8, S🔥🌐 8, RBRK🔥🌐 8, NRG 7, PANW 7, DDOG 7, IONQ🌐 7, BILI🌐 7, FTNT 6, UAL 6, SNDK 6, LUV 6, BE 5, COIN 5, CSGP 4, ADI 4, KLAC 4, TXN 4, FCX 4, HOOD 4 · 61 more below 4
+
+AKAM: above trend (price 129.39, EMA20 127.11, VWAP 128.31)
+
+CRWD: above trend (price 278.71, EMA20 273.46, VWAP 276.08)
+
+OKTA: above trend (price 260.23, EMA20 254.73, VWAP 257.85)
+
+Market (view from 10 min ago): AGAINST_LONG. Breadth is weak (only 29% of S&P 500 stocks up, median -0.24%, 39% up since the open) while SPY is flat on light volume just below its 50- and 200-day averages and QQQ is below its 200-day, so the market is not supporting new longs, though the weakness is mild and could shift after the FOMC minutes.
+
+Market veto, except strong stocks: AKAM +3.01% vs SPY, OKTA +5.08% vs SPY (judge needs 7).
+
+⚡ AKAM: PASS
+0 of 6 agents for it
+
+⚡ OKTA: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+🎯 Near misses: ADI (screen score 4 (needs 5)), KLAC (screen score 4 (needs 5)), FCX (screen score 4 (needs 5))
+
+Data: snapshot of 508 stocks OK + 61 market-wide movers · Yahoo requests this scan: 12 · newest price 10:30 NY
 
 HONA: skipped, less than a year of price history
 ```
