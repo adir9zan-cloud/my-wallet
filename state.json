@@ -2,9 +2,10 @@
   "date": "2026-12-30",
   "slotsDone": [
     "premarket",
-    "scan-09:40"
+    "scan-09:40",
+    "scan-09:50"
   ],
-  "aiCalls": 26,
+  "aiCalls": 38,
   "aiLimitHits": 0,
   "market": {
     "stance": "NEUTRAL",
@@ -311,12 +312,181 @@
           "why": "The target is about 3.2 ATR above entry after an already extended move, and the stop is about 1.6 ATR below, so a same-day close between the two is by far the most likely outcome, with a somewhat high"
         }
       }
+    },
+    "AKAM": {
+      "ts": 1798642270,
+      "price": 129.06,
+      "decision": {
+        "action": "PASS",
+        "reason": "1 of 6 agents for it",
+        "side": "long",
+        "agents": [
+          "strength"
+        ],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 4,
+              "why": "NONE: המומנטום היום חזק, אבל ממוצע 50 עדיין מתחת לממוצע 200 והמחיר טרם פרץ את טווח הפתיחה.",
+              "evidence": [
+                "Price 129.06 is above the 50-day (97.97), 200-day (112.47), VWAP (127.62) and open (125.83), with re",
+                "The 50-day (97.97) is still below the 200-day (112.47), so the long-term trend structure is not conf",
+                "Price is still inside the opening range (125.68-129.71), with no breakout yet"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "NONE כי המחיר כבר התרחק מהפריצה מעל 122.3 בלי בדיקה חוזרת, ועדיין נמצא בתוך טווח הפתיחה.",
+              "evidence": [
+                "Open 125.83 gapped above prevHigh 122.3, and price 129.06 is well above that level with no retest",
+                "Opening range 125.68-129.71 is still unbroken",
+                "relVol 1.78 and price above vwap 127.62 and sma50 97.97 support strength, but the entry is extended "
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 7,
+              "why": "NONE: העלאת מחיר היעד היא זרז מוגבל, והמחיר כבר עלה הרבה ביחס לתנודתיות הרגילה (ATR).",
+              "evidence": [
+                "DA Davidson raised its price target to $150 from $125; the other headlines show no clear new company",
+                "Price 129.06 vs previous close 122 is a 7.06 move, above the ATR of 4.56",
+                "The gap was 3.14% and movePct adds 2.57% from the open"
+              ]
+            },
+            "strength": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 6,
+              "why": "LONG כי המניה חזקה בבירור מ-SPY היום בנפח גבוה ונסחרת מעל ה-SMA200, אך הביטחון בינוני כי טרם פרצה את טווח הפתיחה.",
+              "evidence": [
+                "vsSpyPct +2.57 with relVol 1.78",
+                "Price 129.06 is above VWAP 127.62, EMA20 124.83 and SMA200 112.47 (+14.75%)",
+                "Still inside the opening range (high 129.71), and SMA50 97.97 is below SMA200, so the trend is not f"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 0,
+              "why": "אין כניסה כי המחיר עדיין בתוך טווח הפתיחה ועברו רק 6 נרות מתוך 8 לפחות.",
+              "evidence": [
+                "orBreak is inside: price 129.06 is below orHigh 129.71",
+                "barsSinceOpen is 6, below the required 8"
+              ]
+            },
+            "volume": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 5,
+              "why": "NONE: הנפח והמחיר תומכים בעלייה, אבל המחיר עדיין לא פרץ את טווח הפתיחה, ולכן כדאי להמתין לפריצה.",
+              "evidence": [
+                "relVol 1.78 with a 3.14% gap and 2.57% move since the open, so volume and price agree",
+                "Price 129.06 is above VWAP 127.62 and previous high 122.3",
+                "Price is still inside the opening range, below orHigh 129.71"
+              ]
+            }
+          },
+          "support": 1,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
+    },
+    "UAL": {
+      "ts": 1798642270,
+      "price": 112.19,
+      "decision": {
+        "action": "PASS",
+        "reason": "1 of 6 agents for it",
+        "side": "long",
+        "agents": [
+          "strength"
+        ],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 6,
+              "why": "NONE: יש חוזק היום, אבל אין עדיין פריצה של טווח הפתיחה וממוצע 50 נמצא מתחת לממוצע 200.",
+              "evidence": [
+                "Price 112.19 is above SMA50 106.95, SMA200 108.44 and VWAP 111.4, with relVol 1.7",
+                "SMA50 106.95 is still below SMA200 108.44, so the long-term uptrend is not confirmed",
+                "Price is still inside the opening range of 109.8 to 112.91, with no breakout yet"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "NONE, כי המחיר כבר התרחק מדי מהרמה שנפרצה ב-108.03 ועדיין לא בדק אותה מחדש, ולכן כניסה עכשיו תחייב סטופ רחוק.",
+              "evidence": [
+                "Open 110.24 gapped above prevHigh 108.03, and the opening range low of 109.8 has not retested that l",
+                "Price 112.19 is 4.16 above prevHigh, more than one ATR of 3.95",
+                "Price is still inside the opening range of 109.8 to 112.91"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 8,
+              "why": "אין זרז חיובי מהותי ל-UAL: הכותרות עוסקות בלחץ על מניות התיירות בעקבות התקיפות בקובה, במינוי דירקטור ובהערכות שווי.",
+              "evidence": [
+                "The Cuba strike headline says travel stocks were rattled, which is not a positive catalyst for UAL",
+                "The other UAL headlines cover an IAM director appointment and valuation commentary, with no new mate"
+              ]
+            },
+            "strength": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 6,
+              "why": "LONG כי המניה חזקה בבירור מ-SPY היום ונמצאת מעל הממוצעים, אך הביטחון מתון כי טרם פרצה את טווח הפתיחה ויש סיכון מהחדשות על קובה.",
+              "evidence": [
+                "vsSpyPct +1.77 since the open",
+                "Price 112.19 is above VWAP 111.4, EMA20 109.44 and 3.46% above SMA200",
+                "relVol 1.7"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 9,
+              "why": "אין כניסה כי המחיר עדיין בתוך טווח הפתיחה ועברו רק 6 נרות מתוך 8 הנדרשים.",
+              "evidence": [
+                "orBreak is inside: price 112.19 is below orHigh 112.91",
+                "barsSinceOpen is 6, below the required 8"
+              ]
+            },
+            "volume": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 4,
+              "why": "NONE: הנפח והמחיר תומכים בעלייה, אבל המחיר עדיין לא פרץ את טווח הפתיחה ויש סיכון מהכותרות על מניות התיירות.",
+              "evidence": [
+                "relVol 1.7 with movePct 1.77 since the open and gapPct 2.19",
+                "Price 112.19 is above VWAP 111.4 but still inside the opening range (high 112.91)",
+                "Headline reports travel stocks rattled by U.S. strikes on Cuba"
+              ]
+            }
+          },
+          "support": 1,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
     }
   },
   "dayStartEquity": 100002.85,
   "halted": false,
   "mark": {
-    "ts": 1798641655,
+    "ts": 1798642269,
     "equity": 100002.85,
     "dayPct": 0
   }
