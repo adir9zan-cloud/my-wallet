@@ -1,8 +1,8 @@
 # Paper wallet: all data
-Updated 2026-12-30 14:01 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-30 14:31 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
-Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 7 (7 midday/against), lowered by 1
+Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 6 (7 midday/against), lowered by 1
 
 ## Wallet
 Value $100002.85 (+0% since the start) · cash $100002.85 · realized $2.85 · 2 closed trades, 1 wins
@@ -10,7 +10,7 @@ Value $100002.85 (+0% since the start) · cash $100002.85 · realized $2.85 · 2
 This week: +0% · SPY +0.72%
 Max drawdown: -0.01% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -50%) · 0/∞ trades · 189 AI calls
+Today: +0% (limit -50%) · 0/∞ trades · 195 AI calls
 
 ## Open positions (0)
 none
@@ -90,12 +90,27 @@ Lessons:
 - SNDK · screen score 4 (needs 5) · plan 86.29/81.05/96.78 (standard) · open
 - KHC · screen score 4 (needs 5) · plan 24.26/23.77/25.24 (standard) · open
 - COIN · screen score 6 (needs 7) · plan 93.62/89.32/102.22 (standard) · open
+- CIEN · screen score 4 (needs 5) · plan 257.29/244.61/282.66 (standard) · open
+- TER · screen score 4 (needs 5) · plan 216.22/205.34/237.99 (standard) · open
+- EMR · screen score 4 (needs 5) · plan 162.12/159.32/167.73 (standard) · open
+- NRG · agents for it 1 (needs 2) · plan 106.53/107.61/97.82 (agent) · open
 - all time, screen: 189 graded, 91 would have won, 93 lost, average -0.02R
 - all time, trend: 34 graded, 12 would have won, 22 lost, average -0.13R
 - all time, agents: 23 graded, 8 would have won, 15 lost, average -0.24R
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-30 🔻NRG PASS · screen 7 · late
+  agents: momentum NONE 2, levels SHORT 5, news NONE 1, strength SHORT 5, breakout NONE 2, volume SHORT 6
+  - momentum: לא לפתוח שורט: למרות החולשה מאז הפתיחה, המחיר עדיין מעל ממוצע 50 יום, כך שאין מגמת ירידה ברורה להמשך.
+  - levels: שורט כי המחיר שבר את הנמוך של אתמול אחרי יום בטווח צר וגאפ שנכשל בנפח גבוה, אבל הביטחון בינוני בגלל החדשות החיוביות והירידה שכבר נעשתה.
+  - news: אין קטליזטור שלילי, הכותרות חיוביות (עסקת דאטה סנטר בטקסס), וירידת המחיר לבדה אינה סיבה לשורט.
+  - strength: SHORT כי המניה מפגרת בבירור אחרי SPY ונמצאת מתחת לממוצע 200 יום, אך הביטחון בינוני בגלל החדשות החיוביות והירידה החדה שכבר התרחשה.
+  - breakout: NONE, כי המחיר כבר התרחק מדי מתחתית טווח הפתיחה, וסטופ ב-orLow יהיה רחב יותר מהטווח עצמו.
+  - volume: SHORT כי המניה מחקה את פער הפתיחה בנפח גבוה וירדה מתחת ל-VWAP ולשפל של אתמול, למרות חדשות חיוביות.
+  gate: NRG: PASS
+- 2026-12-30 AVPT 🔥 NO_TREND · screen 8 · late
+- 2026-12-30 BB 🌐 NO_TREND · screen 8 · late
 - 2026-12-30 BB 🌐 ⚡ PASS · screen 8 · midday
   agents: momentum NONE 5, levels NONE 3, news NONE 3, strength NONE 6, breakout LONG 7, volume NONE 6
   - momentum: המגמה חזקה, אבל המחיר כבר מתוח מדי מעל נקודת הפריצה והשוק נגד לונגים, ולכן לא רודפים אחריו.
@@ -386,27 +401,6 @@ Lessons:
   - breakout: השבירה מתחת לטווח הפתיחה שולית והנפח חלש, ולכן אין אישור מספיק לשורט.
   - volume: המחיר אמנם חלש, אבל הנפח (0.86) אינו חריג ולכן אין אות לשורט.
   gate: TER: PASS
-- 2026-12-29 NXPI MARKET_VETO · screen 5 · midday · price by close -0.62% · shadow (simulated): flat -0.2R
-  gate: market against longs, +1.52% vs SPY (needs +3%)
-- 2026-12-29 OKTA ⚡ PASS · screen 5 · late-morning · price by close +0.19% · shadow (simulated): flat +0.05R
-  agents: momentum NONE 6, levels NONE 3, news NONE 2, strength NONE 6, breakout NONE 5, volume NONE 5
-  - momentum: לא נכנסים: המגמה חזקה, אבל המחיר צמוד לשיא השנתי 244.99 בלי פריצה, הנפח מתון והשוק נגד קניות חדשות.
-  - levels: לא נכנסים: המחיר כבר התרחק מרמת הפריצה, לא נראה ריטסט שהחזיק, והיחס בין סיכוי לסיכון עד שיא 52 השבועות חלש.
-  - news: אין קטליזטור ממשי: דעה על רכישה אפשרית וראלי בסקטור הסייבר אינם אירוע חדש בחברה, והמחיר כבר עלה.
-  - strength: NONE: המניה חזקה בבירור מול SPY ובמגמת עלייה, אבל השוק נגד לונגים, והמרחק לשיא השנתי קטן מהמרחק לסטופ, ולכן אין כאן ביטחון ברמה 7.
-  - breakout: הפריצה תקפה, אבל השוק נגד לונגים, הנפח מתון והשיא השנתי קרוב מדי ביחס לסיכון עד הסטופ, ולכן אין כניסה.
-  - volume: לא לקנות: המניה חזקה, אבל הנפח רק מעט מעל הרגיל, השוק נגד קניות והשיא השנתי הקרוב מגביל את הרווח ביחס לסיכון.
-  gate: OKTA: PASS
-- 2026-12-29 🔻TER BLOCKED · judge SHORT 5 · screen 5 · late-morning · price by close -0.11% · shadow (simulated): flat +0.04R
-  agents: momentum SHORT 6, levels SHORT 5, news NONE 3, strength NONE 4, breakout SHORT 6, volume NONE 2
-  - momentum: SHORT: מגמת ירידה ברורה עם שבירה מתחת לטווח הפתיחה ול-VWAP, אך הביטחון בינוני כי הנפח חלש והשפל של אתמול עוד לא נשבר.
-  - levels: שורט בביטחון בינוני: המחיר שבר מטה את הפתיחה ואת טווח הפתיחה הצר במגמה יורדת, אך הנפח חלש והשפל של אתמול קרוב.
-  - news: NONE, כי אין בכותרות זרז שלילי ברור וספציפי ל-TER, והכותרת על חוק השבבים מול סין כללית ולא מפרטת פגיעה בחברה.
-  - strength: NONE, כי הפיגור של 0.8% מול SPY קטן ביחס לתנודתיות המניה, הנפח אינו חריג ויחס הסיכוי-סיכון חלש.
-  - breakout: SHORT כי המחיר שבר את תחתית טווח הפתיחה ונמצא מתחת ל-VWAP, אך הנפח החלש מגביל את הביטחון.
-  - volume: אין כאן נפח חריג (relVol 0.88), ולכן הירידה מתחת לטווח הפתיחה לא מספיקה כדי להצדיק שורט.
-  judge: שורט בביטחון בינוני: מגמת ירידה ארוכה, שבירה מתחת לטווח הפתיחה ול-VWAP ושוק חלש תומכים בירידה, אך שתי ההצבעות נשענות ברובן על אותן עובדות, הנפח חלש (0.88) והתמיכה ב-216.3 קרובה, ולכן הסטופ מעל טווח הפתיחה והיעד במרחק של כ-0.8 ATR.
-  gate: TER: blocked, confidence 5
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -414,7 +408,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (17 runs)
+## Today's reports (18 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -963,6 +957,46 @@ Market veto, except strong stocks: IONQ🌐 +4.29% vs SPY, BB🌐 +7.36% vs SPY 
 1 of 6 agents for it
 
 Data: snapshot of 508 stocks OK + 58 market-wide movers · Yahoo requests this scan: 22 · newest price 14:01 NY
+
+HONA: skipped, less than a year of price history
+```
+
+### 14:31 NY · scan (scan-14:30)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 14:31 NY 2026-12-30 (simulated, sp500)
+🔥 Hot movers: S🌐 (volume x3.14, +5.3% from open, gap 2.98%), AVPT🌐 (volume x2.9, +9.51% from open, gap 3.4%), RBRK🌐 (volume x1.87, +7.22% from open, gap 2.4%)
+
+Screen, 86 stocks: IONQ🌐 9, OKTA 8, BB🌐 8, S🔥🌐 8, AVPT🔥🌐 8, NRG 7, RBRK🔥🌐 7, ABT 5, COIN 5, NXPI 5, SNDK 5, LUV 5, BILI🌐 5, NAMS🌐 5, CSGP 4, CRWD 4, UAL 4, AMD 4, ADI 4, CIEN 4, DDOG 4, DOW 4, KLAC 4, LYB 4, ON 4 · 61 more below 4
+
+IONQ🌐: above trend (price 34.02, EMA20 34, VWAP 33.8)
+
+🔻 OKTA: below trend, short candidate (price 256.13, EMA20 258.31, VWAP 259.79)
+
+BB🌐: below trend, cannot be shorted (S&P 500, SPY and QQQ only) (price 14.32, EMA20 14.45, VWAP 14.38)
+
+S🔥🌐: below trend, cannot be shorted (S&P 500, SPY and QQQ only) (price 39.67, EMA20 40.07, VWAP 40.16)
+
+AVPT🔥🌐: no clear trend (price 21.99, EMA20 22.17, VWAP 21.68)
+
+🔻 NRG: below trend, short candidate (price 106.53, EMA20 106.86, VWAP 108.69)
+
+Market (view from 30 min ago): AGAINST_LONG. Weakness is broad, with only 10% of S&P 500 stocks up and a median change of -1.02%, while SPY (on heavy 3.09x relative volume) and QQQ have both broken below their opening ranges and trade under VWAP, the 20 EMA, and their 50- and 200-day averages.
+
+Market veto, except strong stocks: IONQ🌐 +4.1% vs SPY (judge needs 7).
+
+🌐 ⚡ IONQ: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+🔻 OKTA: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+🔻 NRG: PASS
+1 of 6 agents for it
+
+🎯 Near misses: CIEN (screen score 4 (needs 5)), TER (screen score 4 (needs 5)), EMR (screen score 4 (needs 5)), NRG (agents for it 1 (needs 2))
+
+Data: snapshot of 508 stocks OK + 56 market-wide movers · Yahoo requests this scan: 15 · newest price 14:31 NY
 
 HONA: skipped, less than a year of price history
 ```

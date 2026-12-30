@@ -17,9 +17,10 @@
     "scan-12:30",
     "scan-13:00",
     "scan-13:30",
-    "scan-14:00"
+    "scan-14:00",
+    "scan-14:30"
   ],
-  "aiCalls": 189,
+  "aiCalls": 195,
   "aiLimitHits": 0,
   "market": {
     "stance": "AGAINST_LONG",
@@ -714,82 +715,84 @@
       }
     },
     "NRG": {
-      "ts": 1798647656,
-      "price": 108.11,
+      "ts": 1798659063,
+      "price": 106.53,
       "decision": {
         "action": "PASS",
-        "reason": "0 of 6 agents for it",
+        "reason": "1 of 6 agents for it",
         "side": "short",
-        "agents": [],
+        "agents": [
+          "volume"
+        ],
         "votes": {
           "agents": {
             "momentum": {
               "action": "NONE",
               "vote": false,
-              "confidence": 8,
-              "why": "NONE: יש חולשה תוך-יומית, אבל המחיר עדיין מעל ממוצע 50 יום ומעל הסגירה הקודמת, ולכן זו לא מגמת ירידה ברורה להמשך.",
+              "confidence": 2,
+              "why": "לא לפתוח שורט: למרות החולשה מאז הפתיחה, המחיר עדיין מעל ממוצע 50 יום, כך שאין מגמת ירידה ברורה להמשך.",
               "evidence": [
-                "price 108.11 is above the 50-day average 97.82, though below the 200-day 122.9",
-                "price is below the open 110.65, VWAP 110.43 and opening range low 109.9",
-                "price is still above prevClose 107.61 after a 2.83% gap up"
+                "Price 106.53 is above the 50-day average of 97.82, though below the 200-day average of 122.9",
+                "Intraday weakness: -3.72% from the open, below VWAP 108.69 and opening range low 109.9, relative vol",
+                "Gapped up 2.83% and headlines report a Texas data center deal"
               ]
             },
             "levels": {
-              "action": "NONE",
+              "action": "SHORT",
               "vote": false,
-              "confidence": 8,
-              "why": "אני אומר NONE כי המחיר עדיין מעל השפל של אתמול, הכניסה מתחת לפתיחה כבר מאוחרת, והחדשות החיוביות מסכנות שורט.",
+              "confidence": 5,
+              "why": "שורט כי המחיר שבר את הנמוך של אתמול אחרי יום בטווח צר וגאפ שנכשל בנפח גבוה, אבל הביטחון בינוני בגלל החדשות החיוביות והירידה שכבר נעשתה.",
               "evidence": [
-                "Price 108.11 is still above prevLow 106.97 and well above sma50 97.82, so neither level has broken",
-                "Price is already below the open 110.65 and orLow 109.9, so a stop just above the open is far relativ",
-                "The facts show no failed retest of a level from below"
+                "Price 106.53 is below prevLow 106.97, after a tight previous day (108.63 to 106.97, under half of AT",
+                "Gap up of 2.83% failed: price is below the open 110.65, opening range low 109.9 and VWAP 108.69, wit",
+                "Risk: positive data center deal news, and price has already fallen well over one ATR from the day's "
               ]
             },
             "news": {
               "action": "NONE",
               "vote": false,
               "confidence": 1,
-              "why": "אין שורט, כי הכותרות חיוביות (עסקת חשמל למרכז נתונים) ואין קטליזטור שלילי, גם אם המחיר נחלש מהפתיחה.",
+              "why": "אין קטליזטור שלילי, הכותרות חיוביות (עסקת דאטה סנטר בטקסס), וירידת המחיר לבדה אינה סיבה לשורט.",
               "evidence": [
-                "All headlines are positive: a long-term Texas AI data center power deal",
-                "No negative catalyst in the headlines; next report is 2027-02-24"
+                "Headlines are positive: new Texas data center deal with a major hyperscaler and a targeted $500M in ",
+                "No negative catalyst in the headlines; the fade from the 110.65 open (movePct -3.72, below VWAP 108."
               ]
             },
             "strength": {
-              "action": "NONE",
+              "action": "SHORT",
               "vote": false,
-              "confidence": 4,
-              "why": "המניה אכן חלשה מהשוק, אבל חדשות חיוביות חזקות ותמיכה קרובה נותנות יחס סיכוי-סיכון חלש לשורט, ולכן NONE.",
+              "confidence": 5,
+              "why": "SHORT כי המניה מפגרת בבירור אחרי SPY ונמצאת מתחת לממוצע 200 יום, אך הביטחון בינוני בגלל החדשות החיוביות והירידה החדה שכבר התרחשה.",
               "evidence": [
-                "vsSpyPct -1.75 and 12.03% below the 200 day average, so the weakness filter is met",
-                "Price 108.11 is below VWAP 110.43 and the opening range low 109.9, with relVol 2.09",
-                "Headlines report a new AI data center power deal, a strong positive catalyst that raises reversal ri"
+                "vsSpyPct -2.55 and movePct -3.72: clearly lagging SPY",
+                "13.32% below the 200 day average",
+                "Below VWAP 108.69 and opening range low 109.9, relVol 2.46"
               ]
             },
             "breakout": {
               "action": "NONE",
               "vote": false,
-              "confidence": 3,
-              "why": "השבירה אמיתית, אבל המחיר כבר התרחק מ-orLow והתמיכה קרובה, כך שהסיכוי (1.14) קטן מהסיכון (1.79), ויש גם חדשות חיוביות.",
+              "confidence": 2,
+              "why": "NONE, כי המחיר כבר התרחק מדי מתחתית טווח הפתיחה, וסטופ ב-orLow יהיה רחב יותר מהטווח עצמו.",
               "evidence": [
-                "Opening range broke below: price 108.11 vs orLow 109.9, under VWAP 110.43 and EMA20 108.82",
-                "relVol 2.09, vsSpyPct -1.75",
-                "Nearby support at prevClose 107.61 and prevLow 106.97"
+                "Price 106.53 is below orLow 109.9 after 62 bars, so the breakdown is confirmed but extended",
+                "A stop at orLow 109.9 is farther from price than the whole opening range (112.38 to 109.9)",
+                "Relative volume is 2.46 and price is below VWAP 108.69, but headlines report a data center deal"
               ]
             },
             "volume": {
-              "action": "NONE",
-              "vote": false,
-              "confidence": 4,
-              "why": "יש דעיכה של הגאפ בנפח גבוה, אבל החדשות חיוביות והתמיכה קרובה, כך שיחס הסיכוי-סיכון לשורט חלש.",
+              "action": "SHORT",
+              "vote": true,
+              "confidence": 6,
+              "why": "SHORT כי המניה מחקה את פער הפתיחה בנפח גבוה וירדה מתחת ל-VWAP ולשפל של אתמול, למרות חדשות חיוביות.",
               "evidence": [
-                "relVol 2.09 with price down 2.3% from the open",
-                "Price 108.11 is below VWAP 110.43 and opening range low 109.9",
-                "Still above prevClose 107.61 and prevLow 106.97"
+                "relVol 2.46 with price down 3.72% from the open",
+                "Gap of 2.83% fully reversed; price 106.53 is below prevClose 107.61 and prevLow 106.97",
+                "Opening range broke below; price is under VWAP 108.69"
               ]
             }
           },
-          "support": 0,
+          "support": 1,
           "needed": 2,
           "bear": null,
           "judge": null
@@ -882,7 +885,7 @@
   "dayStartEquity": 100002.85,
   "halted": false,
   "mark": {
-    "ts": 1798657269,
+    "ts": 1798659062,
     "equity": 100002.85,
     "dayPct": 0
   }
