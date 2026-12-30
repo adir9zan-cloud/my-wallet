@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-30 10:50 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-30 11:01 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 6 (7 midday/against), lowered by 1
@@ -10,7 +10,7 @@ Value $100002.85 (+0% since the start) · cash $100002.85 · realized $2.85 · 2
 This week: +0% · SPY +0.72%
 Max drawdown: -0.01% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -50%) · 0/∞ trades · 75 AI calls
+Today: +0% (limit -50%) · 0/∞ trades · 76 AI calls
 
 ## Open positions (0)
 none
@@ -363,7 +363,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (9 runs)
+## Today's reports (10 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -641,6 +641,36 @@ Market veto, except strong stocks: CRWD +3.14% vs SPY, OKTA +6.14% vs SPY (judge
 0 of 6 agents for it
 
 Data: snapshot of 508 stocks OK + 62 market-wide movers · Yahoo requests this scan: 11 · newest price 10:50 NY
+
+HONA: skipped, less than a year of price history
+```
+
+### 11:01 NY · scan (scan-11:00)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 11:01 NY 2026-12-30 (simulated, sp500)
+🔥 Hot movers: AVPT🌐 (volume x3.4, +6.92% from open, gap 3.4%), S🌐 (volume x5.16, +8.76% from open, gap 2.98%), RBRK🌐 (volume x3.6, +8.34% from open, gap 2.4%)
+
+Screen, 86 stocks: AKAM 8, CRWD 8, NRG 8, OKTA 8, ABT 8, BB🌐 8, AVPT🔥🌐 8, S🔥🌐 8, RBRK🔥🌐 8, PANW 7, IONQ🌐 7, DDOG 6, SNDK 6, LUV 6, BILI🌐 6, FTNT 5, UAL 5, COIN 5, CSGP 4, ADI 4, BE 4, KLAC 4, TXN 4, FCX 4, HOOD 4 · 61 more below 4
+
+AKAM: above trend (price 128.85, EMA20 127.83, VWAP 128.35)
+
+CRWD: above trend (price 279.89, EMA20 276.66, VWAP 277)
+
+🔻 NRG: below trend, short candidate (price 108.5, EMA20 109.09, VWAP 110.67)
+
+Market: AGAINST_LONG. SPY and QQQ have both broken below their opening ranges and prior-day lows while trading under VWAP and the 200-day average, and breadth is weak (only 18% of S&P 500 stocks up, median -0.56%), although light volume and few drops over 2% suggest a broad drift lower rather than heavy selling.
+Breadth: 18% of S&P stocks up today, 22% up since the open, median -0.56%
+
+Market veto, except strong stocks: CRWD +3.28% vs SPY (judge needs 7).
+
+⚡ CRWD: PASS (verdict from the last 30 min)
+1 of 6 agents for it
+
+🔻 NRG: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+Data: snapshot of 508 stocks OK + 61 market-wide movers · Yahoo requests this scan: 16 · newest price 11:01 NY
 
 HONA: skipped, less than a year of price history
 ```

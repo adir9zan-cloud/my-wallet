@@ -9,19 +9,20 @@
     "scan-10:20",
     "scan-10:30",
     "scan-10:40",
-    "scan-10:50"
+    "scan-10:50",
+    "scan-11:00"
   ],
-  "aiCalls": 75,
+  "aiCalls": 76,
   "aiLimitHits": 0,
   "market": {
     "stance": "AGAINST_LONG",
-    "reason": "Breadth is weak (only 29% of S&P 500 stocks up, median -0.24%, 39% up since the open) while SPY is flat on light volume just below its 50- and 200-day averages and QQQ is below its 200-day, so the market is not supporting new longs, though the weakness is mild and could shift after the FOMC minutes.",
-    "ts": 1798644073,
+    "reason": "SPY and QQQ have both broken below their opening ranges and prior-day lows while trading under VWAP and the 200-day average, and breadth is weak (only 18% of S&P 500 stocks up, median -0.56%), although light volume and few drops over 2% suggest a broad drift lower rather than heavy selling.",
+    "ts": 1798646473,
     "breadth": {
       "stocks": 501,
-      "upTodayPct": 29,
-      "upSinceOpenPct": 39,
-      "medianChangePct": -0.24,
+      "upTodayPct": 18,
+      "upSinceOpenPct": 22,
+      "medianChangePct": -0.56,
       "downMoreThan2Pct": 1,
       "upMoreThan2Pct": 4
     }
@@ -812,7 +813,7 @@
   "dayStartEquity": 100002.85,
   "halted": false,
   "mark": {
-    "ts": 1798645856,
+    "ts": 1798646472,
     "equity": 100002.85,
     "dayPct": 0
   }
