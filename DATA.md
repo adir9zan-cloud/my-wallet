@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-30 14:45 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-30 15:01 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 6 (7 midday/against), lowered by 1
@@ -411,7 +411,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (19 runs)
+## Today's reports (20 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -1039,6 +1039,17 @@ Market veto, except strong stocks: IONQ🌐 +4.57% vs SPY (judge needs 7).
 🎯 Near misses: ABT (screen score 4 (needs 5)), SO (screen score 4 (needs 5)), AVPT🔥🌐 (below trend by 0.27%)
 
 Data: snapshot of 508 stocks OK + 57 market-wide movers · Yahoo requests this scan: 22 · newest price 14:45 NY
+
+HONA: skipped, less than a year of price history
+```
+
+### 15:01 NY · scan (scan-15:00)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 15:01 NY 2026-12-30 (simulated, sp500)
+No new entries at 15:01 NY (new positions only 09:30-15:00).
+
+Data: snapshot of 508 stocks OK · Yahoo requests this scan: 9 · newest price 15:01 NY
 
 HONA: skipped, less than a year of price history
 ```
