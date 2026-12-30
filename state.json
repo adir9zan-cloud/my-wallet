@@ -7,9 +7,10 @@
     "scan-10:00",
     "scan-10:10",
     "scan-10:20",
-    "scan-10:30"
+    "scan-10:30",
+    "scan-10:40"
   ],
-  "aiCalls": 63,
+  "aiCalls": 75,
   "aiLimitHits": 0,
   "market": {
     "stance": "AGAINST_LONG",
@@ -636,12 +637,181 @@
           "judge": null
         }
       }
+    },
+    "CRWD": {
+      "ts": 1798645252,
+      "price": 280.07,
+      "decision": {
+        "action": "PASS",
+        "reason": "1 of 6 agents for it",
+        "side": "long",
+        "agents": [
+          "strength"
+        ],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 6,
+              "why": "המגמה חזקה, אבל הפריצה עדיין שולית, השיא השנתי קרוב והשוק נגד קניות, ולכן אין מספיק ביטחון לכניסה.",
+              "evidence": [
+                "Price 280.08 is above SMA50 239.99 and SMA200 193.72",
+                "Up 2.97% since the open and 3.34% ahead of SPY, with relVol 1.6",
+                "Above VWAP 276.54, but only slightly above the opening range high of 279.5"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "לא נכנסים: הפריצה מעל 266.9 כבר מתוחה, לא היה ריטסט, והמרחק לסטופ כמעט כפול מהמרחק לשיא השנתי.",
+              "evidence": [
+                "Price 280.08 broke above prevHigh 266.9 after a prior day range of 260.42-266.9, narrower than ATR 1",
+                "Price is 13.18 above prevHigh, more than 1 ATR, and the opening range low of 269.85 shows no retest ",
+                "From 280.08, a stop at 266.9 risks 13.18 to gain 6.91 up to the 52-week high of 286.99"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 4,
+              "why": "NONE: החדשה על הפריצה ל-Google חיובית לכל ענף הסייבר, אבל המניה כבר עלתה הרבה ויחס הסיכוי לסיכון חלש ביום שבו השוק נגד קניות.",
+              "evidence": [
+                "The Google Gemini breach is a sector-wide catalyst, not CrowdStrike-specific news",
+                "Price is 280.08 vs prevClose 263.13, about 1.5 ATR, after gapPct 3.37 and movePct 2.97",
+                "high52 286.99 is close, while orLow 269.85 is farther below, so reward to risk is weak"
+              ]
+            },
+            "strength": {
+              "action": "LONG",
+              "vote": true,
+              "confidence": 7,
+              "why": "המניה חזקה בבירור מ-SPY, במגמת עלייה ופורצת את טווח הפתיחה, אך השוק נגד ולכן הביטחון מתון.",
+              "evidence": [
+                "vsSpyPct 3.34 with movePct 2.97 since the open",
+                "Price 280.08 is 44.58% above SMA200 and above SMA50 239.99",
+                "Price is above the opening range high 279.5 and VWAP 276.54, with relVol 1.6"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 6,
+              "why": "לא נכנסים: הפריצה מעל טווח הפתיחה עדיין שולית, והיא לא מספיק חזקה כדי להצדיק לונג כשהשוק נגד.",
+              "evidence": [
+                "Price 280.08 is only 0.58 above orHigh 279.5",
+                "relVol 1.6, vsSpy +3.34%, price above VWAP 276.54",
+                "Market is against new longs; 52-week high 286.99 is close overhead"
+              ]
+            },
+            "volume": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 6,
+              "why": "NONE: המחיר והנפח תומכים בעלייה, אבל הנפח מתון, השוק נגד לונגים והמרחק לשיא השנתי קטן ביחס לסיכון.",
+              "evidence": [
+                "relVol 1.6 with a 3.37% gap and 2.97% move since the open",
+                "price 280.08 is above VWAP 276.54 and only slightly above the opening range high 279.5",
+                "market is against longs, and the 52-week high 286.99 is close"
+              ]
+            }
+          },
+          "support": 1,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
+    },
+    "NRG": {
+      "ts": 1798645252,
+      "price": 109.3,
+      "decision": {
+        "action": "PASS",
+        "reason": "0 of 6 agents for it",
+        "side": "short",
+        "agents": [],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "NONE, כי המחיר עדיין מעל ממוצע 50 הימים, והחולשה היום נראית כדעיכה של פער עלייה על חדשות חיוביות ולא כהמשך מגמת ירידה.",
+              "evidence": [
+                "Price 109.3 is above the 50-day average of 97.82, though below the 200-day average of 122.9",
+                "Weak since the open: below the 110.65 open, the 110.94 VWAP and the 109.9 opening range low",
+                "Still above the previous close of 107.61 after a 2.83% gap up on a Texas AI power deal"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "אין שורט כרגע: המחיר ירד מתחת לפתיחה אבל יושב מעל תמיכה ב-108.63, יש חדשות חיוביות חזקות, ולא נראה ריטסט כושל.",
+              "evidence": [
+                "Price 109.3 is below the open 110.65, opening range low 109.9 and VWAP 110.94",
+                "Price is still above prevHigh 108.63, prevLow 106.97 and sma50 97.82",
+                "Gap of 2.83% on AI power deal news with relVol 2.25"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 8,
+              "why": "אין קטליזטור שלילי: כל הכותרות חיוביות סביב עסקת החשמל ל-AI, ולכן אין סיבה לשורט.",
+              "evidence": [
+                "All five headlines are positive: a long-term power deal and 1.2 GW of new gas generation in Texas fo",
+                "No negative catalyst in the headlines; next earnings report is 2027-02-24",
+                "Price is below the opening range low (109.9) and VWAP (110.94), but weak price action alone is not a"
+              ]
+            },
+            "strength": {
+              "action": "SHORT",
+              "vote": false,
+              "confidence": 5,
+              "why": "SHORT בביטחון בינוני: המניה מפגרת אחרי SPY ונמצאת מתחת לממוצע 200 יום, אך החדשות החיוביות על עסקת ה-AI מגדילות את הסיכון.",
+              "evidence": [
+                "vsSpyPct -0.85 and movePct -1.22 since the open",
+                "11.07% below the 200-day average",
+                "Price 109.3 is below VWAP 110.94 and broke below the opening range low 109.9"
+              ]
+            },
+            "breakout": {
+              "action": "SHORT",
+              "vote": false,
+              "confidence": 5,
+              "why": "המחיר שבר את תחתית טווח הפתיחה ונמצא מתחת ל-VWAP, אך הביטחון בינוני בגלל החדשות החיוביות.",
+              "evidence": [
+                "orBreak below: price 109.3 under orLow 109.9, barsSinceOpen 15",
+                "Price below vwap 110.94 and ema20 109.51, vsSpyPct -0.85",
+                "relVol 2.25, below sma200 122.9"
+              ]
+            },
+            "volume": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 4,
+              "why": "NONE: הנפח והירידה תומכים בשורט, אבל החדשות החיוביות והתמיכה הקרובה ב-108.63 וב-107.61 מחלישות את יחס הסיכוי-סיכון.",
+              "evidence": [
+                "relVol 2.25 with price down 1.22% since open, below opening range low 109.9 and VWAP 110.94",
+                "Gap up 2.83% on AI power deal news; price still above prevHigh 108.63 and prevClose 107.61"
+              ]
+            }
+          },
+          "support": 0,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
     }
   },
   "dayStartEquity": 100002.85,
   "halted": false,
   "mark": {
-    "ts": 1798644656,
+    "ts": 1798645252,
     "equity": 100002.85,
     "dayPct": 0
   }

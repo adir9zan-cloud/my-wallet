@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-30 10:30 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-30 10:40 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 6 (7 midday/against), lowered by 1
@@ -10,7 +10,7 @@ Value $100002.85 (+0% since the start) · cash $100002.85 · realized $2.85 · 2
 This week: +0% · SPY +0.72%
 Max drawdown: -0.01% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -50%) · 0/∞ trades · 63 AI calls
+Today: +0% (limit -50%) · 0/∞ trades · 75 AI calls
 
 ## Open positions (0)
 none
@@ -76,12 +76,32 @@ Lessons:
 - ADI · screen score 4 (needs 5) · plan 356.57/346.53/376.66 (standard) · open
 - KLAC · screen score 4 (needs 5) · plan 137.52/131.85/148.86 (standard) · open
 - FCX · screen score 4 (needs 5) · plan 50.51/49.28/52.97 (standard) · open
+- NXPI · screen score 4 (needs 5) · plan 268.35/260.23/284.6 (standard) · open
+- CRWD · agents for it 1 (needs 2) · plan 280.08/276.54/286.99 (agent) · open
 - all time, screen: 189 graded, 91 would have won, 93 lost, average -0.02R
 - all time, trend: 34 graded, 12 would have won, 22 lost, average -0.13R
 - all time, agents: 23 graded, 8 would have won, 15 lost, average -0.24R
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-30 🔻NRG PASS · screen 8 · open
+  agents: momentum NONE 2, levels NONE 3, news NONE 8, strength SHORT 5, breakout SHORT 5, volume NONE 4
+  - momentum: NONE, כי המחיר עדיין מעל ממוצע 50 הימים, והחולשה היום נראית כדעיכה של פער עלייה על חדשות חיוביות ולא כהמשך מגמת ירידה.
+  - levels: אין שורט כרגע: המחיר ירד מתחת לפתיחה אבל יושב מעל תמיכה ב-108.63, יש חדשות חיוביות חזקות, ולא נראה ריטסט כושל.
+  - news: אין קטליזטור שלילי: כל הכותרות חיוביות סביב עסקת החשמל ל-AI, ולכן אין סיבה לשורט.
+  - strength: SHORT בביטחון בינוני: המניה מפגרת אחרי SPY ונמצאת מתחת לממוצע 200 יום, אך החדשות החיוביות על עסקת ה-AI מגדילות את הסיכון.
+  - breakout: המחיר שבר את תחתית טווח הפתיחה ונמצא מתחת ל-VWAP, אך הביטחון בינוני בגלל החדשות החיוביות.
+  - volume: NONE: הנפח והירידה תומכים בשורט, אבל החדשות החיוביות והתמיכה הקרובה ב-108.63 וב-107.61 מחלישות את יחס הסיכוי-סיכון.
+  gate: NRG: PASS
+- 2026-12-30 CRWD ⚡ PASS · screen 8 · open
+  agents: momentum NONE 6, levels NONE 3, news NONE 4, strength LONG 7, breakout NONE 6, volume NONE 6
+  - momentum: המגמה חזקה, אבל הפריצה עדיין שולית, השיא השנתי קרוב והשוק נגד קניות, ולכן אין מספיק ביטחון לכניסה.
+  - levels: לא נכנסים: הפריצה מעל 266.9 כבר מתוחה, לא היה ריטסט, והמרחק לסטופ כמעט כפול מהמרחק לשיא השנתי.
+  - news: NONE: החדשה על הפריצה ל-Google חיובית לכל ענף הסייבר, אבל המניה כבר עלתה הרבה ויחס הסיכוי לסיכון חלש ביום שבו השוק נגד קניות.
+  - strength: המניה חזקה בבירור מ-SPY, במגמת עלייה ופורצת את טווח הפתיחה, אך השוק נגד ולכן הביטחון מתון.
+  - breakout: לא נכנסים: הפריצה מעל טווח הפתיחה עדיין שולית, והיא לא מספיק חזקה כדי להצדיק לונג כשהשוק נגד.
+  - volume: NONE: המחיר והנפח תומכים בעלייה, אבל הנפח מתון, השוק נגד לונגים והמרחק לשיא השנתי קטן ביחס לסיכון.
+  gate: CRWD: PASS
 - 2026-12-30 AKAM ⚡ PASS · screen 8 · open
   agents: momentum NONE 5, levels NONE 4, news NONE 4, strength NONE 5, breakout NONE 2, volume NONE 6
   - momentum: המניה חזקה, אבל עדיין לא פרצה את טווח הפתיחה, ממוצע 50 נמוך מממוצע 200 והשוק נגד קניות, ולכן אין ביטחון מספיק לכניסה.
@@ -344,24 +364,6 @@ Lessons:
   - breakout: לונג בביטחון בינוני: יש פריצה מעל טווח הפתיחה והמניה חזקה מהשוק, אבל הנפח חלש והמגמה הארוכה עדיין יורדת.
   - volume: NONE, כי למרות העלייה מהפתיחה, הנפח היחסי (0.82) נמוך מהרגיל ואינו תומך בעסקה.
   gate: SNDK: PASS
-- 2026-12-28 ENPH 🔥 PASS · screen 7 · midday · price by close +0.54% · shadow (simulated): flat +0.31R
-  agents: momentum NONE 9, levels LONG 6, news NONE 1, strength NONE 8, breakout NONE 3, volume NONE 4
-  - momentum: לא לונג: למרות החוזק היום, המחיר מתחת לממוצעי 50 ו-200 הימים, ולכן זו לא המשכיות של מגמה עולה.
-  - levels: לונג בביטחון בינוני: המחיר פרץ את הגבוה של אתמול אחרי טווח צר, אבל המגמה הארוכה עדיין חלשה והיעד ב-sma50 רחוק יחסית.
-  - news: אין בכותרות זרז מהותי שקשור ישירות ל-Enphase, רק כתבות כלליות על סולאר ועניין משקיעים, ולכן אין עסקה.
-  - strength: המניה חזקה היום בבירור מול SPY, אבל היא לא במגמת עלייה כי המחיר נמוך בהרבה מהממוצעים ל-50 ול-200 ימים.
-  - breakout: הפריצה תקפה, אבל המחיר כבר התרחק מדי מ-orHigh וסטופ שם יהיה רחב מטווח הפתיחה, ולכן לא רודפים אחריו.
-  - volume: המחיר עולה יפה, אבל הנפח חריג רק במידה מתונה, המהלך כבר בגודל של ATR אחד בערך והמגמה הארוכה יורדת, ולכן אין כניסה.
-  gate: ENPH: PASS
-- 2026-12-28 MP 🌐 PASS · screen 8 · midday · price by close -1.76% · shadow (simulated): flat -0.31R
-  agents: momentum NONE 8, levels NONE 3, news NONE 7, strength NONE 8, breakout NONE 0, volume NONE 7
-  - momentum: אין כניסה כי המחיר מתחת לממוצע 200 הימים, נחלש מאז הפתיחה ועדיין לא פרץ את טווח הפתיחה.
-  - levels: NONE, כי המניה ירדה בבירור מתחת לשיא של אתמול, לא הייתה התכנסות לפני הפריצה, והמחיר עדיין בתוך טווח הפתיחה.
-  - news: NONE, כי הידיעה על איום הגבלות הייצוא מסין כבר נראית מגולמת ברובה במחיר, והמניה נחלשת מהפתיחה ועדיין לא פרצה את טווח הפתיחה.
-  - strength: המניה חלשה מ-SPY היום ונמצאת מתחת לממוצע 200 הימים, ולכן אין כניסה ללונג.
-  - breakout: אין כניסה, כי המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל הגבוה שלו.
-  - volume: NONE כי הנפח גבוה אבל המחיר לא ממשיך לעלות מאז הפתיחה ועדיין לא פרץ את טווח הפתיחה.
-  gate: MP: PASS
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -369,7 +371,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (7 runs)
+## Today's reports (8 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -582,6 +584,37 @@ Market veto, except strong stocks: AKAM +3.01% vs SPY, OKTA +5.08% vs SPY (judge
 🎯 Near misses: ADI (screen score 4 (needs 5)), KLAC (screen score 4 (needs 5)), FCX (screen score 4 (needs 5))
 
 Data: snapshot of 508 stocks OK + 61 market-wide movers · Yahoo requests this scan: 12 · newest price 10:30 NY
+
+HONA: skipped, less than a year of price history
+```
+
+### 10:40 NY · scan (scan-10:40)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 10:40 NY 2026-12-30 (simulated, sp500)
+🔥 Hot movers: AVPT🌐 (volume x3.5, +6.77% from open, gap 3.4%), S🌐 (volume x5.6, +7.79% from open, gap 2.98%), RBRK🌐 (volume x4.08, +7.92% from open, gap 2.4%)
+
+Screen, 86 stocks: AKAM 8, CRWD 8, NRG 8, OKTA 8, ABT 8, BB🌐 8, AVPT🔥🌐 8, S🔥🌐 8, RBRK🔥🌐 8, PANW 7, DDOG 7, IONQ🌐 7, FTNT 6, COIN 6, SNDK 6, LUV 6, BILI🌐 6, UAL 5, CSGP 4, ADI 4, BE 4, KLAC 4, NXPI 4, TXN 4, FCX 4 · 61 more below 4
+
+AKAM: above trend (price 128.94, EMA20 127.38, VWAP 128.33)
+
+CRWD: above trend (price 280.07, EMA20 274.69, VWAP 276.54)
+
+🔻 NRG: below trend, short candidate (price 109.3, EMA20 109.51, VWAP 110.94)
+
+Market (view from 20 min ago): AGAINST_LONG. Breadth is weak (only 29% of S&P 500 stocks up, median -0.24%, 39% up since the open) while SPY is flat on light volume just below its 50- and 200-day averages and QQQ is below its 200-day, so the market is not supporting new longs, though the weakness is mild and could shift after the FOMC minutes.
+
+Market veto, except strong stocks: CRWD +3.34% vs SPY (judge needs 7).
+
+⚡ CRWD: PASS
+1 of 6 agents for it
+
+🔻 NRG: PASS
+0 of 6 agents for it
+
+🎯 Near misses: NXPI (screen score 4 (needs 5)), CRWD (agents for it 1 (needs 2))
+
+Data: snapshot of 508 stocks OK + 63 market-wide movers · Yahoo requests this scan: 14 · newest price 10:40 NY
 
 HONA: skipped, less than a year of price history
 ```
