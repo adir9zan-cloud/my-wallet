@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-30 11:01 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-30 11:20 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 6 (7 midday/against), lowered by 1
@@ -10,7 +10,7 @@ Value $100002.85 (+0% since the start) · cash $100002.85 · realized $2.85 · 2
 This week: +0% · SPY +0.72%
 Max drawdown: -0.01% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -50%) · 0/∞ trades · 76 AI calls
+Today: +0% (limit -50%) · 0/∞ trades · 94 AI calls
 
 ## Open positions (0)
 none
@@ -78,12 +78,43 @@ Lessons:
 - FCX · screen score 4 (needs 5) · plan 50.51/49.28/52.97 (standard) · open
 - NXPI · screen score 4 (needs 5) · plan 268.35/260.23/284.6 (standard) · open
 - CRWD · agents for it 1 (needs 2) · plan 280.08/276.54/286.99 (agent) · open
+- DOW · screen score 4 (needs 5) · plan 26.49/25.94/27.58 (standard) · open
+- LYB · screen score 4 (needs 5) · plan 47.64/46.54/49.85 (standard) · open
+- ON · screen score 4 (needs 5) · plan 67/64.61/71.79 (standard) · open
+- OKTA · agents for it 1 (needs 2) · plan 263.3/259.09/274.29 (agent) · open
 - all time, screen: 189 graded, 91 would have won, 93 lost, average -0.02R
 - all time, trend: 34 graded, 12 would have won, 22 lost, average -0.13R
 - all time, agents: 23 graded, 8 would have won, 15 lost, average -0.24R
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-30 OKTA ⚡ PASS · screen 8 · late-morning
+  agents: momentum NONE 6, levels NONE 3, news NONE 3, strength LONG 7, breakout NONE 9, volume NONE 6
+  - momentum: אני אומר NONE כי המגמה חזקה, אבל המחיר עדיין לא פרץ את 263.3, וכשהשוק נגד עסקאות לונג זה לא מספיק לרמת ביטחון 7.
+  - levels: NONE: המחיר כבר רחוק מדי מרמת הפריצה, ואין ריטסט או טווח צר שמאפשרים סטופ קרוב והגיוני.
+  - news: לא נכנסים: החדשה היחידה היא סקטוריאלית, המחיר כבר עלה חזק עליה, והשוק כיום נגד כניסות לונג חדשות.
+  - strength: LONG מותנה בפריצה מעל 263.3, כי המניה חזקה משמעותית מ-SPY, במגמת עלייה ועם נפח גבוה, למרות שהשוק נגד.
+  - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל 263.3, ולכן אין כניסה ללונג.
+  - volume: NONE: הנפח והמחיר חזקים, אבל אין עדיין פריצה מעל 263.3, המניה מתוחה והשוק נגד, ולכן זה לא מגיע לרף הביטחון 7.
+  gate: OKTA: PASS
+- 2026-12-30 🔻NRG PASS · screen 8 · late-morning
+  agents: momentum NONE 8, levels NONE 8, news NONE 1, strength NONE 4, breakout NONE 3, volume NONE 4
+  - momentum: NONE: יש חולשה תוך-יומית, אבל המחיר עדיין מעל ממוצע 50 יום ומעל הסגירה הקודמת, ולכן זו לא מגמת ירידה ברורה להמשך.
+  - levels: אני אומר NONE כי המחיר עדיין מעל השפל של אתמול, הכניסה מתחת לפתיחה כבר מאוחרת, והחדשות החיוביות מסכנות שורט.
+  - news: אין שורט, כי הכותרות חיוביות (עסקת חשמל למרכז נתונים) ואין קטליזטור שלילי, גם אם המחיר נחלש מהפתיחה.
+  - strength: המניה אכן חלשה מהשוק, אבל חדשות חיוביות חזקות ותמיכה קרובה נותנות יחס סיכוי-סיכון חלש לשורט, ולכן NONE.
+  - breakout: השבירה אמיתית, אבל המחיר כבר התרחק מ-orLow והתמיכה קרובה, כך שהסיכוי (1.14) קטן מהסיכון (1.79), ויש גם חדשות חיוביות.
+  - volume: יש דעיכה של הגאפ בנפח גבוה, אבל החדשות חיוביות והתמיכה קרובה, כך שיחס הסיכוי-סיכון לשורט חלש.
+  gate: NRG: PASS
+- 2026-12-30 CRWD ⚡ PASS · screen 8 · late-morning
+  agents: momentum NONE 6, levels NONE 3, news NONE 3, strength NONE 5, breakout NONE 2, volume NONE 5
+  - momentum: NONE: המגמה חזקה, אבל אין עדיין פריצה של טווח הפתיחה, השוק נגד קניות ויחס הסיכוי-סיכון עד לשיא השנתי חלש.
+  - levels: אין פריצה מטווח צר ואין ריטסט לרמה, והסטופ מתחת ל-266.9 רחוק מדי ביחס ליעד 286.99.
+  - news: אין כניסה, כי הידיעה על הפריצה לגוגל כבר מגולמת במידה רבה בעלייה החדה במחיר, והשוק הכללי פועל נגד פוזיציות לונג חדשות.
+  - strength: NONE: המניה חזקה בבירור מול SPY, אבל עדיין לא פרצה את טווח הפתיחה ויחס הסיכוי-סיכון עד שיא 52 השבועות חלש מדי ביום שהשוק נגד לונגים.
+  - breakout: לא נכנסים, כי המחיר 279.06 עדיין בתוך טווח הפתיחה ולא פרץ מעל 279.5.
+  - volume: אין כניסה: הנפח והמחיר תומכים, אבל אין עדיין פריצה של טווח הפתיחה והיחס בין סיכוי לסיכון חלש מדי ביום שבו השוק נגד קניות.
+  gate: CRWD: PASS
 - 2026-12-30 AKAM NO_TREND · screen 8 · open
 - 2026-12-30 🔻NRG PASS · screen 8 · open
   agents: momentum NONE 2, levels NONE 3, news NONE 8, strength SHORT 5, breakout SHORT 5, volume NONE 4
@@ -337,25 +368,6 @@ Lessons:
   - volume: לונג בביטחון בינוני: נפח גבוה מלווה בעליית מחיר ופריצה מעל הגבוה של אתמול, אך המניה עדיין הרבה מתחת לממוצע 200.
   gate: RGTI: PASS
 - 2026-12-29 YOU 🌐 NO_TREND · screen 8 · open · price by close -2.42% · shadow (simulated): flat -0.61R
-- 2026-12-29 AVAH 🌐 NO_TREND · screen 10 · open · price by close +0.04% · shadow (simulated): flat +0.01R
-- 2026-12-28 MU PASS · screen 6 · late · price by close +0.11% · shadow (simulated): flat +0.24R
-  agents: momentum NONE 9, levels NONE 2, news NONE 2, strength NONE 8, breakout LONG 5, volume NONE 2
-  - momentum: אין כניסה ללונג כי המחיר מתחת לממוצעים של 50 ו-200 יום, והעלייה מהפתיחה בנפח חלש אינה המשך מגמה עולה.
-  - levels: NONE, כי המחיר עדיין מתחת לשפל של אתמול (755.28), בלי פריצה מטווח צר או בדיקה חוזרת של רמה שהחזיקה, והמחזור היחסי חלש.
-  - news: NONE, כי אין בכותרות זרז חדש ומהותי, רק פרשנות ודעות על המניה, ומחזור המסחר חלש.
-  - strength: המניה חזקה מה-SPY היום, אבל היא מתחת לממוצעים 50 ו-200 ולכן אינה במגמת עלייה.
-  - breakout: LONG כי המחיר פרץ מעל טווח הפתיחה ומחזיק מעל ה-VWAP, אך הביטחון בינוני בלבד בגלל נפח חלש ומגמה יומית שלילית.
-  - volume: אין נפח חריג (relVol 0.66), ולכן העלייה מהפתיחה לא מספיקה כדי לתמוך בעסקה.
-  gate: MU: PASS
-- 2026-12-28 STX PASS · screen 7 · late · price by close -0.08% · shadow (simulated): flat -0.02R
-  agents: momentum NONE 8, levels NONE 7, news NONE 2, strength NONE 8, breakout NONE 0, volume NONE 2
-  - momentum: NONE: המחיר עדיין הרבה מתחת לממוצע 200 יום, הנפח חלש ואין פריצה, ולכן אין המשך מגמה ברור.
-  - levels: אין כרגע כניסה: המחיר עדיין לא פרץ את הגבוה של אתמול ב-611.36, לא רואים בדיקה חוזרת שהחזיקה את 598.14, והמחזור היחסי חלש.
-  - news: NONE, כי אין בכותרות קטליזטור ייחודי ל-STX, והחדשות על מניות הזיכרון אינן תומכות בעסקת לונג.
-  - strength: המניה אמנם חזקה מ-SPY היום, אבל היא נסחרת הרבה מתחת לממוצע 200 ולכן אינה במגמת עלייה, וגם המחזור חלש.
-  - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל הגבוה שלו, ולכן אין כניסה ללונג.
-  - volume: NONE כי המחיר עלה מהפתיחה אבל המחזור נמוך (relVol 0.46), ולכן אין אישור של נפח חריג לעסקה.
-  gate: STX: PASS
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -363,7 +375,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (10 runs)
+## Today's reports (11 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -671,6 +683,40 @@ Market veto, except strong stocks: CRWD +3.28% vs SPY (judge needs 7).
 0 of 6 agents for it
 
 Data: snapshot of 508 stocks OK + 61 market-wide movers · Yahoo requests this scan: 16 · newest price 11:01 NY
+
+HONA: skipped, less than a year of price history
+```
+
+### 11:20 NY · scan (scan-11:20)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 11:20 NY 2026-12-30 (simulated, sp500)
+🔥 Hot movers: AVPT🌐 (volume x3.1, +7.22% from open, gap 3.4%), S🌐 (volume x4.84, +8.28% from open, gap 2.98%), RBRK🌐 (volume x3.26, +7.82% from open, gap 2.4%)
+
+Screen, 86 stocks: CRWD 8, NRG 8, OKTA 8, BB🌐 8, AVPT🔥🌐 8, S🔥🌐 8, RBRK🔥🌐 8, AKAM 7, IONQ🌐 7, ABT 6, PANW 6, COIN 6, DDOG 6, LUV 6, FTNT 5, SNDK 5, HOOD 5, BILI🌐 5, NAMS🌐 5, CSGP 4, UAL 4, ADI 4, DOW 4, KLAC 4, LYB 4 · 61 more below 4
+
+CRWD: above trend (price 279.17, EMA20 277.02, VWAP 277.17)
+
+🔻 NRG: below trend, short candidate (price 108.11, EMA20 108.82, VWAP 110.43)
+
+OKTA: above trend (price 262.04, EMA20 259.43, VWAP 259.09)
+
+Market (view from 20 min ago): AGAINST_LONG. SPY and QQQ have both broken below their opening ranges and prior-day lows while trading under VWAP and the 200-day average, and breadth is weak (only 18% of S&P 500 stocks up, median -0.56%), although light volume and few drops over 2% suggest a broad drift lower rather than heavy selling.
+
+Market veto, except strong stocks: CRWD +3.18% vs SPY, OKTA +6.18% vs SPY (judge needs 7).
+
+⚡ CRWD: PASS
+0 of 6 agents for it
+
+🔻 NRG: PASS
+0 of 6 agents for it
+
+⚡ OKTA: PASS
+1 of 6 agents for it
+
+🎯 Near misses: DOW (screen score 4 (needs 5)), LYB (screen score 4 (needs 5)), ON (screen score 4 (needs 5)), OKTA (agents for it 1 (needs 2))
+
+Data: snapshot of 508 stocks OK + 56 market-wide movers · Yahoo requests this scan: 16 · newest price 11:20 NY
 
 HONA: skipped, less than a year of price history
 ```
