@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-31 10:31 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-31 10:41 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 6 (7 midday/against), lowered by 1
@@ -10,7 +10,7 @@ Value $100002.85 (+0% since the start) · cash $100002.85 · realized $2.85 · 2
 This week: +0% · SPY +0.27%
 Max drawdown: -0.01% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -50%) · 0/∞ trades · 26 AI calls
+Today: +0% (limit -50%) · 0/∞ trades · 33 AI calls
 
 ## Open positions (0)
 none
@@ -83,12 +83,27 @@ Lessons:
 - ALB · screen score 4 (needs 5) · plan 81.31/79.26/85.41 (standard) · open
 - CARR · screen score 4 (needs 5) · plan 48/47/50 (standard) · open
 - IR · screen score 4 (needs 5) · plan 82.6/81.02/85.75 (standard) · open
+- HOOD · screen score 4 (needs 5) · plan 70.26/67.67/75.45 (standard) · open
+- APH · screen score 4 (needs 5) · plan 76.25/74.37/80.02 (standard) · open
+- GEV · screen score 4 (needs 5) · plan 791.3/768.89/836.12 (standard) · open
+- GEN · screen score 4 (needs 5) · plan 34.19/33.47/35.63 (standard) · open
+- IBKR · screen score 4 (needs 5) · plan 78.63/76.98/81.93 (standard) · open
 - all time, screen: 206 graded, 93 would have won, 108 lost, average -0.04R
 - all time, trend: 34 graded, 12 would have won, 22 lost, average -0.13R
 - all time, agents: 26 graded, 9 would have won, 17 lost, average -0.27R
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-31 BB 🔥 ⚡ PASS · screen 9 · open
+  agents: momentum NONE 5, levels NONE 4, news NONE 2, strength NONE 5, breakout NONE 2, volume NONE 5
+  - momentum: NONE: המגמה חזקה, אבל המחיר עדיין לא פרץ את שיא טווח הפתיחה 14.88, וכשהשוק נגד קניות זה לא מספיק לכניסה.
+  - levels: אין כניסה כי המחיר רק מעט מעל הגבוה של אתמול ועדיין בתוך טווח הפתיחה, בלי טווח צר או ריטסט מאושר, כשהשוק נגד לונג.
+  - news: לא, כי אין בכותרות זרז חדש ומשמעותי, המניה כבר עלתה חזק, והשוק נגד כניסות לונג היום.
+  - strength: NONE: המניה חזקה בבירור מ-SPY ובמגמת עלייה, אבל עוד לא פרצה את 14.88 וכשהשוק נגד לונגים זה לא מספיק לביטחון 7.
+  - breakout: אין כניסה ללונג כי המחיר עדיין בתוך טווח הפתיחה ולא פרץ את 14.88.
+  - volume: NONE: הנפח והעלייה תומכים, אבל אין פריצה מעל 14.88 והשוק נגד לונגים, ולכן אין ביטחון מספיק לעסקה.
+  gate: BB: PASS
+- 2026-12-31 RBRK 🔥 NO_TREND · screen 9 · open
 - 2026-12-31 SSRM 🔥 MARKET_VETO · screen 10 · open
   gate: market against longs, +2.54% vs SPY (needs +3%)
 - 2026-12-31 BB 🔥 NO_TREND · screen 9 · open
@@ -318,24 +333,6 @@ Lessons:
   - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל 263.3, ולכן אין כניסה ללונג.
   - volume: NONE: הנפח והמחיר חזקים, אבל אין עדיין פריצה מעל 263.3, המניה מתוחה והשוק נגד, ולכן זה לא מגיע לרף הביטחון 7.
   gate: OKTA: PASS
-- 2026-12-30 🔻NRG PASS · screen 8 · late-morning · price by close -0.97% · shadow (simulated): flat +0.38R
-  agents: momentum NONE 8, levels NONE 8, news NONE 1, strength NONE 4, breakout NONE 3, volume NONE 4
-  - momentum: NONE: יש חולשה תוך-יומית, אבל המחיר עדיין מעל ממוצע 50 יום ומעל הסגירה הקודמת, ולכן זו לא מגמת ירידה ברורה להמשך.
-  - levels: אני אומר NONE כי המחיר עדיין מעל השפל של אתמול, הכניסה מתחת לפתיחה כבר מאוחרת, והחדשות החיוביות מסכנות שורט.
-  - news: אין שורט, כי הכותרות חיוביות (עסקת חשמל למרכז נתונים) ואין קטליזטור שלילי, גם אם המחיר נחלש מהפתיחה.
-  - strength: המניה אכן חלשה מהשוק, אבל חדשות חיוביות חזקות ותמיכה קרובה נותנות יחס סיכוי-סיכון חלש לשורט, ולכן NONE.
-  - breakout: השבירה אמיתית, אבל המחיר כבר התרחק מ-orLow והתמיכה קרובה, כך שהסיכוי (1.14) קטן מהסיכון (1.79), ויש גם חדשות חיוביות.
-  - volume: יש דעיכה של הגאפ בנפח גבוה, אבל החדשות חיוביות והתמיכה קרובה, כך שיחס הסיכוי-סיכון לשורט חלש.
-  gate: NRG: PASS
-- 2026-12-30 CRWD ⚡ PASS · screen 8 · late-morning · price by close -2.5% · shadow (simulated): stop -1R
-  agents: momentum NONE 6, levels NONE 3, news NONE 3, strength NONE 5, breakout NONE 2, volume NONE 5
-  - momentum: NONE: המגמה חזקה, אבל אין עדיין פריצה של טווח הפתיחה, השוק נגד קניות ויחס הסיכוי-סיכון עד לשיא השנתי חלש.
-  - levels: אין פריצה מטווח צר ואין ריטסט לרמה, והסטופ מתחת ל-266.9 רחוק מדי ביחס ליעד 286.99.
-  - news: אין כניסה, כי הידיעה על הפריצה לגוגל כבר מגולמת במידה רבה בעלייה החדה במחיר, והשוק הכללי פועל נגד פוזיציות לונג חדשות.
-  - strength: NONE: המניה חזקה בבירור מול SPY, אבל עדיין לא פרצה את טווח הפתיחה ויחס הסיכוי-סיכון עד שיא 52 השבועות חלש מדי ביום שהשוק נגד לונגים.
-  - breakout: לא נכנסים, כי המחיר 279.06 עדיין בתוך טווח הפתיחה ולא פרץ מעל 279.5.
-  - volume: אין כניסה: הנפח והמחיר תומכים, אבל אין עדיין פריצה של טווח הפתיחה והיחס בין סיכוי לסיכון חלש מדי ביום שבו השוק נגד קניות.
-  gate: CRWD: PASS
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -343,7 +340,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (7 runs)
+## Today's reports (8 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -548,6 +545,39 @@ Market veto: no new buys (no stock beats SPY by 3%+ since the open).
 🎯 Near misses: VLO (screen score 4 (needs 5)), ALB (screen score 4 (needs 5)), CARR (screen score 4 (needs 5)), IR (screen score 4 (needs 5))
 
 Data: snapshot of 508 stocks OK + 69 market-wide movers · Yahoo requests this scan: 13 · newest price 10:31 NY
+
+HONA: skipped, less than a year of price history
+```
+
+### 10:41 NY · scan (scan-10:40)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 10:41 NY 2026-12-31 (simulated, sp500)
+🔥 Hot movers: BB🌐 (volume x3.57, +3.19% from open, gap -1.31%), RBRK🌐 (volume x4.09, -1.84% from open, gap 3.12%), PAAS🌐 (volume x2.69, +1.71% from open, gap 2.89%)
+
+Screen, 105 stocks: FCX 9, HBM🌐 9, BB🔥🌐 9, RBRK🔥🌐 9, PAAS🔥🌐 9, MSTR🌐 8, ERO🌐 7, BMNR🌐 7, COIN 6, APA 6, OXY 6, UAL 6, CCL 6, NCLH 6, CRWD 6, SCCO🌐 6, EOG 5, DAL 5, NEM 5, DDOG 5, MU 5, RDDT 5, RCL 5, SLB 5, BKR 5 · 80 more below 4
+
+FCX: no clear trend (price 56.63, EMA20 55.47, VWAP 56.84)
+
+HBM🌐: above trend (price 20.33, EMA20 19.88, VWAP 20.28)
+
+BB🔥🌐: above trend (price 14.73, EMA20 14.65, VWAP 14.66)
+
+RBRK🔥🌐: below trend, cannot be shorted (S&P 500, SPY and QQQ only) (price 166.64, EMA20 166.96, VWAP 167.56)
+
+PAAS🔥🌐: above trend (price 33.36, EMA20 33.11, VWAP 33.3)
+
+Market: AGAINST_LONG. SPY and QQQ are both below their opening ranges, VWAP, 20-EMA, 50- and 200-day averages, and breadth is very weak (only 9% of S&P 500 stocks up, 13% up since the open, median -0.83%), though light New Year's Eve volume (0.71 relative) somewhat lowers conviction.
+Breadth: 9% of S&P stocks up today, 13% up since the open, median -0.83%
+
+Market veto, except strong stocks: BB🔥🌐 +3.94% vs SPY (judge needs 7).
+
+🔥🌐 ⚡ BB: PASS
+0 of 6 agents for it
+
+🎯 Near misses: HOOD (screen score 4 (needs 5)), APH (screen score 4 (needs 5)), GEV (screen score 4 (needs 5)), GEN (screen score 4 (needs 5)), IBKR (screen score 4 (needs 5))
+
+Data: snapshot of 508 stocks OK + 70 market-wide movers · Yahoo requests this scan: 20 · newest price 10:41 NY
 
 HONA: skipped, less than a year of price history
 ```
