@@ -10,20 +10,21 @@
     "scan-10:30",
     "scan-10:40",
     "scan-10:50",
-    "scan-11:00"
+    "scan-11:00",
+    "scan-11:20"
   ],
-  "aiCalls": 33,
+  "aiCalls": 40,
   "aiLimitHits": 0,
   "market": {
     "stance": "AGAINST_LONG",
-    "reason": "SPY and QQQ are both below their opening ranges, VWAP, 20-EMA, 50- and 200-day averages, and breadth is very weak (only 9% of S&P 500 stocks up, 13% up since the open, median -0.83%), though light New Year's Eve volume (0.71 relative) somewhat lowers conviction.",
-    "ts": 1798731665,
+    "reason": "The weakness is broad, with only 7% of S&P 500 stocks up today (median -0.96%), and SPY and QQQ both trade below their opening ranges, VWAP, 20-EMA, 50-day and 200-day averages.",
+    "ts": 1798734053,
     "breadth": {
       "stocks": 501,
-      "upTodayPct": 9,
-      "upSinceOpenPct": 13,
-      "medianChangePct": -0.83,
-      "downMoreThan2Pct": 8,
+      "upTodayPct": 7,
+      "upSinceOpenPct": 8,
+      "medianChangePct": -0.96,
+      "downMoreThan2Pct": 11,
       "upMoreThan2Pct": 1
     }
   },
@@ -113,8 +114,8 @@
       }
     },
     "BB": {
-      "ts": 1798731665,
-      "price": 14.73,
+      "ts": 1798734053,
+      "price": 14.72,
       "decision": {
         "action": "PASS",
         "reason": "0 of 6 agents for it",
@@ -126,66 +127,65 @@
               "action": "NONE",
               "vote": false,
               "confidence": 5,
-              "why": "NONE: המגמה חזקה, אבל המחיר עדיין לא פרץ את שיא טווח הפתיחה 14.88, וכשהשוק נגד קניות זה לא מספיק לכניסה.",
+              "why": "המגמה חזקה, אבל המחיר מתוח ועדיין לא פרץ את טווח הפתיחה, וביום שבו השוק נגד קניות זה לא מספיק לכניסה.",
               "evidence": [
-                "Price 14.73 is above SMA50 10.02 and SMA200 8.24",
-                "Up 3.19% since the open, 3.94% ahead of SPY, relVol 1.79",
-                "Price is still inside the opening range (14.27-14.88), with no breakout"
+                "Uptrend intact: price 14.72 is above SMA50 10.02 and SMA200 8.24",
+                "Up 3.12% since the open, 3.98% ahead of SPY, relative volume 1.9",
+                "Still inside the opening range (14.27-14.88), so no continuation breakout yet"
               ]
             },
             "levels": {
               "action": "NONE",
               "vote": false,
               "confidence": 4,
-              "why": "אין כניסה כי המחיר רק מעט מעל הגבוה של אתמול ועדיין בתוך טווח הפתיחה, בלי טווח צר או ריטסט מאושר, כשהשוק נגד לונג.",
+              "why": "אין כניסה: הפריצה מעל 14.67 עדיין לא הוכיחה שהיא מחזיקה, לא קדם לה טווח צר, והשוק נגד לונגים.",
               "evidence": [
-                "Price 14.73 is only 0.06 above prevHigh 14.67, which is also the 52-week high",
-                "Price is still inside the opening range 14.27-14.88, which is wide relative to ATR 0.76",
-                "No confirmed retest hold of 14.67, and the market is against new longs"
+                "Price 14.72 is only just above prevHigh 14.67, after reaching orHigh 14.88 and falling back inside t",
+                "Previous day's range (13.53 to 14.67) was wider than ATR 0.76, so this is not a breakout from a tigh",
+                "Price is far above sma50 10.02, and the market is against new longs"
               ]
             },
             "news": {
               "action": "NONE",
               "vote": false,
               "confidence": 2,
-              "why": "לא, כי אין בכותרות זרז חדש ומשמעותי, המניה כבר עלתה חזק, והשוק נגד כניסות לונג היום.",
+              "why": "NONE, כי הכותרות מתארות בעיקר עלייה שכבר קרתה ומכירות מניות מתוכננות של המנכ\"ל וסמנכ\"ל הכספים, בלי זרז חדש, והשוק נגד כניסות לונג.",
               "evidence": [
-                "No headline reports a new company event such as a contract, earnings or guidance",
-                "Headlines mention a new high, a gain of nearly 300% in 2026 and proposed CEO/CFO share sales",
-                "Price 14.73 is near VWAP 14.66 and inside the opening range 14.27-14.88"
+                "Headlines report new highs and a nearly 300% gain in 2026, with no new company event",
+                "CEO and CFO proposed $1.6M in share sales",
+                "Price 14.72 is inside the opening range (14.27-14.88), and the next report is 2027-04-08"
               ]
             },
             "strength": {
               "action": "NONE",
               "vote": false,
               "confidence": 5,
-              "why": "NONE: המניה חזקה בבירור מ-SPY ובמגמת עלייה, אבל עוד לא פרצה את 14.88 וכשהשוק נגד לונגים זה לא מספיק לביטחון 7.",
+              "why": "NONE: המניה חזקה מהשוק ובמגמת עלייה, אבל עדיין לא פרצה את טווח הפתיחה, וביום שבו השוק נגד קניות זה לא מספיק.",
               "evidence": [
-                "vsSpyPct +3.94 and movePct +3.19, price 78.7% above SMA200",
-                "orBreak is inside: price 14.73 is below orHigh 14.88, only slightly above VWAP 14.66",
-                "relVol 1.79, market is against new longs"
+                "vsSpyPct 3.98 and movePct 3.12, with price 78.58% above SMA200",
+                "Price 14.72 is still inside the opening range 14.27-14.88, barely above VWAP 14.67 and EMA20 14.69",
+                "The market is against new longs, and headlines mention proposed CEO and CFO share sales"
               ]
             },
             "breakout": {
               "action": "NONE",
               "vote": false,
               "confidence": 2,
-              "why": "אין כניסה ללונג כי המחיר עדיין בתוך טווח הפתיחה ולא פרץ את 14.88.",
+              "why": "אין כניסה כי המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל 14.88.",
               "evidence": [
-                "orBreak is inside: price 14.73 is below orHigh 14.88",
-                "barsSinceOpen is 16, so the range is complete",
-                "The market is against new longs; relVol 1.79 and vsSpyPct 3.94 do not replace a breakout"
+                "orBreak is inside: price 14.72 is below orHigh 14.88",
+                "Market is against new longs; relVol 1.9 and vsSpyPct 3.98 do not replace a breakout"
               ]
             },
             "volume": {
               "action": "NONE",
               "vote": false,
               "confidence": 5,
-              "why": "NONE: הנפח והעלייה תומכים, אבל אין פריצה מעל 14.88 והשוק נגד לונגים, ולכן אין ביטחון מספיק לעסקה.",
+              "why": "NONE: הנפח והעלייה תומכים, אבל אין פריצה של טווח הפתיחה ב-14.88, וכשהשוק נגד קניות זה לא מספיק לרמת ביטחון 7.",
               "evidence": [
-                "relVol 1.79 with movePct 3.19 and vsSpyPct 3.94 shows real strength",
-                "Price 14.73 is still inside the opening range 14.27-14.88, only slightly above VWAP 14.66",
-                "Market is against new longs and the stock is 78.7% above its SMA200"
+                "relVol 1.9 with movePct 3.12 from the open, and vsSpyPct 3.98",
+                "Price 14.72 is still inside the opening range (14.27-14.88), only slightly above vwap 14.67",
+                "Market is against new longs, and price is 78.58% above sma200"
               ]
             }
           },
@@ -284,7 +284,7 @@
   "dayStartEquity": 100002.85,
   "halted": false,
   "mark": {
-    "ts": 1798732875,
+    "ts": 1798734052,
     "equity": 100002.85,
     "dayPct": 0
   }
