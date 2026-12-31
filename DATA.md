@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-31 09:50 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-31 10:01 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 6 (7 midday/against), lowered by 1
@@ -66,12 +66,22 @@ Lessons:
 - CVX · screen score 4 (needs 5) · plan 213.39/210.27/219.63 (standard) · open
 - GLW · screen score 4 (needs 5) · plan 102.44/99.04/109.24 (standard) · open
 - FLEX · screen score 4 (needs 5) · plan 84.91/81.5/91.74 (standard) · open
+- HAL · screen score 4 (needs 5) · plan 31.46/30.79/32.81 (standard) · open
+- PSX · screen score 4 (needs 5) · plan 262.68/257.75/272.54 (standard) · open
+- RCL · screen score 4 (needs 5) · plan 300.26/292.48/315.82 (standard) · open
+- SLB · screen score 4 (needs 5) · plan 47.01/46.08/48.87 (standard) · open
+- SMCI · screen score 4 (needs 5) · plan 25.7/24.69/27.73 (standard) · open
 - all time, screen: 206 graded, 93 would have won, 108 lost, average -0.04R
 - all time, trend: 34 graded, 12 would have won, 22 lost, average -0.13R
 - all time, agents: 26 graded, 9 would have won, 17 lost, average -0.27R
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-31 DDOG MARKET_VETO · screen 8 · open
+  gate: market against longs, +2.38% vs SPY (needs +3%)
+- 2026-12-31 BILI 🔥 MARKET_VETO · screen 10 · open
+  gate: market against longs, +2.28% vs SPY (needs +3%)
+- 2026-12-31 COIN NO_TREND · screen 8 · open
 - 2026-12-31 🔻NCLH PASS · screen 9 · open
   agents: momentum NONE 4, levels NONE 3, news NONE 2, strength SHORT 6, breakout NONE 0, volume NONE 7
   - momentum: המגמה חלשה, אבל הירידה מהסגירה הקודמת כבר גדולה מ-ATR אחד והנפח לא מאשר המשך, ולכן לא רודפים אחרי המחיר.
@@ -335,19 +345,6 @@ Lessons:
   - breakout: המחיר עדיין בתוך טווח הפתיחה (259.33 מתחת ל-263.3), ולכן אין פריצה ואין כניסה.
   - volume: NONE: הנפח והמחיר תומכים, אבל אין עדיין פריצה מעל 263.3 והשוק נגד לונגים, ולכן הביטחון לא מגיע ל-7.
   gate: OKTA: PASS
-- 2026-12-30 CRWD MARKET_VETO · screen 8 · open · price by close -2.07% · shadow (simulated): flat -0.68R
-  gate: market against longs, +2.18% vs SPY (needs +3%)
-- 2026-12-30 AKAM MARKET_VETO · screen 8 · open · price by close -3.29% · shadow (simulated): stop -1R
-  gate: market against longs, +2.86% vs SPY (needs +3%)
-- 2026-12-30 BB 🌐 PASS · screen 8 · open · price by close +1.94% · shadow (simulated): flat +0.53R
-  agents: momentum NONE 6, levels NONE 3, news NONE 2, strength LONG 6, breakout NONE 0, volume NONE 5
-  - momentum: המגמה חזקה, אבל המחיר עדיין בתוך טווח הפתיחה, ולכן ממתינים לפריצה מעל 14.31 לפני כניסה ללונג.
-  - levels: NONE, כי המחיר כבר התרחק מאוד מהגבוה של אתמול (13.18) בלי בדיקה חוזרת, ואין טווח צר שמצדיק כניסה עם סטופ צמוד לרמה.
-  - news: אין קטליזטור חדש ומהותי בכותרות, והמחיר כבר עלה בחדות, ולכן לא נכנסים לעסקה.
-  - strength: המניה חזקה בבירור מ-SPY היום ונמצאת במגמת עלייה, אך טרם פרצה את 14.31 ומתוחה מאוד מעל הממוצע ל-200 יום, ולכן הביטחון בינוני.
-  - breakout: אין כניסה כי המחיר 14.17 עדיין בתוך טווח הפתיחה ולא פרץ מעל 14.31.
-  - volume: הנפח תומך בעלייה, אבל המחיר עדיין בתוך טווח הפתיחה ומתוח מאוד, ולכן עדיף להמתין לפריצה מעל 14.31.
-  gate: BB: PASS
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -355,7 +352,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (3 runs)
+## Today's reports (4 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -442,6 +439,38 @@ Market veto, except strong stocks: BB🔥🌐 +3.91% vs SPY (judge needs 7).
 🎯 Near misses: DVN (screen score 4 (needs 5)), CVNA (screen score 4 (needs 5)), CVX (screen score 4 (needs 5)), GLW (screen score 4 (needs 5)), FLEX (screen score 4 (needs 5))
 
 Data: snapshot of 508 stocks OK + 67 market-wide movers · Yahoo requests this scan: 14 · newest price 09:50 NY
+
+HONA: skipped, less than a year of price history
+```
+
+### 10:01 NY · scan (scan-10:00)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 10:01 NY 2026-12-31 (simulated, sp500)
+🔥 Hot movers: BB🌐 (volume x4.81, +3.33% from open, gap -1.31%), BILI🌐 (volume x3.66, +2.1% from open, gap 2.39%), PAAS🌐 (volume x3.33, +1.11% from open, gap 2.89%)
+
+Screen, 105 stocks: BILI🔥🌐 10, BB🔥🌐 9, COIN 8, FCX 8, DDOG 8, NCLH 8, HBM🌐 8, ERO🌐 8, PAAS🔥🌐 8, OXY 7, UAL 7, MSTR🌐 7, BMNR🌐 7, APA 6, DAL 6, CCL 6, MU 6, RDDT 6, SCCO🌐 6, EOG 5, COP 5, NEM 5, HOOD 5, XEL 5, BE 5 · 80 more below 4
+
+BILI🔥🌐: above trend (price 12.66, EMA20 12.41, VWAP 12.64)
+
+BB🔥🌐: above trend (price 14.75, EMA20 14.59, VWAP 14.63)
+
+COIN: no clear trend (price 97.1, EMA20 95.28, VWAP 97.34)
+
+FCX: no clear trend (price 56.56, EMA20 53.74, VWAP 56.78)
+
+DDOG: above trend (price 209.03, EMA20 205.5, VWAP 207.96)
+
+Market (view from 20 min ago): AGAINST_LONG. Weakness is broad, with only 10% of S&P 500 stocks up today (13% up since the open, median -0.57%), while SPY and QQQ both trade below their open, VWAP, 20-day EMA and 50- and 200-day averages, although light relative volume on the year's last day lowers conviction in the move.
+
+Market veto, except strong stocks: BB🔥🌐 +3.51% vs SPY (judge needs 7).
+
+🔥🌐 ⚡ BB: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+🎯 Near misses: HAL (screen score 4 (needs 5)), PSX (screen score 4 (needs 5)), RCL (screen score 4 (needs 5)), SLB (screen score 4 (needs 5)), SMCI (screen score 4 (needs 5))
+
+Data: snapshot of 508 stocks OK + 68 market-wide movers · Yahoo requests this scan: 12 · newest price 10:01 NY
 
 HONA: skipped, less than a year of price history
 ```
