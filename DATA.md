@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-31 10:41 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-31 10:50 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 6 (7 midday/against), lowered by 1
@@ -88,12 +88,19 @@ Lessons:
 - GEV · screen score 4 (needs 5) · plan 791.3/768.89/836.12 (standard) · open
 - GEN · screen score 4 (needs 5) · plan 34.19/33.47/35.63 (standard) · open
 - IBKR · screen score 4 (needs 5) · plan 78.63/76.98/81.93 (standard) · open
+- MU · screen score 4 (needs 5) · plan 685.81/648.4/760.63 (standard) · open
+- RDDT · screen score 4 (needs 5) · plan 105.08/101.45/112.34 (standard) · open
+- HBM 🌐 · below trend by 0.3% · plan 20.22/19.72/21.23 (standard) · open
+- APA · below trend by 0.3% · plan 43.21/42.24/45.15 (standard) · open
 - all time, screen: 206 graded, 93 would have won, 108 lost, average -0.04R
 - all time, trend: 34 graded, 12 would have won, 22 lost, average -0.13R
 - all time, agents: 26 graded, 9 would have won, 17 lost, average -0.27R
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-31 APA NO_TREND · screen 7 · open
+- 2026-12-31 MSTR 🌐 NO_TREND · screen 8 · open
+- 2026-12-31 HBM 🌐 NO_TREND · screen 8 · open
 - 2026-12-31 BB 🔥 ⚡ PASS · screen 9 · open
   agents: momentum NONE 5, levels NONE 4, news NONE 2, strength NONE 5, breakout NONE 2, volume NONE 5
   - momentum: NONE: המגמה חזקה, אבל המחיר עדיין לא פרץ את שיא טווח הפתיחה 14.88, וכשהשוק נגד קניות זה לא מספיק לכניסה.
@@ -306,33 +313,6 @@ Lessons:
   - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ את הגבוה שלו, ולכן אין כניסה.
   - volume: לא נכנסים כרגע: הנפח והעלייה תומכים, אבל המחיר עדיין לא פרץ את טווח הפתיחה, המניה כבר מתוחה מאוד והשוק נגד קניות.
   gate: OKTA: PASS
-- 2026-12-30 IONQ 🌐 ⚡ PASS · screen 9 · midday · price by close -0.18% · shadow (simulated): flat -0.02R
-  agents: momentum NONE 3, levels NONE 3, news NONE 5, strength NONE 3, breakout NONE 5, volume NONE 5
-  - momentum: למרות החוזק התוך-יומי, המחיר עדיין מתחת לממוצע 200 יום, ולכן אין המשך מגמה ברור שמצדיק לונג בשוק שפועל נגד קניות.
-  - levels: אין כניסה כי המחיר עדיין מתחת לשיא של אתמול 34.45, לא היה טווח צר לפני כן והשוק נגד קניות.
-  - news: הצטרפות למדד S&P MidCap 400 היא זרז אפשרי, אבל לא ברור אם הידיעה טרייה או שכבר תומחרה, ובשוק שנגד קניות זה לא מספיק לביטחון של 7.
-  - strength: NONE: המניה חזקה בבירור מ-SPY היום, אבל היא נסחרת מתחת לממוצע 200 ולכן אינה במגמת עלייה.
-  - breakout: NONE: הפריצה תקפה, אבל ההתנגדות ב-34.45 קרובה מדי ביחס לסיכון, והשוק נגד לונגים ולכן אין ביטחון מספיק.
-  - volume: הנפח והמחיר תומכים בעלייה, אבל ההתנגדות ב-34.45 קרובה מדי ביחס לסיכון והשוק נגד קניות, ולכן אין כניסה כרגע.
-  gate: IONQ: PASS
-- 2026-12-30 BB 🌐 ⚡ PASS · screen 8 · late-morning · price by close +0.45% · shadow (simulated): flat +0.13R
-  agents: momentum NONE 6, levels NONE 3, news NONE 2, strength NONE 6, breakout NONE 5, volume NONE 5
-  - momentum: המגמה חזקה, אבל המניה כבר מתוחה מדי אחרי זינוק של יותר משני ATR מהסגירה הקודמת, וביום שבו השוק נגד קניות זה לא מגיע לרף הביטחון 7.
-  - levels: NONE: המחיר כבר רחוק מהרמה שנפרצה, ואין טווח צר או בדיקה חוזרת שמאפשרים סטופ הגיוני ביום שבו השוק נגד קניות.
-  - news: אין זרז חדש ומשמעותי בכותרות, והמניה כבר עלתה חזק, לכן לא נכנסים לעסקה.
-  - strength: NONE: המניה חזקה בבירור מול SPY ובמגמת עלייה, אבל היא כבר מתוחה מדי אחרי הגאפ והעלייה היום, ולכן הביטחון לא מגיע ל-7 הנדרש ביום שבו השוק נגד לונגים.
-  - breakout: NONE, כי למרות הפריצה והחוזק מול SPY, המניה כבר מתוחה ביחס ל-ATR ורק מעט מעל הטווח, וזה לא מספיק לרף המחמיר כשהשוק נגד לונגים.
-  - volume: הנפח תומך בעלייה, אבל המניה כבר מתוחה, הפריצה מעל טווח הפתיחה קטנה והשוק נגד קניות, ולכן אין ביטחון מספיק לעסקה.
-  gate: BB: PASS
-- 2026-12-30 OKTA ⚡ PASS · screen 8 · late-morning · price by close -3.13% · shadow (simulated): stop -1R
-  agents: momentum NONE 6, levels NONE 3, news NONE 3, strength LONG 7, breakout NONE 9, volume NONE 6
-  - momentum: אני אומר NONE כי המגמה חזקה, אבל המחיר עדיין לא פרץ את 263.3, וכשהשוק נגד עסקאות לונג זה לא מספיק לרמת ביטחון 7.
-  - levels: NONE: המחיר כבר רחוק מדי מרמת הפריצה, ואין ריטסט או טווח צר שמאפשרים סטופ קרוב והגיוני.
-  - news: לא נכנסים: החדשה היחידה היא סקטוריאלית, המחיר כבר עלה חזק עליה, והשוק כיום נגד כניסות לונג חדשות.
-  - strength: LONG מותנה בפריצה מעל 263.3, כי המניה חזקה משמעותית מ-SPY, במגמת עלייה ועם נפח גבוה, למרות שהשוק נגד.
-  - breakout: המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל 263.3, ולכן אין כניסה ללונג.
-  - volume: NONE: הנפח והמחיר חזקים, אבל אין עדיין פריצה מעל 263.3, המניה מתוחה והשוק נגד, ולכן זה לא מגיע לרף הביטחון 7.
-  gate: OKTA: PASS
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -340,7 +320,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (8 runs)
+## Today's reports (9 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -578,6 +558,40 @@ Market veto, except strong stocks: BB🔥🌐 +3.94% vs SPY (judge needs 7).
 🎯 Near misses: HOOD (screen score 4 (needs 5)), APH (screen score 4 (needs 5)), GEV (screen score 4 (needs 5)), GEN (screen score 4 (needs 5)), IBKR (screen score 4 (needs 5))
 
 Data: snapshot of 508 stocks OK + 70 market-wide movers · Yahoo requests this scan: 20 · newest price 10:41 NY
+
+HONA: skipped, less than a year of price history
+```
+
+### 10:50 NY · scan (scan-10:50)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 10:50 NY 2026-12-31 (simulated, sp500)
+🔥 Hot movers: BB🌐 (volume x3.4, +3.15% from open, gap -1.31%), PAAS🌐 (volume x2.56, +1.68% from open, gap 2.89%), RIO🌐 (volume x3.01, -0.32% from open, gap 2.57%)
+
+Screen, 105 stocks: BB🔥🌐 9, PAAS🔥🌐 9, FCX 8, HBM🌐 8, MSTR🌐 8, APA 7, OXY 7, CRWD 7, ERO🌐 7, BMNR🌐 7, RIO🔥🌐 7, COIN 6, UAL 6, CCL 6, NCLH 6, SCCO🌐 6, EOG 5, COP 5, DAL 5, NEM 5, DDOG 5, XOM 5, CARR 5, FANG 5, KMI 5 · 80 more below 4
+
+BB🔥🌐: above trend (price 14.72, EMA20 14.66, VWAP 14.66)
+
+PAAS🔥🌐: above trend (price 33.35, EMA20 33.12, VWAP 33.3)
+
+FCX: no clear trend (price 56.57, EMA20 55.58, VWAP 56.83)
+
+HBM🌐: no clear trend (price 20.22, EMA20 19.9, VWAP 20.28)
+
+MSTR🌐: no clear trend (price 65.95, EMA20 65.6, VWAP 66.71)
+
+APA: no clear trend (price 43.21, EMA20 43.21, VWAP 43.34)
+
+Market (view from 10 min ago): AGAINST_LONG. SPY and QQQ are both below their opening ranges, VWAP, 20-EMA, 50- and 200-day averages, and breadth is very weak (only 9% of S&P 500 stocks up, 13% up since the open, median -0.83%), though light New Year's Eve volume (0.71 relative) somewhat lowers conviction.
+
+Market veto, except strong stocks: BB🔥🌐 +3.87% vs SPY (judge needs 7).
+
+🔥🌐 ⚡ BB: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+🎯 Near misses: MU (screen score 4 (needs 5)), RDDT (screen score 4 (needs 5)), HBM🌐 (below trend by 0.3%), APA (below trend by 0.3%)
+
+Data: snapshot of 508 stocks OK + 69 market-wide movers · Yahoo requests this scan: 15 · newest price 10:50 NY
 
 HONA: skipped, less than a year of price history
 ```
