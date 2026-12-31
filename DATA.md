@@ -1,8 +1,8 @@
 # Paper wallet: all data
-Updated 2026-12-31 14:30 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-31 14:45 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
-Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 7 (7 midday/against), lowered by 1
+Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 6 (7 midday/against), lowered by 1
 
 ## Wallet
 Value $100002.85 (+0% since the start) · cash $100002.85 · realized $2.85 · 2 closed trades, 1 wins
@@ -10,7 +10,7 @@ Value $100002.85 (+0% since the start) · cash $100002.85 · realized $2.85 · 2
 This week: +0% · SPY +0.27%
 Max drawdown: -0.01% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -50%) · 0/∞ trades · 105 AI calls
+Today: +0% (limit -50%) · 0/∞ trades · 112 AI calls
 
 ## Open positions (0)
 none
@@ -104,12 +104,24 @@ Lessons:
 - CCL · screen score 6 (needs 7) · plan 28.75/28.04/30.18 (standard) · open
 - RBRK 🔥 · below trend by 0.06% · plan 166.41/160.45/178.34 (standard) · open
 - MSTR 🌐 · screen score 6 (needs 7) · plan 63.16/59.99/69.51 (standard) · open
+- CIEN · screen score 4 (needs 5) · plan 253.23/240.49/278.71 (standard) · open
+- TXN · screen score 4 (needs 5) · plan 281.34/272.89/298.25 (standard) · open
+- CRK 🔥 · screen score 4 (needs 5) · plan 10.52/10.15/11.26 (standard) · open
 - all time, screen: 206 graded, 93 would have won, 108 lost, average -0.04R
 - all time, trend: 34 graded, 12 would have won, 22 lost, average -0.13R
 - all time, agents: 26 graded, 9 would have won, 17 lost, average -0.27R
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-31 🔻COIN PASS · screen 7 · late
+  agents: momentum SHORT 6, levels NONE 3, news SHORT 5, strength SHORT 5, breakout NONE 7, volume NONE 2
+  - momentum: SHORT בביטחון בינוני: מגמת הירידה ברורה והפער כלפי מעלה נמחק, אך הנפח רגיל והמחיר עדיין לא שבר את השפל של אתמול (92.49).
+  - levels: NONE: המחיר עדיין מעל השפל של אתמול (92.49), והשבירה מתחת לפתיחה כבר רחוקה מדי לסטופ צמוד, כך שאין כרגע כניסה נקייה.
+  - news: פסיקת השופט היא זרז שלילי שהמחיר עוד לא ספג בחדות, והמניה חלשה מתחת ל-VWAP ובמגמת ירידה, אך הביטחון בינוני בגלל ההקלה בביטקוין.
+  - strength: SHORT כי המניה חלשה בבירור מול SPY ונמצאת הרבה מתחת לממוצע 200 יום, אך הביטחון בינוני בלבד.
+  - breakout: NONE: השבירה תקפה, אבל המחיר כבר התרחק מ-orLow והתמיכה ב-92.49 קרובה, כך שיחס הסיכוי-סיכון חלש.
+  - volume: NONE: המחיר יורד, אבל נפח המסחר היחסי (1.04) רגיל ולכן אין אות של נפח חריג.
+  gate: COIN: PASS
 - 2026-12-31 🔻FCX PASS · screen 8 · midday
   agents: momentum NONE 9, levels NONE 2, news NONE 7, strength NONE 0, breakout NONE 0, volume NONE 2
   - momentum: NONE: אין המשך מגמת ירידה, כי המניה פתחה בפער עלייה חד, נסחרת מעל הפתיחה ומעל ממוצע 50 יום, גם אם היא מתחת ל-VWAP.
@@ -310,7 +322,6 @@ Lessons:
   - breakout: NONE, כי המחיר כבר התרחק מדי מתחתית טווח הפתיחה, וסטופ ב-orLow יהיה רחב יותר מהטווח עצמו.
   - volume: SHORT כי המניה מחקה את פער הפתיחה בנפח גבוה וירדה מתחת ל-VWAP ולשפל של אתמול, למרות חדשות חיוביות.
   gate: NRG: PASS
-- 2026-12-30 AVPT 🔥 NO_TREND · screen 8 · late · price by close -0.27% · shadow (simulated): flat -0.13R
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -318,7 +329,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (18 runs)
+## Today's reports (19 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -908,6 +919,39 @@ Market veto: no new buys.
 🎯 Near misses: MSTR🌐 (screen score 6 (needs 7))
 
 Data: snapshot of 508 stocks OK + 68 market-wide movers · Yahoo requests this scan: 15 · newest price 14:30 NY
+
+HONA: skipped, less than a year of price history
+```
+
+### 14:45 NY · scan (scan-14:45)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 14:45 NY 2026-12-31 (simulated, sp500)
+🔥 Hot movers: CRK🌐 (volume x1.27, +3.7% from open, gap 0%), RBRK🌐 (volume x1.69, -1.94% from open, gap 3.12%), PYPL (volume x0.81, -3.05% from open, gap -0.2%)
+
+Screen, 105 stocks: HBM🌐 9, FCX 8, ERO🌐 8, RBRK🔥🌐 8, COIN 7, APA 7, OXY 7, BMNR🌐 7, EOG 6, CCL 6, DDOG 6, HAL 6, FANG 6, MSTR🌐 6, COP 5, DAL 5, DVN 5, MPC 5, HOOD 5, UAL 5, BE 5, P 5, NCLH 5, PSX 5, RDDT 5 · 80 more below 4
+
+HBM🌐: no clear trend (price 20.31, EMA20 20.32, VWAP 20.3)
+
+FCX: no clear trend (price 56.31, EMA20 56.29, VWAP 56.66)
+
+ERO🌐: no clear trend (price 20.21, EMA20 20.21, VWAP 20.37)
+
+RBRK🔥🌐: no clear trend (price 166.47, EMA20 166.18, VWAP 166.52)
+
+🔻 COIN: below trend, short candidate (price 93.55, EMA20 93.61, VWAP 95.87)
+
+APA: no clear trend (price 42.7, EMA20 42.64, VWAP 42.86)
+
+Market: AGAINST_LONG. Weakness is broad and on heavy volume (only 7% of S&P 500 stocks up, median -1.18%, SPY and QQQ below their 50- and 200-day averages and their opening ranges), so the market does not support new longs, although SPY and QQQ sitting near VWAP shows the selling has paused somewhat off the lows.
+Breadth: 7% of S&P stocks up today, 9% up since the open, median -1.18%
+
+🔻 COIN: PASS
+1 of 6 agents for it
+
+🎯 Near misses: CIEN (screen score 4 (needs 5)), TXN (screen score 4 (needs 5)), CRK🔥🌐 (screen score 4 (needs 5))
+
+Data: snapshot of 508 stocks OK + 72 market-wide movers · Yahoo requests this scan: 21 · newest price 14:45 NY
 
 HONA: skipped, less than a year of price history
 ```
