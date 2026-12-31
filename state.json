@@ -2,9 +2,10 @@
   "date": "2026-12-31",
   "slotsDone": [
     "premarket",
-    "scan-09:40"
+    "scan-09:40",
+    "scan-09:50"
   ],
-  "aiCalls": 13,
+  "aiCalls": 19,
   "aiLimitHits": 0,
   "market": {
     "stance": "AGAINST_LONG",
@@ -185,12 +186,96 @@
           "judge": null
         }
       }
+    },
+    "NCLH": {
+      "ts": 1798728649,
+      "price": 17.23,
+      "decision": {
+        "action": "PASS",
+        "reason": "1 of 6 agents for it",
+        "side": "short",
+        "agents": [
+          "strength"
+        ],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 4,
+              "why": "המגמה חלשה, אבל הירידה מהסגירה הקודמת כבר גדולה מ-ATR אחד והנפח לא מאשר המשך, ולכן לא רודפים אחרי המחיר.",
+              "evidence": [
+                "Price 17.23 is below SMA50 17.74, SMA200 17.88, previous low 17.44 and slightly below VWAP 17.29",
+                "Down from open 17.59 and previous close 17.97, a drop of 0.74 that already exceeds ATR 0.71",
+                "Relative volume is only 1.1, only 5 bars since the open, and no opening range break is reported"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "השבירה מתחת לשפל של אתמול כבר מתוחה, ולכן עדיף להמתין לבדיקה חוזרת כושלת של 17.44 מלמטה ולא לרדוף אחרי המחיר.",
+              "evidence": [
+                "Price 17.23 is below prevLow 17.44, open 17.59, vwap 17.29 and sma50 17.74",
+                "The drop from prevClose 17.97 to 17.23 already exceeds ATR 0.71, and relVol is only 1.1"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "אין בכותרות זרז שלילי ברור ומאומת ל-NCLH, ולכן אין הצדקה לשורט.",
+              "evidence": [
+                "Headlines are mostly commentary, with no company-specific negative event for NCLH",
+                "The Cuba strikes mention appears only in a Carnival dividend article and does not show a clear impac",
+                "movePct -2.05 roughly reverses prevChgPct 2.04, with relVol 1.1"
+              ]
+            },
+            "strength": {
+              "action": "SHORT",
+              "vote": true,
+              "confidence": 6,
+              "why": "המניה חלשה בבירור מול SPY ונמצאת מתחת לממוצע 200 הימים, אך הנפח רגיל ולכן הביטחון בינוני.",
+              "evidence": [
+                "vsSpyPct is -1.71, clearly lagging SPY",
+                "aboveSma200Pct is -3.64, below the 200 day average",
+                "price 17.23 is below prevLow 17.44 and vwap 17.29"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 0,
+              "why": "טווח הפתיחה עדיין לא הושלם ואין שבירה כלפי מטה, ולכן אין כניסה לשורט.",
+              "evidence": [
+                "barsSinceOpen is 5, below the required 8",
+                "orHigh, orLow and orBreak are null"
+              ]
+            },
+            "volume": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 7,
+              "why": "NONE: המחיר יורד, אבל הנפח (relVol 1.1) קרוב לרגיל ולכן אין אות של נפח חריג לשורט.",
+              "evidence": [
+                "relVol 1.1 is near average, not unusual volume",
+                "Price 17.23 is down 2.05% from the open, after a -2.11% gap",
+                "Price is slightly below VWAP 17.29 and below SMA50 17.74 and SMA200 17.88"
+              ]
+            }
+          },
+          "support": 1,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
     }
   },
   "dayStartEquity": 100002.85,
   "halted": false,
   "mark": {
-    "ts": 1798728049,
+    "ts": 1798728649,
     "equity": 100002.85,
     "dayPct": 0
   }

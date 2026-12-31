@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-31 09:40 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-31 09:50 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 6 (7 midday/against), lowered by 1
@@ -10,7 +10,7 @@ Value $100002.85 (+0% since the start) · cash $100002.85 · realized $2.85 · 2
 This week: +0% · SPY +0.27%
 Max drawdown: -0.01% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -50%) · 0/∞ trades · 13 AI calls
+Today: +0% (limit -50%) · 0/∞ trades · 19 AI calls
 
 ## Open positions (0)
 none
@@ -61,12 +61,28 @@ Lessons:
 - NEM · screen score 4 (needs 5) · plan 106.85/104.59/111.37 (standard) · open
 - LUV · screen score 4 (needs 5) · plan 42.48/41.34/44.76 (standard) · open
 - APP · screen score 4 (needs 5) · plan 482.07/466.97/512.28 (standard) · open
+- DVN · screen score 4 (needs 5) · plan 44.39/43.6/45.98 (standard) · open
+- CVNA · screen score 4 (needs 5) · plan 76.54/74.73/80.16 (standard) · open
+- CVX · screen score 4 (needs 5) · plan 213.39/210.27/219.63 (standard) · open
+- GLW · screen score 4 (needs 5) · plan 102.44/99.04/109.24 (standard) · open
+- FLEX · screen score 4 (needs 5) · plan 84.91/81.5/91.74 (standard) · open
 - all time, screen: 206 graded, 93 would have won, 108 lost, average -0.04R
 - all time, trend: 34 graded, 12 would have won, 22 lost, average -0.13R
 - all time, agents: 26 graded, 9 would have won, 17 lost, average -0.27R
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-31 🔻NCLH PASS · screen 9 · open
+  agents: momentum NONE 4, levels NONE 3, news NONE 2, strength SHORT 6, breakout NONE 0, volume NONE 7
+  - momentum: המגמה חלשה, אבל הירידה מהסגירה הקודמת כבר גדולה מ-ATR אחד והנפח לא מאשר המשך, ולכן לא רודפים אחרי המחיר.
+  - levels: השבירה מתחת לשפל של אתמול כבר מתוחה, ולכן עדיף להמתין לבדיקה חוזרת כושלת של 17.44 מלמטה ולא לרדוף אחרי המחיר.
+  - news: אין בכותרות זרז שלילי ברור ומאומת ל-NCLH, ולכן אין הצדקה לשורט.
+  - strength: המניה חלשה בבירור מול SPY ונמצאת מתחת לממוצע 200 הימים, אך הנפח רגיל ולכן הביטחון בינוני.
+  - breakout: טווח הפתיחה עדיין לא הושלם ואין שבירה כלפי מטה, ולכן אין כניסה לשורט.
+  - volume: NONE: המחיר יורד, אבל הנפח (relVol 1.1) קרוב לרגיל ולכן אין אות של נפח חריג לשורט.
+  gate: NCLH: PASS
+- 2026-12-31 HBM 🌐 MARKET_VETO · screen 9 · open
+  gate: market against longs, +2.13% vs SPY (needs +3%)
 - 2026-12-31 BB 🔥 ⚡ PASS · screen 10 · open
   agents: momentum NONE 6, levels NONE 4, news NONE 2, strength NONE 6, breakout NONE 0, volume NONE 5
   - momentum: המגמה חזקה, אבל הפריצה מוקדמת ולא מאושרת, המניה מתוחה והשוק נגד קניות, ולכן הביטחון לא מגיע ל-7 הנדרש.
@@ -332,24 +348,6 @@ Lessons:
   - breakout: אין כניסה כי המחיר 14.17 עדיין בתוך טווח הפתיחה ולא פרץ מעל 14.31.
   - volume: הנפח תומך בעלייה, אבל המחיר עדיין בתוך טווח הפתיחה ומתוח מאוד, ולכן עדיף להמתין לפריצה מעל 14.31.
   gate: BB: PASS
-- 2026-12-30 BE PASS · screen 8 · open · price by close -2.85% · shadow (simulated): stop -1R
-  agents: momentum NONE 2, levels NONE 3, news NONE 3, strength NONE 3, breakout NONE 0, volume NONE 2
-  - momentum: אין כניסה כי המחיר עדיין מתחת לממוצע 200 הימים, נפח המסחר חלש ואין פריצה של טווח הפתיחה.
-  - levels: NONE כי המחיר עדיין מתחת לשיא של אתמול 219.43, בתוך טווח הפתיחה ובנפח חלש, ולכן אין פריצה או ריטסט ברור.
-  - news: NONE: הבחירה של Mizuho חיובית, אבל לפי הכותרות המניה כבר עלתה 28% בחודש, והמחזור חלש בלי פריצה של טווח הפתיחה.
-  - strength: המניה חזקה מה-SPY היום, אבל היא מתחת לממוצע 200 ולכן אינה במגמת עלייה ברורה, וגם המחזור חלש.
-  - breakout: אין כניסה כי המחיר 215.9 עדיין בתוך טווח הפתיחה, מתחת לגבוה של 218.25.
-  - volume: NONE, כי המחיר עולה אבל הנפח היחסי רק 0.65, ולכן אין כאן נפח חריג שתומך בעסקה.
-  gate: BE: PASS
-- 2026-12-30 UAL PASS · screen 8 · open · price by close -1.63% · shadow (simulated): stop -1R
-  agents: momentum NONE 6, levels NONE 3, news NONE 8, strength LONG 6, breakout NONE 9, volume NONE 4
-  - momentum: NONE: יש חוזק היום, אבל אין עדיין פריצה של טווח הפתיחה וממוצע 50 נמצא מתחת לממוצע 200.
-  - levels: NONE, כי המחיר כבר התרחק מדי מהרמה שנפרצה ב-108.03 ועדיין לא בדק אותה מחדש, ולכן כניסה עכשיו תחייב סטופ רחוק.
-  - news: אין זרז חיובי מהותי ל-UAL: הכותרות עוסקות בלחץ על מניות התיירות בעקבות התקיפות בקובה, במינוי דירקטור ובהערכות שווי.
-  - strength: LONG כי המניה חזקה בבירור מ-SPY היום ונמצאת מעל הממוצעים, אך הביטחון מתון כי טרם פרצה את טווח הפתיחה ויש סיכון מהחדשות על קובה.
-  - breakout: אין כניסה כי המחיר עדיין בתוך טווח הפתיחה ועברו רק 6 נרות מתוך 8 הנדרשים.
-  - volume: NONE: הנפח והמחיר תומכים בעלייה, אבל המחיר עדיין לא פרץ את טווח הפתיחה ויש סיכון מהכותרות על מניות התיירות.
-  gate: UAL: PASS
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -357,7 +355,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (2 runs)
+## Today's reports (3 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -413,6 +411,37 @@ Market veto, except strong stocks: RBRK🔥🌐 +11.75% vs SPY, BB🔥🌐 +9.87
 🎯 Near misses: DAL (screen score 4 (needs 5)), LYB (screen score 4 (needs 5)), NEM (screen score 4 (needs 5)), LUV (screen score 4 (needs 5)), APP (screen score 4 (needs 5))
 
 Data: snapshot of 508 stocks OK + 71 market-wide movers · Yahoo requests this scan: 28 · newest price 09:40 NY
+
+HONA: skipped, less than a year of price history
+```
+
+### 09:50 NY · scan (scan-09:50)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 09:50 NY 2026-12-31 (simulated, sp500)
+🔥 Hot movers: BB🌐 (volume x6.03, +3.57% from open, gap -1.31%), BILI🌐 (volume x5.32, +1.85% from open, gap 2.39%), PAAS🌐 (volume x4.12, +1.28% from open, gap 2.89%)
+
+Screen, 105 stocks: NCLH 9, HBM🌐 9, BB🔥🌐 9, BILI🔥🌐 9, FCX 8, OXY 8, ERO🌐 8, BMNR🌐 8, PAAS🔥🌐 8, COIN 7, DAL 7, HOOD 7, UAL 7, CCL 7, DDOG 7, MU 7, MSTR🌐 7, APA 6, XEL 6, BE 6, SCCO🌐 6, EOG 5, COP 5, NEM 5, VLO 5 · 80 more below 4
+
+🔻 NCLH: below trend, short candidate (price 17.23, EMA20 17.61, VWAP 17.29)
+
+HBM🌐: above trend (price 20.31, EMA20 19, VWAP 20.28)
+
+BB🔥🌐: above trend (price 14.78, EMA20 14.52, VWAP 14.59)
+
+Market (view from 10 min ago): AGAINST_LONG. Weakness is broad, with only 10% of S&P 500 stocks up today (13% up since the open, median -0.57%), while SPY and QQQ both trade below their open, VWAP, 20-day EMA and 50- and 200-day averages, although light relative volume on the year's last day lowers conviction in the move.
+
+Market veto, except strong stocks: BB🔥🌐 +3.91% vs SPY (judge needs 7).
+
+🔻 NCLH: PASS
+1 of 6 agents for it
+
+🔥🌐 ⚡ BB: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+🎯 Near misses: DVN (screen score 4 (needs 5)), CVNA (screen score 4 (needs 5)), CVX (screen score 4 (needs 5)), GLW (screen score 4 (needs 5)), FLEX (screen score 4 (needs 5))
+
+Data: snapshot of 508 stocks OK + 67 market-wide movers · Yahoo requests this scan: 14 · newest price 09:50 NY
 
 HONA: skipped, less than a year of price history
 ```
