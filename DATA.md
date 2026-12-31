@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-31 11:20 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-31 11:41 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 6 (7 midday/against), lowered by 1
@@ -97,12 +97,15 @@ Lessons:
 - DDOG · screen score 4 (needs 5) · plan 204.01/196.18/219.67 (standard) · open
 - P · screen score 4 (needs 5) · plan 136.16/131.35/145.79 (standard) · open
 - KMI · screen score 4 (needs 5) · plan 33.62/33.11/34.64 (standard) · open
+- HPE · screen score 4 (needs 5) · plan 48.38/46.81/51.52 (standard) · open
+- FCX · above the short line by 0.16% · plan 56.25/57.45/53.85 (standard) · open
 - all time, screen: 206 graded, 93 would have won, 108 lost, average -0.04R
 - all time, trend: 34 graded, 12 would have won, 22 lost, average -0.13R
 - all time, agents: 26 graded, 9 would have won, 17 lost, average -0.27R
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-31 RIO 🔥 NO_TREND · screen 9 · late-morning
 - 2026-12-31 BB 🔥 ⚡ PASS · screen 9 · late-morning
   agents: momentum NONE 5, levels NONE 4, news NONE 2, strength NONE 5, breakout NONE 2, volume NONE 5
   - momentum: המגמה חזקה, אבל המחיר מתוח ועדיין לא פרץ את טווח הפתיחה, וביום שבו השוק נגד קניות זה לא מספיק לכניסה.
@@ -293,7 +296,6 @@ Lessons:
   - volume: הנפח תומך בעלייה, אבל השוק נגד קניות, השיא של אתמול קרוב והסיכוי מול הסיכון אינו מספיק, ולכן לא נכנסים.
   gate: IONQ: PASS
 - 2026-12-30 S 🔥 NO_TREND · screen 8 · midday · price by close -2.76% · shadow (simulated): stop -1R
-- 2026-12-30 OKTA NO_TREND · screen 8 · midday · price by close -2.85% · shadow (simulated): stop -1R
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -301,7 +303,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (11 runs)
+## Today's reports (12 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -642,6 +644,37 @@ Market veto, except strong stocks: BB🔥🌐 +3.98% vs SPY (judge needs 7).
 🎯 Near misses: MPC (screen score 4 (needs 5)), DDOG (screen score 4 (needs 5)), P (screen score 4 (needs 5)), KMI (screen score 4 (needs 5))
 
 Data: snapshot of 508 stocks OK + 70 market-wide movers · Yahoo requests this scan: 22 · newest price 11:20 NY
+
+HONA: skipped, less than a year of price history
+```
+
+### 11:41 NY · scan (scan-11:40)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 11:41 NY 2026-12-31 (simulated, sp500)
+🔥 Hot movers: RIO🌐 (volume x2.22, -0.59% from open, gap 2.57%), PAAS🌐 (volume x1.83, +0.64% from open, gap 2.89%), AA🌐 (volume x1.73, -1.16% from open, gap 3.11%)
+
+Screen, 105 stocks: HBM🌐 9, ERO🌐 9, RIO🔥🌐 9, MSTR🌐 8, BMNR🌐 8, FCX 7, APA 7, OXY 7, SCCO🌐 7, PAAS🔥🌐 7, COIN 6, EOG 6, DVN 6, CCL 6, HAL 6, CRWD 6, FANG 6, AA🔥🌐 6, COP 5, NEM 5, HOOD 5, UAL 5, BE 5, P 5, XOM 5 · 80 more below 4
+
+HBM🌐: above trend (price 20.32, EMA20 20.18, VWAP 20.28)
+
+ERO🌐: below trend, cannot be shorted (S&P 500, SPY and QQQ only) (price 20.28, EMA20 20.3, VWAP 20.45)
+
+RIO🔥🌐: below trend, cannot be shorted (S&P 500, SPY and QQQ only) (price 77.85, EMA20 77.88, VWAP 78.3)
+
+MSTR🌐: below trend, cannot be shorted (S&P 500, SPY and QQQ only) (price 64.49, EMA20 65.16, VWAP 66.42)
+
+BMNR🌐: below trend, cannot be shorted (S&P 500, SPY and QQQ only) (price 12.6, EMA20 12.75, VWAP 13.09)
+
+FCX: no clear trend (price 56.25, EMA20 56.16, VWAP 56.78)
+
+Market (view from 20 min ago): AGAINST_LONG. The weakness is broad, with only 7% of S&P 500 stocks up today (median -0.96%), and SPY and QQQ both trade below their opening ranges, VWAP, 20-EMA, 50-day and 200-day averages.
+
+Market veto: no new buys (no stock beats SPY by 3%+ since the open).
+
+🎯 Near misses: HPE (screen score 4 (needs 5)), FCX (above the short line by 0.16%)
+
+Data: snapshot of 508 stocks OK + 69 market-wide movers · Yahoo requests this scan: 13 · newest price 11:41 NY
 
 HONA: skipped, less than a year of price history
 ```
