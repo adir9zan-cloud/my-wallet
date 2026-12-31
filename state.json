@@ -16,19 +16,20 @@
     "scan-12:00",
     "scan-12:30",
     "scan-13:00",
-    "scan-13:30"
+    "scan-13:30",
+    "scan-14:00"
   ],
-  "aiCalls": 84,
+  "aiCalls": 99,
   "aiLimitHits": 0,
   "market": {
     "stance": "AGAINST_LONG",
-    "reason": "Weakness is broad and persistent, with only 5% of S&P 500 stocks up (median -1.13%) while SPY and QQQ both trade below their opening ranges, VWAP, and 50- and 200-day averages, with QQQ falling on heavy relative volume.",
-    "ts": 1798740062,
+    "reason": "SPY (-1.04%) and QQQ (-1.36%) are on heavy relative volume, below their 50- and 200-day averages, under VWAP and below their opening ranges, and breadth confirms broad weakness with only 6% of S&P 500 stocks up today and a median change of -1.14%.",
+    "ts": 1798743694,
     "breadth": {
       "stocks": 501,
-      "upTodayPct": 5,
-      "upSinceOpenPct": 6,
-      "medianChangePct": -1.13,
+      "upTodayPct": 6,
+      "upSinceOpenPct": 7,
+      "medianChangePct": -1.14,
       "downMoreThan2Pct": 19,
       "upMoreThan2Pct": 1
     }
@@ -528,14 +529,14 @@
       }
     },
     "DDOG": {
-      "ts": 1798740062,
-      "price": 197.64,
+      "ts": 1798743694,
+      "price": 197.96,
       "decision": {
         "action": "PASS",
         "reason": "1 of 6 agents for it",
         "side": "short",
         "agents": [
-          "strength"
+          "news"
         ],
         "votes": {
           "agents": {
@@ -543,64 +544,64 @@
               "action": "NONE",
               "vote": false,
               "confidence": 4,
-              "why": "החולשה התוך-יומית חזקה, אבל עדיין אין מגמת ירידה ברורה: המחיר רק מעט מתחת לממוצע 50 ועוד לא שבר את הנמוך של אתמול.",
+              "why": "NONE, כי למרות החולשה היום המחיר רק מעט מתחת לממוצע 50 ועדיין מעל השפל של אתמול, ולכן המשך מגמת ירידה ברורה עוד לא אושר.",
               "evidence": [
-                "Price 197.64 is below open 204.54, VWAP 201.63 and opening-range low 203.41, with relVol 2.54",
-                "Price is only just under SMA50 198.44 (SMA200 211), still above prevLow 197.06, after a +3.79% prior"
+                "Price 197.96 is below VWAP 201.07 and the opening range low 203.41, with relVol 2.3",
+                "Price is only marginally below SMA50 198.44 and still above the previous low 197.06"
               ]
             },
             "levels": {
               "action": "NONE",
               "vote": false,
-              "confidence": 3,
-              "why": "NONE, כי המחיר יושב ממש מעל התמיכה של prevLow אחרי ירידה חדה, ועדיין אין שבירה או בדיקה חוזרת כושלת.",
+              "confidence": 7,
+              "why": "אין כרגע כניסה נקייה: המחיר יושב מעל השפל של אתמול אחרי ירידה מורחבת, ולכן עדיף להמתין לשבירה של 197.06 או לכישלון ברור בבדיקה חוזרת של ממוצע 50.",
               "evidence": [
-                "price 197.64 is still above prevLow 197.06, so there is no breakdown yet",
-                "price is below sma50 198.44, but no failed retest from below is shown",
-                "price is already well below open 204.54 and orLow 203.41, with no tight range shown"
+                "price 197.96 is still above prevLow 197.06",
+                "price is only slightly below sma50 198.44, with no confirmed failed retest",
+                "the facts show no tight range: orHigh 211.02, orLow 203.41, and price has already fallen well below "
               ]
             },
             "news": {
-              "action": "NONE",
-              "vote": false,
-              "confidence": 2,
-              "why": "NONE, כי אין בכותרות זרז שלילי ממשי, וחולשת המחיר לבדה אינה סיבה לשורט.",
+              "action": "SHORT",
+              "vote": true,
+              "confidence": 6,
+              "why": "שורט בביטחון בינוני: דיווח לא מאומת על פריצה למערכות החברה, והמניה עדיין לא ירדה בחדות ונסחרת מתחת ל-VWAP ולטווח הפתיחה.",
               "evidence": [
-                "Headlines are comparisons and commentary, with no new negative company event",
-                "One headline reports Datadog surging with CrowdStrike and another says it is up 51% in 2026",
-                "movePct -3.37 with relVol 2.54 and price below the opening range, but no news in the headlines expla"
+                "Headline 'Market Chatter' reports hackers breached Datadog and obtained sensitive data (unconfirmed)",
+                "Price 197.96 is below VWAP 201.07 and opening-range low 203.41, with relVol 2.3",
+                "Drop is limited against the catalyst: movePct -3.22 with ATR 10.44"
               ]
             },
             "strength": {
               "action": "SHORT",
-              "vote": true,
-              "confidence": 6,
-              "why": "SHORT מותנה בשבירת 197.06, כי המניה חלשה בבירור מול SPY, נמצאת מתחת לממוצע 200 יום ונסחרת בנפח גבוה.",
+              "vote": false,
+              "confidence": 5,
+              "why": "SHORT כי המניה חלשה בבירור מול SPY ונמצאת מתחת לממוצע 200 יום, אך הביטחון בינוני בגלל תמיכה קרובה ב-197.06 והיעד (ATR אחד מתחת לכניסה) עשוי לא להיות מושג היום.",
               "evidence": [
-                "vsSpyPct -2.26 and movePct -3.37: clearly lagging SPY today",
-                "6.33% below the 200 day average",
-                "Below the opening range low 203.41 and VWAP 201.63"
+                "vsSpyPct -2.18: DDOG clearly lags SPY since the open",
+                "Price is 6.18% below the 200 day average (211)",
+                "Below the opening range low (203.41) and VWAP (201.07), relVol 2.3"
               ]
             },
             "breakout": {
               "action": "NONE",
               "vote": false,
               "confidence": 3,
-              "why": "NONE, כי המחיר כבר התרחק מאוד מתחת ל-orLow ונמצא קרוב לתמיכה ב-prevLow, כך שהסיכוי לרווח קטן מדי ביחס לסיכון.",
+              "why": "NONE, כי הכניסה מאוחרת והמחיר כבר רחוק מתחת ל-orLow, כך שהסיכון לסטופ גדול בהרבה מהמרחק לתמיכה ב-prevLow.",
               "evidence": [
-                "Price 197.64 is already 5.77 below orLow 203.41, so the entry is late",
-                "prevLow 197.06 is only 0.58 below price, against 5.77 of risk to a stop at orLow"
+                "orBreak is below with barsSinceOpen 56, price 197.96 under orLow 203.41",
+                "A stop at orLow 203.41 is far above the entry, while prevLow 197.06 is close below",
+                "relVol 2.3 and vsSpyPct -2.18 show weakness"
               ]
             },
             "volume": {
               "action": "NONE",
               "vote": false,
               "confidence": 4,
-              "why": "הנפח והירידה תומכים בשורט, אבל השפל של אתמול קרוב מדי ויחס הסיכוי לסיכון עד אליו חלש, לכן לא נכנסים כעת.",
+              "why": "הנפח והירידה תומכים בשורט, אבל התמיכה ב-197.06 קרובה מדי ביחס לסטופ ב-201.07, ואין בנתונים יעד ריאלי נמוך יותר.",
               "evidence": [
-                "relVol 2.54 with movePct -3.37 supports selling pressure",
-                "price 197.64 is below vwap 201.63 and orLow 203.41",
-                "prevLow 197.06 is just below the price, leaving little room to the nearest support in the facts"
+                "relVol 2.3 with movePct -3.22 and an opening range break below supports weakness",
+                "Price 197.96 is below VWAP 201.07 and only just above prevLow 197.06"
               ]
             }
           },
@@ -612,87 +613,97 @@
       }
     },
     "COIN": {
-      "ts": 1798741861,
-      "price": 93.45,
+      "ts": 1798743694,
+      "price": 93.48,
       "decision": {
-        "action": "PASS",
-        "reason": "1 of 6 agents for it",
-        "side": "short",
+        "action": "SHORT",
+        "confidence": 5,
+        "entry": 93.48,
+        "stop": 96.6,
+        "target": 86.5,
+        "independent": 3,
+        "reason": "שורט בביטחון בינוני: המניה במגמת ירידה, חלשה מ-SPY ונסחרת מתחת ל-VWAP ולטווח הפתיחה בשוק חלש עם חדשות רגולטוריות שליליות, אך הנפח רגיל, התמיכה ב-92.49 קרובה והמניה כבר ירדה ATR שלם מהשיא היומי.",
         "agents": [
-          "momentum"
+          "momentum",
+          "strength"
         ],
+        "side": "short",
         "votes": {
           "agents": {
             "momentum": {
               "action": "SHORT",
               "vote": true,
               "confidence": 6,
-              "why": "SHORT כי במגמת ירידה ברורה הגאפ למעלה נמחק והמחיר שבר את טווח הפתיחה ונסחר מתחת ל-VWAP, אם כי הביטחון מתון כי השפל של אתמול עדיין לא נשבר.",
+              "why": "שורט כי המניה במגמת ירידה ברורה ושברה את טווח הפתיחה ואת ה-VWAP, אך הביטחון בינוני כי הנפח רגיל והשפל של אתמול עדיין לא נשבר.",
               "evidence": [
-                "Price 93.45 is below SMA50 119.37 and SMA200 162.07",
-                "Gap up of 3.43% faded, price is -3.16% from the 96.5 open",
-                "Price is below the opening range low 95.67 and VWAP 96.17"
+                "Price 93.48 is below the 50-day average (119.37) and the 200-day average (162.07)",
+                "Down 3.13% from the 96.5 open, erasing most of the 3.43% gap up",
+                "Below VWAP (96.05) and the opening range low (95.67)"
               ]
             },
             "levels": {
               "action": "NONE",
               "vote": false,
               "confidence": 3,
-              "why": "NONE: הירידה מתחת לפתיחה כבר רחוקה מדי לסטופ צמוד, והתמיכה ב-92.49 עדיין לא נשברה.",
+              "why": "NONE: המחיר עדיין מעל השפל של אתמול, ושורט כאן, רחוק מתחת לפתיחה, יהיה רדיפה אחרי המהלך בלי סטופ צמוד לרמה.",
               "evidence": [
-                "Price 93.45 is below the open 96.5, opening range low 95.67 and VWAP 96.17, so that breakdown has al",
-                "prevLow 92.49 has not broken, and price is only 0.96 above it"
+                "Price 93.48 is still above prevLow 92.49, so there is no breakdown of it yet",
+                "Price is already well below the open at 96.5 and VWAP at 96.05, and no failed retest is shown"
               ]
             },
             "news": {
               "action": "SHORT",
               "vote": false,
               "confidence": 5,
-              "why": "פסיקת בית המשפט היא זרז שלילי שהמחיר עדיין לא תמחר בירידה חדה, והמניה חלשה מתחת ל-VWAP ולטווח הפתיחה, אך הביטחון בינוני בלבד.",
+              "why": "שורט בביטחון בינוני: פסיקה שפוגעת ב-Coinbase טרם גרמה לירידה גדולה, והמחיר חלש מתחת ל-VWAP ולטווח הפתיחה.",
               "evidence": [
-                "A judge halted stock perpetuals, which the headline calls a setback for Coinbase",
-                "Price 93.45 is about flat against prevClose 93.3, so there has been no large drop yet",
-                "Price is below the opening range low of 95.67 and VWAP of 96.17, with vsSpyPct at -2.09"
+                "Headline: a judge halted stock perpetuals, described as a setback for Coinbase",
+                "Price 93.48 is about flat to prevClose 93.3, so no large drop on the news is visible",
+                "Opening range broke down; price is below VWAP 96.05 and weak vs SPY (-2.09%)"
               ]
             },
             "strength": {
               "action": "SHORT",
-              "vote": false,
-              "confidence": 5,
-              "why": "שורט כי המניה חלשה בבירור מול SPY ונמצאת הרבה מתחת לממוצע 200 יום, אם כי התמיכה ב-92.49 והיעד הרחוק מגבילים את הביטחון.",
+              "vote": true,
+              "confidence": 6,
+              "why": "SHORT כי המניה חלשה בבירור מול SPY היום ונסחרת הרבה מתחת לממוצע 200 הימים.",
               "evidence": [
-                "vsSpyPct -2.09: COIN clearly lags SPY since the open",
-                "42.34% below its 200 day average",
-                "Below VWAP 96.17 and broke under the opening range low 95.67"
+                "vsSpyPct -2.09, movePct -3.13",
+                "42.32% below the 200 day average",
+                "Below the opening range low 95.67 and VWAP 96.05"
               ]
             },
             "breakout": {
               "action": "NONE",
               "vote": false,
-              "confidence": 4,
-              "why": "השבירה תקפה, אבל המחיר כבר התרחק מתחתית הטווח וקרוב לנמוך של אתמול, ולכן יחס הסיכוי לסיכון חלש.",
+              "confidence": 3,
+              "why": "NONE: השבירה כבר מתוחה, והמרחק לתמיכה ב-92.49 קטן מדי ביחס לסטופ ב-95.67.",
               "evidence": [
-                "orBreak is below after 50 bars; price 93.45 is under orLow 95.67 and VWAP 96.17",
-                "Price is already 2.22 below orLow and only 0.96 above prevLow 92.49",
-                "A stop at orLow risks 2.22 to make 0.96 at prevLow; relVol is only 1.07"
+                "orBreak below: price 93.48 is under orLow 95.67, vwap 96.05 and ema20 93.69",
+                "A stop at orLow 95.67 risks 2.19, while prevLow 92.49 is only 0.99 below entry",
+                "The fall from orHigh 98.71 to 93.48 already equals the ATR of 5.23"
               ]
             },
             "volume": {
               "action": "NONE",
               "vote": false,
               "confidence": 3,
-              "why": "NONE: המחיר יורד מאז הפתיחה, אבל נפח יחסי של 1.07 אינו חריג ולכן אינו מספיק כדי להצדיק שורט.",
+              "why": "המחיר יורד מהפתיחה ונמצא מתחת ל-VWAP, אבל relVol של 1.05 אינו נפח חריג ולכן אין אות לשורט.",
               "evidence": [
-                "relVol 1.07 is about average, not unusual volume",
-                "movePct -3.16 with price 93.45 below vwap 96.17 and opening range broken below",
-                "price sits just above prevClose 93.3 and prevLow 92.49"
+                "relVol 1.05 is about average, not unusual volume",
+                "movePct -3.13 from the open, price 93.48 below vwap 96.05 and orLow 95.67",
+                "price is still above prevLow 92.49 and prevClose 93.3"
               ]
             }
           },
-          "support": 1,
+          "support": 2,
           "needed": 2,
-          "bear": null,
-          "judge": null
+          "bear": "**Case against shorting at 93.48:**\n\n- **Move may be spent:** the drop from 98.71 is 5.23, a full ATR.\n- **Support is close:** prior low 92.49 is just 1.06% below. EMA20 (93.69) is barely broken, and price is still slightly above yesterday's close.\n- **Poor entry:** 2.57 under VWAP invites a snapback to 95.67–96.05.\n- **Weak confirmation:** relative volume 1.05 shows no heavy liquidation.\n- **Bounce risk:** already 42% below the 200-day, with \"Bitcoin gets some year-end relief.\" Thin holiday trading could exaggerate short covering.\n- **Bad news is public:** the CFTC ruling may be priced in.",
+          "judge": {
+            "action": "SHORT",
+            "confidence": 5,
+            "reason": "שורט בביטחון בינוני: המניה במגמת ירידה, חלשה מ-SPY ונסחרת מתחת ל-VWAP ולטווח הפתיחה בשוק חלש עם חדשות רגולטוריות שליליות, אך הנפח רגיל, התמיכה ב-92.49 קרובה והמניה כבר ירדה ATR שלם מהשיא היומי."
+          }
         }
       }
     }
@@ -700,7 +711,7 @@
   "dayStartEquity": 100002.85,
   "halted": false,
   "mark": {
-    "ts": 1798741860,
+    "ts": 1798743692,
     "equity": 100002.85,
     "dayPct": 0
   }
