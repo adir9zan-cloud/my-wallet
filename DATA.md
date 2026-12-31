@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-31 14:01 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-31 14:30 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 7 (7 midday/against), lowered by 1
@@ -10,7 +10,7 @@ Value $100002.85 (+0% since the start) · cash $100002.85 · realized $2.85 · 2
 This week: +0% · SPY +0.27%
 Max drawdown: -0.01% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -50%) · 0/∞ trades · 99 AI calls
+Today: +0% (limit -50%) · 0/∞ trades · 105 AI calls
 
 ## Open positions (0)
 none
@@ -103,12 +103,24 @@ Lessons:
 - COIN · screen score 6 (needs 7) · plan 93.81/89.89/101.66 (standard) · open
 - CCL · screen score 6 (needs 7) · plan 28.75/28.04/30.18 (standard) · open
 - RBRK 🔥 · below trend by 0.06% · plan 166.41/160.45/178.34 (standard) · open
+- MSTR 🌐 · screen score 6 (needs 7) · plan 63.16/59.99/69.51 (standard) · open
 - all time, screen: 206 graded, 93 would have won, 108 lost, average -0.04R
 - all time, trend: 34 graded, 12 would have won, 22 lost, average -0.13R
 - all time, agents: 26 graded, 9 would have won, 17 lost, average -0.27R
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-31 🔻FCX PASS · screen 8 · midday
+  agents: momentum NONE 9, levels NONE 2, news NONE 7, strength NONE 0, breakout NONE 0, volume NONE 2
+  - momentum: NONE: אין המשך מגמת ירידה, כי המניה פתחה בפער עלייה חד, נסחרת מעל הפתיחה ומעל ממוצע 50 יום, גם אם היא מתחת ל-VWAP.
+  - levels: אין כרגע שורט כי המחיר עדיין מעל הפתיחה ומעל ממוצע 50, ולא נראו שבירה או כישלון בבדיקה חוזרת מלמטה.
+  - news: NONE, כי חדשות המכס על הנחושת הן זרז חיובי חזק, והורדת ההמלצה לבדה לא מצדיקה שורט נגדן.
+  - strength: אין שורט, כי המניה חזקה מהשוק היום (1.61 מעל SPY), למרות שהיא מתחת לממוצע 200 יום.
+  - breakout: אין שורט כי המחיר עדיין בתוך טווח הפתיחה ולא שבר את הנמוך ב-55.5.
+  - volume: הנפח גבוה אבל המחיר לא יורד מאז הפתיחה ונשאר בתוך טווח הפתיחה, ולכן זו אזהרה ולא איתות לשורט.
+  gate: FCX: PASS
+- 2026-12-31 RBRK 🔥 MARKET_VETO · screen 8 · midday
+  gate: market against longs, -0.83% vs SPY (needs +3%)
 - 2026-12-31 🔻COIN BLOCKED · judge SHORT 5 · screen 7 · midday
   agents: momentum SHORT 6, levels NONE 3, news SHORT 5, strength SHORT 6, breakout NONE 3, volume NONE 3
   - momentum: שורט כי המניה במגמת ירידה ברורה ושברה את טווח הפתיחה ואת ה-VWAP, אך הביטחון בינוני כי הנפח רגיל והשפל של אתמול עדיין לא נשבר.
@@ -299,16 +311,6 @@ Lessons:
   - volume: SHORT כי המניה מחקה את פער הפתיחה בנפח גבוה וירדה מתחת ל-VWAP ולשפל של אתמול, למרות חדשות חיוביות.
   gate: NRG: PASS
 - 2026-12-30 AVPT 🔥 NO_TREND · screen 8 · late · price by close -0.27% · shadow (simulated): flat -0.13R
-- 2026-12-30 BB 🌐 NO_TREND · screen 8 · late · price by close +0.87% · shadow (simulated): flat +0.25R
-- 2026-12-30 BB 🌐 ⚡ PASS · screen 8 · midday · price by close -0.65% · shadow (simulated): stop -1R
-  agents: momentum NONE 5, levels NONE 3, news NONE 3, strength NONE 6, breakout LONG 7, volume NONE 6
-  - momentum: המגמה חזקה, אבל המחיר כבר מתוח מדי מעל נקודת הפריצה והשוק נגד לונגים, ולכן לא רודפים אחריו.
-  - levels: המניה חזקה, אבל המחיר כבר התרחק מהרמות ואין טווח צר או בדיקה חוזרת שמאפשרים סטופ הגיוני, במיוחד כשהשוק נגד קניות.
-  - news: NONE, כי המניה כבר עלתה בחדות על חדשות הסייבר ואין בכותרות זרז חדש וספציפי שעוד לא תומחר.
-  - strength: המניה חזקה בהרבה מ-SPY ובמגמת עלייה, אבל אחרי ריצה של יותר מפעמיים ה-ATR מהסגירה הקודמת וכשהשוק נגד קניות, הכניסה לא מגיעה לרמת הביטחון 7 הנדרשת.
-  - breakout: לונג בזהירות: פריצה מעל טווח הפתיחה עם נפח גבוה וחוזק מול SPY, אבל המניה כבר מתוחה והשוק נגד.
-  - volume: הנפח והמחיר תומכים בעלייה, אבל המניה כבר מתוחה מאוד ביחס ל-ATR והשוק נגד קניות, ולכן הביטחון לא מגיע ל-7.
-  gate: BB: PASS
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -316,7 +318,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (17 runs)
+## Today's reports (18 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -871,6 +873,41 @@ Breadth: 6% of S&P stocks up today, 7% up since the open, median -1.14%
 🎯 Near misses: RBRK🔥🌐 (below trend by 0.06%)
 
 Data: snapshot of 508 stocks OK + 70 market-wide movers · Yahoo requests this scan: 23 · newest price 14:01 NY
+
+HONA: skipped, less than a year of price history
+```
+
+### 14:30 NY · scan (scan-14:30)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 14:30 NY 2026-12-31 (simulated, sp500)
+🔥 Hot movers: CRK🌐 (volume x1.25, +3.3% from open, gap 0%), RBRK🌐 (volume x1.74, -1.84% from open, gap 3.12%), PYPL (volume x0.84, -3.02% from open, gap -0.2%)
+
+Screen (midday: needs 7+), 105 stocks: HBM🌐 9, FCX 8, ERO🌐 8, RBRK🔥🌐 8, COIN 7, APA 7, OXY 7, DDOG 7, BMNR🌐 7, EOG 6, DVN 6, HOOD 6, HAL 6, FANG 6, MSTR🌐 6 · 90 more below 6
+
+HBM🌐: no clear trend (price 20.32, EMA20 20.33, VWAP 20.3)
+
+🔻 FCX: below trend, short candidate (price 56.14, EMA20 56.31, VWAP 56.67)
+
+ERO🌐: no clear trend (price 20.2, EMA20 20.2, VWAP 20.37)
+
+RBRK🔥🌐: above trend (price 166.64, EMA20 166.09, VWAP 166.52)
+
+🔻 COIN: below trend, short candidate (price 93.55, EMA20 93.62, VWAP 95.92)
+
+Market (view from 29 min ago): AGAINST_LONG. SPY (-1.04%) and QQQ (-1.36%) are on heavy relative volume, below their 50- and 200-day averages, under VWAP and below their opening ranges, and breadth confirms broad weakness with only 6% of S&P 500 stocks up today and a median change of -1.14%.
+
+Market veto: no new buys.
+
+🔻 FCX: PASS
+0 of 6 agents for it
+
+🔻 COIN: blocked, confidence 5 (verdict from the last 30 min)
+שורט בביטחון בינוני: המניה במגמת ירידה, חלשה מ-SPY ונסחרת מתחת ל-VWAP ולטווח הפתיחה בשוק חלש עם חדשות רגולטוריות שליליות, אך הנפח רגיל, התמיכה ב-92.49 קרובה והמניה כבר ירדה ATR שלם מהשיא היומי.
+
+🎯 Near misses: MSTR🌐 (screen score 6 (needs 7))
+
+Data: snapshot of 508 stocks OK + 68 market-wide movers · Yahoo requests this scan: 15 · newest price 14:30 NY
 
 HONA: skipped, less than a year of price history
 ```
