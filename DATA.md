@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-31 11:41 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-31 12:01 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 6 (7 midday/against), lowered by 1
@@ -10,7 +10,7 @@ Value $100002.85 (+0% since the start) · cash $100002.85 · realized $2.85 · 2
 This week: +0% · SPY +0.27%
 Max drawdown: -0.01% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -50%) · 0/∞ trades · 40 AI calls
+Today: +0% (limit -50%) · 0/∞ trades · 47 AI calls
 
 ## Open positions (0)
 none
@@ -105,6 +105,15 @@ Lessons:
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-31 HBM 🌐 ⚡ PASS · screen 8 · midday
+  agents: momentum NONE 3, levels NONE 5, news NONE 3, strength NONE 3, breakout NONE 0, volume NONE 6
+  - momentum: לא נכנסים: למרות הגאפ והמחזור הגבוה, המחיר מתחת לממוצע 200 יום ועדיין לא פרץ את טווח הפתיחה, והשוק נגד קניות.
+  - levels: NONE: המניה מחזיקה מעל sma50 אבל עדיין לא פרצה את 20.53, ונגד כיוון השוק זה לא מספיק לכניסה.
+  - news: לא נכנסים: ידיעת המכס על הנחושת משמעותית, אבל המניה כבר זינקה עליה בפער של 10.34% והשוק נגד קניות היום.
+  - strength: המניה חזקה מהשוק היום, אבל היא 14.1% מתחת לממוצע 200 ולכן אינה במגמת עלייה.
+  - breakout: אין כניסה כי המחיר עדיין בתוך טווח הפתיחה ולא פרץ את הגבוה שלו.
+  - volume: NONE: הנפח והגאפ תומכים, אבל אין עדיין פריצה מעל 20.53 והשוק נגד קניות, כך שהביטחון לא מגיע ל-7.
+  gate: HBM: PASS
 - 2026-12-31 RIO 🔥 NO_TREND · screen 9 · late-morning
 - 2026-12-31 BB 🔥 ⚡ PASS · screen 9 · late-morning
   agents: momentum NONE 5, levels NONE 4, news NONE 2, strength NONE 5, breakout NONE 2, volume NONE 5
@@ -295,7 +304,6 @@ Lessons:
   - breakout: אין כניסה: הפריצה קיימת, אך השוק נגד קניות והשיא של אתמול קרוב מדי כדי להגיע לרמת ביטחון 7.
   - volume: הנפח תומך בעלייה, אבל השוק נגד קניות, השיא של אתמול קרוב והסיכוי מול הסיכון אינו מספיק, ולכן לא נכנסים.
   gate: IONQ: PASS
-- 2026-12-30 S 🔥 NO_TREND · screen 8 · midday · price by close -2.76% · shadow (simulated): stop -1R
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -303,7 +311,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (12 runs)
+## Today's reports (13 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -675,6 +683,39 @@ Market veto: no new buys (no stock beats SPY by 3%+ since the open).
 🎯 Near misses: HPE (screen score 4 (needs 5)), FCX (above the short line by 0.16%)
 
 Data: snapshot of 508 stocks OK + 69 market-wide movers · Yahoo requests this scan: 13 · newest price 11:41 NY
+
+HONA: skipped, less than a year of price history
+```
+
+### 12:01 NY · scan (scan-12:00)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 12:01 NY 2026-12-31 (simulated, sp500)
+🔥 Hot movers: RIO🌐 (volume x2.03, -0.7% from open, gap 2.57%), PAAS🌐 (volume x1.65, +0.84% from open, gap 2.89%), AA🌐 (volume x1.59, -1.17% from open, gap 3.11%)
+
+Screen, 105 stocks: ERO🌐 9, RIO🔥🌐 9, FCX 8, HBM🌐 8, MSTR🌐 8, BMNR🌐 8, APA 7, OXY 7, PAAS🔥🌐 7, COIN 6, EOG 6, CCL 6, HAL 6, SCCO🌐 6, AA🔥🌐 6, COP 5, DVN 5, NEM 5, HOOD 5, UAL 5, BE 5, P 5, XOM 5, NCLH 5, PSX 5 · 80 more below 4
+
+ERO🌐: below trend, cannot be shorted (S&P 500, SPY and QQQ only) (price 20.3, EMA20 20.31, VWAP 20.45)
+
+RIO🔥🌐: below trend, cannot be shorted (S&P 500, SPY and QQQ only) (price 77.76, EMA20 77.85, VWAP 78.28)
+
+FCX: no clear trend (price 56.29, EMA20 56.2, VWAP 56.75)
+
+HBM🌐: above trend (price 20.38, EMA20 20.25, VWAP 20.29)
+
+MSTR🌐: below trend, cannot be shorted (S&P 500, SPY and QQQ only) (price 64.24, EMA20 64.87, VWAP 66.28)
+
+BMNR🌐: below trend, cannot be shorted (S&P 500, SPY and QQQ only) (price 12.6, EMA20 12.69, VWAP 13.05)
+
+Market: AGAINST_LONG. Both SPY (-0.99%) and QQQ (-1.33%) have broken below their opening ranges and trade under VWAP, prior-day lows and their 50- and 200-day averages, while breadth is very weak (only 6% of S&P 500 stocks up, median -1.05%), so the selling is broad rather than confined to a few large names.
+Breadth: 6% of S&P stocks up today, 7% up since the open, median -1.05%
+
+Market veto, except strong stocks: HBM🌐 +3.12% vs SPY (judge needs 7).
+
+🌐 ⚡ HBM: PASS
+0 of 6 agents for it
+
+Data: snapshot of 508 stocks OK + 70 market-wide movers · Yahoo requests this scan: 21 · newest price 12:01 NY
 
 HONA: skipped, less than a year of price history
 ```

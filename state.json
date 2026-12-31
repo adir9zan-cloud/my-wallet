@@ -12,20 +12,21 @@
     "scan-10:50",
     "scan-11:00",
     "scan-11:20",
-    "scan-11:40"
+    "scan-11:40",
+    "scan-12:00"
   ],
-  "aiCalls": 40,
+  "aiCalls": 47,
   "aiLimitHits": 0,
   "market": {
     "stance": "AGAINST_LONG",
-    "reason": "The weakness is broad, with only 7% of S&P 500 stocks up today (median -0.96%), and SPY and QQQ both trade below their opening ranges, VWAP, 20-EMA, 50-day and 200-day averages.",
-    "ts": 1798734053,
+    "reason": "Both SPY (-0.99%) and QQQ (-1.33%) have broken below their opening ranges and trade under VWAP, prior-day lows and their 50- and 200-day averages, while breadth is very weak (only 6% of S&P 500 stocks up, median -1.05%), so the selling is broad rather than confined to a few large names.",
+    "ts": 1798736494,
     "breadth": {
       "stocks": 501,
-      "upTodayPct": 7,
-      "upSinceOpenPct": 8,
-      "medianChangePct": -0.96,
-      "downMoreThan2Pct": 11,
+      "upTodayPct": 6,
+      "upSinceOpenPct": 7,
+      "medianChangePct": -1.05,
+      "downMoreThan2Pct": 15,
       "upMoreThan2Pct": 1
     }
   },
@@ -280,12 +281,94 @@
           "judge": null
         }
       }
+    },
+    "HBM": {
+      "ts": 1798736494,
+      "price": 20.38,
+      "decision": {
+        "action": "PASS",
+        "reason": "0 of 6 agents for it",
+        "side": "long",
+        "agents": [],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "לא נכנסים: למרות הגאפ והמחזור הגבוה, המחיר מתחת לממוצע 200 יום ועדיין לא פרץ את טווח הפתיחה, והשוק נגד קניות.",
+              "evidence": [
+                "Price 20.38 is below the 200-day average of 23.72 (-14.1%), so there is no clear uptrend",
+                "Price is above the 50-day average (19.94), VWAP (20.29) and EMA20 (20.25), with relVol 4.12",
+                "Gap of 10.34% and 2.13% move since the open, but price is still inside the opening range (19.92-20.5"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 5,
+              "why": "NONE: המניה מחזיקה מעל sma50 אבל עדיין לא פרצה את 20.53, ונגד כיוון השוק זה לא מספיק לכניסה.",
+              "evidence": [
+                "Price 20.38 holds above sma50 19.94 and open 19.95, with orLow 19.92",
+                "Price is still inside the opening range 19.92-20.53, so there is no breakout",
+                "Gap of 10.34% on relVol 4.12, while the market is against new longs"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "לא נכנסים: ידיעת המכס על הנחושת משמעותית, אבל המניה כבר זינקה עליה בפער של 10.34% והשוק נגד קניות היום.",
+              "evidence": [
+                "Headlines report a 15% US tariff on refined copper imports, lifting copper miners",
+                "The stock already gapped 10.34% against an ATR of 3.3%, and is still inside its opening range",
+                "The market is against new longs, and the price is below sma200 at 23.72"
+              ]
+            },
+            "strength": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "המניה חזקה מהשוק היום, אבל היא 14.1% מתחת לממוצע 200 ולכן אינה במגמת עלייה.",
+              "evidence": [
+                "Beats SPY by 3.12% since the open, with relVol 4.12",
+                "Price 20.38 is 14.1% below SMA200 (23.72), and SMA50 19.94 is below SMA200",
+                "Still inside the opening range 19.92-20.53, after a 10.34% gap"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 0,
+              "why": "אין כניסה כי המחיר עדיין בתוך טווח הפתיחה ולא פרץ את הגבוה שלו.",
+              "evidence": [
+                "orBreak is inside: price 20.38 is below orHigh 20.53",
+                "Market is against new longs; relVol 4.12 and vsSpyPct 3.12 do not replace a breakout"
+              ]
+            },
+            "volume": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 6,
+              "why": "NONE: הנפח והגאפ תומכים, אבל אין עדיין פריצה מעל 20.53 והשוק נגד קניות, כך שהביטחון לא מגיע ל-7.",
+              "evidence": [
+                "relVol 4.12 with a 10.34% gap and 2.13% move since the open, price above VWAP 20.29",
+                "Price 20.38 is still inside the opening range 19.92-20.53, with the market against longs and price b"
+              ]
+            }
+          },
+          "support": 0,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
     }
   },
   "dayStartEquity": 100002.85,
   "halted": false,
   "mark": {
-    "ts": 1798735275,
+    "ts": 1798736494,
     "equity": 100002.85,
     "dayPct": 0
   }
