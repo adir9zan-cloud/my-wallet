@@ -14,20 +14,21 @@
     "scan-11:20",
     "scan-11:40",
     "scan-12:00",
-    "scan-12:30"
+    "scan-12:30",
+    "scan-13:00"
   ],
-  "aiCalls": 59,
+  "aiCalls": 72,
   "aiLimitHits": 0,
   "market": {
     "stance": "AGAINST_LONG",
-    "reason": "Both SPY (-0.99%) and QQQ (-1.33%) have broken below their opening ranges and trade under VWAP, prior-day lows and their 50- and 200-day averages, while breadth is very weak (only 6% of S&P 500 stocks up, median -1.05%), so the selling is broad rather than confined to a few large names.",
-    "ts": 1798736494,
+    "reason": "Weakness is broad and persistent, with only 5% of S&P 500 stocks up (median -1.13%) while SPY and QQQ both trade below their opening ranges, VWAP, and 50- and 200-day averages, with QQQ falling on heavy relative volume.",
+    "ts": 1798740062,
     "breadth": {
       "stocks": 501,
-      "upTodayPct": 6,
-      "upSinceOpenPct": 7,
-      "medianChangePct": -1.05,
-      "downMoreThan2Pct": 15,
+      "upTodayPct": 5,
+      "upSinceOpenPct": 6,
+      "medianChangePct": -1.13,
+      "downMoreThan2Pct": 19,
       "upMoreThan2Pct": 1
     }
   },
@@ -366,8 +367,8 @@
       }
     },
     "APA": {
-      "ts": 1798738259,
-      "price": 42.46,
+      "ts": 1798740062,
+      "price": 42.44,
       "decision": {
         "action": "PASS",
         "reason": "0 of 6 agents for it",
@@ -379,64 +380,63 @@
               "action": "NONE",
               "vote": false,
               "confidence": 3,
-              "why": "אין שורט: למרות החולשה היומית, המחיר עדיין מעל ממוצע 200 הימים והמחזור נמוך, כך שאין מגמת ירידה ברורה.",
+              "why": "אין שורט: למרות החולשה התוך-יומית, המחיר עדיין מעל ממוצע 200 הימים ונפח המסחר נמוך, כך שזו לא מגמת ירידה ברורה.",
               "evidence": [
-                "Price 42.47 is above the 200-day average of 40.91, although below the 50-day average of 45.4",
-                "Weak intraday: -3.25% from the open, below the opening range low of 43.11 and VWAP of 43.06",
-                "Relative volume is only 0.58"
+                "Price 42.44 is above the 200-day average 40.91, though below the 50-day 45.4",
+                "Down 3.31% since the open, below VWAP 42.97 and the opening range low 43.11",
+                "Relative volume is only 0.6"
               ]
             },
             "levels": {
               "action": "NONE",
               "vote": false,
               "confidence": 4,
-              "why": "יש שבירה מתחת לנמוך של אתמול, אבל הירידה מהפתיחה כבר מתוחה והנפח חלש, לכן עדיף לא לרדוף ולחכות לבדיקה חוזרת כושלת של 42.7.",
+              "why": "יש שבירה מתחת לנמוך של אתמול, אבל הנפח חלש והירידה כבר מתוחה, ולכן עדיף להמתין לבדיקה חוזרת כושלת של 42.7.",
               "evidence": [
-                "Price 42.47 is below prevLow 42.7 after a narrow previous day (43.22-42.7, ATR 1.29)",
-                "The drop from the 43.9 open already exceeds one ATR",
-                "relVol is only 0.58, so the breakdown lacks volume confirmation"
+                "Price 42.44 is below prevLow 42.7 after a tight previous day (43.22-42.7, ATR 1.29)",
+                "relVol is only 0.6, so the breakdown lacks volume",
+                "The drop from the open (43.9 to 42.44) already exceeds ATR 1.29"
               ]
             },
             "news": {
               "action": "NONE",
               "vote": false,
               "confidence": 1,
-              "why": "אין בכותרות שום קטליזטור שלילי ל-APA, ולכן ירידת המחיר לבדה אינה מצדיקה שורט.",
+              "why": "NONE, כי אין בכותרות שום זרז שלילי על APA, וחולשת המחיר לבדה אינה מספיקה לשורט.",
               "evidence": [
-                "No headline reports a negative event for APA; they are valuation and stock-screen articles or about ",
-                "movePct -3.25 with relVol 0.58 is weakness without a news catalyst"
+                "None of the headlines reports a negative catalyst for APA",
+                "Price is down 3.31% from the open on low relative volume of 0.6, and no headline explains the move"
               ]
             },
             "strength": {
               "action": "NONE",
               "vote": false,
-              "confidence": 2,
-              "why": "המניה אמנם חלשה בבירור מול SPY, אבל היא נסחרת מעל ממוצע 200 הימים ולכן לא מתקיים התנאי לשורט.",
+              "confidence": 8,
+              "why": "המניה אמנם חלשה מהשוק היום, אבל היא עדיין מעל ממוצע 200 הימים, ולכן אין שורט.",
               "evidence": [
-                "vsSpyPct is -2.19, so APA clearly lags SPY today",
-                "aboveSma200Pct is 3.81, so price 42.47 is above the 200 day average of 40.91"
+                "vsSpyPct -2.2: the stock clearly lags SPY today",
+                "aboveSma200Pct 3.74: price 42.44 is above the 200 day average of 40.91"
               ]
             },
             "breakout": {
               "action": "NONE",
               "vote": false,
               "confidence": 4,
-              "why": "השבירה קיימת, אבל הנפח חלש והירידה כבר מתוחה ביחס ל-ATR, ולכן לא נכנסים לשורט כאן.",
+              "why": "אמנם יש שבירה מתחת לטווח הפתיחה, אבל הנפח חלש והמחיר כבר התרחק מנקודת השבירה, ולכן לא נכנסים לשורט.",
               "evidence": [
-                "Price 42.47 is below orLow 43.11 and VWAP 43.06, with vsSpyPct -2.19",
-                "relVol is only 0.58, so volume does not strongly confirm the breakdown",
-                "The drop from the 43.9 high to 42.47 already exceeds the ATR of 1.29"
+                "Price 42.44 is below orLow 43.11, VWAP 42.97 and prevLow 42.7",
+                "relVol is only 0.6, so the breakdown has weak volume behind it",
+                "Price is already 0.67 under orLow, and the range is 43.11 to 43.9"
               ]
             },
             "volume": {
               "action": "NONE",
               "vote": false,
               "confidence": 2,
-              "why": "NONE: המחיר ירד מהפתיחה, אבל נפח יחסי של 0.58 אינו חריג ולכן אינו תומך בשורט.",
+              "why": "NONE: המחיר יורד, אבל נפח המסחר היחסי רק 0.6 ואין נפח חריג שתומך בשורט.",
               "evidence": [
-                "relVol 0.58, below normal volume",
-                "movePct -3.25 since the open after a 2.2% gap up",
-                "price 42.47 is below VWAP 43.06 and the opening range low 43.11"
+                "relVol is 0.6, so volume is not unusually high",
+                "Price 42.44 is down 3.31% from the open, below VWAP 42.97 and the opening range low 43.11"
               ]
             }
           },
@@ -525,12 +525,96 @@
           "judge": null
         }
       }
+    },
+    "DDOG": {
+      "ts": 1798740062,
+      "price": 197.64,
+      "decision": {
+        "action": "PASS",
+        "reason": "1 of 6 agents for it",
+        "side": "short",
+        "agents": [
+          "strength"
+        ],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 4,
+              "why": "החולשה התוך-יומית חזקה, אבל עדיין אין מגמת ירידה ברורה: המחיר רק מעט מתחת לממוצע 50 ועוד לא שבר את הנמוך של אתמול.",
+              "evidence": [
+                "Price 197.64 is below open 204.54, VWAP 201.63 and opening-range low 203.41, with relVol 2.54",
+                "Price is only just under SMA50 198.44 (SMA200 211), still above prevLow 197.06, after a +3.79% prior"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "NONE, כי המחיר יושב ממש מעל התמיכה של prevLow אחרי ירידה חדה, ועדיין אין שבירה או בדיקה חוזרת כושלת.",
+              "evidence": [
+                "price 197.64 is still above prevLow 197.06, so there is no breakdown yet",
+                "price is below sma50 198.44, but no failed retest from below is shown",
+                "price is already well below open 204.54 and orLow 203.41, with no tight range shown"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "NONE, כי אין בכותרות זרז שלילי ממשי, וחולשת המחיר לבדה אינה סיבה לשורט.",
+              "evidence": [
+                "Headlines are comparisons and commentary, with no new negative company event",
+                "One headline reports Datadog surging with CrowdStrike and another says it is up 51% in 2026",
+                "movePct -3.37 with relVol 2.54 and price below the opening range, but no news in the headlines expla"
+              ]
+            },
+            "strength": {
+              "action": "SHORT",
+              "vote": true,
+              "confidence": 6,
+              "why": "SHORT מותנה בשבירת 197.06, כי המניה חלשה בבירור מול SPY, נמצאת מתחת לממוצע 200 יום ונסחרת בנפח גבוה.",
+              "evidence": [
+                "vsSpyPct -2.26 and movePct -3.37: clearly lagging SPY today",
+                "6.33% below the 200 day average",
+                "Below the opening range low 203.41 and VWAP 201.63"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "NONE, כי המחיר כבר התרחק מאוד מתחת ל-orLow ונמצא קרוב לתמיכה ב-prevLow, כך שהסיכוי לרווח קטן מדי ביחס לסיכון.",
+              "evidence": [
+                "Price 197.64 is already 5.77 below orLow 203.41, so the entry is late",
+                "prevLow 197.06 is only 0.58 below price, against 5.77 of risk to a stop at orLow"
+              ]
+            },
+            "volume": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 4,
+              "why": "הנפח והירידה תומכים בשורט, אבל השפל של אתמול קרוב מדי ויחס הסיכוי לסיכון עד אליו חלש, לכן לא נכנסים כעת.",
+              "evidence": [
+                "relVol 2.54 with movePct -3.37 supports selling pressure",
+                "price 197.64 is below vwap 201.63 and orLow 203.41",
+                "prevLow 197.06 is just below the price, leaving little room to the nearest support in the facts"
+              ]
+            }
+          },
+          "support": 1,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
     }
   },
   "dayStartEquity": 100002.85,
   "halted": false,
   "mark": {
-    "ts": 1798738259,
+    "ts": 1798740061,
     "equity": 100002.85,
     "dayPct": 0
   }
