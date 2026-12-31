@@ -381,23 +381,6 @@
     "items": [
       {
         "date": "2026-12-28",
-        "ts": 1798468829,
-        "symbol": "ALB",
-        "src": "morning",
-        "stage": "screen",
-        "check": "screen score 4 (needs 5)",
-        "entry": 81.61,
-        "stop": 79.34,
-        "target": 86.16,
-        "plan": "standard",
-        "status": "done",
-        "side": "long",
-        "result": "flat",
-        "r": 0.39,
-        "at": 1798491022
-      },
-      {
-        "date": "2026-12-28",
         "ts": 1798469460,
         "symbol": "FCX",
         "src": "morning",
@@ -2643,6 +2626,20 @@
         "entry": 43.21,
         "stop": 42.24,
         "target": 45.15,
+        "plan": "standard",
+        "status": "open",
+        "side": "long"
+      },
+      {
+        "date": "2026-12-31",
+        "ts": 1798732860,
+        "symbol": "BX",
+        "src": "morning",
+        "stage": "screen",
+        "check": "screen score 4 (needs 5)",
+        "entry": 111.12,
+        "stop": 108.83,
+        "target": 115.7,
         "plan": "standard",
         "status": "open",
         "side": "long"
