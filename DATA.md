@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-31 10:10 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-31 10:20 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 6 (7 midday/against), lowered by 1
@@ -76,6 +76,9 @@ Lessons:
 - XOM · screen score 4 (needs 5) · plan 162.98/160.6/167.74 (standard) · open
 - GE · screen score 4 (needs 5) · plan 344.23/337.63/357.43 (standard) · open
 - FANG · screen score 4 (needs 5) · plan 176.11/172.84/182.65 (standard) · open
+- BE · screen score 4 (needs 5) · plan 206.76/197.39/225.51 (standard) · open
+- BKR · screen score 4 (needs 5) · plan 48.41/47.4/50.43 (standard) · open
+- CRWD · screen score 4 (needs 5) · plan 275.04/266.42/292.28 (standard) · open
 - all time, screen: 206 graded, 93 would have won, 108 lost, average -0.04R
 - all time, trend: 34 graded, 12 would have won, 22 lost, average -0.13R
 - all time, agents: 26 graded, 9 would have won, 17 lost, average -0.27R
@@ -343,7 +346,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (5 runs)
+## Today's reports (6 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -493,6 +496,34 @@ Market veto, except strong stocks: BB🔥🌐 +3.3% vs SPY (judge needs 7).
 🎯 Near misses: COP (screen score 4 (needs 5)), XEL (screen score 4 (needs 5)), XOM (screen score 4 (needs 5)), GE (screen score 4 (needs 5)), FANG (screen score 4 (needs 5))
 
 Data: snapshot of 508 stocks OK + 68 market-wide movers · Yahoo requests this scan: 19 · newest price 10:10 NY
+
+HONA: skipped, less than a year of price history
+```
+
+### 10:20 NY · scan (scan-10:20)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 10:20 NY 2026-12-31 (simulated, sp500)
+🔥 Hot movers: BB🌐 (volume x3.82, +3.19% from open, gap -1.31%), PAAS🌐 (volume x3.09, +2.23% from open, gap 2.89%), RBRK🌐 (volume x4.92, -0.74% from open, gap 3.12%)
+
+Screen, 105 stocks: BB🔥🌐 9, FCX 8, HBM🌐 8, MSTR🌐 8, BMNR🌐 8, PAAS🔥🌐 8, RBRK🔥🌐 8, COIN 7, NCLH 7, APA 6, OXY 6, UAL 6, CCL 6, SCCO🌐 6, ERO🌐 6, EOG 5, DAL 5, NEM 5, HOOD 5, DDOG 5, MU 5, RDDT 5, ALB 5, CARR 5, FANG 5 · 80 more below 4
+
+BB🔥🌐: above trend (price 14.73, EMA20 14.61, VWAP 14.65)
+
+FCX: above trend (price 57.02, EMA20 54.66, VWAP 56.83)
+
+HBM🌐: above trend (price 20.41, EMA20 19.6, VWAP 20.27)
+
+Market (view from 10 min ago): AGAINST_LONG. Weakness is broad (only 14% of S&P 500 stocks up today, 31% up since the open, median -0.49%), while SPY and QQQ trade below their 50- and 200-day averages and under yesterday's low, with price inside the opening range and below the 20 EMA, so there is no sign of a reversal to support new longs.
+
+Market veto, except strong stocks: BB🔥🌐 +3.55% vs SPY (judge needs 7).
+
+🔥🌐 ⚡ BB: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+🎯 Near misses: BE (screen score 4 (needs 5)), BKR (screen score 4 (needs 5)), CRWD (screen score 4 (needs 5))
+
+Data: snapshot of 508 stocks OK + 68 market-wide movers · Yahoo requests this scan: 10 · newest price 10:20 NY
 
 HONA: skipped, less than a year of price history
 ```
