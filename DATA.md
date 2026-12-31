@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-31 10:20 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-31 10:31 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 6 (7 midday/against), lowered by 1
@@ -79,12 +79,19 @@ Lessons:
 - BE · screen score 4 (needs 5) · plan 206.76/197.39/225.51 (standard) · open
 - BKR · screen score 4 (needs 5) · plan 48.41/47.4/50.43 (standard) · open
 - CRWD · screen score 4 (needs 5) · plan 275.04/266.42/292.28 (standard) · open
+- VLO · screen score 4 (needs 5) · plan 380.71/372.48/397.17 (standard) · open
+- ALB · screen score 4 (needs 5) · plan 81.31/79.26/85.41 (standard) · open
+- CARR · screen score 4 (needs 5) · plan 48/47/50 (standard) · open
+- IR · screen score 4 (needs 5) · plan 82.6/81.02/85.75 (standard) · open
 - all time, screen: 206 graded, 93 would have won, 108 lost, average -0.04R
 - all time, trend: 34 graded, 12 would have won, 22 lost, average -0.13R
 - all time, agents: 26 graded, 9 would have won, 17 lost, average -0.27R
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-31 SSRM 🔥 MARKET_VETO · screen 10 · open
+  gate: market against longs, +2.54% vs SPY (needs +3%)
+- 2026-12-31 BB 🔥 NO_TREND · screen 9 · open
 - 2026-12-31 BB 🔥 ⚡ PASS · screen 9 · open
   agents: momentum NONE 5, levels NONE 4, news NONE 2, strength NONE 5, breakout NONE 2, volume NONE 5
   - momentum: המגמה חזקה, אבל המחיר עדיין לא פרץ את טווח הפתיחה ב-14.88 והשוק נגד לונגים, ולכן אין כרגע אישור מספיק להמשך המהלך.
@@ -329,16 +336,6 @@ Lessons:
   - breakout: לא נכנסים, כי המחיר 279.06 עדיין בתוך טווח הפתיחה ולא פרץ מעל 279.5.
   - volume: אין כניסה: הנפח והמחיר תומכים, אבל אין עדיין פריצה של טווח הפתיחה והיחס בין סיכוי לסיכון חלש מדי ביום שבו השוק נגד קניות.
   gate: CRWD: PASS
-- 2026-12-30 AKAM NO_TREND · screen 8 · open · price by close -2.4% · shadow (simulated): stop -1R
-- 2026-12-30 🔻NRG PASS · screen 8 · open · price by close -2.05% · shadow (simulated): target +1.42R
-  agents: momentum NONE 2, levels NONE 3, news NONE 8, strength SHORT 5, breakout SHORT 5, volume NONE 4
-  - momentum: NONE, כי המחיר עדיין מעל ממוצע 50 הימים, והחולשה היום נראית כדעיכה של פער עלייה על חדשות חיוביות ולא כהמשך מגמת ירידה.
-  - levels: אין שורט כרגע: המחיר ירד מתחת לפתיחה אבל יושב מעל תמיכה ב-108.63, יש חדשות חיוביות חזקות, ולא נראה ריטסט כושל.
-  - news: אין קטליזטור שלילי: כל הכותרות חיוביות סביב עסקת החשמל ל-AI, ולכן אין סיבה לשורט.
-  - strength: SHORT בביטחון בינוני: המניה מפגרת אחרי SPY ונמצאת מתחת לממוצע 200 יום, אך החדשות החיוביות על עסקת ה-AI מגדילות את הסיכון.
-  - breakout: המחיר שבר את תחתית טווח הפתיחה ונמצא מתחת ל-VWAP, אך הביטחון בינוני בגלל החדשות החיוביות.
-  - volume: NONE: הנפח והירידה תומכים בשורט, אבל החדשות החיוביות והתמיכה הקרובה ב-108.63 וב-107.61 מחלישות את יחס הסיכוי-סיכון.
-  gate: NRG: PASS
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -346,7 +343,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (6 runs)
+## Today's reports (7 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -524,6 +521,33 @@ Market veto, except strong stocks: BB🔥🌐 +3.55% vs SPY (judge needs 7).
 🎯 Near misses: BE (screen score 4 (needs 5)), BKR (screen score 4 (needs 5)), CRWD (screen score 4 (needs 5))
 
 Data: snapshot of 508 stocks OK + 68 market-wide movers · Yahoo requests this scan: 10 · newest price 10:20 NY
+
+HONA: skipped, less than a year of price history
+```
+
+### 10:31 NY · scan (scan-10:30)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 10:31 NY 2026-12-31 (simulated, sp500)
+🔥 Hot movers: BB🌐 (volume x3.47, +2.7% from open, gap -1.31%), PAAS🌐 (volume x2.81, +2.48% from open, gap 2.89%), SSRM🌐 (volume x2.28, +2.05% from open, gap 2.56%)
+
+Screen, 105 stocks: SSRM🔥🌐 10, BB🔥🌐 9, FCX 8, HBM🌐 8, MSTR🌐 8, PAAS🔥🌐 8, COIN 7, APA 7, BMNR🌐 7, OXY 6, UAL 6, CCL 6, DDOG 6, NCLH 6, SCCO🌐 6, ERO🌐 6, EOG 5, COP 5, DAL 5, NEM 5, MU 5, RDDT 5, CRWD 5, FANG 5, KMI 5 · 80 more below 4
+
+SSRM🔥🌐: above trend (price 23.72, EMA20 23.33, VWAP 23.53)
+
+BB🔥🌐: no clear trend (price 14.66, EMA20 14.63, VWAP 14.66)
+
+FCX: above trend (price 57, EMA20 55.25, VWAP 56.84)
+
+HBM🌐: above trend (price 20.4, EMA20 19.8, VWAP 20.28)
+
+Market (view from 20 min ago): AGAINST_LONG. Weakness is broad (only 14% of S&P 500 stocks up today, 31% up since the open, median -0.49%), while SPY and QQQ trade below their 50- and 200-day averages and under yesterday's low, with price inside the opening range and below the 20 EMA, so there is no sign of a reversal to support new longs.
+
+Market veto: no new buys (no stock beats SPY by 3%+ since the open).
+
+🎯 Near misses: VLO (screen score 4 (needs 5)), ALB (screen score 4 (needs 5)), CARR (screen score 4 (needs 5)), IR (screen score 4 (needs 5))
+
+Data: snapshot of 508 stocks OK + 69 market-wide movers · Yahoo requests this scan: 13 · newest price 10:31 NY
 
 HONA: skipped, less than a year of price history
 ```
