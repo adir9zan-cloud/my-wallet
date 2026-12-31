@@ -13,9 +13,10 @@
     "scan-11:00",
     "scan-11:20",
     "scan-11:40",
-    "scan-12:00"
+    "scan-12:00",
+    "scan-12:30"
   ],
-  "aiCalls": 47,
+  "aiCalls": 59,
   "aiLimitHits": 0,
   "market": {
     "stance": "AGAINST_LONG",
@@ -363,12 +364,173 @@
           "judge": null
         }
       }
+    },
+    "APA": {
+      "ts": 1798738259,
+      "price": 42.46,
+      "decision": {
+        "action": "PASS",
+        "reason": "0 of 6 agents for it",
+        "side": "short",
+        "agents": [],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "אין שורט: למרות החולשה היומית, המחיר עדיין מעל ממוצע 200 הימים והמחזור נמוך, כך שאין מגמת ירידה ברורה.",
+              "evidence": [
+                "Price 42.47 is above the 200-day average of 40.91, although below the 50-day average of 45.4",
+                "Weak intraday: -3.25% from the open, below the opening range low of 43.11 and VWAP of 43.06",
+                "Relative volume is only 0.58"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 4,
+              "why": "יש שבירה מתחת לנמוך של אתמול, אבל הירידה מהפתיחה כבר מתוחה והנפח חלש, לכן עדיף לא לרדוף ולחכות לבדיקה חוזרת כושלת של 42.7.",
+              "evidence": [
+                "Price 42.47 is below prevLow 42.7 after a narrow previous day (43.22-42.7, ATR 1.29)",
+                "The drop from the 43.9 open already exceeds one ATR",
+                "relVol is only 0.58, so the breakdown lacks volume confirmation"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 1,
+              "why": "אין בכותרות שום קטליזטור שלילי ל-APA, ולכן ירידת המחיר לבדה אינה מצדיקה שורט.",
+              "evidence": [
+                "No headline reports a negative event for APA; they are valuation and stock-screen articles or about ",
+                "movePct -3.25 with relVol 0.58 is weakness without a news catalyst"
+              ]
+            },
+            "strength": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "המניה אמנם חלשה בבירור מול SPY, אבל היא נסחרת מעל ממוצע 200 הימים ולכן לא מתקיים התנאי לשורט.",
+              "evidence": [
+                "vsSpyPct is -2.19, so APA clearly lags SPY today",
+                "aboveSma200Pct is 3.81, so price 42.47 is above the 200 day average of 40.91"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 4,
+              "why": "השבירה קיימת, אבל הנפח חלש והירידה כבר מתוחה ביחס ל-ATR, ולכן לא נכנסים לשורט כאן.",
+              "evidence": [
+                "Price 42.47 is below orLow 43.11 and VWAP 43.06, with vsSpyPct -2.19",
+                "relVol is only 0.58, so volume does not strongly confirm the breakdown",
+                "The drop from the 43.9 high to 42.47 already exceeds the ATR of 1.29"
+              ]
+            },
+            "volume": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "NONE: המחיר ירד מהפתיחה, אבל נפח יחסי של 0.58 אינו חריג ולכן אינו תומך בשורט.",
+              "evidence": [
+                "relVol 0.58, below normal volume",
+                "movePct -3.25 since the open after a 2.2% gap up",
+                "price 42.47 is below VWAP 43.06 and the opening range low 43.11"
+              ]
+            }
+          },
+          "support": 0,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
+    },
+    "OXY": {
+      "ts": 1798738259,
+      "price": 53.11,
+      "decision": {
+        "action": "PASS",
+        "reason": "0 of 6 agents for it",
+        "side": "short",
+        "agents": [],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "NONE: המגמה הרחבה יורדת, אבל המחיר עדיין לא שבר את טווח הפתיחה ונשאר מעל סגירת אתמול, כך שאין אישור להמשך ירידה.",
+              "evidence": [
+                "Price 53.12 is below SMA50 55.82 and SMA200 57.16, and down 1.45% from the open",
+                "Still above prevClose 52.84 and inside the opening range (low 53.07), with relVol 0.95"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "אין כרגע שורט, כי המחיר עדיין יושב על תמיכה מעל 53.07, לא שבר את הנמוך של אתמול, ולא נראה טווח צר או ריטסט כושל.",
+              "evidence": [
+                "price 53.12 is still just above prevHigh 53.11 and orLow 53.07, and well above prevLow 52.6",
+                "opening range 53.07-53.98 is not tight against ATR 1.21, and relVol is 0.95"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "אין קטליזטור שלילי משמעותי וספציפי ל-OXY בכותרות, ולכן אין הצדקה לשורט.",
+              "evidence": [
+                "No headline reports a clear negative company-specific catalyst for OXY",
+                "The fading war premium headline refers to Exxon and is only an indirect oil-sector signal"
+              ]
+            },
+            "strength": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "NONE, כי הפיגור של המניה מול SPY היום קטן מדי (-0.39) והמחיר עדיין בתוך טווח הפתיחה.",
+              "evidence": [
+                "vsSpyPct is only -0.39 while movePct is -1.45, so most of the drop matches SPY",
+                "Price 53.12 is below the 200 day average 57.16 but still inside the opening range 53.07-53.98"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 0,
+              "why": "אין שורט כי המחיר עדיין בתוך טווח הפתיחה ולא שבר את הנמוך שלו.",
+              "evidence": [
+                "orBreak is inside",
+                "price 53.12 is above orLow 53.07"
+              ]
+            },
+            "volume": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "NONE, כי למרות הירידה מהפתיחה, הנפח אינו חריג (relVol 0.95) והמחיר עדיין לא שבר את טווח הפתיחה.",
+              "evidence": [
+                "relVol 0.95, so volume is not unusual",
+                "Price 53.12 is down 1.45% from the 53.9 open and below VWAP 53.3",
+                "Price is still inside the opening range (53.07-53.98)"
+              ]
+            }
+          },
+          "support": 0,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
     }
   },
   "dayStartEquity": 100002.85,
   "halted": false,
   "mark": {
-    "ts": 1798736494,
+    "ts": 1798738259,
     "equity": 100002.85,
     "dayPct": 0
   }

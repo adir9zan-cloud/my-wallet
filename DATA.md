@@ -1,8 +1,8 @@
 # Paper wallet: all data
-Updated 2026-12-31 12:01 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-31 12:30 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
-Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 6 (7 midday/against), lowered by 1
+Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 7 (7 midday/against), lowered by 1
 
 ## Wallet
 Value $100002.85 (+0% since the start) · cash $100002.85 · realized $2.85 · 2 closed trades, 1 wins
@@ -10,7 +10,7 @@ Value $100002.85 (+0% since the start) · cash $100002.85 · realized $2.85 · 2
 This week: +0% · SPY +0.27%
 Max drawdown: -0.01% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -50%) · 0/∞ trades · 47 AI calls
+Today: +0% (limit -50%) · 0/∞ trades · 59 AI calls
 
 ## Open positions (0)
 none
@@ -99,12 +99,31 @@ Lessons:
 - KMI · screen score 4 (needs 5) · plan 33.62/33.11/34.64 (standard) · open
 - HPE · screen score 4 (needs 5) · plan 48.38/46.81/51.52 (standard) · open
 - FCX · above the short line by 0.16% · plan 56.25/57.45/53.85 (standard) · open
+- EOG · screen score 6 (needs 7) · plan 149.19/146.65/154.28 (standard) · open
 - all time, screen: 206 graded, 93 would have won, 108 lost, average -0.04R
 - all time, trend: 34 graded, 12 would have won, 22 lost, average -0.13R
 - all time, agents: 26 graded, 9 would have won, 17 lost, average -0.27R
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-31 🔻OXY PASS · screen 7 · midday
+  agents: momentum NONE 3, levels NONE 3, news NONE 2, strength NONE 3, breakout NONE 0, volume NONE 2
+  - momentum: NONE: המגמה הרחבה יורדת, אבל המחיר עדיין לא שבר את טווח הפתיחה ונשאר מעל סגירת אתמול, כך שאין אישור להמשך ירידה.
+  - levels: אין כרגע שורט, כי המחיר עדיין יושב על תמיכה מעל 53.07, לא שבר את הנמוך של אתמול, ולא נראה טווח צר או ריטסט כושל.
+  - news: אין קטליזטור שלילי משמעותי וספציפי ל-OXY בכותרות, ולכן אין הצדקה לשורט.
+  - strength: NONE, כי הפיגור של המניה מול SPY היום קטן מדי (-0.39) והמחיר עדיין בתוך טווח הפתיחה.
+  - breakout: אין שורט כי המחיר עדיין בתוך טווח הפתיחה ולא שבר את הנמוך שלו.
+  - volume: NONE, כי למרות הירידה מהפתיחה, הנפח אינו חריג (relVol 0.95) והמחיר עדיין לא שבר את טווח הפתיחה.
+  gate: OXY: PASS
+- 2026-12-31 🔻APA PASS · screen 7 · midday
+  agents: momentum NONE 3, levels NONE 4, news NONE 1, strength NONE 2, breakout NONE 4, volume NONE 2
+  - momentum: אין שורט: למרות החולשה היומית, המחיר עדיין מעל ממוצע 200 הימים והמחזור נמוך, כך שאין מגמת ירידה ברורה.
+  - levels: יש שבירה מתחת לנמוך של אתמול, אבל הירידה מהפתיחה כבר מתוחה והנפח חלש, לכן עדיף לא לרדוף ולחכות לבדיקה חוזרת כושלת של 42.7.
+  - news: אין בכותרות שום קטליזטור שלילי ל-APA, ולכן ירידת המחיר לבדה אינה מצדיקה שורט.
+  - strength: המניה אמנם חלשה בבירור מול SPY, אבל היא נסחרת מעל ממוצע 200 הימים ולכן לא מתקיים התנאי לשורט.
+  - breakout: השבירה קיימת, אבל הנפח חלש והירידה כבר מתוחה ביחס ל-ATR, ולכן לא נכנסים לשורט כאן.
+  - volume: NONE: המחיר ירד מהפתיחה, אבל נפח יחסי של 0.58 אינו חריג ולכן אינו תומך בשורט.
+  gate: APA: PASS
 - 2026-12-31 HBM 🌐 ⚡ PASS · screen 8 · midday
   agents: momentum NONE 3, levels NONE 5, news NONE 3, strength NONE 3, breakout NONE 0, volume NONE 6
   - momentum: לא נכנסים: למרות הגאפ והמחזור הגבוה, המחיר מתחת לממוצע 200 יום ועדיין לא פרץ את טווח הפתיחה, והשוק נגד קניות.
@@ -286,24 +305,6 @@ Lessons:
   - breakout: לא נכנסים: המחיר כבר התרחק מדי מטווח הפתיחה, כך שסטופ ליד orHigh רחב מהטווח עצמו, והשוק נגד קניות היום.
   - volume: הנפח והמחיר תומכים בעלייה, אבל המניה כבר מתוחה מדי מהפתיחה והשוק נגד קניות, ולכן לא רודפים אחריה.
   gate: AVPT: PASS
-- 2026-12-30 BB 🌐 ⚡ PASS · screen 8 · midday · price by close -0.31% · shadow (simulated): flat -0.09R
-  agents: momentum NONE 6, levels NONE 3, news NONE 3, strength NONE 5, breakout NONE 6, volume NONE 6
-  - momentum: NONE: המגמה חזקה, אבל המניה כבר מתוחה מאוד והשוק נגד לונגים, ולכן הביטחון לא מגיע ל-7 הנדרש.
-  - levels: לא נכנסים: המניה כבר התרחקה מדי מרמת הפריצה 13.18, אין ריטסט שהחזיק, והשוק נגד קניות היום.
-  - news: NONE, כי המניה כבר עלתה בחדות על חדשות הסייבר ואין זרז חדש שטרם תומחר, בזמן שהשוק נגד קניות.
-  - strength: המניה חזקה בבירור מול SPY ובמגמת עלייה, אבל היא כבר מתוחה מאוד ביחס ל-ATR והשוק נגד לונגים, ולכן יחס הסיכון לסיכוי לא מספיק טוב.
-  - breakout: הפריצה תקפה והמניה חזקה, אבל אחרי עלייה של יותר מ-2 ATR מהסגירה הקודמת וכשהשוק נגד לונגים, הביטחון לא מגיע לרף 7.
-  - volume: הנפח והמחיר תומכים בעלייה, אבל המניה כבר מתוחה מאוד והשוק נגד קניות, ולכן הביטחון לא מגיע ל-7 הנדרש.
-  gate: BB: PASS
-- 2026-12-30 IONQ 🌐 ⚡ PASS · screen 8 · midday · price by close +0.53% · shadow (simulated): flat +0.1R
-  agents: momentum NONE 3, levels NONE 3, news NONE 4, strength NONE 3, breakout NONE 5, volume NONE 5
-  - momentum: למרות החוזק התוך-יומי, המחיר עדיין מתחת לממוצע 200 הימים והשוק נגד כניסות לונג, ולכן אין כאן המשך מגמה ברור.
-  - levels: אין כניסה כי המחיר עדיין מתחת לשיא אתמול, והסטופ מעבר לשפל אתמול רחוק מדי ביחס לסיכוי הרווח.
-  - news: הצירוף למדד S&P MidCap 400 חיובי, אבל לא ברור אם הוא חדש או כבר מתומחר, וזה לא מספיק לעסקה ביום שבו השוק נגד קניות.
-  - strength: NONE: המניה אמנם חזקה משמעותית מ-SPY היום, אבל היא נסחרת הרבה מתחת לממוצע 200 ולכן אינה במגמת עלייה.
-  - breakout: אין כניסה: הפריצה קיימת, אך השוק נגד קניות והשיא של אתמול קרוב מדי כדי להגיע לרמת ביטחון 7.
-  - volume: הנפח תומך בעלייה, אבל השוק נגד קניות, השיא של אתמול קרוב והסיכוי מול הסיכון אינו מספיק, ולכן לא נכנסים.
-  gate: IONQ: PASS
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -311,7 +312,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (13 runs)
+## Today's reports (14 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -716,6 +717,46 @@ Market veto, except strong stocks: HBM🌐 +3.12% vs SPY (judge needs 7).
 0 of 6 agents for it
 
 Data: snapshot of 508 stocks OK + 70 market-wide movers · Yahoo requests this scan: 21 · newest price 12:01 NY
+
+HONA: skipped, less than a year of price history
+```
+
+### 12:30 NY · scan (scan-12:30)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 12:30 NY 2026-12-31 (simulated, sp500)
+🔥 Hot movers: OKTA (volume x1.34, -2.92% from open, gap -0.2%), PANW (volume x1, -3.24% from open, gap 0.82%), MRNA (volume x0.38, -4.17% from open, gap 0.32%)
+
+Screen (midday: needs 7+), 105 stocks: FCX 8, HBM🌐 8, ERO🌐 8, MSTR🌐 8, APA 7, OXY 7, BMNR🌐 7, EOG 6, DVN 6, DDOG 6, HAL 6, FANG 6 · 93 more below 6
+
+FCX: no clear trend (price 56.57, EMA20 56.36, VWAP 56.73)
+
+HBM🌐: above trend (price 20.4, EMA20 20.32, VWAP 20.3)
+
+ERO🌐: no clear trend (price 20.33, EMA20 20.33, VWAP 20.44)
+
+MSTR🌐: below trend, cannot be shorted (S&P 500, SPY and QQQ only) (price 64.03, EMA20 64.5, VWAP 66.14)
+
+🔻 APA: below trend, short candidate (price 42.46, EMA20 42.67, VWAP 43.06)
+
+🔻 OXY: below trend, short candidate (price 53.11, EMA20 53.13, VWAP 53.3)
+
+Market (view from 29 min ago): AGAINST_LONG. Both SPY (-0.99%) and QQQ (-1.33%) have broken below their opening ranges and trade under VWAP, prior-day lows and their 50- and 200-day averages, while breadth is very weak (only 6% of S&P 500 stocks up, median -1.05%), so the selling is broad rather than confined to a few large names.
+
+Market veto, except strong stocks: HBM🌐 +3.32% vs SPY (judge needs 7).
+
+🌐 ⚡ HBM: PASS (verdict from the last 30 min)
+0 of 6 agents for it
+
+🔻 APA: PASS
+0 of 6 agents for it
+
+🔻 OXY: PASS
+0 of 6 agents for it
+
+🎯 Near misses: EOG (screen score 6 (needs 7))
+
+Data: snapshot of 508 stocks OK + 70 market-wide movers · Yahoo requests this scan: 19 · newest price 12:30 NY
 
 HONA: skipped, less than a year of price history
 ```
