@@ -366,6 +366,11 @@
       "date": "2026-12-30",
       "equity": 100002.85,
       "spy": 730.22
+    },
+    {
+      "date": "2026-12-31",
+      "equity": 100002.85,
+      "spy": 721.65
     }
   ],
   "deposits": [
@@ -1899,8 +1904,11 @@
         "stop": 80.35,
         "target": 85.75,
         "plan": "standard",
-        "status": "open",
-        "side": "long"
+        "status": "done",
+        "side": "long",
+        "result": "flat",
+        "r": -0.19,
+        "at": 1798750241
       },
       {
         "date": "2026-12-31",
@@ -1913,8 +1921,11 @@
         "stop": 46.55,
         "target": 49.88,
         "plan": "standard",
-        "status": "open",
-        "side": "long"
+        "status": "done",
+        "side": "long",
+        "result": "flat",
+        "r": -0.23,
+        "at": 1798750244
       },
       {
         "date": "2026-12-31",
@@ -1927,8 +1938,11 @@
         "stop": 104.59,
         "target": 111.37,
         "plan": "standard",
-        "status": "open",
-        "side": "long"
+        "status": "done",
+        "side": "long",
+        "result": "flat",
+        "r": -0.37,
+        "at": 1798750241
       },
       {
         "date": "2026-12-31",
@@ -1941,8 +1955,11 @@
         "stop": 41.34,
         "target": 44.76,
         "plan": "standard",
-        "status": "open",
-        "side": "long"
+        "status": "done",
+        "side": "long",
+        "result": "flat",
+        "r": -0.26,
+        "at": 1798750241
       },
       {
         "date": "2026-12-31",
@@ -1955,8 +1972,11 @@
         "stop": 466.97,
         "target": 512.28,
         "plan": "standard",
-        "status": "open",
-        "side": "long"
+        "status": "done",
+        "side": "long",
+        "result": "flat",
+        "r": 0.63,
+        "at": 1798750242
       },
       {
         "date": "2026-12-31",
@@ -1969,8 +1989,11 @@
         "stop": 43.6,
         "target": 45.98,
         "plan": "standard",
-        "status": "open",
-        "side": "long"
+        "status": "done",
+        "side": "long",
+        "result": "flat",
+        "r": -0.37,
+        "at": 1798750241
       },
       {
         "date": "2026-12-31",
@@ -1983,8 +2006,11 @@
         "stop": 74.73,
         "target": 80.16,
         "plan": "standard",
-        "status": "open",
-        "side": "long"
+        "status": "done",
+        "side": "long",
+        "result": "flat",
+        "r": 0.49,
+        "at": 1798750244
       },
       {
         "date": "2026-12-31",
@@ -1997,8 +2023,11 @@
         "stop": 210.27,
         "target": 219.63,
         "plan": "standard",
-        "status": "open",
-        "side": "long"
+        "status": "done",
+        "side": "long",
+        "result": "flat",
+        "r": 0.51,
+        "at": 1798750240
       },
       {
         "date": "2026-12-31",
@@ -2011,8 +2040,11 @@
         "stop": 99.04,
         "target": 109.24,
         "plan": "standard",
-        "status": "open",
-        "side": "long"
+        "status": "done",
+        "side": "long",
+        "result": "flat",
+        "r": -0.27,
+        "at": 1798750245
       },
       {
         "date": "2026-12-31",
@@ -2025,8 +2057,11 @@
         "stop": 81.5,
         "target": 91.74,
         "plan": "standard",
-        "status": "open",
-        "side": "long"
+        "status": "done",
+        "side": "long",
+        "result": "flat",
+        "r": 0.21,
+        "at": 1798750239
       },
       {
         "date": "2026-12-31",
@@ -2039,8 +2074,11 @@
         "stop": 30.79,
         "target": 32.81,
         "plan": "standard",
-        "status": "open",
-        "side": "long"
+        "status": "done",
+        "side": "long",
+        "result": "flat",
+        "r": -0.51,
+        "at": 1798750237
       },
       {
         "date": "2026-12-31",
@@ -2053,8 +2091,11 @@
         "stop": 257.75,
         "target": 272.54,
         "plan": "standard",
-        "status": "open",
-        "side": "long"
+        "status": "done",
+        "side": "long",
+        "result": "flat",
+        "r": -0.46,
+        "at": 1798750237
       },
       {
         "date": "2026-12-31",
@@ -2067,8 +2108,11 @@
         "stop": 292.48,
         "target": 315.82,
         "plan": "standard",
-        "status": "open",
-        "side": "long"
+        "status": "done",
+        "side": "long",
+        "result": "flat",
+        "r": -0.5,
+        "at": 1798750244
       },
       {
         "date": "2026-12-31",
@@ -2081,8 +2125,11 @@
         "stop": 46.08,
         "target": 48.87,
         "plan": "standard",
-        "status": "open",
-        "side": "long"
+        "status": "done",
+        "side": "long",
+        "result": "flat",
+        "r": -0.33,
+        "at": 1798750241
       },
       {
         "date": "2026-12-31",
@@ -2095,8 +2142,11 @@
         "stop": 24.69,
         "target": 27.73,
         "plan": "standard",
-        "status": "open",
-        "side": "long"
+        "status": "done",
+        "side": "long",
+        "result": "flat",
+        "r": -0.21,
+        "at": 1798750244
       },
       {
         "date": "2026-12-31",
@@ -2109,8 +2159,11 @@
         "stop": 136.94,
         "target": 143.89,
         "plan": "standard",
-        "status": "open",
-        "side": "long"
+        "status": "done",
+        "side": "long",
+        "result": "flat",
+        "r": -0.09,
+        "at": 1798750241
       },
       {
         "date": "2026-12-31",
@@ -2123,8 +2176,11 @@
         "stop": 78.4,
         "target": 81.05,
         "plan": "standard",
-        "status": "open",
-        "side": "long"
+        "status": "done",
+        "side": "long",
+        "result": "stop",
+        "r": -1,
+        "at": 1798739100
       },
       {
         "date": "2026-12-31",
@@ -2137,8 +2193,11 @@
         "stop": 160.6,
         "target": 167.74,
         "plan": "standard",
-        "status": "open",
-        "side": "long"
+        "status": "done",
+        "side": "long",
+        "result": "flat",
+        "r": -0.02,
+        "at": 1798750245
       },
       {
         "date": "2026-12-31",
@@ -2151,8 +2210,11 @@
         "stop": 337.63,
         "target": 357.43,
         "plan": "standard",
-        "status": "open",
-        "side": "long"
+        "status": "done",
+        "side": "long",
+        "result": "flat",
+        "r": -0.66,
+        "at": 1798750244
       },
       {
         "date": "2026-12-31",
@@ -2165,8 +2227,11 @@
         "stop": 172.84,
         "target": 182.65,
         "plan": "standard",
-        "status": "open",
-        "side": "long"
+        "status": "done",
+        "side": "long",
+        "result": "flat",
+        "r": -0.36,
+        "at": 1798750237
       },
       {
         "date": "2026-12-31",
@@ -2179,7 +2244,7 @@
         "stop": 197.39,
         "target": 225.51,
         "plan": "standard",
-        "status": "open",
+        "status": "nodata",
         "side": "long"
       },
       {
@@ -2193,7 +2258,7 @@
         "stop": 47.4,
         "target": 50.43,
         "plan": "standard",
-        "status": "open",
+        "status": "nodata",
         "side": "long"
       },
       {
@@ -2207,7 +2272,7 @@
         "stop": 266.42,
         "target": 292.28,
         "plan": "standard",
-        "status": "open",
+        "status": "nodata",
         "side": "long"
       },
       {
@@ -2221,7 +2286,7 @@
         "stop": 372.48,
         "target": 397.17,
         "plan": "standard",
-        "status": "open",
+        "status": "nodata",
         "side": "long"
       },
       {
@@ -2235,7 +2300,7 @@
         "stop": 79.26,
         "target": 85.41,
         "plan": "standard",
-        "status": "open",
+        "status": "nodata",
         "side": "long"
       },
       {
@@ -2249,7 +2314,7 @@
         "stop": 47,
         "target": 50,
         "plan": "standard",
-        "status": "open",
+        "status": "nodata",
         "side": "long"
       },
       {
@@ -2263,7 +2328,7 @@
         "stop": 81.02,
         "target": 85.75,
         "plan": "standard",
-        "status": "open",
+        "status": "nodata",
         "side": "long"
       },
       {
@@ -2277,7 +2342,7 @@
         "stop": 67.67,
         "target": 75.45,
         "plan": "standard",
-        "status": "open",
+        "status": "nodata",
         "side": "long"
       },
       {
@@ -2291,7 +2356,7 @@
         "stop": 74.37,
         "target": 80.02,
         "plan": "standard",
-        "status": "open",
+        "status": "nodata",
         "side": "long"
       },
       {
@@ -2305,7 +2370,7 @@
         "stop": 768.89,
         "target": 836.12,
         "plan": "standard",
-        "status": "open",
+        "status": "nodata",
         "side": "long"
       },
       {
@@ -2319,7 +2384,7 @@
         "stop": 33.47,
         "target": 35.63,
         "plan": "standard",
-        "status": "open",
+        "status": "nodata",
         "side": "long"
       },
       {
@@ -2333,7 +2398,7 @@
         "stop": 76.98,
         "target": 81.93,
         "plan": "standard",
-        "status": "open",
+        "status": "nodata",
         "side": "long"
       },
       {
@@ -2347,7 +2412,7 @@
         "stop": 648.4,
         "target": 760.63,
         "plan": "standard",
-        "status": "open",
+        "status": "nodata",
         "side": "long"
       },
       {
@@ -2361,7 +2426,7 @@
         "stop": 101.45,
         "target": 112.34,
         "plan": "standard",
-        "status": "open",
+        "status": "nodata",
         "side": "long"
       },
       {
@@ -2375,7 +2440,7 @@
         "stop": 19.72,
         "target": 21.23,
         "plan": "standard",
-        "status": "open",
+        "status": "nodata",
         "side": "long"
       },
       {
@@ -2389,7 +2454,7 @@
         "stop": 42.24,
         "target": 45.15,
         "plan": "standard",
-        "status": "open",
+        "status": "nodata",
         "side": "long"
       },
       {
@@ -2403,7 +2468,7 @@
         "stop": 108.83,
         "target": 115.7,
         "plan": "standard",
-        "status": "open",
+        "status": "nodata",
         "side": "long"
       },
       {
@@ -2417,7 +2482,7 @@
         "stop": 371.56,
         "target": 395.86,
         "plan": "standard",
-        "status": "open",
+        "status": "nodata",
         "side": "long"
       },
       {
@@ -2431,7 +2496,7 @@
         "stop": 196.18,
         "target": 219.67,
         "plan": "standard",
-        "status": "open",
+        "status": "nodata",
         "side": "long"
       },
       {
@@ -2445,7 +2510,7 @@
         "stop": 131.35,
         "target": 145.79,
         "plan": "standard",
-        "status": "open",
+        "status": "nodata",
         "side": "long"
       },
       {
@@ -2459,7 +2524,7 @@
         "stop": 33.11,
         "target": 34.64,
         "plan": "standard",
-        "status": "open",
+        "status": "nodata",
         "side": "long"
       },
       {
@@ -2473,7 +2538,7 @@
         "stop": 46.81,
         "target": 51.52,
         "plan": "standard",
-        "status": "open",
+        "status": "nodata",
         "side": "long"
       },
       {
@@ -2487,7 +2552,7 @@
         "stop": 57.45,
         "target": 53.85,
         "plan": "standard",
-        "status": "open",
+        "status": "nodata",
         "side": "short"
       },
       {
@@ -2501,7 +2566,7 @@
         "stop": 146.65,
         "target": 154.28,
         "plan": "standard",
-        "status": "open",
+        "status": "nodata",
         "side": "long"
       },
       {
@@ -2515,7 +2580,7 @@
         "stop": 89.89,
         "target": 101.66,
         "plan": "standard",
-        "status": "open",
+        "status": "nodata",
         "side": "long"
       },
       {
@@ -2529,7 +2594,7 @@
         "stop": 28.04,
         "target": 30.18,
         "plan": "standard",
-        "status": "open",
+        "status": "nodata",
         "side": "long"
       },
       {
@@ -2543,7 +2608,7 @@
         "stop": 160.45,
         "target": 178.34,
         "plan": "standard",
-        "status": "open",
+        "status": "nodata",
         "side": "long"
       },
       {
@@ -2557,7 +2622,7 @@
         "stop": 59.99,
         "target": 69.51,
         "plan": "standard",
-        "status": "open",
+        "status": "nodata",
         "side": "long"
       },
       {
@@ -2571,7 +2636,7 @@
         "stop": 240.49,
         "target": 278.71,
         "plan": "standard",
-        "status": "open",
+        "status": "nodata",
         "side": "long"
       },
       {
@@ -2585,7 +2650,7 @@
         "stop": 272.89,
         "target": 298.25,
         "plan": "standard",
-        "status": "open",
+        "status": "nodata",
         "side": "long"
       },
       {
@@ -2599,16 +2664,16 @@
         "stop": 10.15,
         "target": 11.26,
         "plan": "standard",
-        "status": "open",
+        "status": "nodata",
         "side": "long"
       }
     ],
     "totals": {
       "screen": {
-        "n": 206,
-        "won": 93,
-        "lost": 108,
-        "sumR": -8.47
+        "n": 226,
+        "won": 97,
+        "lost": 124,
+        "sumR": -12.46
       },
       "trend": {
         "n": 34,
