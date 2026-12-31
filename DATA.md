@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-31 10:01 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-31 10:10 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 6 (7 midday/against), lowered by 1
@@ -10,7 +10,7 @@ Value $100002.85 (+0% since the start) · cash $100002.85 · realized $2.85 · 2
 This week: +0% · SPY +0.27%
 Max drawdown: -0.01% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -50%) · 0/∞ trades · 19 AI calls
+Today: +0% (limit -50%) · 0/∞ trades · 26 AI calls
 
 ## Open positions (0)
 none
@@ -71,12 +71,30 @@ Lessons:
 - RCL · screen score 4 (needs 5) · plan 300.26/292.48/315.82 (standard) · open
 - SLB · screen score 4 (needs 5) · plan 47.01/46.08/48.87 (standard) · open
 - SMCI · screen score 4 (needs 5) · plan 25.7/24.69/27.73 (standard) · open
+- COP · screen score 4 (needs 5) · plan 139.26/136.94/143.89 (standard) · open
+- XEL · screen score 4 (needs 5) · plan 79.28/78.4/81.05 (standard) · open
+- XOM · screen score 4 (needs 5) · plan 162.98/160.6/167.74 (standard) · open
+- GE · screen score 4 (needs 5) · plan 344.23/337.63/357.43 (standard) · open
+- FANG · screen score 4 (needs 5) · plan 176.11/172.84/182.65 (standard) · open
 - all time, screen: 206 graded, 93 would have won, 108 lost, average -0.04R
 - all time, trend: 34 graded, 12 would have won, 22 lost, average -0.13R
 - all time, agents: 26 graded, 9 would have won, 17 lost, average -0.27R
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-31 BB 🔥 ⚡ PASS · screen 9 · open
+  agents: momentum NONE 5, levels NONE 4, news NONE 2, strength NONE 5, breakout NONE 2, volume NONE 5
+  - momentum: המגמה חזקה, אבל המחיר עדיין לא פרץ את טווח הפתיחה ב-14.88 והשוק נגד לונגים, ולכן אין כרגע אישור מספיק להמשך המהלך.
+  - levels: NONE: הפריצה מעל 14.67 חלשה, לא קדם לה טווח צר ואין ריטסט ברור, והשוק נגד כניסות לונג.
+  - news: NONE, כי אין בכותרות זרז חדש ומשמעותי, המניה כבר עלתה חזק, והשוק כיום נגד כניסות לונג.
+  - strength: NONE: המניה חזקה מהשוק ובמגמת עלייה, אבל עדיין לא פרצה את טווח הפתיחה, ובשוק שפועל נגד קניות זה לא מספיק לביטחון 7.
+  - breakout: לא נכנסים ללונג, כי המחיר (14.7) עדיין בתוך טווח הפתיחה ולא פרץ את הגבוה שלו (14.88).
+  - volume: NONE: הנפח והעלייה תומכים, אבל אין פריצה מעל 14.88 והשוק נגד לונגים, ולכן הביטחון לא מגיע לרף 7.
+  gate: BB: PASS
+- 2026-12-31 FCX MARKET_VETO · screen 8 · open
+  gate: market against longs, +2.54% vs SPY (needs +3%)
+- 2026-12-31 PAAS 🔥 MARKET_VETO · screen 9 · open
+  gate: market against longs, +1.87% vs SPY (needs +3%)
 - 2026-12-31 DDOG MARKET_VETO · screen 8 · open
   gate: market against longs, +2.38% vs SPY (needs +3%)
 - 2026-12-31 BILI 🔥 MARKET_VETO · screen 10 · open
@@ -318,33 +336,6 @@ Lessons:
   - breakout: המחיר שבר את תחתית טווח הפתיחה ונמצא מתחת ל-VWAP, אך הביטחון בינוני בגלל החדשות החיוביות.
   - volume: NONE: הנפח והירידה תומכים בשורט, אבל החדשות החיוביות והתמיכה הקרובה ב-108.63 וב-107.61 מחלישות את יחס הסיכוי-סיכון.
   gate: NRG: PASS
-- 2026-12-30 CRWD ⚡ PASS · screen 8 · open · price by close -2.81% · shadow (simulated): stop -1R
-  agents: momentum NONE 6, levels NONE 3, news NONE 4, strength LONG 7, breakout NONE 6, volume NONE 6
-  - momentum: המגמה חזקה, אבל הפריצה עדיין שולית, השיא השנתי קרוב והשוק נגד קניות, ולכן אין מספיק ביטחון לכניסה.
-  - levels: לא נכנסים: הפריצה מעל 266.9 כבר מתוחה, לא היה ריטסט, והמרחק לסטופ כמעט כפול מהמרחק לשיא השנתי.
-  - news: NONE: החדשה על הפריצה ל-Google חיובית לכל ענף הסייבר, אבל המניה כבר עלתה הרבה ויחס הסיכוי לסיכון חלש ביום שבו השוק נגד קניות.
-  - strength: המניה חזקה בבירור מ-SPY, במגמת עלייה ופורצת את טווח הפתיחה, אך השוק נגד ולכן הביטחון מתון.
-  - breakout: לא נכנסים: הפריצה מעל טווח הפתיחה עדיין שולית, והיא לא מספיק חזקה כדי להצדיק לונג כשהשוק נגד.
-  - volume: NONE: המחיר והנפח תומכים בעלייה, אבל הנפח מתון, השוק נגד לונגים והמרחק לשיא השנתי קטן ביחס לסיכון.
-  gate: CRWD: PASS
-- 2026-12-30 AKAM ⚡ PASS · screen 8 · open · price by close -3.26% · shadow (simulated): stop -1R
-  agents: momentum NONE 5, levels NONE 4, news NONE 4, strength NONE 5, breakout NONE 2, volume NONE 6
-  - momentum: המניה חזקה, אבל עדיין לא פרצה את טווח הפתיחה, ממוצע 50 נמוך מממוצע 200 והשוק נגד קניות, ולכן אין ביטחון מספיק לכניסה.
-  - levels: אין כניסה כרגע: המחיר עדיין בתוך טווח הפתיחה, רחוק מהגבוה של אתמול שלא נבדק מחדש, והשוק נגד לונגים.
-  - news: NONE: העלאת מחיר היעד היא הזרז היחיד המשמעותי, אבל המניה כבר עלתה הרבה מהסגירה הקודמת, והשוק נגד כניסות לונג חדשות.
-  - strength: המניה חזקה בבירור מול SPY, אבל עדיין לא פרצה את טווח הפתיחה והשוק נגד קניות, ולכן אין מספיק ביטחון לכניסה.
-  - breakout: NONE כי המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל 129.71.
-  - volume: הנפח והמחיר תומכים בעלייה, אבל בלי פריצה של שיא טווח הפתיחה ובשוק שנגד לונגים זה לא מספיק חזק לכניסה.
-  gate: AKAM: PASS
-- 2026-12-30 OKTA ⚡ PASS · screen 8 · open · price by close -2.12% · shadow (simulated): flat -0.66R
-  agents: momentum NONE 6, levels NONE 3, news NONE 3, strength NONE 6, breakout NONE 0, volume NONE 6
-  - momentum: NONE: המגמה חזקה, אבל המחיר עדיין לא פרץ את הגבוה של טווח הפתיחה 263.3, וביום שבו השוק נגד לונגים נדרש אישור המשך ברור.
-  - levels: NONE, כי המחיר כבר רחוק מהרמה שנפרצה ואין כרגע בדיקה חוזרת שלה או פריצה אחרי טווח צר.
-  - news: NONE: הזרז היחיד הוא חדשה כלל-סקטוריאלית, המחיר כבר עלה הרבה בגללה לכאורה, והשוק נגד פוזיציות לונג היום.
-  - strength: NONE: המניה חזקה בבירור מול SPY ובמגמת עלייה, אבל עדיין לא פרצה את טווח הפתיחה, וכשהשוק נגד עסקאות לונג זה לא מספיק לביטחון 7.
-  - breakout: המחיר עדיין בתוך טווח הפתיחה (259.33 מתחת ל-263.3), ולכן אין פריצה ואין כניסה.
-  - volume: NONE: הנפח והמחיר תומכים, אבל אין עדיין פריצה מעל 263.3 והשוק נגד לונגים, ולכן הביטחון לא מגיע ל-7.
-  gate: OKTA: PASS
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -352,7 +343,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (4 runs)
+## Today's reports (5 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -471,6 +462,37 @@ Market veto, except strong stocks: BB🔥🌐 +3.51% vs SPY (judge needs 7).
 🎯 Near misses: HAL (screen score 4 (needs 5)), PSX (screen score 4 (needs 5)), RCL (screen score 4 (needs 5)), SLB (screen score 4 (needs 5)), SMCI (screen score 4 (needs 5))
 
 Data: snapshot of 508 stocks OK + 68 market-wide movers · Yahoo requests this scan: 12 · newest price 10:01 NY
+
+HONA: skipped, less than a year of price history
+```
+
+### 10:10 NY · scan (scan-10:10)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 10:10 NY 2026-12-31 (simulated, sp500)
+🔥 Hot movers: BB🌐 (volume x4.38, +3.05% from open, gap -1.31%), PAAS🌐 (volume x3.36, +1.62% from open, gap 2.89%), RBRK🌐 (volume x5.85, -1.12% from open, gap 3.12%)
+
+Screen, 105 stocks: BB🔥🌐 9, PAAS🔥🌐 9, COIN 8, FCX 8, NCLH 8, HBM🌐 8, MSTR🌐 8, RBRK🔥🌐 8, BMNR🌐 7, APA 6, DAL 6, OXY 6, UAL 6, MU 6, RDDT 6, SCCO🌐 6, ERO🌐 6, EOG 5, NEM 5, HOOD 5, BE 5, CCL 5, DDOG 5, ALB 5, CARR 5 · 80 more below 4
+
+BB🔥🌐: above trend (price 14.71, EMA20 14.58, VWAP 14.64)
+
+PAAS🔥🌐: above trend (price 33.33, EMA20 32.77, VWAP 33.21)
+
+COIN: no clear trend (price 97.12, EMA20 95.46, VWAP 97.33)
+
+FCX: above trend (price 57.08, EMA20 54.13, VWAP 56.81)
+
+Market: AGAINST_LONG. Weakness is broad (only 14% of S&P 500 stocks up today, 31% up since the open, median -0.49%), while SPY and QQQ trade below their 50- and 200-day averages and under yesterday's low, with price inside the opening range and below the 20 EMA, so there is no sign of a reversal to support new longs.
+Breadth: 14% of S&P stocks up today, 31% up since the open, median -0.49%
+
+Market veto, except strong stocks: BB🔥🌐 +3.3% vs SPY (judge needs 7).
+
+🔥🌐 ⚡ BB: PASS
+0 of 6 agents for it
+
+🎯 Near misses: COP (screen score 4 (needs 5)), XEL (screen score 4 (needs 5)), XOM (screen score 4 (needs 5)), GE (screen score 4 (needs 5)), FANG (screen score 4 (needs 5))
+
+Data: snapshot of 508 stocks OK + 68 market-wide movers · Yahoo requests this scan: 19 · newest price 10:10 NY
 
 HONA: skipped, less than a year of price history
 ```
