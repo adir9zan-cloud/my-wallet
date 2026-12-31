@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-31 09:01 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-31 09:40 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 6 (7 midday/against), lowered by 1
@@ -10,7 +10,7 @@ Value $100002.85 (+0% since the start) · cash $100002.85 · realized $2.85 · 2
 This week: +0% · SPY +0.27%
 Max drawdown: -0.01% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: 0/∞ trades · 0 AI calls
+Today: +0% (limit -50%) · 0/∞ trades · 13 AI calls
 
 ## Open positions (0)
 none
@@ -56,12 +56,39 @@ Lessons:
 - Exits (174 real + simulated trades): as planned average -0.14R, stop to entry at +1R average -0.14R
 
 ## Near misses (information only, they never change a threshold)
+- DAL · screen score 4 (needs 5) · plan 82.15/80.35/85.75 (standard) · open
+- LYB · screen score 4 (needs 5) · plan 47.66/46.55/49.88 (standard) · open
+- NEM · screen score 4 (needs 5) · plan 106.85/104.59/111.37 (standard) · open
+- LUV · screen score 4 (needs 5) · plan 42.48/41.34/44.76 (standard) · open
+- APP · screen score 4 (needs 5) · plan 482.07/466.97/512.28 (standard) · open
 - all time, screen: 206 graded, 93 would have won, 108 lost, average -0.04R
 - all time, trend: 34 graded, 12 would have won, 22 lost, average -0.13R
 - all time, agents: 26 graded, 9 would have won, 17 lost, average -0.27R
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-31 BB 🔥 ⚡ PASS · screen 10 · open
+  agents: momentum NONE 6, levels NONE 4, news NONE 2, strength NONE 6, breakout NONE 0, volume NONE 5
+  - momentum: המגמה חזקה, אבל הפריצה מוקדמת ולא מאושרת, המניה מתוחה והשוק נגד קניות, ולכן הביטחון לא מגיע ל-7 הנדרש.
+  - levels: NONE: הפריצה מעל 14.67 מוקדמת, בלי טווח צר לפניה ובלי בדיקה חוזרת של הרמה, והשוק נגד קניות היום.
+  - news: NONE, כי אין בכותרות זרז חדש ומהותי, המניה כבר עלתה חזק, והשוק נגד כניסות לונג היום.
+  - strength: המניה חזקה בבירור מ-SPY ובמגמת עלייה, אבל הפריצה מוקדמת מדי ולא מאושרת מספיק כדי להיכנס נגד השוק.
+  - breakout: טווח הפתיחה עדיין לא הושלם (רק 3 נרות מאז הפתיחה), ולכן אין פריצה לסחור בה.
+  - volume: NONE: הפריצה לשיא נתמכת בנפח בינוני בלבד, והיא מוקדמת ונגד כיוון השוק, ולכן אינה עומדת ברף המחמיר.
+  gate: BB: PASS
+- 2026-12-31 RBRK 🔥 ⚡ PASS · screen 10 · open
+  agents: momentum NONE 5, levels NONE 3, news NONE 3, strength NONE 4, breakout NONE 0, volume NONE 3
+  - momentum: המגמה חזקה, אבל המניה עדיין מתחת למחיר הפתיחה והשוק נגד לונגים, ולכן אין כרגע אישור להמשך המגמה.
+  - levels: אין כניסה: הפריצה מעל 167.15 לא באה אחרי טווח צר ועדיין לא אושר ריטסט, והשוק נגד לונגים.
+  - news: אין זרז חדש וספציפי לחברה, ראלי הסייבר כבר נמשך והמניה פתחה בפער עולה, בזמן שהשוק נגד קניות חדשות.
+  - strength: NONE: המגמה עולה, אבל היתרון של 0.87% על SPY צנוע, המניה מתחת לפתיחה, והנתון של 11.75% בהערת השוק סותר את העובדות.
+  - breakout: אין כניסה כי טווח הפתיחה עדיין לא הושלם ועברו רק 3 נרות מהפתיחה.
+  - volume: NONE: הנפח חריג אבל המחיר ירד מאז הפתיחה, והשוק נגד כניסות לונג חדשות.
+  gate: RBRK: PASS
+- 2026-12-31 COIN MARKET_VETO · screen 8 · open
+  gate: market against longs, +2.71% vs SPY (needs +3%)
+- 2026-12-31 BILI 🔥 NO_TREND · screen 9 · open
+- 2026-12-31 FCX NO_TREND · screen 9 · open
 - 2026-12-30 🔻OKTA PASS · screen 8 · late · price by close -0.65% · shadow (simulated): flat +0.19R
   agents: momentum NONE 9, levels NONE 1, news NONE 1, strength NONE 0, breakout NONE 9, volume NONE 2
   - momentum: אין שורט: המניה במגמת עלייה חזקה מעל ממוצעי 50 ו-200 יום ועולה מאז הפתיחה, והירידה מתחת ל-VWAP היא רק נסיגה תוך-יומית ולא המשך מגמת ירידה.
@@ -323,46 +350,6 @@ Lessons:
   - breakout: אין כניסה כי המחיר עדיין בתוך טווח הפתיחה ועברו רק 6 נרות מתוך 8 הנדרשים.
   - volume: NONE: הנפח והמחיר תומכים בעלייה, אבל המחיר עדיין לא פרץ את טווח הפתיחה ויש סיכון מהכותרות על מניות התיירות.
   gate: UAL: PASS
-- 2026-12-30 AKAM PASS · screen 8 · open · price by close -3.01% · shadow (simulated): stop -1R
-  agents: momentum NONE 4, levels NONE 3, news NONE 7, strength LONG 6, breakout NONE 0, volume NONE 5
-  - momentum: NONE: המומנטום היום חזק, אבל ממוצע 50 עדיין מתחת לממוצע 200 והמחיר טרם פרץ את טווח הפתיחה.
-  - levels: NONE כי המחיר כבר התרחק מהפריצה מעל 122.3 בלי בדיקה חוזרת, ועדיין נמצא בתוך טווח הפתיחה.
-  - news: NONE: העלאת מחיר היעד היא זרז מוגבל, והמחיר כבר עלה הרבה ביחס לתנודתיות הרגילה (ATR).
-  - strength: LONG כי המניה חזקה בבירור מ-SPY היום בנפח גבוה ונסחרת מעל ה-SMA200, אך הביטחון בינוני כי טרם פרצה את טווח הפתיחה.
-  - breakout: אין כניסה כי המחיר עדיין בתוך טווח הפתיחה ועברו רק 6 נרות מתוך 8 לפחות.
-  - volume: NONE: הנפח והמחיר תומכים בעלייה, אבל המחיר עדיין לא פרץ את טווח הפתיחה, ולכן כדאי להמתין לפריצה.
-  gate: AKAM: PASS
-- 2026-12-30 ABT NO_TREND · screen 8 · open · price by close -0.26% · shadow (simulated): flat -0.19R
-- 2026-12-30 AVPT 🔥 BLOCKED · judge BUY 6 · screen 8 · open · price by close +6.98% · shadow (simulated): target +2R
-  agents: momentum LONG 7, levels NONE 3, news NONE 2, strength LONG 6, breakout NONE 0, volume LONG 6
-  - momentum: LONG כי המניה פורצת את שיא 52 השבועות בנפח חריג, מעל הממוצעים ומעל ה-VWAP, אף שהכניסה מוקדמת ומעט מתוחה.
-  - levels: NONE: הפריצה חזקה, אבל המחיר כבר רחוק מדי מהרמה שנפרצה ועדיין לא היה ריטסט שהחזיק, ולכן לא רודפים אחריו.
-  - news: אין בכותרות קטליזטור חדש ומהותי, אלא בעיקר פרשנות ודעות ומכירת מניות של בעל עניין, ולכן אין עסקה.
-  - strength: LONG כי המניה חזקה בבירור מ-SPY היום, במגמת עלייה ופורצת את שיא 52 השבועות בנפח גבוה.
-  - breakout: טווח הפתיחה עדיין לא הושלם ואין פריצה, ולכן אין כניסה.
-  - volume: LONG כי נפח חריג מלווה בעליית מחיר ופריצה מעל השיא השנתי, אך הביטחון מתון כי המניה כבר מתוחה ואין זרז חדש ברור.
-  judge: פריצה של שיא 52 השבועות בנפח חריג (פי 7) עם חוזק ברור מול SPY ומגמת עלייה מצדיקה כניסה עם סטופ מתחת לרמת הפריצה 19.6 ויחס סיכוי-סיכון של 2, אך הביטחון מתון כי אין זרז ברור, המניה כבר מתוחה כ-1.8 ATR והשוק ניטרלי.
-  gate: AVPT: blocked, sizing: no edge: target 2% × 1.96R · neither 89% × -0.04R · stop 9% × −1.04R = -0.093
-- 2026-12-30 S 🔥 PASS · judge PASS 4 · screen 8 · open · price by close +0.38% · shadow (simulated): flat +0.09R
-  agents: momentum NONE 6, levels NONE 7, news NONE 7, strength LONG 6, breakout NONE 0, volume LONG 6
-  - momentum: המגמה והנפח חזקים, אבל המחיר כבר רחוק כ-7% מעל נקודת הפריצה ועדיין מוקדם ביום, ולכן לא רודפים אחריו.
-  - levels: לא נכנסים, כי המחיר כבר רחוק מעל רמת הפריצה 36.61 ועדיין לא נראה ריטסט שהחזיק או טווח צר לפני הפריצה.
-  - news: NONE, כי הזרז הוא ענפי והמחיר כבר עלה בחדות בעקבותיו, ולכן כניסה עכשיו היא רדיפה אחרי המהלך.
-  - strength: המניה מכה בבירור את SPY במגמת עלייה ובנפח גבוה, אך הכניסה מוקדמת ומתוחה ולכן הביטחון בינוני.
-  - breakout: NONE, כי טווח הפתיחה עדיין לא הושלם ועברו רק 3 נרות מאז הפתיחה.
-  - volume: לונג בביטחון בינוני: נפח חריג עם עלייה מהפתיחה ופריצת השיא השנתי, אך המהלך מוקדם ומתוח.
-  judge: הפריצה לשיא שנתי בנפח חריג ועם רוח גבית סקטוריאלית אמיתית, אך שני הקולות נשענים כמעט על אותן עובדות, המחיר כבר עלה כ-7.4% (כ-1.8 ATR) מהסגירה הקודמת אחרי 3 נרות בלבד, היעד דורש מהלך כולל של כ-3.8 ATR, והשוק ניטרלי לפני פרוטוקול הפד, ולכן עדיף לא לרדוף אחרי המחיר ולהמתין לתיקון לאזור ה-VWAP.
-  gate: S: PASS
-- 2026-12-30 OKTA PASS · judge PASS 6 · screen 8 · open · price by close -3.43% · shadow (simulated): stop -1R
-  agents: momentum NONE 6, levels NONE 2, news NONE 2, strength LONG 7, breakout NONE 0, volume LONG 6
-  - momentum: המגמה חזקה, אבל המחיר כבר מתוח מדי מעל נקודת הפריצה וטווח הפתיחה עוד לא נוצר, ולכן לא רודפים אחריו.
-  - levels: המחיר כבר רחוק מדי מעל רמת הפריצה 243.5, ולכן עדיף להמתין לבדיקה חוזרת שלה במקום לרדוף אחריו.
-  - news: NONE, כי הכותרות הן חדשות כלליות על ענף הסייבר ללא אירוע ייחודי ל-OKTA, והמחיר כבר עלה 6.05% היום.
-  - strength: LONG כי המניה חזקה בבירור מול SPY היום, במגמת עלייה ועם נפח מסחר חריג.
-  - breakout: טווח הפתיחה עדיין לא הושלם ועברו רק 3 נרות, ולכן אין כניסה.
-  - volume: LONG כי נפח גבוה מלווה בעליית מחיר ברורה מעל ה-VWAP והשיא השנתי, אך הביטחון מתון כי המהלך כבר מתוח ומוקדם ביום.
-  judge: PASS כי שני הקולות נשענים על אותן עובדות (נפח חריג ופריצת שיא עם חוזק מול SPY), המחיר כבר מתוח כ-1.9 ATR מעל הסגירה הקודמת אחרי שלושה נרות בלבד, אין קטליזטור ספציפי ל-OKTA, השוק ניטרלי לפני פרוטוקול הפד, ויחס סיכוי-סיכון של כ-1.5 אינו מצדיק מרדף.
-  gate: OKTA: PASS
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -370,7 +357,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (1 runs)
+## Today's reports (2 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -392,4 +379,40 @@ BMNR (BitMine Immersion Technologies,): premarket +5.58% · Bitmine Is Down 63% 
 
 
 daily stats: 1 of 105 failed (the scans retry them)
+```
+
+### 09:40 NY · scan (scan-09:40)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 09:40 NY 2026-12-31 (simulated, sp500)
+🔥 Hot movers: RBRK🌐 (volume x6.96, +10.29% from open, gap -7.04%), BB🌐 (volume x4.39, +8.41% from open, gap -5.4%), BILI🌐 (volume x4.92, +1.41% from open, gap 2.39%)
+
+Screen, 105 stocks: RBRK🔥🌐 10, BB🔥🌐 10, FCX 9, BILI🔥🌐 9, COIN 8, HBM🌐 8, ERO🌐 8, BMNR🌐 8, UAL 7, APTV 7, NCLH 7, IP 7, SCCO🌐 7, MSTR🌐 7, ARE 6, APA 6, CCL 6, CVNA 6, GLW 6, MKC 6, MU 6, PPL 6, BX 6, COF 6, DG 6 · 80 more below 4
+
+RBRK🔥🌐: above trend (price 168.74, EMA20 164.88, VWAP 166.5)
+
+BB🔥🌐: above trend (price 14.82, EMA20 14.48, VWAP 14.54)
+
+FCX: no clear trend (price 56.45, EMA20 51.79, VWAP 56.79)
+
+BILI🔥🌐: no clear trend (price 12.58, EMA20 12.24, VWAP 12.64)
+
+COIN: above trend (price 97.71, EMA20 94.31, VWAP 97.68)
+
+Market: AGAINST_LONG. Weakness is broad, with only 10% of S&P 500 stocks up today (13% up since the open, median -0.57%), while SPY and QQQ both trade below their open, VWAP, 20-day EMA and 50- and 200-day averages, although light relative volume on the year's last day lowers conviction in the move.
+Breadth: 10% of S&P stocks up today, 13% up since the open, median -0.57%
+
+Market veto, except strong stocks: RBRK🔥🌐 +11.75% vs SPY, BB🔥🌐 +9.87% vs SPY (judge needs 7).
+
+🔥🌐 ⚡ RBRK: PASS
+0 of 6 agents for it
+
+🔥🌐 ⚡ BB: PASS
+0 of 6 agents for it
+
+🎯 Near misses: DAL (screen score 4 (needs 5)), LYB (screen score 4 (needs 5)), NEM (screen score 4 (needs 5)), LUV (screen score 4 (needs 5)), APP (screen score 4 (needs 5))
+
+Data: snapshot of 508 stocks OK + 71 market-wide movers · Yahoo requests this scan: 28 · newest price 09:40 NY
+
+HONA: skipped, less than a year of price history
 ```

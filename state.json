@@ -1,12 +1,197 @@
 {
   "date": "2026-12-31",
   "slotsDone": [
-    "premarket"
+    "premarket",
+    "scan-09:40"
   ],
-  "aiCalls": 0,
+  "aiCalls": 13,
   "aiLimitHits": 0,
-  "market": null,
-  "memory": {},
+  "market": {
+    "stance": "AGAINST_LONG",
+    "reason": "Weakness is broad, with only 10% of S&P 500 stocks up today (13% up since the open, median -0.57%), while SPY and QQQ both trade below their open, VWAP, 20-day EMA and 50- and 200-day averages, although light relative volume on the year's last day lowers conviction in the move.",
+    "ts": 1798728050,
+    "breadth": {
+      "stocks": 501,
+      "upTodayPct": 10,
+      "upSinceOpenPct": 13,
+      "medianChangePct": -0.57,
+      "downMoreThan2Pct": 3,
+      "upMoreThan2Pct": 1
+    }
+  },
+  "memory": {
+    "RBRK": {
+      "ts": 1798728050,
+      "price": 168.74,
+      "decision": {
+        "action": "PASS",
+        "reason": "0 of 6 agents for it",
+        "side": "long",
+        "agents": [],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 5,
+              "why": "המגמה חזקה, אבל המניה עדיין מתחת למחיר הפתיחה והשוק נגד לונגים, ולכן אין כרגע אישור להמשך המגמה.",
+              "evidence": [
+                "Uptrend is intact: price 168.5 is above SMA50 118.9, SMA200 89.08, VWAP 166.5 and previous high 167.",
+                "No strength since the open yet: price is below the 169.5 open (movePct -0.59) after only 3 bars, wit",
+                "Extended well above SMA50, and the market is against new longs"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "אין כניסה: הפריצה מעל 167.15 לא באה אחרי טווח צר ועדיין לא אושר ריטסט, והשוק נגד לונגים.",
+              "evidence": [
+                "Price 168.5 is above prevHigh 167.15 but below the open of 169.5",
+                "The previous day's range, 152.1 to 167.15, is wide against an ATR of 7.95, so no tight range is show",
+                "No retest of 167.15 is confirmed, and there is no opening range after 3 bars"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "אין זרז חדש וספציפי לחברה, ראלי הסייבר כבר נמשך והמניה פתחה בפער עולה, בזמן שהשוק נגד קניות חדשות.",
+              "evidence": [
+                "Cybersecurity headline says the rally is extending; it is sector-wide, and the RBRK headline reports",
+                "Gap 2.96% to a price above prevHigh 167.15, then movePct -0.59% since open; next report is not until",
+                "Market note says RBRK beats SPY by 11.75% since the open, which conflicts with movePct -0.59% and vs"
+              ]
+            },
+            "strength": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 4,
+              "why": "NONE: המגמה עולה, אבל היתרון של 0.87% על SPY צנוע, המניה מתחת לפתיחה, והנתון של 11.75% בהערת השוק סותר את העובדות.",
+              "evidence": [
+                "vsSpyPct is only 0.87 while the stock is down 0.59% since the open",
+                "marketNote claims an 11.75% lead over SPY, which conflicts with vsSpyPct 0.87",
+                "Uptrend is intact: 89.16% above SMA200, price above VWAP 166.5 and prevHigh 167.15"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 0,
+              "why": "אין כניסה כי טווח הפתיחה עדיין לא הושלם ועברו רק 3 נרות מהפתיחה.",
+              "evidence": [
+                "barsSinceOpen is 3, below the required 8",
+                "orHigh, orLow and orBreak are null, so the opening range is not complete",
+                "Market is against new longs and requires confidence 7"
+              ]
+            },
+            "volume": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "NONE: הנפח חריג אבל המחיר ירד מאז הפתיחה, והשוק נגד כניסות לונג חדשות.",
+              "evidence": [
+                "relVol 4.09 with gap 2.96%, but movePct is -0.59% since the open: high volume without upward follow-",
+                "Price 168.5 is below the open 169.5, though above VWAP 166.5 and prevHigh 167.15",
+                "Only 3 bars since the open and no opening-range break data (orBreak null)"
+              ]
+            }
+          },
+          "support": 0,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
+    },
+    "BB": {
+      "ts": 1798728050,
+      "price": 14.82,
+      "decision": {
+        "action": "PASS",
+        "reason": "0 of 6 agents for it",
+        "side": "long",
+        "agents": [],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 6,
+              "why": "המגמה חזקה, אבל הפריצה מוקדמת ולא מאושרת, המניה מתוחה והשוק נגד קניות, ולכן הביטחון לא מגיע ל-7 הנדרש.",
+              "evidence": [
+                "Price 14.82 is above SMA50 10.02 and SMA200 8.24, and above the previous high and prior 52-week high",
+                "Price is above the open 14.28 and VWAP 14.54, with relVol 1.52",
+                "Only 3 bars since the open and no opening range yet, so the breakout is not confirmed"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 4,
+              "why": "NONE: הפריצה מעל 14.67 מוקדמת, בלי טווח צר לפניה ובלי בדיקה חוזרת של הרמה, והשוק נגד קניות היום.",
+              "evidence": [
+                "Price 14.82 is above prevHigh and the 52-week high of 14.67, but only 3 bars have passed since the o",
+                "Prior day range 13.53-14.67 is wider than the ATR of 0.76, so this is not a breakout from a tight ra",
+                "Price is far above sma50 at 10.02, and the market is against new longs"
+              ]
+            },
+            "news": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 2,
+              "why": "NONE, כי אין בכותרות זרז חדש ומהותי, המניה כבר עלתה חזק, והשוק נגד כניסות לונג היום.",
+              "evidence": [
+                "Headlines only recap the rally and new high, with no new company event",
+                "CEO and CFO propose $1.6M in share sales",
+                "Price 14.82 is above high52 14.67, and aboveSma200Pct is 79.92"
+              ]
+            },
+            "strength": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 6,
+              "why": "המניה חזקה בבירור מ-SPY ובמגמת עלייה, אבל הפריצה מוקדמת מדי ולא מאושרת מספיק כדי להיכנס נגד השוק.",
+              "evidence": [
+                "vsSpyPct 5.28 and movePct 3.82: clearly stronger than SPY",
+                "Price 14.82 is above high52 14.67, VWAP 14.54 and sma200 8.24, with relVol 1.52",
+                "Only 3 bars since open, orHigh and orBreak are null, and marketNote's 9.87% conflicts with vsSpyPct "
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 0,
+              "why": "טווח הפתיחה עדיין לא הושלם (רק 3 נרות מאז הפתיחה), ולכן אין פריצה לסחור בה.",
+              "evidence": [
+                "barsSinceOpen is 3, below the required 8",
+                "orHigh, orLow and orBreak are null: the opening range is not complete"
+              ]
+            },
+            "volume": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 5,
+              "why": "NONE: הפריצה לשיא נתמכת בנפח בינוני בלבד, והיא מוקדמת ונגד כיוון השוק, ולכן אינה עומדת ברף המחמיר.",
+              "evidence": [
+                "Price 14.82 is above prevHigh and the 52-week high of 14.67, and is up 3.82% since the open",
+                "relVol 1.52 is only moderately high, with the market against new longs and only 3 bars since the ope"
+              ]
+            }
+          },
+          "support": 0,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
+    }
+  },
   "dayStartEquity": 100002.85,
-  "halted": false
+  "halted": false,
+  "mark": {
+    "ts": 1798728049,
+    "equity": 100002.85,
+    "dayPct": 0
+  }
 }
