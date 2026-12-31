@@ -15,9 +15,10 @@
     "scan-11:40",
     "scan-12:00",
     "scan-12:30",
-    "scan-13:00"
+    "scan-13:00",
+    "scan-13:30"
   ],
-  "aiCalls": 72,
+  "aiCalls": 84,
   "aiLimitHits": 0,
   "market": {
     "stance": "AGAINST_LONG",
@@ -285,8 +286,8 @@
       }
     },
     "HBM": {
-      "ts": 1798736494,
-      "price": 20.38,
+      "ts": 1798741861,
+      "price": 20.41,
       "decision": {
         "action": "PASS",
         "reason": "0 of 6 agents for it",
@@ -298,64 +299,64 @@
               "action": "NONE",
               "vote": false,
               "confidence": 3,
-              "why": "לא נכנסים: למרות הגאפ והמחזור הגבוה, המחיר מתחת לממוצע 200 יום ועדיין לא פרץ את טווח הפתיחה, והשוק נגד קניות.",
+              "why": "לא נכנסים: המחיר עדיין מתחת לממוצע 200 יום ולא פרץ את טווח הפתיחה, והשוק נגד קניות היום.",
               "evidence": [
-                "Price 20.38 is below the 200-day average of 23.72 (-14.1%), so there is no clear uptrend",
-                "Price is above the 50-day average (19.94), VWAP (20.29) and EMA20 (20.25), with relVol 4.12",
-                "Gap of 10.34% and 2.13% move since the open, but price is still inside the opening range (19.92-20.5"
+                "Price 20.41 is below the 200-day average of 23.72 (-13.98%), so there is no established uptrend",
+                "Price is still inside the opening range of 19.92-20.53, with no breakout yet",
+                "Positives: relative volume 3.61, 3.35% ahead of SPY, and price above VWAP 20.3 and the 50-day averag"
               ]
             },
             "levels": {
               "action": "NONE",
               "vote": false,
               "confidence": 5,
-              "why": "NONE: המניה מחזיקה מעל sma50 אבל עדיין לא פרצה את 20.53, ונגד כיוון השוק זה לא מספיק לכניסה.",
+              "why": "NONE: המחיר עדיין בתוך טווח הפתיחה ללא פריצה מעל 20.53, וביום שהשוק נגד לונגים זה לא מספיק לביטחון 7.",
               "evidence": [
-                "Price 20.38 holds above sma50 19.94 and open 19.95, with orLow 19.92",
-                "Price is still inside the opening range 19.92-20.53, so there is no breakout",
-                "Gap of 10.34% on relVol 4.12, while the market is against new longs"
+                "Price 20.41 is still inside the opening range 19.92-20.53, so there is no breakout",
+                "The 19.92-19.95 area (opening range low, open, sma50) is holding, with price above VWAP 20.3",
+                "Gap of 10.34% with relVol 3.61 leaves price far above prevHigh 18.54"
               ]
             },
             "news": {
               "action": "NONE",
               "vote": false,
               "confidence": 3,
-              "why": "לא נכנסים: ידיעת המכס על הנחושת משמעותית, אבל המניה כבר זינקה עליה בפער של 10.34% והשוק נגד קניות היום.",
+              "why": "חדשות המכס על הנחושת חזקות, אבל המניה כבר זינקה בפער של 10.34% ועדיין לא פרצה את טווח הפתיחה, ולכן לא רודפים אחריה.",
               "evidence": [
-                "Headlines report a 15% US tariff on refined copper imports, lifting copper miners",
-                "The stock already gapped 10.34% against an ATR of 3.3%, and is still inside its opening range",
-                "The market is against new longs, and the price is below sma200 at 23.72"
+                "Copper tariff headline is real, but the stock already gapped 10.34% against an atrPct of 3.29",
+                "Price 20.41 is inside the opening range 19.92-20.53, with the market against new longs"
               ]
             },
             "strength": {
               "action": "NONE",
               "vote": false,
               "confidence": 3,
-              "why": "המניה חזקה מהשוק היום, אבל היא 14.1% מתחת לממוצע 200 ולכן אינה במגמת עלייה.",
+              "why": "אני אומר NONE כי למרות החוזק מול SPY, המניה נמצאת כ-14% מתחת לממוצע 200 ואינה במגמת עלייה.",
               "evidence": [
-                "Beats SPY by 3.12% since the open, with relVol 4.12",
-                "Price 20.38 is 14.1% below SMA200 (23.72), and SMA50 19.94 is below SMA200",
-                "Still inside the opening range 19.92-20.53, after a 10.34% gap"
+                "vsSpyPct is +3.35 with relVol 3.61, so the stock clearly beats SPY today",
+                "aboveSma200Pct is -13.98: price 20.41 is below sma200 23.72, so there is no long-term uptrend",
+                "Price is still inside the opening range 19.92-20.53"
               ]
             },
             "breakout": {
               "action": "NONE",
               "vote": false,
-              "confidence": 0,
-              "why": "אין כניסה כי המחיר עדיין בתוך טווח הפתיחה ולא פרץ את הגבוה שלו.",
+              "confidence": 2,
+              "why": "אין כניסה כי המחיר 20.41 עדיין בתוך טווח הפתיחה ולא פרץ את הגבוה 20.53.",
               "evidence": [
-                "orBreak is inside: price 20.38 is below orHigh 20.53",
-                "Market is against new longs; relVol 4.12 and vsSpyPct 3.12 do not replace a breakout"
+                "orBreak is inside: price 20.41 is below orHigh 20.53",
+                "Market is against new longs, despite vsSpyPct 3.35 and relVol 3.61"
               ]
             },
             "volume": {
               "action": "NONE",
               "vote": false,
-              "confidence": 6,
-              "why": "NONE: הנפח והגאפ תומכים, אבל אין עדיין פריצה מעל 20.53 והשוק נגד קניות, כך שהביטחון לא מגיע ל-7.",
+              "confidence": 5,
+              "why": "הנפח והחדשות תומכים, אבל המחיר עדיין לא פרץ את טווח הפתיחה והשוק נגד לונגים, ולכן אין ביטחון מספיק לכניסה.",
               "evidence": [
-                "relVol 4.12 with a 10.34% gap and 2.13% move since the open, price above VWAP 20.29",
-                "Price 20.38 is still inside the opening range 19.92-20.53, with the market against longs and price b"
+                "relVol 3.61 with a 10.34% gap and a 2.28% move since the open, 3.35% ahead of SPY",
+                "Price 20.41 is above VWAP 20.3 but still inside the opening range (high 20.53, low 19.92)",
+                "Price is 13.98% below the 200-day average, and the market is against new longs"
               ]
             }
           },
@@ -609,12 +610,97 @@
           "judge": null
         }
       }
+    },
+    "COIN": {
+      "ts": 1798741861,
+      "price": 93.45,
+      "decision": {
+        "action": "PASS",
+        "reason": "1 of 6 agents for it",
+        "side": "short",
+        "agents": [
+          "momentum"
+        ],
+        "votes": {
+          "agents": {
+            "momentum": {
+              "action": "SHORT",
+              "vote": true,
+              "confidence": 6,
+              "why": "SHORT כי במגמת ירידה ברורה הגאפ למעלה נמחק והמחיר שבר את טווח הפתיחה ונסחר מתחת ל-VWAP, אם כי הביטחון מתון כי השפל של אתמול עדיין לא נשבר.",
+              "evidence": [
+                "Price 93.45 is below SMA50 119.37 and SMA200 162.07",
+                "Gap up of 3.43% faded, price is -3.16% from the 96.5 open",
+                "Price is below the opening range low 95.67 and VWAP 96.17"
+              ]
+            },
+            "levels": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "NONE: הירידה מתחת לפתיחה כבר רחוקה מדי לסטופ צמוד, והתמיכה ב-92.49 עדיין לא נשברה.",
+              "evidence": [
+                "Price 93.45 is below the open 96.5, opening range low 95.67 and VWAP 96.17, so that breakdown has al",
+                "prevLow 92.49 has not broken, and price is only 0.96 above it"
+              ]
+            },
+            "news": {
+              "action": "SHORT",
+              "vote": false,
+              "confidence": 5,
+              "why": "פסיקת בית המשפט היא זרז שלילי שהמחיר עדיין לא תמחר בירידה חדה, והמניה חלשה מתחת ל-VWAP ולטווח הפתיחה, אך הביטחון בינוני בלבד.",
+              "evidence": [
+                "A judge halted stock perpetuals, which the headline calls a setback for Coinbase",
+                "Price 93.45 is about flat against prevClose 93.3, so there has been no large drop yet",
+                "Price is below the opening range low of 95.67 and VWAP of 96.17, with vsSpyPct at -2.09"
+              ]
+            },
+            "strength": {
+              "action": "SHORT",
+              "vote": false,
+              "confidence": 5,
+              "why": "שורט כי המניה חלשה בבירור מול SPY ונמצאת הרבה מתחת לממוצע 200 יום, אם כי התמיכה ב-92.49 והיעד הרחוק מגבילים את הביטחון.",
+              "evidence": [
+                "vsSpyPct -2.09: COIN clearly lags SPY since the open",
+                "42.34% below its 200 day average",
+                "Below VWAP 96.17 and broke under the opening range low 95.67"
+              ]
+            },
+            "breakout": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 4,
+              "why": "השבירה תקפה, אבל המחיר כבר התרחק מתחתית הטווח וקרוב לנמוך של אתמול, ולכן יחס הסיכוי לסיכון חלש.",
+              "evidence": [
+                "orBreak is below after 50 bars; price 93.45 is under orLow 95.67 and VWAP 96.17",
+                "Price is already 2.22 below orLow and only 0.96 above prevLow 92.49",
+                "A stop at orLow risks 2.22 to make 0.96 at prevLow; relVol is only 1.07"
+              ]
+            },
+            "volume": {
+              "action": "NONE",
+              "vote": false,
+              "confidence": 3,
+              "why": "NONE: המחיר יורד מאז הפתיחה, אבל נפח יחסי של 1.07 אינו חריג ולכן אינו מספיק כדי להצדיק שורט.",
+              "evidence": [
+                "relVol 1.07 is about average, not unusual volume",
+                "movePct -3.16 with price 93.45 below vwap 96.17 and opening range broken below",
+                "price sits just above prevClose 93.3 and prevLow 92.49"
+              ]
+            }
+          },
+          "support": 1,
+          "needed": 2,
+          "bear": null,
+          "judge": null
+        }
+      }
     }
   },
   "dayStartEquity": 100002.85,
   "halted": false,
   "mark": {
-    "ts": 1798740061,
+    "ts": 1798741860,
     "equity": 100002.85,
     "dayPct": 0
   }

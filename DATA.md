@@ -1,5 +1,5 @@
 # Paper wallet: all data
-Updated 2026-12-31 13:01 New York time. Rewritten after every run. Full record: the history/ folder.
+Updated 2026-12-31 13:31 New York time. Rewritten after every run. Full record: the history/ folder.
 
 ## Settings
 Auto-trade ON · risk 10% · daily loss limit 50% · trades a day: no limit · short trades ON (S&P 500 + SPY/QQQ, max 3 open) · position size: sizing agent, 10-50% (max 30% now) · judge bar 7 (7 midday/against), lowered by 1
@@ -10,7 +10,7 @@ Value $100002.85 (+0% since the start) · cash $100002.85 · realized $2.85 · 2
 This week: +0% · SPY +0.27%
 Max drawdown: -0.01% (to 2026-12-04) · best day +11.95$ (2026-12-15) · worst day -9.1$ (2026-12-04)
 Streak: 1 wins in a row · longest: 1 wins, 1 losses
-Today: +0% (limit -50%) · 0/∞ trades · 72 AI calls
+Today: +0% (limit -50%) · 0/∞ trades · 84 AI calls
 
 ## Open positions (0)
 none
@@ -108,6 +108,24 @@ Lessons:
 - all time, judge: 5 graded, 2 would have won, 3 lost, average +0.14R
 
 ## Last 40 decisions (newest first)
+- 2026-12-31 🔻COIN PASS · screen 7 · midday
+  agents: momentum SHORT 6, levels NONE 3, news SHORT 5, strength SHORT 5, breakout NONE 4, volume NONE 3
+  - momentum: SHORT כי במגמת ירידה ברורה הגאפ למעלה נמחק והמחיר שבר את טווח הפתיחה ונסחר מתחת ל-VWAP, אם כי הביטחון מתון כי השפל של אתמול עדיין לא נשבר.
+  - levels: NONE: הירידה מתחת לפתיחה כבר רחוקה מדי לסטופ צמוד, והתמיכה ב-92.49 עדיין לא נשברה.
+  - news: פסיקת בית המשפט היא זרז שלילי שהמחיר עדיין לא תמחר בירידה חדה, והמניה חלשה מתחת ל-VWAP ולטווח הפתיחה, אך הביטחון בינוני בלבד.
+  - strength: שורט כי המניה חלשה בבירור מול SPY ונמצאת הרבה מתחת לממוצע 200 יום, אם כי התמיכה ב-92.49 והיעד הרחוק מגבילים את הביטחון.
+  - breakout: השבירה תקפה, אבל המחיר כבר התרחק מתחתית הטווח וקרוב לנמוך של אתמול, ולכן יחס הסיכוי לסיכון חלש.
+  - volume: NONE: המחיר יורד מאז הפתיחה, אבל נפח יחסי של 1.07 אינו חריג ולכן אינו מספיק כדי להצדיק שורט.
+  gate: COIN: PASS
+- 2026-12-31 HBM 🌐 ⚡ PASS · screen 8 · midday
+  agents: momentum NONE 3, levels NONE 5, news NONE 3, strength NONE 3, breakout NONE 2, volume NONE 5
+  - momentum: לא נכנסים: המחיר עדיין מתחת לממוצע 200 יום ולא פרץ את טווח הפתיחה, והשוק נגד קניות היום.
+  - levels: NONE: המחיר עדיין בתוך טווח הפתיחה ללא פריצה מעל 20.53, וביום שהשוק נגד לונגים זה לא מספיק לביטחון 7.
+  - news: חדשות המכס על הנחושת חזקות, אבל המניה כבר זינקה בפער של 10.34% ועדיין לא פרצה את טווח הפתיחה, ולכן לא רודפים אחריה.
+  - strength: אני אומר NONE כי למרות החוזק מול SPY, המניה נמצאת כ-14% מתחת לממוצע 200 ואינה במגמת עלייה.
+  - breakout: אין כניסה כי המחיר 20.41 עדיין בתוך טווח הפתיחה ולא פרץ את הגבוה 20.53.
+  - volume: הנפח והחדשות תומכים, אבל המחיר עדיין לא פרץ את טווח הפתיחה והשוק נגד לונגים, ולכן אין ביטחון מספיק לכניסה.
+  gate: HBM: PASS
 - 2026-12-31 🔻APA PASS · screen 7 · midday
   agents: momentum NONE 3, levels NONE 4, news NONE 1, strength NONE 8, breakout NONE 4, volume NONE 2
   - momentum: אין שורט: למרות החולשה התוך-יומית, המחיר עדיין מעל ממוצע 200 הימים ונפח המסחר נמוך, כך שזו לא מגמת ירידה ברורה.
@@ -289,24 +307,6 @@ Lessons:
   - breakout: הפריצה תקפה, אבל השיא של אתמול קרוב מדי ביחס לסיכון והשוק נגד קניות, ולכן אין ביטחון מספיק לעסקה.
   - volume: הנפח תומך בעלייה, אבל ההתנגדות ב-34.45 קרובה מדי ביחס לסיכון והשוק נגד לונגים, ולכן הביטחון לא מגיע ל-7.
   gate: IONQ: PASS
-- 2026-12-30 BB 🌐 ⚡ PASS · screen 8 · midday · price by close -0.72% · shadow (simulated): stop -1R
-  agents: momentum NONE 6, levels NONE 4, news NONE 3, strength LONG 7, breakout NONE 6, volume NONE 5
-  - momentum: המגמה חזקה, אבל המחיר כבר מתוח מדי מעל נקודת הפריצה כדי לרדוף אחריו ביום שבו השוק נגד קניות.
-  - levels: אין כניסה: המחיר כבר התרחק מהפריצה מעל 13.18, לא נראה ריטסט שהחזיק מעל 14.31, והשוק נגד לונגים.
-  - news: אין כניסה, כי המניה כבר עלתה בחדות על החדשות, והשוק היום נגד פוזיציות לונג חדשות.
-  - strength: LONG כי המניה חזקה בבירור מ-SPY, במגמת עלייה ופורצת בנפח גבוה, אך היא כבר מתוחה ולכן הביטחון מוגבל.
-  - breakout: NONE: הפריצה והנפח חזקים, אבל המניה כבר מתוחה מאוד ביחס ל-ATR והשוק נגד לונגים, ולכן הביטחון לא מגיע ל-7.
-  - volume: הנפח והמחיר תומכים בעלייה, אבל המניה כבר מתוחה מאוד והשוק נגד קניות, ולכן אין ביטחון מספיק לעסקה.
-  gate: BB: PASS
-- 2026-12-30 OKTA ⚡ PASS · screen 8 · midday · price by close -2.83% · shadow (simulated): stop -1R
-  agents: momentum NONE 6, levels NONE 3, news NONE 2, strength NONE 5, breakout NONE 2, volume NONE 5
-  - momentum: NONE: המגמה חזקה, אבל המחיר עדיין לא פרץ את 263.3, והוא מתוח מאוד ביום שבו השוק נגד עסקאות לונג חדשות.
-  - levels: NONE, כי המחיר כבר רחוק מרמת הפריצה, לא היה ריטסט, וסטופ מעבר לרמה יהיה רחוק מדי בכניסה במחיר הנוכחי.
-  - news: NONE כי אין חדשה מהותית וחדשה על Okta עצמה, והמחיר כבר עלה הרבה ביום שבו השוק נגד קניות.
-  - strength: המניה חזקה בהרבה מ-SPY ובמגמת עלייה, אבל עדיין לא פרצה את טווח הפתיחה, והסיכון עד 247.99 גדול מדי ביחס למרחק עד 263.3 בשוק שנגד לונגים.
-  - breakout: אין כניסה כי המחיר עדיין בתוך טווח הפתיחה ולא פרץ מעל 263.3.
-  - volume: NONE: הנפח והמחיר חזקים, אבל אין עדיין פריצה מעל 263.3, המהלך כבר מתוח והשוק נגד קניות, ולכן זה לא מגיע לביטחון 7.
-  gate: OKTA: PASS
 
 ## Last trades
 - 2026-12-15 SELL NET 5 @ 342.19 (close) net $11.95 +0.27R · held 270 min 🔥 ⚡ against the market
@@ -314,7 +314,7 @@ Lessons:
 - 2026-12-04 SELL S 41 @ 32.01 (close) net $-9.10 -0.08R · held 110 min 🌐 ⚡ against the market
 - 2026-12-04 BUY S 41 @ 32.11 🌐 ⚡ against the market
 
-## Today's reports (15 runs)
+## Today's reports (16 runs)
 
 ### 09:01 NY · premarket (premarket)
 ```
@@ -797,6 +797,42 @@ Market veto: no new buys.
 🎯 Near misses: COIN (screen score 6 (needs 7)), CCL (screen score 6 (needs 7))
 
 Data: snapshot of 508 stocks OK + 70 market-wide movers · Yahoo requests this scan: 25 · newest price 13:01 NY
+
+HONA: skipped, less than a year of price history
+```
+
+### 13:31 NY · scan (scan-13:30)
+```
+🟢 AUTO ON · risk 10% · daily limit 50% · trades 0/∞
+Scan 13:31 NY 2026-12-31 (simulated, sp500)
+🔥 Hot movers: CRK🌐 (volume x1.23, +2.56% from open, gap 0%), PANW (volume x0.83, -3% from open, gap 0.82%), MRNA (volume x0.36, -4.23% from open, gap 0.32%)
+
+Screen (midday: needs 7+), 105 stocks: FCX 8, DDOG 8, HBM🌐 8, ERO🌐 8, COIN 7, APA 7, OXY 7, MSTR🌐 7, BMNR🌐 7, EOG 6, HOOD 6, HAL 6, FANG 6 · 92 more below 6
+
+FCX: no clear trend (price 56.47, EMA20 56.35, VWAP 56.7)
+
+🔻 DDOG: below trend, short candidate (price 197.84, EMA20 198.43, VWAP 201.21)
+
+HBM🌐: above trend (price 20.41, EMA20 20.33, VWAP 20.3)
+
+ERO🌐: no clear trend (price 20.24, EMA20 20.23, VWAP 20.41)
+
+🔻 COIN: below trend, short candidate (price 93.45, EMA20 93.86, VWAP 96.17)
+
+Market (view from 30 min ago): AGAINST_LONG. Weakness is broad and persistent, with only 5% of S&P 500 stocks up (median -1.13%) while SPY and QQQ both trade below their opening ranges, VWAP, and 50- and 200-day averages, with QQQ falling on heavy relative volume.
+
+Market veto, except strong stocks: HBM🌐 +3.35% vs SPY (judge needs 7).
+
+🔻 DDOG: PASS (verdict from the last 30 min)
+1 of 6 agents for it
+
+🌐 ⚡ HBM: PASS
+0 of 6 agents for it
+
+🔻 COIN: PASS
+1 of 6 agents for it
+
+Data: snapshot of 508 stocks OK + 68 market-wide movers · Yahoo requests this scan: 16 · newest price 13:31 NY
 
 HONA: skipped, less than a year of price history
 ```
